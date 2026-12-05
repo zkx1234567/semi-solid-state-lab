@@ -1,0 +1,1072 @@
+{
+ "topic": {
+  "bloch_theorem": {
+   "zh": {
+    "summary": "布洛赫定理指出，理想周期势场中的单电子本征态可写为平面波与晶格周期调制函数的乘积，揭示了电子为何能在完美晶体中无散射地扩展传播。",
+    "analogy": "可以把布洛赫波想象成一段在长廊里传播的旋律：每一个等距拱门（原胞）内的基本装饰图案完全相同（周期函数 $u_{n\\mathbf{k}}$），但相邻拱门之间被一个均匀递增的相位节拍（包络波 $e^{i\\mathbf{k}\\cdot\\mathbf{r}}$）串联起来。这个类比在把电子想象成经典“穿过障碍物的小球”时就会失效——布洛赫电子并非依次撞击各个原子，而是作为相干量子波同时遍布整块晶体，其概率密度在每个原胞中严格重复。",
+    "principle": [
+     "在单电子近似与绝热（Born–Oppenheimer）近似下，忽略电子间直接关联并把离子实视为静止的完美布拉菲格点，晶体中电子满足定态薛定谔方程 $\\hat{H}\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$，其中势能满足平移周期性 $V(\\mathbf{r}+\\mathbf{R}) = V(\\mathbf{r})$（$\\mathbf{R}$ 为任意格矢）。由于晶格平移算符 $\\hat{T}_{\\mathbf{R}}$ 与哈密顿量 $\\hat{H}$ 对易，且不同格矢的平移算符彼此对易，它们拥有共同本征态。",
+     "平移算符的本征值必须满足群乘法 $c(\\mathbf{R})c(\\mathbf{R}') = c(\\mathbf{R}+\\mathbf{R}')$，再结合玻恩–冯·卡门（Born–von Karman）周期性边界条件（防止波函数在晶体宏观尺度上发散），可得 $|c(\\mathbf{R})| = 1$，从而唯一确定 $c(\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}$。由此得到布洛赫波的两种等价表述：平移相位形式 $\\psi_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\psi_{n\\mathbf{k}}(\\mathbf{r})$，以及调制平面波形式 $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}u_{n\\mathbf{k}}(\\mathbf{r})$，其中 $u_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = u_{n\\mathbf{k}}(\\mathbf{r})$。",
+     "这一结论带来了三个深刻后果：第一，电子在每个原胞中的概率密度 $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2 = |u_{n\\mathbf{k}}(\\mathbf{r})|^2$ 完全相同，说明布洛赫态是延展的定态，电子在完美静止晶格中不会受离子实散射（实际金属的电阻来自声子热振动、杂质与缺陷对周期性的破坏）；第二，波矢 $\\mathbf{k}$ 仅在相差倒格矢 $\\mathbf{G}$ 的意义下唯一，因此所有独立态均可折叠进第一布里渊区，同一 $\\mathbf{k}$ 对应离散的能带指标 $n = 1, 2, \\dots$；第三，在互动动画中拖动波矢 $k$ 时，你会看到相邻原胞的相位差 $ka$ 从同相（$k=0$）变为反相（$k=\\pi/a$），而增大周期势深度 $V_0$ 则会让 $u_{nk}(x)$ 在离子核附近的起伏更剧烈，但 $|\\psi_{nk}(x)|^2$ 始终严格保持原胞周期性。",
+     "需明确该定理的适用边界：它严格依赖完美晶格平移对称性与单电子有效势。一旦引入强无序（触发安德森局域化）、强电子–电子关联（如莫特绝缘体中单粒子图像崩溃）、外加非周期强磁场（需改用磁平移群）或表面/界面破缺平移对称性，简单的布洛赫波描述就不再直接成立。"
+    ],
+    "equations": [
+     {
+      "name": "布洛赫定理（调制平面波形式）",
+      "tex": "\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}\\,u_{n\\mathbf{k}}(\\mathbf{r}), \\qquad u_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = u_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "周期势中的单电子本征态可分解为平面波包络与晶格周期调制函数的乘积；适用于理想静止布拉菲晶格的独立电子模型。",
+      "vars": [
+       [
+        "\\psi_{n\\mathbf{k}}(\\mathbf{r})",
+        "第 $n$ 条能带、波矢 $\\mathbf{k}$ 的布洛赫波函数",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\mathbf{k}",
+        "简约波矢（晶体波矢）",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "u_{n\\mathbf{k}}(\\mathbf{r})",
+        "具有晶格周期性的布洛赫调制函数",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\mathbf{R}",
+        "布拉菲晶格格矢",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "平移本征值关系",
+      "tex": "\\psi_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\,\\psi_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "平移一个格矢 $\\mathbf{R}$ 只给波函数乘上纯相位因子，因此概率密度 $|\\psi_{n\\mathbf{k}}|^2$ 具有完整晶格周期性。",
+      "vars": [
+       [
+        "e^{i\\mathbf{k}\\cdot\\mathbf{R}}",
+        "晶格平移算符 $\\hat{T}_{\\mathbf{R}}$ 的本征值（模为 1）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "原胞周期方程",
+      "tex": "\\left[\\frac{1}{2m}(-i\\hbar\\nabla + \\hbar\\mathbf{k})^2 + V(\\mathbf{r})\\right] u_{n\\mathbf{k}}(\\mathbf{r}) = E_n(\\mathbf{k})\\,u_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "将布洛赫形式代入薛定谔方程后，只需在单个原胞内配合周期边界条件求解离散本征值 $E_n(\\mathbf{k})$，自然导出能带指标 $n$。",
+      "vars": [
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "m",
+        "自由电子质量",
+        "\\text{kg}"
+       ],
+       [
+        "V(\\mathbf{r})",
+        "周期晶体势能",
+        "\\text{J}"
+       ],
+       [
+        "E_n(\\mathbf{k})",
+        "第 $n$ 条能带的色散关系",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "倒易空间周期性与态计数",
+      "tex": "E_n(\\mathbf{k}+\\mathbf{G}) = E_n(\\mathbf{k}), \\qquad \\mathbf{k} = \\sum_{j=1}^{3} \\frac{m_j}{N_j}\\mathbf{b}_j",
+      "meaning": "能带能量在倒易空间以倒格矢 $\\mathbf{G}$ 为周期；在含 $N=N_1 N_2 N_3$ 个原胞的晶体中，每条能带在第一布里渊区内恰好有 $N$ 个允许波矢（计入自旋共 $2N$ 个电子态）。",
+      "vars": [
+       [
+        "\\mathbf{G}",
+        "倒格矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{b}_j",
+        "倒格基矢（$j=1,2,3$）",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "N_j",
+        "沿第 $j$ 基矢方向的原胞数",
+        "1"
+       ],
+       [
+        "m_j",
+        "整数量子数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从单电子定态薛定谔方程 $\\hat{H}\\psi(\\mathbf{r}) = \\left[-\\frac{\\hbar^2}{2m}\\nabla^2 + V(\\mathbf{r})\\right]\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$ 出发，其中周期势满足 $V(\\mathbf{r}+\\mathbf{R}) = V(\\mathbf{r})$。",
+     "定义晶格平移算符 $\\hat{T}_{\\mathbf{R}}f(\\mathbf{r}) = f(\\mathbf{r}+\\mathbf{R})$。由于动能项 $\\nabla^2$ 与周期势 $V(\\mathbf{r})$ 在平移 $\\mathbf{R}$ 下均不变，故对任意函数有 $\\hat{T}_{\\mathbf{R}}(\\hat{H}\\psi) = \\hat{H}(\\hat{T}_{\\mathbf{R}}\\psi)$，即 $[\\hat{H}, \\hat{T}_{\\mathbf{R}}] = 0$。",
+     "又因为任意两次平移满足 $\\hat{T}_{\\mathbf{R}}\\hat{T}_{\\mathbf{R}'} = \\hat{T}_{\\mathbf{R}+\\mathbf{R}'} = \\hat{T}_{\\mathbf{R}'}\\hat{T}_{\\mathbf{R}}$，所有平移算符彼此对易且与 $\\hat{H}$ 对易，因此可选取它们的共同本征态：$\\hat{T}_{\\mathbf{R}}\\psi(\\mathbf{r}) = c(\\mathbf{R})\\psi(\\mathbf{r})$。",
+     "由两次相继平移得出本征值乘法关系 $c(\\mathbf{R})c(\\mathbf{R}') = c(\\mathbf{R}+\\mathbf{R}')$。把格矢分解为基矢组合 $\\mathbf{R} = n_1\\mathbf{a}_1 + n_2\\mathbf{a}_2 + n_3\\mathbf{a}_3$，则 $c(\\mathbf{R}) = c(\\mathbf{a}_1)^{n_1} c(\\mathbf{a}_2)^{n_2} c(\\mathbf{a}_3)^{n_3}$。",
+     "施加玻恩–冯·卡门周期边界条件 $\\psi(\\mathbf{r}+N_j\\mathbf{a}_j) = \\psi(\\mathbf{r})$，得 $[c(\\mathbf{a}_j)]^{N_j} = 1$，因此 $c(\\mathbf{a}_j) = e^{2\\pi i m_j / N_j}$（模严格为 1）。定义 $\\mathbf{k} = \\sum_j (m_j/N_j)\\mathbf{b}_j$（满足 $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$），立刻得到 $c(\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}$。",
+     "定义函数 $u_{\\mathbf{k}}(\\mathbf{r}) \\equiv e^{-i\\mathbf{k}\\cdot\\mathbf{r}}\\psi_{\\mathbf{k}}(\\mathbf{r})$，检验其平移性质：$u_{\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{-i\\mathbf{k}\\cdot(\\mathbf{r}+\\mathbf{R})} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\psi_{\\mathbf{k}}(\\mathbf{r}) = u_{\\mathbf{k}}(\\mathbf{r})$，证得布洛赫定理。"
+    ],
+    "example": "考虑一维晶体，晶格常数 $a = 4.0\\,\\text{Å} = 0.40\\,\\text{nm}$（接近铝的晶格尺度），晶体总原胞数 $N = 10^7$（总长 $L = Na = 4.0\\,\\text{mm}$）。第一布里渊区边界为 $k_{\\max} = \\pi/a = \\pi/(4.0\\times 10^{-10}\\,\\text{m}) = 7.85\\times 10^9\\,\\text{m}^{-1}$。取一个处于 $k = 0.25\\,\\pi/a = 1.96\\times 10^9\\,\\text{m}^{-1}$ 的布洛赫电子：1）平移一个原胞 $R = a$ 时，波函数获得的相位因子为 $e^{ika} = e^{i\\pi/4} = 0.707 + 0.707i$（相位前进 $45^\\circ$），但概率密度 $|\\psi(x+a)|^2 = |e^{i\\pi/4}|^2|\\psi(x)|^2 = |\\psi(x)|^2$ 保持不变；2）平面波包络的波长为 $\\lambda_{\\text{env}} = 2\\pi/k = 8a = 3.2\\,\\text{nm}$，每跨过 8 个原胞波函数完全复原；3）电子的晶体动量为 $\\hbar k = (1.055\\times 10^{-34}\\,\\text{J}\\cdot\\text{s})(1.96\\times 10^9\\,\\text{m}^{-1}) = 2.07\\times 10^{-25}\\,\\text{kg}\\cdot\\text{m/s}$；4）相邻允许波矢的间距仅 $\\Delta k = 2\\pi/L = 1.57\\times 10^3\\,\\text{m}^{-1} \\ll k_{\\max}$，说明宏观晶体的能带几乎是连续谱。",
+    "numbers": "典型晶体布里渊区尺度 $k_{\\max} = \\pi/a \\sim 0.5\\text{–}1.5\\,\\text{Å}^{-1}$（$a \\approx 2\\text{–}6\\,\\text{Å}$）；宏观 $1\\,\\text{cm}^3$ 晶体含 $N \\sim 10^{22}\\text{–}10^{23}$ 个原胞，每条能带容纳 $2N$ 个电子态，相邻 $k$ 点间距 $\\Delta k \\sim 10^2\\,\\text{m}^{-1}$。",
+    "history": "1928 年，瑞士物理学家费利克斯·布洛赫（Felix Bloch）在莱比锡师从海森堡撰写博士论文研究金属电导率时证明了这一定理（数学上可追溯至 1883 年的弗洛凯定理 Floquet theorem）。这一突破首次用量子力学解释了为何电子能在密排金属离子实之间实现远超原子间距的平均自由程，直接奠定了现代固体能带理论的基石。",
+    "applications": "布洛赫定理是所有晶体第一性原理电子结构计算（如密度泛函理论 DFT 只需在单个原胞与简约布里渊区内求解）、半导体能带工程以及光子晶体与声子晶体波导设计的理论前提。",
+    "misconceptions": [
+     "误区：“布洛赫波的晶体动量 $\\hbar\\mathbf{k}$ 就是电子的真实机械动量。” 纠正：周期势破坏了连续平移对称性，$[\\hat{\\mathbf{p}}, \\hat{H}] \\neq 0$，因此布洛赫态不是动量算符的本征态（它由一系列 $\\mathbf{k}+\\mathbf{G}$ 平面波叠加而成）；$\\hbar\\mathbf{k}$ 是晶格离散平移对称性的量子数，碰撞时仅在模去倒格矢 $\\hbar\\mathbf{G}$ 的意义下守恒。",
+     "误区：“电子穿过晶体时，不断撞击整齐排列的原子核，从而产生电阻。” 纠正：完美静止的周期离子势已经包含在哈密顿量中，布洛赫电子是其精确稳定本征态，能够无散射地无限传播；电阻源于热振动（声子）、杂质、空位或晶界对周期性的破坏。",
+     "误区：“周期调制函数 $u_{n\\mathbf{k}}(\\mathbf{r})$ 与波矢 $\\mathbf{k}$ 无关。” 纠正：虽然下标常被初学者忽略，但 $u_{n\\mathbf{k}}(\\mathbf{r})$ 满足含 $\\mathbf{k}$ 的原胞方程，它确实随 $\\mathbf{k}$ 变化；这也是计算有效质量（$\\mathbf{k}\\cdot\\mathbf{p}$ 微扰论）与能带拓扑贝里曲率的核心来源。"
+    ],
+    "quiz": [
+     {
+      "q": "关于理想晶体中布洛赫态 $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}u_{n\\mathbf{k}}(\\mathbf{r})$ 的概率密度 $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2$，以下哪项正确？",
+      "options": [
+       "它随空间呈指数衰减，使电子束缚在单个原胞内",
+       "它等于 $|u_{n\\mathbf{k}}(\\mathbf{r})|^2$，在每个原胞中严格周期重复",
+       "它处处为常数，与自由电子平面波完全相同",
+       "它随格矢平移按 $\\cos^2(\\mathbf{k}\\cdot\\mathbf{R})$ 周期振荡"
+      ],
+      "answer": 1,
+      "explain": "由于 $|e^{i\\mathbf{k}\\cdot\\mathbf{r}}|^2 = 1$，因此 $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2 = |u_{n\\mathbf{k}}(\\mathbf{r})|^2$；在原胞内部它随离子势起伏（不是常数），但跨越任意格矢 $\\mathbf{R}$ 后严格重复。"
+     },
+     {
+      "q": "根据布洛赫定理，为什么纯度极高的金属在低温下电子平均自由程可以达到微米甚至毫米量级（远大于原子间距）？",
+      "options": [
+       "电子波长远大于晶体尺寸，完全感受不到原子核",
+       "离子核的库仑势在低温下会完全消失",
+       "布洛赫态是完美周期晶格的定态本征态，只有破坏周期性的声子和缺陷才会散射电子",
+       "泡利不相容原理禁止电子与原子核发生任何相互作用"
+      ],
+      "answer": 2,
+      "explain": "完美周期排列的离子实并不会散射布洛赫电子；电阻来自偏离完美周期性的微扰，低温下声子迅速减少，平均自由程随之暴涨。"
+     },
+     {
+      "q": "若把布洛赫波矢 $\\mathbf{k}$ 平移一个倒格矢 $\\mathbf{G}$ 得到 $\\mathbf{k}' = \\mathbf{k} + \\mathbf{G}$，该量子态与原状态相比会发生什么变化？",
+      "options": [
+       "它对应同一个物理能带态，$E_n(\\mathbf{k}+\\mathbf{G}) = E_n(\\mathbf{k})$，因为 $e^{i\\mathbf{G}\\cdot\\mathbf{r}}$ 可并入周期函数 $u$ 中",
+       "它的能量必定增加 $\\hbar^2 G^2/(2m)$",
+       "它不再满足周期性边界条件，成为非法态",
+       "它的概率密度在原胞间不再周期重复"
+      ],
+      "answer": 0,
+      "explain": "因为 $e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1$，函数 $\\tilde{u}(\\mathbf{r}) = e^{-i\\mathbf{G}\\cdot\\mathbf{r}}u(\\mathbf{r})$ 仍具有晶格周期性，故 $\\mathbf{k}$ 与 $\\mathbf{k}+\\mathbf{G}$ 标记同一组本征态，所有独立态都可简约到第一布里渊区。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Bloch’s theorem proves that every single-electron eigenstate in a perfect periodic crystal is a plane wave modulated by a lattice-periodic function, explaining why electrons propagate through an ideal crystal without scattering.",
+    "analogy": "Picture a wave of music traveling down an endless colonnade of identical arches: the architectural detail inside each arch repeats identically (the periodic function $u_{n\\mathbf{k}}$), while an overarching phase rhythm ($e^{i\\mathbf{k}\\cdot\\mathbf{r}}$) advances smoothly from arch to arch. The analogy breaks down if you picture an electron as a tiny marble dodging pillars—a Bloch electron does not collide sequentially with atoms, but exists as a coherent stationary wave spread simultaneously across the entire crystal.",
+    "principle": [
+     "Within the independent-electron and Born–Oppenheimer approximations (treating the ion cores as a static, perfectly periodic Bravais lattice), an electron obeys the time-independent Schrödinger equation $\\hat{H}\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$ with $V(\\mathbf{r}+\\mathbf{R}) = V(\\mathbf{r})$ for every lattice vector $\\mathbf{R}$. Because every lattice translation operator $\\hat{T}_{\\mathbf{R}}$ commutes with $\\hat{H}$ and with every other $\\hat{T}_{\\mathbf{R}'}$, they share a complete set of simultaneous eigenstates.",
+     "The translation eigenvalues must satisfy the group multiplication law $c(\\mathbf{R})c(\\mathbf{R}') = c(\\mathbf{R}+\\mathbf{R}')$, and imposing Born–von Karman periodic boundary conditions forces $|c(\\mathbf{R})| = 1$ so the wavefunction neither blows up nor decays across the macroscopic solid. This fixes $c(\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}$, giving two equivalent statements of Bloch’s theorem: $\\psi_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\psi_{n\\mathbf{k}}(\\mathbf{r})$, or equivalently $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}u_{n\\mathbf{k}}(\\mathbf{r})$ with $u_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = u_{n\\mathbf{k}}(\\mathbf{r})$.",
+     "Three fundamental consequences follow immediately. First, the probability density $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2 = |u_{n\\mathbf{k}}(\\mathbf{r})|^2$ is strictly identical in every unit cell, showing that Bloch states are extended stationary states that never scatter off an ideal static lattice (electrical resistance comes from phonons, impurities, and defects that break periodicity). Second, $\\mathbf{k}$ is unique only modulo a reciprocal lattice vector $\\mathbf{G}$, so all distinct states fold into the first Brillouin zone labeled by a discrete band index $n$. Third, as you sweep $k$ in the interactive animation, you see the cell-to-cell phase shift $ka$ change from in-phase ($k=0$) to alternating sign ($k=\\pi/a$), while deepening the lattice potential $V_0$ sharpens the ripples in $u_{nk}(x)$ without breaking the strict cell periodicity of $|\\psi_{nk}(x)|^2$.",
+     "Bloch’s theorem relies strictly on discrete translational symmetry and an effective single-particle potential. It breaks down—or requires generalization—in strongly disordered solids (Anderson localization), strongly correlated systems where single-particle states fail (Mott insulators), crystals in strong magnetic fields (requiring magnetic translation groups), and near surfaces or interfaces where translational invariance is lost."
+    ],
+    "equations": [
+     {
+      "name": "Bloch’s Theorem (Modulated Plane Wave)",
+      "tex": "\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}\\,u_{n\\mathbf{k}}(\\mathbf{r}), \\qquad u_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = u_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "Every eigenstate in a periodic potential is a plane-wave envelope times a lattice-periodic function; valid for independent electrons in an ideal static Bravais lattice.",
+      "vars": [
+       [
+        "\\psi_{n\\mathbf{k}}(\\mathbf{r})",
+        "Bloch wavefunction for band $n$ and wavevector $\\mathbf{k}$",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\mathbf{k}",
+        "reduced crystal wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "u_{n\\mathbf{k}}(\\mathbf{r})",
+        "lattice-periodic Bloch amplitude",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\mathbf{R}",
+        "Bravais lattice translation vector",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Translation Eigenvalue Form",
+      "tex": "\\psi_{n\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\,\\psi_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "Shifting by a lattice vector multiplies the wavefunction by a unit-modulus phase factor, ensuring that $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2$ has the full periodicity of the crystal.",
+      "vars": [
+       [
+        "e^{i\\mathbf{k}\\cdot\\mathbf{R}}",
+        "eigenvalue of translation operator $\\hat{T}_{\\mathbf{R}}$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Cell-Periodic Bloch Equation",
+      "tex": "\\left[\\frac{1}{2m}(-i\\hbar\\nabla + \\hbar\\mathbf{k})^2 + V(\\mathbf{r})\\right] u_{n\\mathbf{k}}(\\mathbf{r}) = E_n(\\mathbf{k})\\,u_{n\\mathbf{k}}(\\mathbf{r})",
+      "meaning": "Reduces the infinite-crystal Schrödinger equation to a boundary-value problem on a single primitive cell, yielding discrete eigenvalues $E_n(\\mathbf{k})$ at each $\\mathbf{k}$.",
+      "vars": [
+       [
+        "\\hbar",
+        "reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "m",
+        "free electron mass",
+        "\\text{kg}"
+       ],
+       [
+        "V(\\mathbf{r})",
+        "periodic crystal potential",
+        "\\text{J}"
+       ],
+       [
+        "E_n(\\mathbf{k})",
+        "energy dispersion of the $n$-th band",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Reciprocal-Space Periodicity and State Counting",
+      "tex": "E_n(\\mathbf{k}+\\mathbf{G}) = E_n(\\mathbf{k}), \\qquad \\mathbf{k} = \\sum_{j=1}^{3} \\frac{m_j}{N_j}\\mathbf{b}_j",
+      "meaning": "Energies repeat with every reciprocal lattice vector $\\mathbf{G}$; Born–von Karman boundary conditions over $N=N_1 N_2 N_3$ primitive cells yield exactly $N$ allowed $\\mathbf{k}$-points ($2N$ spin states) per band.",
+      "vars": [
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{b}_j",
+        "primitive reciprocal lattice vectors ($j=1,2,3$)",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "N_j",
+        "number of primitive cells along axis $j$",
+        "1"
+       ],
+       [
+        "m_j",
+        "integer quantum number",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the single-electron Schrödinger equation $\\hat{H}\\psi(\\mathbf{r}) = \\left[-\\frac{\\hbar^2}{2m}\\nabla^2 + V(\\mathbf{r})\\right]\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$ with periodic potential $V(\\mathbf{r}+\\mathbf{R}) = V(\\mathbf{r})$.",
+     "Define the lattice translation operator $\\hat{T}_{\\mathbf{R}} f(\\mathbf{r}) = f(\\mathbf{r}+\\mathbf{R})$. Because both $\\nabla^2$ and $V(\\mathbf{r})$ are invariant under shifting $\\mathbf{r} \\to \\mathbf{r}+\\mathbf{R}$, $\\hat{T}_{\\mathbf{R}}$ commutes with $\\hat{H}$: $[\\hat{H}, \\hat{T}_{\\mathbf{R}}] = 0$.",
+     "Because translations satisfy $\\hat{T}_{\\mathbf{R}}\\hat{T}_{\\mathbf{R}'} = \\hat{T}_{\\mathbf{R}+\\mathbf{R}'} = \\hat{T}_{\\mathbf{R}'}\\hat{T}_{\\mathbf{R}}$, all $\\hat{T}_{\\mathbf{R}}$ commute with each other and with $\\hat{H}$, allowing simultaneous eigenstates $\\hat{T}_{\\mathbf{R}}\\psi(\\mathbf{r}) = c(\\mathbf{R})\\psi(\\mathbf{r})$.",
+     "Successive translations require $c(\\mathbf{R})c(\\mathbf{R}') = c(\\mathbf{R}+\\mathbf{R}')$. Expanding $\\mathbf{R} = n_1\\mathbf{a}_1 + n_2\\mathbf{a}_2 + n_3\\mathbf{a}_3$ gives $c(\\mathbf{R}) = c(\\mathbf{a}_1)^{n_1}c(\\mathbf{a}_2)^{n_2}c(\\mathbf{a}_3)^{n_3}$.",
+     "Imposing Born–von Karman boundary conditions $\\psi(\\mathbf{r}+N_j\\mathbf{a}_j) = \\psi(\\mathbf{r})$ enforces $[c(\\mathbf{a}_j)]^{N_j} = 1$, so $c(\\mathbf{a}_j) = e^{2\\pi i m_j/N_j}$. Setting $\\mathbf{k} = \\sum_j (m_j/N_j)\\mathbf{b}_j$ (with $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$) yields $c(\\mathbf{R}) = e^{i\\mathbf{k}\\cdot\\mathbf{R}}$.",
+     "Define $u_{\\mathbf{k}}(\\mathbf{r}) \\equiv e^{-i\\mathbf{k}\\cdot\\mathbf{r}}\\psi_{\\mathbf{k}}(\\mathbf{r})$. Shifting by $\\mathbf{R}$ gives $u_{\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}) = e^{-i\\mathbf{k}\\cdot(\\mathbf{r}+\\mathbf{R})}e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\psi_{\\mathbf{k}}(\\mathbf{r}) = u_{\\mathbf{k}}(\\mathbf{r})$, proving Bloch’s theorem."
+    ],
+    "example": "Consider a 1D crystal with lattice constant $a = 4.0\\,\\text{Å} = 0.40\\,\\text{nm}$ (comparable to Al) and $N = 10^7$ unit cells (total length $L = Na = 4.0\\,\\text{mm}$). The first Brillouin zone boundary lies at $k_{\\max} = \\pi/a = \\pi/(4.0\\times 10^{-10}\\,\\text{m}) = 7.85\\times 10^9\\,\\text{m}^{-1}$. For a Bloch state at $k = 0.25\\,\\pi/a = 1.96\\times 10^9\\,\\text{m}^{-1}$: (1) translating by one lattice constant $R = a$ multiplies $\\psi$ by $e^{ika} = e^{i\\pi/4} = 0.707 + 0.707i$ (a $45^\\circ$ phase shift), leaving $|\\psi(x+a)|^2 = |\\psi(x)|^2$ unchanged; (2) the envelope wavelength is $\\lambda_{\\text{env}} = 2\\pi/k = 8a = 3.2\\,\\text{nm}$, so the phase repeats every 8 unit cells; (3) the crystal momentum is $\\hbar k = (1.055\\times 10^{-34}\\,\\text{J}\\cdot\\text{s})(1.96\\times 10^9\\,\\text{m}^{-1}) = 2.07\\times 10^{-25}\\,\\text{kg}\\cdot\\text{m/s}$; and (4) adjacent allowed $k$-states are spaced by $\\Delta k = 2\\pi/L = 1.57\\times 10^3\\,\\text{m}^{-1} \\ll k_{\\max}$, forming a quasi-continuous band.",
+    "numbers": "Typical Brillouin zone radius $k_{\\max} = \\pi/a \\sim 0.5\\text{–}1.5\\,\\text{Å}^{-1}$ ($a \\approx 2\\text{–}6\\,\\text{Å}$); a $1\\,\\text{cm}^3$ crystal contains $N \\sim 10^{22}\\text{–}10^{23}$ primitive cells, giving $2N$ spin states per band with spacing $\\Delta k \\sim 10^2\\,\\text{m}^{-1}$.",
+    "history": "Felix Bloch proved the theorem in his 1928 doctoral thesis under Werner Heisenberg in Leipzig while investigating the electrical conductivity of metals (building on Floquet’s 1883 theory of periodic differential equations). It solved the long-standing mystery of how electrons in dense metals achieve mean free paths vastly longer than the interatomic spacing, launching modern band theory.",
+    "applications": "Bloch’s theorem makes first-principles crystal electronic-structure calculations (such as DFT) tractable by reducing an infinite solid to a single unit cell sampled over the first Brillouin zone, and extends directly to photonic and phononic crystals.",
+    "misconceptions": [
+     "Misconception: \"Crystal momentum $\\hbar\\mathbf{k}$ is the electron’s true mechanical momentum.\" Correction: Because $V(\\mathbf{r})$ breaks continuous translational symmetry, $[\\hat{\\mathbf{p}}, \\hat{H}] \\neq 0$ and a Bloch state is a superposition of many $\\mathbf{k}+\\mathbf{G}$ plane waves; $\\hbar\\mathbf{k}$ labels discrete lattice translation symmetry and is conserved only modulo $\\hbar\\mathbf{G}$.",
+     "Misconception: \"Electrons in a crystal constantly bounce off the regularly spaced atoms, creating resistance.\" Correction: The periodic array of static ions is already built into $\\hat{H}$, so Bloch states propagate indefinitely without scattering; resistance arises only from deviations from periodicity such as phonons, impurities, or defects.",
+     "Misconception: \"The periodic part $u_{n\\mathbf{k}}(\\mathbf{r})$ is independent of $\\mathbf{k}$.\" Correction: Because $u_{n\\mathbf{k}}$ solves a $\\mathbf{k}$-dependent cell Hamiltonian, it varies smoothly with $\\mathbf{k}$; this dependence drives $\\mathbf{k}\\cdot\\mathbf{p}$ effective-mass theory and Berry-phase band topology."
+    ],
+    "quiz": [
+     {
+      "q": "What is true about the probability density $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2$ of a Bloch state $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}u_{n\\mathbf{k}}(\\mathbf{r})$?",
+      "options": [
+       "It decays exponentially, trapping the electron in one unit cell",
+       "It equals $|u_{n\\mathbf{k}}(\\mathbf{r})|^2$ and repeats identically in every unit cell",
+       "It is spatially uniform everywhere, just like a free-electron plane wave",
+       "It oscillates from cell to cell as $\\cos^2(\\mathbf{k}\\cdot\\mathbf{R})$"
+      ],
+      "answer": 1,
+      "explain": "Since $|e^{i\\mathbf{k}\\cdot\\mathbf{r}}|^2 = 1$, we have $|\\psi_{n\\mathbf{k}}(\\mathbf{r})|^2 = |u_{n\\mathbf{k}}(\\mathbf{r})|^2$, which varies inside each unit cell according to the atomic potential but repeats identically after any Bravais lattice shift $\\mathbf{R}$."
+     },
+     {
+      "q": "Why can the electron mean free path in an ultra-pure metal at low temperature reach micrometers or millimeters—thousands of times the interatomic spacing?",
+      "options": [
+       "The electron wavelength is larger than the entire crystal, so it ignores the atoms",
+       "The Coulomb potential of the ion cores vanishes at low temperature",
+       "Bloch states are stationary eigenstates of the perfect periodic lattice; only phonons and defects that break periodicity cause scattering",
+       "The Pauli exclusion principle forbids electrons from interacting with nuclei"
+      ],
+      "answer": 2,
+      "explain": "A perfectly periodic static array of ions does not scatter Bloch waves; scattering only comes from departures from periodicity, and freezing out phonons at low temperature dramatically lengthens the mean free path."
+     },
+     {
+      "q": "What happens to a Bloch state if its wavevector $\\mathbf{k}$ is shifted by a reciprocal lattice vector $\\mathbf{G}$ to $\\mathbf{k}' = \\mathbf{k} + \\mathbf{G}$?",
+      "options": [
+       "It represents the same physical band state with $E_n(\\mathbf{k}+\\mathbf{G}) = E_n(\\mathbf{k})$, since $e^{i\\mathbf{G}\\cdot\\mathbf{r}}$ can be absorbed into $u_{n\\mathbf{k}}$",
+       "Its energy must increase by $\\hbar^2 G^2/(2m)$",
+       "It violates the Born–von Karman boundary conditions",
+       "Its probability density ceases to be lattice-periodic"
+      ],
+      "answer": 0,
+      "explain": "Because $e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1$ for every lattice vector $\\mathbf{R}$, the factor $e^{-i\\mathbf{G}\\cdot\\mathbf{r}}$ is lattice-periodic and can be absorbed into $u_{n\\mathbf{k}}$, so $\\mathbf{k}$ and $\\mathbf{k}+\\mathbf{G}$ label the same state."
+     }
+    ]
+   }
+  },
+  "nearly_free": {
+   "zh": {
+    "summary": "近自由电子模型把周期晶格势视为对自由电子气的弱微扰，揭示了布里渊区边界处的布拉格反射如何将行波混成驻波并打开大小为 $2|U_{\\mathbf{G}}|$ 的禁带。",
+    "analogy": "就像在等距立着一排细柱子的浅水池中传播水波：绝大多数波长的波几乎不受阻碍地穿行（接近自由电子），但当半波长恰好等于柱子间距时，每一根柱子反射的小波同相叠加形成布拉格驻波，波无法向前传播，且波腹落在柱子上还是柱子中间会产生能量劈裂。该类比在强势场下会失效：若离子实对电子的束缚很深（如过渡金属的 $3d$ 电子），电子更像原子周围的局域态而非几乎自由的波。",
+    "principle": [
+     "将周期势展开为倒格矢傅里叶级数 $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} U_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$（取平均势 $U_0 = 0$，且实势满足 $U_{-\\mathbf{G}} = U_{\\mathbf{G}}^*$），并假设傅里叶分量满足弱势条件 $|U_{\\mathbf{G}}| \\ll \\varepsilon_{\\mathbf{G}/2}^{(0)} = \\frac{\\hbar^2(G/2)^2}{2m}$。把布洛赫波展开为平面波叠加 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}} C_{\\mathbf{k}-\\mathbf{G}} e^{i(\\mathbf{k}-\\mathbf{G})\\cdot\\mathbf{r}}$ 代入薛定谔方程，得到一组仅耦合相差倒格矢 $\\mathbf{G}$ 的平面波的中心方程。",
+     "远离布里渊区边界时，自由电子能量 $\\varepsilon_{\\mathbf{k}}^{(0)}$ 与 $\\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$ 相距甚远，非简并二阶微扰仅带来微小修正，色散曲线几乎贴合自由电子抛物线。但当 $\\mathbf{k}$ 靠近布拉格平面 $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$（即 $|\\mathbf{k}| = |\\mathbf{k}-\\mathbf{G}|$，一维下为 $k = \\pm n\\pi/a$）时，两个行波态 $|\\mathbf{k}\\rangle$ 与 $|\\mathbf{k}-\\mathbf{G}\\rangle$ 能量简并，必须采用二能带简并微扰对角化 $2\\times 2$ 久期矩阵，从而在区边界打开 $E_g = 2|U_{\\mathbf{G}}|$ 的能隙。",
+     "能隙打开的物理图像极其直观：在一维吸引晶格势 $V(x) = -2|U_G|\\cos(2\\pi x/a)$（离子实位于 $x=na$）中，区边界 $k = \\pi/a$ 处的左右行波 $e^{\\pm i\\pi x/a}$ 经布拉格反射等权叠加成两列驻波 $\\psi_+ \\propto \\cos(\\pi x/a)$ 与 $\\psi_- \\propto \\sin(\\pi x/a)$。两者动能完全相同，但 $|\\psi_+|^2 \\propto \\cos^2(\\pi x/a)$ 把负电荷聚集在带正电的离子核上，势能降低 $|U_G|$；$|\\psi_-|^2 \\propto \\sin^2(\\pi x/a)$ 把电荷推到离子核之间，势能升高 $|U_G|$。由于驻波不传递净流，区边界处群速度 $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk} = 0$，色散曲线必定水平垂直地接触布里渊区边界。",
+     "在互动动画中，调大势能傅里叶分量 $|U_G|$ 会线性拉宽带隙 $E_g = 2|U_G|$ 并使区边界附近的抛物线变得更平缓（带边有效质量绝对值 $|m^*| \\approx m|U_G|/(2\\varepsilon_{G/2}^{(0)})$ 增大）；拖动波矢 $k$ 扫过 $\\pi/a$ 时，你可以直观看到电子概率密度从均匀行波逐渐调制为聚集在原子核上（下能带顶）或原子间隙中（上能带底）的驻波。需注意：真实原子的内层离子势极深，近自由电子模型对 Na、K、Al 等简单 $s,p$ 金属之所以出人意料地成功，是因为正交化于芯态产生了有效弱势——赝势（pseudopotential）；但对局域性强的 $3d/4f$ 能带或强关联氧化物，弱势微扰不再适用。"
+    ],
+    "equations": [
+     {
+      "name": "中心方程（倒空间薛定谔方程）",
+      "tex": "\\left(\\varepsilon_{\\mathbf{k}}^{(0)} - E\\right) C(\\mathbf{k}) + \\sum_{\\mathbf{G}} U_{\\mathbf{G}}\\, C(\\mathbf{k}-\\mathbf{G}) = 0",
+      "meaning": "周期势只耦合波矢相差倒格矢 $\\mathbf{G}$ 的平面波分量，是单电子周期问题的精确倒空间表述（$\\varepsilon_{\\mathbf{k}}^{(0)} = \\hbar^2 k^2/(2m)$）。",
+      "vars": [
+       [
+        "\\varepsilon_{\\mathbf{k}}^{(0)}",
+        "自由电子动能 $\\hbar^2 k^2/(2m)$",
+        "\\text{J}"
+       ],
+       [
+        "C(\\mathbf{k})",
+        "平面波展开系数",
+        "1"
+       ],
+       [
+        "U_{\\mathbf{G}}",
+        "晶格势的 $\\mathbf{G}$ 阶傅里叶分量",
+        "\\text{J}"
+       ],
+       [
+        "E",
+        "电子本征能量",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "布拉格平面附近二能带色散",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\frac{\\varepsilon_{\\mathbf{k}}^{(0)} + \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}}{2} \\pm \\sqrt{\\left(\\frac{\\varepsilon_{\\mathbf{k}}^{(0)} - \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}}{2}\\right)^2 + |U_{\\mathbf{G}}|^2}",
+      "meaning": "在仅耦合两个近简并态 $|\\mathbf{k}\\rangle$ 与 $|\\mathbf{k}-\\mathbf{G}\\rangle$ 的近似下给出区边界附近的双曲避交叉能带；要求 $|U_{\\mathbf{G}}| \\ll \\varepsilon_{\\mathbf{G}/2}^{(0)}$ 且远离多条布拉格平面的交线。",
+      "vars": [
+       [
+        "E_{\\pm}(\\mathbf{k})",
+        "上、下劈裂能带能量",
+        "\\text{J}"
+       ],
+       [
+        "|U_{\\mathbf{G}}|",
+        "对应布拉格反射的势能傅里叶模长",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "布里渊区边界能隙与驻波概率密度",
+      "tex": "E_g = 2|U_{\\mathbf{G}}|, \\qquad |\\psi_+(x)|^2 \\propto \\cos^2\\!\\left(\\frac{\\pi x}{a}\\right), \\quad |\\psi_-(x)|^2 \\propto \\sin^2\\!\\left(\\frac{\\pi x}{a}\\right)",
+      "meaning": "在布拉格条件 $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$ 处打开宽度为 $2|U_{\\mathbf{G}}|$ 的带隙；一维区边界 $k = \\pi/a$ 处两本征态为相位差 $90^\\circ$ 的驻波，群速度为零。",
+      "vars": [
+       [
+        "E_g",
+        "布里渊区边界处打开的禁带宽度",
+        "\\text{J}"
+       ],
+       [
+        "a",
+        "一维晶格常数",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "把布洛赫波展开为平面波 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}'} C(\\mathbf{k}-\\mathbf{G}') e^{i(\\mathbf{k}-\\mathbf{G}')\\cdot\\mathbf{r}}$，并将周期势写作 $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} U_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$。",
+     "代入定态薛定谔方程并比较同波矢平面波的系数，得到中心方程 $(\\varepsilon_{\\mathbf{k}}^{(0)} - E)C(\\mathbf{k}) + \\sum_{\\mathbf{G}} U_{\\mathbf{G}} C(\\mathbf{k}-\\mathbf{G}) = 0$。",
+     "在布里渊区边界（布拉格面）附近，仅两个自由电子态的动能几乎相等：$\\varepsilon_{\\mathbf{k}}^{(0)} \\approx \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$，其余分量因能量分母很大而可忽略，于是截断为关于 $C(\\mathbf{k})$ 与 $C(\\mathbf{k}-\\mathbf{G})$ 的两元齐次线性方程组。",
+     "令 $2\\times 2$ 系数行列式为零：$\\begin{vmatrix} \\varepsilon_{\\mathbf{k}}^{(0)} - E & U_{\\mathbf{G}} \\\\ U_{\\mathbf{G}}^* & \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)} - E \\end{vmatrix} = 0$，即 $(\\varepsilon_{\\mathbf{k}}^{(0)} - E)(\\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)} - E) - |U_{\\mathbf{G}}|^2 = 0$。",
+     "解此一元二次方程即得 $E_{\\pm}(\\mathbf{k}) = \\frac{1}{2}(\\varepsilon_{\\mathbf{k}}^{(0)} + \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}) \\pm \\sqrt{\\frac{1}{4}(\\varepsilon_{\\mathbf{k}}^{(0)} - \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)})^2 + |U_{\\mathbf{G}}|^2}$。",
+     "恰好取在区边界 $\\varepsilon_{\\mathbf{k}}^{(0)} = \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$ 时，得 $E_{\\pm} = \\varepsilon_{\\mathbf{G}/2}^{(0)} \\pm |U_{\\mathbf{G}}|$，能隙 $E_g = 2|U_{\\mathbf{G}}|$；代回方程得 $C(\\mathbf{k}-\\mathbf{G})/C(\\mathbf{k}) = \\pm U_{\\mathbf{G}}^*/|U_{\\mathbf{G}}|$，表明两行波等幅叠加为驻波。"
+    ],
+    "example": "以面心立方铝（Al，惯用晶格常数 $a = 4.05\\,\\text{Å}$）布里渊区 $X$ 点为例，对应倒格矢 $\\mathbf{G}_{200} = (2\\pi/a)(2,0,0)$，区边界波矢 $k_X = G_{200}/2 = 2\\pi/a = 1.551\\,\\text{Å}^{-1}$。利用 $\\hbar^2/(2m) = 3.810\\,\\text{eV}\\cdot\\text{Å}^2$，未微扰自由电子能量为 $\\varepsilon_X^{(0)} = 3.810 \\times (1.551)^2 = 9.17\\,\\text{eV}$。铝的经验赝势分量为 $|U_{200}| \\approx 0.76\\,\\text{eV}$，满足弱势比 $|U_{200}|/\\varepsilon_X^{(0)} = 0.083 \\ll 1$。1）在 $X$ 点处，能带劈裂为 $E_- = 9.17 - 0.76 = 8.41\\,\\text{eV}$ 与 $E_+ = 9.17 + 0.76 = 9.93\\,\\text{eV}$，打开带隙 $E_g = 2|U_{200}| = 1.52\\,\\text{eV}$；2）偏离区边界至 $k = 0.90\\,k_X$ 时，$\\varepsilon_k^{(0)} = 0.81\\times 9.17 = 7.43\\,\\text{eV}$，$\\varepsilon_{k-G}^{(0)} = 1.21\\times 9.17 = 11.10\\,\\text{eV}$，代入二能带公式得 $E_{\\pm} = 9.26 \\pm \\sqrt{1.834^2 + 0.76^2} = 9.26 \\pm 1.99\\,\\text{eV}$，即 $E_- = 7.28\\,\\text{eV}$、$E_+ = 11.25\\,\\text{eV}$，仅偏离自由电子抛物线 $0.15\\,\\text{eV}$。铝的费米能 $E_F \\approx 11.7\\,\\text{eV} > 9.93\\,\\text{eV}$，电子跨越该能隙进入高能带，因此铝仍是良导体。",
+    "numbers": "简单金属赝势分量 $|U_{\\mathbf{G}}| \\sim 0.1\\text{–}1.5\\,\\text{eV}$（如 Na $|U_{110}| \\approx 0.23\\,\\text{eV}$，Al $|U_{111}| \\approx 0.24\\,\\text{eV}$、$|U_{200}| \\approx 0.76\\,\\text{eV}$），自由电子区边界动能 $\\varepsilon_{\\mathbf{G}/2}^{(0)} \\sim 3\\text{–}12\\,\\text{eV}$。",
+    "history": "1930 年，鲁道夫·派尔斯（Rudolf Peierls）首次提出弱周期势在布拉格反射处打开能隙的机制，同年莱昂·布里渊（Léon Brillouin）系统引入布里渊区几何构造。1931 年艾伦·威尔逊（Alan Wilson）结合能隙与泡利不相容原理，成功解释了金属、半导体与绝缘体的本质区别。",
+    "applications": "近自由电子模型结合赝势方法被广泛用于绘制简单金属（Na、Mg、Al 等）的费米面拓扑（与德哈斯–范阿尔芬效应实验高度吻合）以及解释半导体带边直接带隙与有效质量的起源。",
+    "misconceptions": [
+     "误区：“只要布里渊区边界打开了能隙，材料就一定是绝缘体或半导体。” 纠正：在二维和三维晶体中，不同方向布里渊区边界的自由电子能量不同；若沿某方向的上能带底低于另一方向的下能带顶（如二价金属 Mg、Zn 或三价金属 Al），各方向能带在能量上重叠，不存在全局禁带，材料仍是金属。",
+     "误区：“能隙打开是因为电子能量不够高，翻不过离子势垒。” 纠正：在近自由电子极限中，电子动能（如 Al 中 $9.17\\,\\text{eV}$）远大于周期势起伏（$0.76\\,\\text{eV}$），能隙完全源于满足布拉格条件时的相干波干涉，而非经典势垒阻挡。",
+     "误区：“只有一阶布里渊区边界 $k=\\pm\\pi/a$ 才会打开能隙。” 纠正：只要对应倒格矢 $G_n = 2\\pi n/a$ 的傅里叶分量 $U_{G_n} \\neq 0$，在每个高阶布里渊区边界 $k = \\pm n\\pi/a$ 都会打开宽度为 $2|U_{G_n}|$ 的能隙（若晶体结构因子恰好使某 $U_{\\mathbf{G}} = 0$，则该处一阶能隙消失）。"
+    ],
+    "quiz": [
+     {
+      "q": "在一维近自由电子模型中，周期势的第 $G$ 阶傅里叶分量为 $U_G$，则对应布里渊区边界处打开的禁带宽度 $E_g$ 为多大？",
+      "options": [
+       "$|U_G|/2$",
+       "$|U_G|$",
+       "$2|U_G|$",
+       "$4|U_G|$"
+      ],
+      "answer": 2,
+      "explain": "简并二能带微扰在区边界给出本征值 $E_{\\pm} = \\varepsilon_{G/2}^{(0)} \\pm |U_G|$，上下两支相差 $2|U_G|$。"
+     },
+     {
+      "q": "在 $k = \\pi/a$ 处，两个驻波态 $\\psi_+ \\propto \\cos(\\pi x/a)$ 与 $\\psi_- \\propto \\sin(\\pi x/a)$ 为何出现能量劈裂？",
+      "options": [
+       "它们动能相同，但电荷密度分别集中在带正电的离子核上与离子核之间，导致平均势能不同",
+       "它们的动能相差 $2|U_G|$，而平均势能相同",
+       "泡利不相容原理迫使其中一个态的能量抬高",
+       "两者自旋方向相反，与晶格发生塞曼劈裂"
+      ],
+      "answer": 0,
+      "explain": "两列驻波均由 $e^{\\pm i\\pi x/a}$ 叠加而成，动能期望值同为 $\\hbar^2(\\pi/a)^2/(2m)$；但 $\\cos^2(\\pi x/a)$ 峰值落在离子实上、$\\sin^2(\\pi x/a)$ 峰值落在间隙中，从而产生 $2|U_G|$ 的势能差。"
+     },
+     {
+      "q": "在打开能隙的布里渊区边界 $k = \\pi/a$ 处，电子的群速度 $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}$ 等于多少？",
+      "options": [
+       "等于自由电子速度 $\\hbar\\pi/(ma)$",
+       "等于自由电子速度的一半",
+       "趋于无穷大",
+       "等于零"
+      ],
+      "answer": 3,
+      "explain": "区边界处电子经布拉格反射形成驻波，左右行波分量相等、净概率流为零，反映在色散图上即 $E(k)$ 在区边界处斜率 $dE/dk = 0$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The nearly-free-electron model treats the periodic crystal potential as a weak perturbation on the free-electron gas, showing how Bragg reflection at Brillouin zone boundaries mixes traveling waves into standing waves and opens band gaps of width $2|U_{\\mathbf{G}}|$.",
+    "analogy": "Imagine water ripples gliding past a regular row of thin posts in a shallow tank: ripples of most wavelengths pass almost undisturbed (like free electrons), but whenever half a wavelength matches the post spacing, reflections from every post interfere constructively to form standing waves that cannot propagate—splitting into two energies depending on whether the crests sit on the posts or between them. This analogy fails when atoms bind electrons tightly (such as $3d$ electrons in transition metals), where electrons behave more like localized atomic orbitals than nearly free ripples.",
+    "principle": [
+     "Expand the periodic crystal potential in a reciprocal-lattice Fourier series, $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} U_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$ (setting the average potential $U_0 = 0$, with $U_{-\\mathbf{G}} = U_{\\mathbf{G}}^*$ for a real potential), and assume the weak-potential condition $|U_{\\mathbf{G}}| \\ll \\varepsilon_{\\mathbf{G}/2}^{(0)} = \\frac{\\hbar^2(G/2)^2}{2m}$. Substituting a Bloch wave expanded in plane waves, $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}} C(\\mathbf{k}-\\mathbf{G}) e^{i(\\mathbf{k}-\\mathbf{G})\\cdot\\mathbf{r}}$, into the Schrödinger equation yields the central equation, which couples only plane waves differing by a reciprocal lattice vector $\\mathbf{G}$.",
+     "Far from any Brillouin zone boundary, the unperturbed energies $\\varepsilon_{\\mathbf{k}}^{(0)}$ and $\\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$ are well separated, so non-degenerate perturbation theory gives only a tiny second-order shift and $E(\\mathbf{k})$ closely hugs the free-electron parabola. Near a Bragg plane defined by $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$ (i.e., $|\\mathbf{k}| = |\\mathbf{k}-\\mathbf{G}|$, or $k = \\pm n\\pi/a$ in 1D), the two states $|\\mathbf{k}\\rangle$ and $|\\mathbf{k}-\\mathbf{G}\\rangle$ become degenerate; diagonalizing the resulting $2\\times 2$ secular matrix opens an energy gap $E_g = 2|U_{\\mathbf{G}}|$.",
+     "The physical origin of the gap is crystal clear in 1D for an attractive lattice potential $V(x) = -2|U_G|\\cos(2\\pi x/a)$ with ions at $x = na$. Right at $k = \\pi/a$, Bragg reflection mixes $e^{+i\\pi x/a}$ and $e^{-i\\pi x/a}$ with equal weight into two standing waves: $\\psi_+(x) \\propto \\cos(\\pi x/a)$ and $\\psi_-(x) \\propto \\sin(\\pi x/a)$. Both share the exact same kinetic energy, yet $|\\psi_+|^2 \\propto \\cos^2(\\pi x/a)$ piles electron charge onto the positively charged ion cores (lowering energy by $|U_G|$), whereas $|\\psi_-|^2 \\propto \\sin^2(\\pi x/a)$ concentrates charge midway between ions (raising energy by $|U_G|$). Because standing waves carry no net current, the group velocity $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk} = 0$ at the zone edge, forcing $E(k)$ to meet the zone boundary horizontally.",
+     "In the interactive animation, increasing $|U_G|$ widens the gap $E_g = 2|U_G|$ linearly and rounds off the band edges (increasing the magnitude of the band-edge effective mass $|m^*| \\approx m|U_G|/(2\\varepsilon_{G/2}^{(0)})$); dragging $k$ across $\\pi/a$ transforms a uniform traveling-wave density into the on-ion (lower-band top) or between-ion (upper-band bottom) standing-wave pattern. Note that real atomic core potentials are deep, so the surprising accuracy of this model for simple $s,p$-metals like Na, K, and Al relies on pseudopotential cancellation from orthogonalization to core states; it fails for localized $3d/4f$ bands and strongly correlated oxides."
+    ],
+    "equations": [
+     {
+      "name": "Central Equation",
+      "tex": "\\left(\\varepsilon_{\\mathbf{k}}^{(0)} - E\\right) C(\\mathbf{k}) + \\sum_{\\mathbf{G}} U_{\\mathbf{G}}\\, C(\\mathbf{k}-\\mathbf{G}) = 0",
+      "meaning": "Exact reciprocal-space form of the single-electron periodic Schrödinger equation showing that $V(\\mathbf{r})$ only mixes plane waves separated by reciprocal lattice vectors $\\mathbf{G}$ ($\\varepsilon_{\\mathbf{k}}^{(0)} = \\hbar^2 k^2/(2m)$).",
+      "vars": [
+       [
+        "\\varepsilon_{\\mathbf{k}}^{(0)}",
+        "free-electron kinetic energy $\\hbar^2 k^2/(2m)$",
+        "\\text{J}"
+       ],
+       [
+        "C(\\mathbf{k})",
+        "plane-wave expansion amplitude",
+        "1"
+       ],
+       [
+        "U_{\\mathbf{G}}",
+        "Fourier component of the crystal potential at $\\mathbf{G}$",
+        "\\text{J}"
+       ],
+       [
+        "E",
+        "energy eigenvalue",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Two-Band Dispersion Near a Bragg Plane",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\frac{\\varepsilon_{\\mathbf{k}}^{(0)} + \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}}{2} \\pm \\sqrt{\\left(\\frac{\\varepsilon_{\\mathbf{k}}^{(0)} - \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}}{2}\\right)^2 + |U_{\\mathbf{G}}|^2}",
+      "meaning": "Hyperbolic avoided crossing between the two nearly degenerate states $|\\mathbf{k}\\rangle$ and $|\\mathbf{k}-\\mathbf{G}\\rangle$; valid when $|U_{\\mathbf{G}}| \\ll \\varepsilon_{\\mathbf{G}/2}^{(0)}$ and away from intersections of multiple Bragg planes.",
+      "vars": [
+       [
+        "E_{\\pm}(\\mathbf{k})",
+        "upper and lower split band energies",
+        "\\text{J}"
+       ],
+       [
+        "|U_{\\mathbf{G}}|",
+        "magnitude of the Bragg-coupling Fourier potential",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Zone-Boundary Gap and Standing-Wave Densities",
+      "tex": "E_g = 2|U_{\\mathbf{G}}|, \\qquad |\\psi_+(x)|^2 \\propto \\cos^2\\!\\left(\\frac{\\pi x}{a}\\right), \\quad |\\psi_-(x)|^2 \\propto \\sin^2\\!\\left(\\frac{\\pi x}{a}\\right)",
+      "meaning": "On the Bragg plane $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$, the gap equals twice the Fourier potential amplitude; in 1D at $k = \\pi/a$, the eigenstates are $90^\\circ$-shifted standing waves with zero group velocity.",
+      "vars": [
+       [
+        "E_g",
+        "band gap opened at the zone boundary",
+        "\\text{J}"
+       ],
+       [
+        "a",
+        "1D lattice constant",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Expand the Bloch state as a sum of plane waves $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}'} C(\\mathbf{k}-\\mathbf{G}') e^{i(\\mathbf{k}-\\mathbf{G}')\\cdot\\mathbf{r}}$ and the periodic potential as $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} U_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$.",
+     "Substitute both expansions into the Schrödinger equation and equate coefficients of each plane wave $e^{i\\mathbf{k}\\cdot\\mathbf{r}}$ to obtain the central equation $(\\varepsilon_{\\mathbf{k}}^{(0)} - E)C(\\mathbf{k}) + \\sum_{\\mathbf{G}} U_{\\mathbf{G}} C(\\mathbf{k}-\\mathbf{G}) = 0$.",
+     "Near a single Bragg plane where $\\varepsilon_{\\mathbf{k}}^{(0)} \\approx \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$, all other plane-wave amplitudes have large energy denominators and can be neglected to lowest order, leaving two coupled homogeneous equations for $C(\\mathbf{k})$ and $C(\\mathbf{k}-\\mathbf{G})$.",
+     "Set the $2\\times 2$ secular determinant to zero: $\\begin{vmatrix} \\varepsilon_{\\mathbf{k}}^{(0)} - E & U_{\\mathbf{G}} \\\\ U_{\\mathbf{G}}^* & \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)} - E \\end{vmatrix} = 0$, yielding $(\\varepsilon_{\\mathbf{k}}^{(0)} - E)(\\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)} - E) - |U_{\\mathbf{G}}|^2 = 0$.",
+     "Solve the quadratic equation for $E$ to obtain $E_{\\pm}(\\mathbf{k}) = \\frac{1}{2}(\\varepsilon_{\\mathbf{k}}^{(0)} + \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}) \\pm \\sqrt{\\frac{1}{4}(\\varepsilon_{\\mathbf{k}}^{(0)} - \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)})^2 + |U_{\\mathbf{G}}|^2}$.",
+     "Evaluating at the exact zone boundary $\\varepsilon_{\\mathbf{k}}^{(0)} = \\varepsilon_{\\mathbf{k}-\\mathbf{G}}^{(0)}$ gives $E_{\\pm} = \\varepsilon_{\\mathbf{G}/2}^{(0)} \\pm |U_{\\mathbf{G}}|$ (so $E_g = 2|U_{\\mathbf{G}}|$) and $C(\\mathbf{k}-\\mathbf{G})/C(\\mathbf{k}) = \\pm U_{\\mathbf{G}}^*/|U_{\\mathbf{G}}|$, confirming equal-amplitude standing waves."
+    ],
+    "example": "Take FCC aluminum (conventional lattice constant $a = 4.05\\,\\text{Å}$) at the $X$ point of the Brillouin zone, associated with $\\mathbf{G}_{200} = (2\\pi/a)(2,0,0)$ and zone-boundary wavevector $k_X = G_{200}/2 = 2\\pi/a = 1.551\\,\\text{Å}^{-1}$. With $\\hbar^2/(2m) = 3.810\\,\\text{eV}\\cdot\\text{Å}^2$, the unperturbed free-electron energy is $\\varepsilon_X^{(0)} = 3.810\\times(1.551)^2 = 9.17\\,\\text{eV}$. Aluminum’s empirical pseudopotential form factor is $|U_{200}| \\approx 0.76\\,\\text{eV}$, giving a small perturbation ratio $|U_{200}|/\\varepsilon_X^{(0)} = 0.083 \\ll 1$. (1) Right at $X$, the levels split into $E_- = 9.17 - 0.76 = 8.41\\,\\text{eV}$ and $E_+ = 9.17 + 0.76 = 9.93\\,\\text{eV}$, opening a gap $E_g = 2|U_{200}| = 1.52\\,\\text{eV}$. (2) Moving off the boundary to $k = 0.90\\,k_X$ gives $\\varepsilon_k^{(0)} = 0.81\\times 9.17 = 7.43\\,\\text{eV}$ and $\\varepsilon_{k-G}^{(0)} = 1.21\\times 9.17 = 11.10\\,\\text{eV}$, so $E_{\\pm} = 9.26 \\pm \\sqrt{1.834^2 + 0.76^2} = 9.26 \\pm 1.99\\,\\text{eV}$, i.e., $E_- = 7.28\\,\\text{eV}$ and $E_+ = 11.25\\,\\text{eV}$—only a $0.15\\,\\text{eV}$ shift from the free-electron parabola. Because Al’s Fermi energy $E_F \\approx 11.7\\,\\text{eV}$ exceeds $9.93\\,\\text{eV}$, electrons occupy higher bands and Al remains a good metal.",
+    "numbers": "Simple-metal pseudopotential Fourier components $|U_{\\mathbf{G}}| \\sim 0.1\\text{–}1.5\\,\\text{eV}$ (e.g., Na $|U_{110}| \\approx 0.23\\,\\text{eV}$; Al $|U_{111}| \\approx 0.24\\,\\text{eV}$, $|U_{200}| \\approx 0.76\\,\\text{eV}$), compared with zone-boundary kinetic energies $\\varepsilon_{\\mathbf{G}/2}^{(0)} \\sim 3\\text{–}12\\,\\text{eV}$.",
+    "history": "In 1930, Rudolf Peierls first showed how a weak periodic potential opens gaps via Bragg reflection, and Léon Brillouin introduced the geometric Brillouin-zone construction the same year. In 1931, Alan Wilson combined these band gaps with the Pauli exclusion principle to provide the first microscopic distinction among metals, semiconductors, and insulators.",
+    "applications": "Combined with empirical or ab initio pseudopotentials, the nearly-free-electron picture accurately predicts the Fermi-surface geometries of simple metals (verified by de Haas–van Alphen oscillations) and clarifies the origin of direct gaps and small effective masses near semiconductor band edges.",
+    "misconceptions": [
+     "Misconception: \"Opening a band gap on a Brillouin zone face automatically makes a material an insulator or semiconductor.\" Correction: In 2D and 3D, different zone faces lie at different kinetic energies; if the bottom of an upper band in one direction lies below the top of a lower band in another (as in divalent Mg, Zn, or trivalent Al), the bands overlap in energy and the solid stays metallic.",
+     "Misconception: \"Band gaps appear because electrons lack enough energy to climb over the ion barriers.\" Correction: In the nearly-free-electron regime, the electron kinetic energy (e.g., $9.17\\,\\text{eV}$ in Al) is far larger than the potential modulation ($0.76\\,\\text{eV}$); the gap is purely a coherent wave-interference (Bragg diffraction) effect.",
+     "Misconception: \"Gaps open only at the first Brillouin zone boundary $k = \\pm\\pi/a$.\" Correction: A gap of $2|U_{G_n}|$ opens at every higher zone boundary $k = \\pm n\\pi/a$ whenever the corresponding Fourier component $U_{G_n}$ is nonzero (though crystal structure factors can force certain $U_{\\mathbf{G}}$ to vanish identically)."
+    ],
+    "quiz": [
+     {
+      "q": "In the 1D nearly-free-electron model, what is the band gap $E_g$ opened at a Brillouin zone boundary by a weak Fourier potential component $U_G$?",
+      "options": [
+       "$|U_G|/2$",
+       "$|U_G|$",
+       "$2|U_G|$",
+       "$4|U_G|$"
+      ],
+      "answer": 2,
+      "explain": "Degenerate two-band perturbation theory yields $E_{\\pm} = \\varepsilon_{G/2}^{(0)} \\pm |U_G|$ at the zone boundary, so the gap between upper and lower branches is $E_+ - E_- = 2|U_G|$."
+     },
+     {
+      "q": "Why do the two standing waves $\\psi_+ \\propto \\cos(\\pi x/a)$ and $\\psi_- \\propto \\sin(\\pi x/a)$ at $k = \\pi/a$ split in energy?",
+      "options": [
+       "They have identical kinetic energy, but concentrate charge on the attractive ion cores versus between them, giving different potential energies",
+       "Their kinetic energies differ by $2|U_G|$ while their average potential energies are equal",
+       "The Pauli exclusion principle forces one of them to jump to a higher level",
+       "They carry opposite spins and experience Zeeman splitting in the lattice"
+      ],
+      "answer": 0,
+      "explain": "Both standing waves are equal superpositions of $e^{\\pm i\\pi x/a}$ and have the same kinetic energy; piling negative charge onto positive ion cores ($\\cos^2$) versus midway between them ($\\sin^2$) splits their potential energy by $2|U_G|$."
+     },
+     {
+      "q": "What is the electron group velocity $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}$ right at a Brillouin zone boundary where a band gap opens?",
+      "options": [
+       "The free-electron velocity $\\hbar\\pi/(ma)$",
+       "Half the free-electron velocity",
+       "Infinite",
+       "Zero"
+      ],
+      "answer": 3,
+      "explain": "At the zone edge, Bragg reflection mixes $+k$ and $-k$ waves equally into a standing wave with zero net probability current, so the dispersion curve flattens with $dE/dk = 0$."
+     }
+    ]
+   }
+  },
+  "kronig_penney": {
+   "zh": {
+    "summary": "克龙尼克–彭尼模型是少数可解析求解的一维周期势量子模型，用一条简单的超越方程连续贯通了自由电子气与孤立无限深势阱两个极端，直观展示允带与禁带的自然浮现。",
+    "analogy": "可以把克龙尼克–彭尼模型想象成一排用薄半透玻璃板隔开的等长光学谐振腔（类似一维法布里–珀罗腔阵列）：玻璃反射率（势垒强度 $P$）为零时，任意频率的光都能自由穿过；反射率极大时，光只能停留在单个腔体的离散共振频率上；而中等反射率时，相邻腔体通过隧穿耦合，把每个孤立共振峰展宽成一段允许通频带（允带），其间则是光波指数衰减的禁带。该类比与真实固体的差异在于，真实晶体是三维的且存在长程库仑势、多轨道杂化与电子间相互作用，一维狄拉克梳无法定量再现真实能带细节。",
+    "principle": [
+     "克龙尼克–彭尼模型考虑一维周期排列的矩形势垒：宽为 $a$ 的势阱区（$V=0$）与宽为 $b$、高为 $V_0$ 的势垒区交替排列，周期为 $a+b$。在势阱内电子波函数为振荡平面波（波数 $\\alpha = \\sqrt{2mE}/\\hbar$），在势垒内（$E < V_0$）为指数衰减/增长的倏逝波（衰减常数 $\\beta = \\sqrt{2m(V_0-E)}/\\hbar$）。",
+     "在界面处要求波函数 $\\psi$ 及其导数 $\\psi'$ 连续，并在一个周期两端施加布洛赫条件 $\\psi(a) = e^{ik(a+b)}\\psi(-b)$，令所得 $4\\times 4$ 齐次方程组行列式为零，便可得到精确的色散超越方程。为了提炼物理本质，通常取狄拉克梳（Dirac comb）极限：$b \\to 0$、$V_0 \\to \\infty$ 同时保持势垒面积 $V_0 b$ 为常数，此时整个周期势强度浓缩为单一无量纲参数 $P = \\frac{m V_0 b a}{\\hbar^2}$，色散方程化为极为简洁的形式 $f(\\alpha a) \\equiv P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$。",
+     "由于右端实波矢 $k$ 要求 $|\\cos(ka)| \\le 1$，因此只有满足 $|f(\\alpha a)| \\le 1$ 的能量区间才构成允许能带（允带），而 $|f(\\alpha a)| > 1$ 的区间（此时 $k$ 必须取复数，波函数呈指数发散而不满足边界条件）自然成为禁带。该方程无缝连接了两个极限：当 $P \\to 0$ 时化为 $\\cos(\\alpha a) = \\cos(ka)$，还原自由电子抛物线 $E = \\hbar^2 k^2/(2m)$；当 $P \\to \\infty$ 时只能取 $\\sin(\\alpha a) = 0$，即 $\\alpha a = n\\pi$，能带坍缩为宽 $a$ 的孤立无限深势阱的离散能级 $E_n = \\frac{\\hbar^2\\pi^2 n^2}{2m a^2}$。",
+     "在互动动画中拖动无量纲势垒强度 $P$ 时，你会看到 $f(\\alpha a)$ 曲线的振幅随 $P$ 增大而冲出 $[-1, 1]$ 水平条带：允带不断变窄、禁带不断拉宽，但每条第 $n$ 允带的上边缘始终钉扎在 $\\alpha a = n\\pi$ 处（对排斥势垒 $P>0$）；同时随着能量升高（$\\alpha a$ 增大），$P\\sin(\\alpha a)/(\\alpha a)$ 按 $1/(\\alpha a)$ 衰减，因此更高能带越来越宽、禁带在 $\\alpha a$ 轴上的宽度趋于零（不过注意：对理想 $\\delta$ 势垒，高能区的能量带隙 $\\Delta E_n$ 渐近趋于常数 $2V_0 b/a$，而带隙与带宽之比 $\\Delta E_n / W_n \\to 0$）。"
+    ],
+    "equations": [
+     {
+      "name": "一般矩形势垒克龙尼克–彭尼方程",
+      "tex": "\\frac{\\beta^2 - \\alpha^2}{2\\alpha\\beta}\\sinh(\\beta b)\\sin(\\alpha a) + \\cosh(\\beta b)\\cos(\\alpha a) = \\cos\\big(k(a+b)\\big)",
+      "meaning": "一维周期矩形势垒在 $0 < E < V_0$ 时的精确色散关系；当 $E > V_0$ 时只需令 $\\beta \\to i\\beta'$（将双曲函数换为三角函数）即可延拓。",
+      "vars": [
+       [
+        "\\alpha",
+        "势阱内波数 $\\sqrt{2mE}/\\hbar$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\beta",
+        "势垒内衰减常数 $\\sqrt{2m(V_0-E)}/\\hbar$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a, b",
+        "势阱宽度与势垒宽度",
+        "\\text{m}"
+       ],
+       [
+        "k",
+        "一维布洛赫波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "狄拉克梳极限色散方程",
+      "tex": "P\\,\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka), \\qquad P \\equiv \\frac{m V_0 b a}{\\hbar^2}",
+      "meaning": "在 $b\\to 0$、$V_0\\to\\infty$ 且 $V_0 b$ 有限的 $\\delta$ 势垒极限下成立；$|\\text{LHS}|\\le 1$ 对应允带，$|\\text{LHS}|>1$ 对应禁带。",
+      "vars": [
+       [
+        "P",
+        "无量纲势垒散射强度",
+        "1"
+       ],
+       [
+        "V_0 b",
+        "单个 $\\delta$ 势垒的强度（势垒面积）",
+        "\\text{J}\\cdot\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "两极端极限：自由电子与无限深势阱",
+      "tex": "P \\to 0:\\; E = \\frac{\\hbar^2 k^2}{2m}, \\qquad P \\to \\infty:\\; E_n = \\frac{\\hbar^2 \\pi^2 n^2}{2m a^2}\\;(n=1,2,3,\\dots)",
+      "meaning": "展示同一精确解如何从无禁带的连续自由电子谱平滑过渡到带宽为零的孤立势阱离散能级。",
+      "vars": [
+       [
+        "E_n",
+        "孤立无限深方势阱第 $n$ 能级",
+        "\\text{J}"
+       ],
+       [
+        "n",
+        "能带 / 量子数指标",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在势阱区 $0 < x < a$（$V=0$）写下通解 $\\psi_I(x) = A e^{i\\alpha x} + B e^{-i\\alpha x}$；在势垒区 $-b < x < 0$（$V=V_0 > E$）写下通解 $\\psi_{II}(x) = C e^{\\beta x} + D e^{-\\beta x}$，其中 $\\alpha = \\sqrt{2mE}/\\hbar$、$\\beta = \\sqrt{2m(V_0-E)}/\\hbar$。",
+     "在界面 $x = 0$ 处施加连续性条件：$\\psi_I(0) = \\psi_{II}(0)$ 与 $\\psi_I'(0) = \\psi_{II}'(0)$，得到关于 $(A,B,C,D)$ 的两个线性方程。",
+     "利用布洛赫定理关联周期另一端 $x = a$ 与 $x = -b$：$\\psi_I(a) = e^{ik(a+b)}\\psi_{II}(-b)$ 以及 $\\psi_I'(a) = e^{ik(a+b)}\\psi_{II}'(-b)$，得到另外两个线性方程。",
+     "为使 $(A,B,C,D)$ 有非零解，令 $4\\times 4$ 系数行列式为零，经代数化简得到精确色散方程 $\\frac{\\beta^2-\\alpha^2}{2\\alpha\\beta}\\sinh(\\beta b)\\sin(\\alpha a) + \\cosh(\\beta b)\\cos(\\alpha a) = \\cos[k(a+b)]$。",
+     "取狄拉克梳极限 $b\\to 0$、$V_0\\to\\infty$ 而 $V_0 b$ 保持定值：此时 $\\beta b \\to 0$，故 $\\cosh(\\beta b)\\to 1$、$\\sinh(\\beta b)\\to \\beta b$，而 $\\beta^2 b \\to 2m V_0 b/\\hbar^2$，且 $\\alpha^2 \\ll \\beta^2$。",
+     "代入即得 $\\frac{\\beta^2 b}{2\\alpha}\\sin(\\alpha a) + \\cos(\\alpha a) = \\cos(ka)$；引入 $P = \\frac{m V_0 b a}{\\hbar^2}$，整理为 $P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$。"
+    ],
+    "example": "取一维晶格常数 $a = 4.0\\,\\text{Å} = 0.40\\,\\text{nm}$、中等无量纲势垒强度 $P = 3.0$。先算特征能量单位 $E_0 = \\frac{\\hbar^2}{2ma^2} = \\frac{3.810\\,\\text{eV}\\cdot\\text{Å}^2}{16.0\\,\\text{Å}^2} = 0.2381\\,\\text{eV}$。1）第一允带顶位于 $\\alpha a = \\pi$（$k = \\pi/a$），对应能量 $E_{1,\\max} = \\pi^2 E_0 = 9.870 \\times 0.2381 = 2.35\\,\\text{eV}$；2）第一允带底位于 $k = 0$，解 $3\\frac{\\sin x}{x} + \\cos x = 1$（等价于 $x\\tan(x/2) = 3$）得 $x_1 = \\alpha a = 1.976\\,\\text{rad}$，因此 $E_{1,\\min} = 1.976^2 \\times 0.2381 = 0.93\\,\\text{eV}$，第一能带宽度 $W_1 = 2.35 - 0.93 = 1.42\\,\\text{eV}$；3）第二允带底位于 $k = \\pi/a$（$x > \\pi$），解 $3\\frac{\\sin x}{x} + \\cos x = -1$（令 $x = \\pi+u$ 化为 $(\\pi+u)\\tan(u/2) = 3$）得 $x_2 = 4.349\\,\\text{rad}$，对应 $E_{2,\\min} = 4.349^2 \\times 0.2381 = 4.50\\,\\text{eV}$；4）因此第一禁带宽度为 $E_{g1} = 4.50 - 2.35 = 2.15\\,\\text{eV}$，而第二允带顶在 $\\alpha a = 2\\pi$ 处（$E_{2,\\max} = 4\\times 2.35 = 9.40\\,\\text{eV}$），第二能带宽度 $W_2 = 9.40 - 4.50 = 4.90\\,\\text{eV} > W_1$。若套用弱势近似 $E_g \\approx 4E_0 P = 2.86\\,\\text{eV}$ 会明显偏大，正说明 $P=3$ 已超出弱微扰区。",
+    "numbers": "典型固体对应的等效无量纲强度 $P \\sim 1\\text{–}10$（$P \\ll 1$ 对应近自由电子金属，$P \\gg 1$ 对应紧束缚窄带）；半导体超晶格（如 GaAs/AlGaAs）周期 $a+b \\sim 5\\text{–}20\\,\\text{nm}$，微带（miniband）宽度与带隙在 $10\\text{–}200\\,\\text{meV}$ 量级。",
+    "history": "1931 年，拉尔夫·克龙尼克（Ralph Kronig）与威廉·彭尼（William Penney）在剑桥发表了这一一维精确可解模型。在计算机诞生之前的年代，它以纯解析手段第一次令人信服地展示了允许能带、禁带以及弱势与强势两极限之间的连续演变，至今仍是全球固体物理课程的经典范例。",
+    "applications": "除教学价值外，克龙尼克–彭尼模型被直接用于设计分子束外延生长的半导体超晶格（如 GaAs/AlGaAs 多量子阱微带与量子级联激光器）以及一维光子晶体分布式布拉格反射镜（DBR）。",
+    "misconceptions": [
+     "误区：“在狄拉克梳极限中，越往高能区走，能量禁带 $\\Delta E_n$ 越趋近于零。” 纠正：在 $\\alpha a$ 轴上禁带区间确实按 $\\Delta(\\alpha a) \\approx 2P/(n\\pi)$ 缩小，但由于 $E \\propto (\\alpha a)^2$，小 $P$ 下 $\\Delta E_n \\approx 2V_0 b/a$ 在高能区趋于非零常数（反映 $\\delta$ 函数的傅里叶谱对所有 $G$ 为常数）；真正趋近于零的是禁带与带宽之比 $\\Delta E_n / W_n$，而有限宽势垒（$b>0$）的能量带隙才会随 $n$ 真正衰减。",
+     "误区：“当 $E > V_0$ 时，电子能量已超过势垒顶，所以不会再出现禁带。” 纠正：量子力学中能量高于势垒顶的波仍会在势垒边界发生部分反射，满足布拉格条件时同样会相干干涉打开禁带（将方程中的 $\\beta$ 换为 $i\\beta'$ 仍可得禁带）。",
+     "误区：“克龙尼克–彭尼方程右边 $\\cos(ka)$ 超出 $[-1, 1]$ 意味着波函数无解。” 纠正：方程仍有解，只是波矢 $k$ 变为复数，导致波函数在无限晶体中沿一侧指数发散而不可归一化；但在晶体表面或界面处，这类复波矢解恰恰对应真实存在的局域表面态（塔姆态 / 肖克莱态）。"
+    ],
+    "quiz": [
+     {
+      "q": "在狄拉克梳克龙尼克–彭尼方程 $P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$ 中，哪些能量 $E = \\frac{\\hbar^2 \\alpha^2}{2m}$ 属于允许能带？",
+      "options": [
+       "使方程左端大于 $1$ 的所有能量",
+       "使方程左端落在 $[-1, 1]$ 区间内的所有能量",
+       "使方程左端严格等于 $0$ 的离散能量",
+       "仅限于满足 $E > V_0$ 的能量"
+      ],
+      "answer": 1,
+      "explain": "无限晶体的布洛赫态要求波矢 $k$ 为实数，从而 $|\\cos(ka)| \\le 1$，因此左端值落在 $[-1, 1]$ 内的区间即构成允带，超出该区间则为禁带。"
+     },
+     {
+      "q": "当无量纲势垒强度 $P \\to \\infty$ 时，克龙尼克–彭尼模型的能带结构会演变成什么？",
+      "options": [
+       "所有禁带消失，退化为自由电子抛物线",
+       "只剩下一条横跨所有能量的连续能带",
+       "能带宽度变为无穷大",
+       "各允带宽度坍缩为零，退化为孤立无限深方势阱的离散能级 $E_n = \\frac{\\hbar^2\\pi^2 n^2}{2ma^2}$"
+      ],
+      "answer": 3,
+      "explain": "当 $P \\to \\infty$ 时，为保持方程左端有界（处于 $[-1,1]$ 内），必须有 $\\sin(\\alpha a) \\to 0$，即 $\\alpha a = n\\pi$（$n=1,2,\\dots$），对应宽度为 $a$ 的孤立无限深势阱能级。"
+     },
+     {
+      "q": "对于固定有限的 $P > 0$，随着能带序数 $n$ 升高（$\\alpha a \\gg 1$），允带与禁带呈现何种规律？",
+      "options": [
+       "允带不断变宽，禁带在 $\\alpha a$ 轴上的宽度按 $1/n$ 缩小，禁带与带宽之比趋于零",
+       "允带越来越窄，禁带在 $\\alpha a$ 轴上越来越宽",
+       "所有允带与禁带的能量宽度完全相同",
+       "高能区不再满足布洛赫定理"
+      ],
+      "answer": 0,
+      "explain": "随着 $\\alpha a$ 增大，$P\\sin(\\alpha a)/(\\alpha a)$ 按 $1/(\\alpha a)$ 衰减，方程左端越来越接近 $\\cos(\\alpha a)$，因此禁带在 $\\alpha a$ 上变窄、允带能量跨度按 $n$ 增长，电子在高能下渐近趋近自由电子行为。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Kronig–Penney model is a rare analytically solvable 1D periodic potential whose single transcendental equation interpolates continuously from free electrons to isolated infinite square wells, showing exactly how allowed bands and forbidden gaps emerge.",
+    "analogy": "Think of a 1D chain of identical optical cavities separated by thin partially silvered mirrors (a periodic Fabry–Pérot array). When mirror reflectivity (barrier strength $P$) is zero, light of any frequency glides right through; when reflectivity is near 100%, light is trapped at sharp isolated cavity resonances; at intermediate reflectivity, tunneling couples neighboring cavities so each resonance broadens into a passband separated by stopbands where waves decay exponentially. Unlike this 1D toy model, real crystals are 3D with long-range Coulomb potentials, multi-orbital hybridization, and electron–electron interactions.",
+    "principle": [
+     "The Kronig–Penney model places an electron in a 1D periodic sequence of rectangular potential wells (width $a$, $V=0$) and barriers (width $b$, height $V_0$), with lattice period $a+b$. For energies $0 < E < V_0$, the wavefunction is oscillatory inside each well with wavevector $\\alpha = \\sqrt{2mE}/\\hbar$ and exponentially decaying/growing inside each barrier with decay constant $\\beta = \\sqrt{2m(V_0-E)}/\\hbar$.",
+     "Matching $\\psi$ and $\\psi'$ continuously at the barrier edge and applying Bloch’s theorem $\\psi(a) = e^{ik(a+b)}\\psi(-b)$ across one period produces four linear equations whose zero-determinant condition gives an exact transcendental dispersion relation. Taking the Dirac-comb limit—$b \\to 0$ and $V_0 \\to \\infty$ with barrier area $V_0 b$ held constant—collapses the entire potential into a single dimensionless strength parameter $P = \\frac{m V_0 b a}{\\hbar^2}$ and yields the compact equation $f(\\alpha a) \\equiv P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$.",
+     "Because a propagating Bloch state requires real $k$, the right-hand side is bounded by $|\\cos(ka)| \\le 1$. Thus allowed energy bands occur precisely where $|f(\\alpha a)| \\le 1$, whereas regions with $|f(\\alpha a)| > 1$ force $k$ to be complex (exponentially diverging solutions forbidden in an infinite crystal) and form band gaps. The equation bridges both limits seamlessly: as $P \\to 0$, $\\cos(\\alpha a) = \\cos(ka)$ recovers the gapless free-electron parabola $E = \\hbar^2 k^2/(2m)$; as $P \\to \\infty$, keeping $f(\\alpha a)$ bounded forces $\\sin(\\alpha a) = 0$ ($\\alpha a = n\\pi$), collapsing the bands onto the discrete levels $E_n = \\frac{\\hbar^2\\pi^2 n^2}{2ma^2}$ of an isolated infinite square well.",
+     "When you sweep $P$ upward in the interactive animation, the oscillations of $f(\\alpha a)$ poke farther outside the $[-1, 1]$ strip, narrowing every allowed band and widening the gaps, while the top of each $n$-th band remains pinned at $\\alpha a = n\\pi$ (for repulsive barriers $P>0$). Moving toward higher energies ($\\alpha a \\gg 1$), the $P\\sin(\\alpha a)/(\\alpha a)$ term decays as $1/(\\alpha a)$, so allowed bands widen rapidly and forbidden intervals shrink along the $\\alpha a$ axis (note the subtlety that for ideal delta barriers, the energy gap $\\Delta E_n$ approaches the nonzero constant $2V_0 b/a$, while the fractional gap $\\Delta E_n/W_n \\to 0$)."
+    ],
+    "equations": [
+     {
+      "name": "General Rectangular-Barrier Kronig–Penney Relation",
+      "tex": "\\frac{\\beta^2 - \\alpha^2}{2\\alpha\\beta}\\sinh(\\beta b)\\sin(\\alpha a) + \\cosh(\\beta b)\\cos(\\alpha a) = \\cos\\big(k(a+b)\\big)",
+      "meaning": "Exact 1D dispersion relation for $0 < E < V_0$; for energies above the barrier ($E > V_0$), replacing $\\beta \\to i\\beta'$ turns the hyperbolic functions into trigonometric ones.",
+      "vars": [
+       [
+        "\\alpha",
+        "well wavevector $\\sqrt{2mE}/\\hbar$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\beta",
+        "barrier decay constant $\\sqrt{2m(V_0-E)}/\\hbar$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a, b",
+        "well width and barrier width",
+        "\\text{m}"
+       ],
+       [
+        "k",
+        "1D Bloch wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Dirac-Comb Limit",
+      "tex": "P\\,\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka), \\qquad P \\equiv \\frac{m V_0 b a}{\\hbar^2}",
+      "meaning": "Exact dispersion in the delta-barrier limit ($b\\to 0$, $V_0\\to\\infty$, $V_0 b$ constant); allowed bands satisfy $|\\text{LHS}|\\le 1$ and band gaps satisfy $|\\text{LHS}|>1$.",
+      "vars": [
+       [
+        "P",
+        "dimensionless barrier scattering strength",
+        "1"
+       ],
+       [
+        "V_0 b",
+        "integrated barrier strength (delta weight)",
+        "\\text{J}\\cdot\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Free-Electron and Isolated-Well Limits",
+      "tex": "P \\to 0:\\; E = \\frac{\\hbar^2 k^2}{2m}, \\qquad P \\to \\infty:\\; E_n = \\frac{\\hbar^2 \\pi^2 n^2}{2m a^2}\\;(n=1,2,3,\\dots)",
+      "meaning": "Shows the exact continuous crossover from a gapless free-electron continuum to flat discrete infinite-well levels.",
+      "vars": [
+       [
+        "E_n",
+        "discrete $n$-th level of an infinite square well of width $a$",
+        "\\text{J}"
+       ],
+       [
+        "n",
+        "band / principal quantum number",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the general solutions in the well ($0 < x < a$, $V=0$) as $\\psi_I(x) = A e^{i\\alpha x} + B e^{-i\\alpha x}$ and in the barrier ($-b < x < 0$, $V = V_0 > E$) as $\\psi_{II}(x) = C e^{\\beta x} + D e^{-\\beta x}$, with $\\alpha = \\sqrt{2mE}/\\hbar$ and $\\beta = \\sqrt{2m(V_0-E)}/\\hbar$.",
+     "Impose continuity of $\\psi$ and $\\psi'$ at $x = 0$: $\\psi_I(0) = \\psi_{II}(0)$ and $\\psi_I'(0) = \\psi_{II}'(0)$, giving two linear equations in $(A,B,C,D)$.",
+     "Apply Bloch’s theorem across one lattice period between $x = -b$ and $x = a$: $\\psi_I(a) = e^{ik(a+b)}\\psi_{II}(-b)$ and $\\psi_I'(a) = e^{ik(a+b)}\\psi_{II}'(-b)$, giving two more linear equations.",
+     "Set the $4\\times 4$ determinant of coefficients to zero for a nontrivial solution; algebraic simplification yields $\\frac{\\beta^2-\\alpha^2}{2\\alpha\\beta}\\sinh(\\beta b)\\sin(\\alpha a) + \\cosh(\\beta b)\\cos(\\alpha a) = \\cos[k(a+b)]$.",
+     "Take the Dirac-comb limit $b\\to 0$, $V_0\\to\\infty$ with $V_0 b$ fixed: then $\\beta b \\to 0$, so $\\cosh(\\beta b) \\to 1$, $\\sinh(\\beta b) \\to \\beta b$, $\\beta^2 b \\to 2mV_0 b/\\hbar^2$, and $\\alpha^2 \\ll \\beta^2$.",
+     "Substituting these limits gives $\\frac{\\beta^2 b}{2\\alpha}\\sin(\\alpha a) + \\cos(\\alpha a) = \\cos(ka)$, which with $P = \\frac{m V_0 b a}{\\hbar^2}$ becomes $P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$."
+    ],
+    "example": "Choose a 1D period $a = 4.0\\,\\text{Å} = 0.40\\,\\text{nm}$ and moderate barrier strength $P = 3.0$. The characteristic energy scale is $E_0 = \\frac{\\hbar^2}{2ma^2} = \\frac{3.810\\,\\text{eV}\\cdot\\text{Å}^2}{16.0\\,\\text{Å}^2} = 0.2381\\,\\text{eV}$. (1) The top of the 1st band is pinned at $\\alpha a = \\pi$ ($k = \\pi/a$), giving $E_{1,\\max} = \\pi^2 E_0 = 9.870\\times 0.2381 = 2.35\\,\\text{eV}$. (2) The bottom of the 1st band ($k = 0$) satisfies $3\\frac{\\sin x}{x} + \\cos x = 1$, equivalent to $x\\tan(x/2) = 3$, whose root is $x_1 = 1.976\\,\\text{rad}$; thus $E_{1,\\min} = 1.976^2\\times 0.2381 = 0.93\\,\\text{eV}$ and the 1st bandwidth is $W_1 = 2.35 - 0.93 = 1.42\\,\\text{eV}$. (3) The bottom of the 2nd band ($k = \\pi/a$, $x > \\pi$) satisfies $3\\frac{\\sin x}{x} + \\cos x = -1$, or $(\\pi+u)\\tan(u/2) = 3$ for $x = \\pi+u$, yielding $x_2 = 4.349\\,\\text{rad}$ and $E_{2,\\min} = 4.349^2\\times 0.2381 = 4.50\\,\\text{eV}$. (4) Hence the 1st band gap is $E_{g1} = 4.50 - 2.35 = 2.15\\,\\text{eV}$, while the 2nd band extends to $\\alpha a = 2\\pi$ ($E_{2,\\max} = 9.40\\,\\text{eV}$), giving a wider 2nd band $W_2 = 4.90\\,\\text{eV}$. Note that the weak-potential estimate $4E_0 P = 2.86\\,\\text{eV}$ overpredicts $E_{g1}$, showing that $P = 3$ is already beyond the weak-perturbation regime.",
+    "numbers": "Effective barrier strengths in solids span $P \\sim 1\\text{–}10$ ($P \\ll 1$ nearly-free metals, $P \\gg 1$ narrow tight-binding bands); semiconductor superlattices (e.g., GaAs/AlGaAs) have periods $a+b \\sim 5\\text{–}20\\,\\text{nm}$ and minibands/gaps of $10\\text{–}200\\,\\text{meV}$.",
+    "history": "Ralph Kronig and William Penney published this solvable 1D model at Cambridge in 1931. Long before electronic computers could calculate realistic crystal bands, it offered a rigorous analytic proof of alternating bands and gaps bridging the free-electron and isolated-atom limits, and remains a cornerstone of solid-state physics instruction.",
+    "applications": "Beyond pedagogy, the rectangular Kronig–Penney equation directly models minibands and minigaps in epitaxially grown semiconductor superlattices (such as GaAs/AlGaAs quantum-cascade lasers) and 1D photonic-crystal distributed Bragg reflectors.",
+    "misconceptions": [
+     "Misconception: \"In the Dirac-comb limit, the energy band gap $\\Delta E_n$ shrinks to zero at high energy.\" Correction: Along the $\\alpha a$ axis the forbidden interval shrinks as $\\Delta(\\alpha a) \\approx 2P/(n\\pi)$, but since $E \\propto (\\alpha a)^2$, $\\Delta E_n$ approaches a nonzero constant ($\\approx 2V_0 b/a$ for small $P$) because a delta function has constant Fourier weight at all $G$; it is the fractional gap $\\Delta E_n/W_n$ that vanishes, whereas finite-width barriers ($b>0$) do have decaying $\\Delta E_n$.",
+     "Misconception: \"Once $E > V_0$, the electron clears the barriers and band gaps disappear.\" Correction: Quantum waves above a barrier still undergo partial reflection at each interface; coherent Bragg interference still opens gaps above $V_0$ (obtained by replacing $\\beta \\to i\\beta'$).",
+     "Misconception: \"Regions where $|f(\\alpha a)| > 1$ have no mathematical solutions to the Schrödinger equation.\" Correction: Solutions exist with complex wavevector $k$, which diverge exponentially in an infinite crystal and are unnormalizable in the bulk—yet at a terminated crystal surface, these exact evanescent solutions form real localized surface states (Tamm/Shockley states)."
+    ],
+    "quiz": [
+     {
+      "q": "In the Dirac-comb Kronig–Penney equation $P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a) = \\cos(ka)$, which energies $E = \\frac{\\hbar^2\\alpha^2}{2m}$ belong to allowed bands?",
+      "options": [
+       "All energies for which the left-hand side exceeds $1$",
+       "All energies for which the left-hand side lies within $[-1, 1]$",
+       "Only discrete energies where the left-hand side equals $0$",
+       "Only energies satisfying $E > V_0$"
+      ],
+      "answer": 1,
+      "explain": "Extended Bloch states in an infinite crystal require real $k$, which restricts $\\cos(ka)$ to $[-1, 1]$; any energy pushing the left-hand side outside $[-1, 1]$ lies in a band gap."
+     },
+     {
+      "q": "What happens to the band structure of the Kronig–Penney model in the limit $P \\to \\infty$?",
+      "options": [
+       "All band gaps close and the free-electron parabola is recovered",
+       "A single continuous band spans all positive energies",
+       "Every allowed band becomes infinitely wide",
+       "Allowed bandwidths shrink to zero and collapse onto the discrete infinite-square-well levels $E_n = \\frac{\\hbar^2\\pi^2 n^2}{2ma^2}$"
+      ],
+      "answer": 3,
+      "explain": "As $P \\to \\infty$, keeping $P\\frac{\\sin(\\alpha a)}{\\alpha a} + \\cos(\\alpha a)$ inside $[-1, 1]$ forces $\\sin(\\alpha a) \\to 0$, pinning the allowed energies to $\\alpha a = n\\pi$ ($n=1,2,\\dots$)."
+     },
+     {
+      "q": "For a fixed finite $P > 0$, how do the allowed bands and forbidden regions behave at higher band index $n$ ($\\alpha a \\gg 1$)?",
+      "options": [
+       "Allowed bands widen rapidly, forbidden intervals shrink as $1/n$ in $\\alpha a$, and the gap-to-bandwidth ratio approaches zero",
+       "Allowed bands get narrower while forbidden intervals widen in $\\alpha a$",
+       "Every band and every gap has the exact same energy width",
+       "Bloch’s theorem ceases to apply at high energy"
+      ],
+      "answer": 0,
+      "explain": "Because $P\\sin(\\alpha a)/(\\alpha a)$ decays as $1/(\\alpha a)$, the left-hand side approaches $\\cos(\\alpha a)$ at large $\\alpha a$, narrowing the forbidden $\\alpha a$ intervals while the quadratic energy spacing $E \\propto (\\alpha a)^2$ makes higher bands progressively wider."
+     }
+    ]
+   }
+  },
+  "tight_binding": {
+   "zh": {
+    "summary": "紧束缚模型从孤立原子的局域轨道出发，当原子靠近形成晶体时，相邻轨道交叠允许电子跃迁，把 $N$ 个简并原子能级展宽为宽度正比于跃迁积分 $t$ 的连续能带。",
+    "analogy": "就像把 $N$ 个完全相同的音叉排成一排并用细弹簧两两相连：单个音叉只有一个尖锐的固有频率（原子能级），连上弹簧后，振动可以在音叉之间传递，原本简并的频率会劈裂成 $N$ 个紧密排列的简正模式频带，弹簧越硬（轨道交叠跃迁 $t$ 越大），频带越宽。该类比在忽略电子间的泡利排斥与库仑斥力时会失效：若同一个原胞内挤入两个电子的库仑排斥能 $U$ 远大于能带宽度 $W$（如某些过渡金属氧化物），电子会被“卡死”在各自原子上形成莫特绝缘体，单粒子紧束缚能带图像不再成立。",
+    "principle": [
+     "与近自由电子模型从“完全自由的平面波”出发相反，紧束缚近似（tight-binding approximation，化学中常称原子轨道线性组合 LCAO）从完全孤立的原子出发。设孤立原子轨道 $\\phi(\\mathbf{r}-\\mathbf{R})$ 满足 $\\hat{H}_{\\text{at}}\\phi = E_0\\phi$；当 $N$ 个原子按布拉菲晶格排布且相邻波函数弱交叠时，将各格点上的原子轨道按布洛赫相位线性叠加：$\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}}\\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\phi(\\mathbf{r}-\\mathbf{R})$，自动满足布洛赫定理。",
+     "晶体哈密顿量可写作 $\\hat{H} = \\hat{H}_{\\text{at}} + \\Delta U(\\mathbf{r})$，其中 $\\Delta U(\\mathbf{r})$ 是除中心原子外所有其他晶格离子产生的势能微扰。在最近邻近似且忽略相邻原子轨道波函数直接交叠积分 $S(\\boldsymbol{\\delta}) \\ll 1$ 的条件下，能量期望值化为两项物理意义清晰的贡献：一是所有邻居势能对本原子能级的微移（晶体场移位 $-\\beta$，记 $\\varepsilon_0 = E_0 - \\beta$），二是电子借助邻居势能从一个格点隧穿跃迁到最近邻格点的跃迁积分 $t = -\\int \\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$。",
+     "对于一维 $s$ 轨道原子链，能量色散为优雅的余弦曲线 $E(k) = \\varepsilon_0 - 2t\\cos(ka)$：在 $k=0$ 处相邻轨道同相叠加（类似成键态），能量最低为 $\\varepsilon_0 - 2t$；在布里渊区边界 $k=\\pm\\pi/a$ 处相邻轨道正负交替（类似反键态，原子间出现节点），能量最高为 $\\varepsilon_0 + 2t$，总带宽 $W = 4t$。对三维简立方晶格，$E(\\mathbf{k}) = \\varepsilon_0 - 2t[\\cos(k_x a)+\\cos(k_y a)+\\cos(k_z a)]$，总带宽 $W = 12t$。在带底展开得有效质量 $m^* = \\hbar^2/(2ta^2)$，清晰揭示了“轨道越局域 $\\to$ 跃迁 $t$ 越小 $\\to$ 能带越窄越平 $\\to$ 电子有效质量越重”的普适规律。",
+     "在互动动画中，拉近原子间距 $a$（或增大跃迁积分 $t$）会立刻看到孤立原子能级展宽成更宽的余弦能带，带底曲率变陡（$m^*$ 变轻）；拖动波矢 $k$ 从 $0$ 到 $\\pi/a$，可以观察相邻原胞中原子轨道的相对相位从全部同号平滑过渡到正负交错。需注意单带紧束缚的局限：对硅、金刚石等共价晶体必须纳入 $s$ 与 $p$ 轨道杂化（$sp^3$ 键合态形成价带、反键态形成导带）；对铜、铁等过渡金属需考虑 $4s$ 宽带与 $3d$ 窄带的 $s\\text{–}d$ 杂化；而对碱金属弥散的 $s$ 电子，远邻交叠显著，近自由电子图像反而更高效。"
+    ],
+    "equations": [
+     {
+      "name": "紧束缚布洛赫波函数（LCAO）",
+      "tex": "\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}} \\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\,\\phi(\\mathbf{r}-\\mathbf{R})",
+      "meaning": "用各格点局域原子轨道按布洛赫相位线性组合构造延展晶体态；适用于轨道交叠较小、与其他原子能级能量间距较大的单带情形。",
+      "vars": [
+       [
+        "\\phi(\\mathbf{r}-\\mathbf{R})",
+        "定域在格点 $\\mathbf{R}$ 的原子轨道（或瓦尼尔函数）",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "N",
+        "晶体原胞总数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "一维与三维简立方最近邻色散",
+      "tex": "E_{\\text{1D}}(k) = \\varepsilon_0 - 2t\\cos(ka), \\qquad E_{\\text{SC}}(\\mathbf{k}) = \\varepsilon_0 - 2t\\big[\\cos(k_x a) + \\cos(k_y a) + \\cos(k_z a)\\big]",
+      "meaning": "最近邻跃迁给出的余弦型能带；忽略了次近邻跃迁及非正交交叠积分 $S(\\boldsymbol{\\delta})$，带宽分别为 $W_{\\text{1D}}=4t$ 与 $W_{\\text{SC}}=12t$。",
+      "vars": [
+       [
+        "\\varepsilon_0",
+        "计入晶体场移位后的格点在位能 $E_0 - \\beta$",
+        "\\text{J}"
+       ],
+       [
+        "t",
+        "最近邻跃迁积分 $-\\int \\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$",
+        "\\text{J}"
+       ],
+       [
+        "a",
+        "晶格常数",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "带底有效质量与最大群速度",
+      "tex": "m^* = \\frac{\\hbar^2}{2 t a^2}, \\qquad v_g(k) = \\frac{2 t a}{\\hbar}\\sin(ka)",
+      "meaning": "由 $E_{\\text{1D}}(k)$ 在 $k=0$ 处二阶泰勒展开求得有效质量，并由 $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}$ 给出电子波包群速度；带底（$k=0$）与带顶（$k=\\pi/a$）群速度均为零。",
+      "vars": [
+       [
+        "m^*",
+        "能带底部电子有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "v_g(k)",
+        "波矢 $k$ 处布洛赫电子群速度",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从孤立原子本征方程 $\\hat{H}_{\\text{at}}\\phi(\\mathbf{r}-\\mathbf{R}) = E_0\\phi(\\mathbf{r}-\\mathbf{R})$ 出发，把晶体哈密顿量分解为 $\\hat{H} = \\hat{H}_{\\text{at}} + \\Delta U(\\mathbf{r})$，其中 $\\Delta U(\\mathbf{r}) = V(\\mathbf{r}) - V_{\\text{at}}(\\mathbf{r})$ 为其余所有离子实的势能。",
+     "构造布洛赫和 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}}\\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\phi(\\mathbf{r}-\\mathbf{R})$，直接验证平移 $\\mathbf{R}'$ 满足 $\\psi_{\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}') = e^{i\\mathbf{k}\\cdot\\mathbf{R}'}\\psi_{\\mathbf{k}}(\\mathbf{r})$。",
+     "计算能量期望值 $E(\\mathbf{k}) = \\langle\\psi_{\\mathbf{k}}|\\hat{H}|\\psi_{\\mathbf{k}}\\rangle / \\langle\\psi_{\\mathbf{k}}|\\psi_{\\mathbf{k}}\\rangle$。在弱交叠近似下忽略不同格点轨道的波函数交叠（$\\langle\\phi_{\\mathbf{R}'}|\\phi_{\\mathbf{R}}\\rangle \\approx \\delta_{\\mathbf{R}',\\mathbf{R}}$），分母化为 $1$。",
+     "利用晶格平移不变性固定一个格点在原点，展开分子得 $E(\\mathbf{k}) = E_0 + \\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\int \\phi^*(\\mathbf{r}-\\mathbf{R})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$。",
+     "将求和拆为在位项（$\\mathbf{R}=\\mathbf{0}$）与最近邻项（$\\mathbf{R}=\\boldsymbol{\\delta}$），定义在位能 $\\varepsilon_0 = E_0 - \\beta$（$\\beta = -\\int|\\phi(\\mathbf{r})|^2\\Delta U(\\mathbf{r})\\,d^3r$）以及最近邻跃迁积分 $t = -\\int\\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$，得 $E(\\mathbf{k}) = \\varepsilon_0 - t\\sum_{\\boldsymbol{\\delta}} e^{i\\mathbf{k}\\cdot\\boldsymbol{\\delta}}$。",
+     "对一维链 $\\delta = \\pm a$，合并 $e^{ika} + e^{-ika} = 2\\cos(ka)$ 即得 $E(k) = \\varepsilon_0 - 2t\\cos(ka)$；在 $k\\to 0$ 处用 $\\cos(ka) \\approx 1 - \\frac{1}{2}k^2 a^2$ 展开，对比 $\\frac{\\hbar^2 k^2}{2m^*}$ 立刻得到 $m^* = \\frac{\\hbar^2}{2ta^2}$。"
+    ],
+    "example": "考虑一条 $s$ 轨道一维原子链（或简立方晶格沿 $[100]$ 方向的色散），晶格常数 $a = 3.5\\,\\text{Å} = 0.35\\,\\text{nm}$，在位能取作零点 $\\varepsilon_0 = 0$，最近邻跃迁积分 $t = 0.50\\,\\text{eV} = 8.01\\times 10^{-20}\\,\\text{J}$。1）能带底在 $k=0$ 处为 $-2t = -1.00\\,\\text{eV}$，能带顶在 $k=\\pm\\pi/a$ 处为 $+2t = +1.00\\,\\text{eV}$，总带宽 $W = 4t = 2.00\\,\\text{eV}$（若扩展为三维简立方晶格，6 个最近邻使总带宽增至 $12t = 6.00\\,\\text{eV}$）；2）带底有效质量与自由电子质量之比为 $m^*/m_e = \\frac{\\hbar^2/(2m_e)}{ta^2} = \\frac{3.810\\,\\text{eV}\\cdot\\text{Å}^2}{0.50\\,\\text{eV}\\times(3.5\\,\\text{Å})^2} = \\frac{3.810}{6.125} = 0.622$（即 $m^* = 5.67\\times 10^{-31}\\,\\text{kg}$）；3）在拐点 $ka = \\pi/2$ 处电子达到最大群速度 $v_{\\max} = \\frac{2ta}{\\hbar} = \\frac{2\\times 8.01\\times 10^{-20}\\times 3.5\\times 10^{-10}}{1.055\\times 10^{-34}} = 5.32\\times 10^5\\,\\text{m/s}$；4）若换用更局域的轨道使 $t$ 降为 $0.05\\,\\text{eV}$，则带宽缩窄十倍至 $0.20\\,\\text{eV}$，有效质量增大十倍至 $6.22\\,m_e$。",
+    "numbers": "石墨烯 $p_z$ 轨道跃迁 $t \\approx 2.7\\text{–}2.8\\,\\text{eV}$（$\\pi$ 带宽约 $16\\,\\text{eV}$）；过渡金属（Cu、Fe、Ni）$3d$ 带宽约 $3\\text{–}5\\,\\text{eV}$（$t \\sim 0.3\\text{–}0.6\\,\\text{eV}$）；有机分子晶体（如并五苯）$t \\sim 0.05\\text{–}0.15\\,\\text{eV}$；原子芯态 $t < 10^{-6}\\,\\text{eV}$（几乎保持尖锐原子谱线）。",
+    "history": "紧束缚方法最早由费利克斯·布洛赫在 1928 年的奠基论文中与布洛赫定理一并提出，随后由约翰·斯莱特与乔治·科斯特（Slater & Koster, 1954）发展成处理 $s,p,d$ 多轨道对称性的系统插值方案，1947 年华莱士（P. R. Wallace）用它首次预言了石墨烯的线性狄拉克锥色散。",
+    "applications": "紧束缚模型是研究过渡金属 $d$ 带磁性、石墨烯与碳纳米管电子结构、拓扑绝缘体（如 SSH 链、Haldane 与 BHZ 模型）以及莫尔超晶格平带物理（如魔角双层石墨烯）的核心语言。",
+    "misconceptions": [
+     "误区：“紧束缚意味着电子被死死束缚在单个原子上，无法导电。” 纠正：只要相邻原子轨道存在非零交叠 $t \\neq 0$，单个原子的局域态就不再是本征态，电子会以布洛赫波形式在全晶体中自由离域传播；“紧束缚”指的是构建基矢时从局域原子轨道出发，而非电子不能运动。",
+     "误区：“能带越宽，电子受到的束缚越强、有效质量越大。” 纠正：恰恰相反，跃迁积分 $t$ 越大，轨道交叠越强，能带越宽（$W \\propto t$），同时色散曲线越陡峭、带底有效质量越小（$m^* = \\hbar^2/(2ta^2) \\propto 1/t$），电子反而越轻快。",
+     "误区：“紧束缚能带中，所有带顶的波函数都像自由电子一样没有节点。” 纠正：对 $s$ 轨道紧束缚带（$t > 0$），$k=0$ 带底是相邻轨道同相叠加的无节点成键态，而 $k = \\pi/a$ 带顶则是相邻轨道反相叠加的反键态，每对相邻原子中间都存在波函数节点，这正是其能量更高的量子原因。"
+    ],
+    "quiz": [
+     {
+      "q": "对于晶格常数为 $a$、最近邻跃迁积分为 $t > 0$ 的一维 $s$ 轨道紧束缚链，其总能带宽度 $W$ 与带底（$k=0$）有效质量 $m^*$ 分别为多少？",
+      "options": [
+       "$W = 2t$，$m^* = \\frac{\\hbar^2}{ta^2}$",
+       "$W = 4t$，$m^* = \\frac{\\hbar^2}{ta^2}$",
+       "$W = 4t$，$m^* = \\frac{\\hbar^2}{2ta^2}$",
+       "$W = 8t$，$m^* = \\frac{\\hbar^2}{4ta^2}$"
+      ],
+      "answer": 2,
+      "explain": "色散 $E(k) = \\varepsilon_0 - 2t\\cos(ka)$ 从 $\\varepsilon_0 - 2t$ 变化到 $\\varepsilon_0 + 2t$，故带宽 $W = 4t$；在 $k=0$ 处 $d^2E/dk^2 = 2ta^2$，所以 $m^* = \\hbar^2/(d^2E/dk^2) = \\frac{\\hbar^2}{2ta^2}$。"
+     },
+     {
+      "q": "若对一块晶体施加高压使其晶格常数 $a$ 减小、相邻原子轨道交叠显著增强，紧束缚能带将发生什么变化？",
+      "options": [
+       "跃迁积分 $t$ 减小，能带变窄，有效质量增大",
+       "跃迁积分 $t$ 增大，能带展宽，带底有效质量减小",
+       "能带宽度不变，仅整体向下平移",
+       "能带坍缩回孤立原子能级"
+      ],
+      "answer": 1,
+      "explain": "压缩晶格增大相邻原子轨道交叠，使跃迁积分 $t$ 增大，进而使带宽 $W \\propto t$ 展宽、色散曲率变大、有效质量减小（甚至可诱发压力致绝缘体–金属转变）。"
+     },
+     {
+      "q": "在一维 $s$ 轨道紧束缚带（$t > 0$）的带顶 $k = \\pi/a$ 处，相邻格点上原子轨道的相位关系是怎样的？",
+      "options": [
+       "符号交替相反（$e^{i\\pi} = -1$），呈反键特征，原子间存在节点",
+       "完全同相（$e^{i0} = +1$），呈成键特征",
+       "相位差为 $90^\\circ$，波函数为纯行波",
+       "各格点相位完全随机，互不相干"
+      ],
+      "answer": 0,
+      "explain": "布洛赫相位因子在 $k = \\pi/a$、$R = na$ 处给出 $e^{i\\pi n} = (-1)^n$，相邻格点轨道反号叠加形成反键型态，节点处电荷减少、动能和势能均升高，故位于能带顶端。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The tight-binding model starts from localized orbitals on isolated atoms and shows how nearest-neighbor overlap lets electrons hop from site to site, broadening $N$ degenerate atomic levels into an energy band whose width scales with the hopping integral $t$.",
+    "analogy": "Imagine $N$ identical tuning forks lined up and linked by light springs: a lone fork rings at one sharp frequency (an atomic level), but once coupled by springs, vibrations hop between forks and the degenerate frequency splits into a band of $N$ normal modes—the stiffer the springs (the larger the hopping $t$), the wider the band. The analogy breaks down when electron–electron repulsion dominates: if the Coulomb energy $U$ to put two electrons on the same atom far exceeds the bandwidth $W$ (as in many transition-metal oxides), electrons freeze onto individual sites as a Mott insulator and single-particle tight-binding bands fail.",
+    "principle": [
+     "Approaching band formation from the opposite extreme of nearly-free electrons, the tight-binding approximation (known in chemistry as LCAO—linear combination of atomic orbitals) begins with isolated atomic orbitals $\\phi(\\mathbf{r}-\\mathbf{R})$ solving $\\hat{H}_{\\text{at}}\\phi = E_0\\phi$. When $N$ atoms are assembled on a Bravais lattice with modest overlap, forming a Bloch sum $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}}\\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\phi(\\mathbf{r}-\\mathbf{R})$ automatically satisfies Bloch’s theorem.",
+     "Split the crystal Hamiltonian as $\\hat{H} = \\hat{H}_{\\text{at}} + \\Delta U(\\mathbf{r})$, where $\\Delta U(\\mathbf{r})$ is the potential from all ion cores other than the reference atom. Retaining only nearest-neighbor couplings and assuming small direct orbital overlap $S(\\boldsymbol{\\delta}) \\ll 1$, the energy expectation value separates into two transparent terms: an on-site crystal-field shift ($\\varepsilon_0 = E_0 - \\beta$) and the nearest-neighbor hopping (transfer) integral $t = -\\int \\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$ governing quantum tunneling between adjacent atoms.",
+     "For a 1D chain of $s$-orbitals, this yields the iconic cosine dispersion $E(k) = \\varepsilon_0 - 2t\\cos(ka)$: at $k = 0$, adjacent orbitals add in phase (bonding-like) at the band bottom $\\varepsilon_0 - 2t$; at $k = \\pm\\pi/a$, adjacent orbitals alternate sign (antibonding-like, with nodes between atoms) at the band top $\\varepsilon_0 + 2t$, giving a total bandwidth $W = 4t$. On a 3D simple-cubic lattice, $E(\\mathbf{k}) = \\varepsilon_0 - 2t[\\cos(k_x a)+\\cos(k_y a)+\\cos(k_z a)]$ with bandwidth $W = 12t$. Expanding near $k = 0$ gives the band-bottom effective mass $m^* = \\hbar^2/(2ta^2)$, encapsulating a universal rule of condensed-matter physics: tighter localization means smaller $t$, narrower/flatter bands, and heavier electrons.",
+     "In the interactive animation, compressing the atomic spacing $a$ (or increasing $t$) visibly broadens the discrete atomic level into a wider cosine band with steeper curvature (lighter $m^*$); sweeping $k$ from $0$ to $\\pi/a$ flips the relative phase of neighboring atomic orbitals from all-in-phase to alternating signs. Single-band tight binding has clear boundaries: covalent semiconductors like Si and diamond require multi-orbital $sp^3$ hybridization (splitting into bonding valence and antibonding conduction bands), transition metals like Cu and Fe mix wide $4s$ and narrow $3d$ bands, and diffuse alkali $s$-electrons overlap over many shells so nearly-free-electron methods converge faster."
+    ],
+    "equations": [
+     {
+      "name": "Tight-Binding Bloch Sum (LCAO)",
+      "tex": "\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}} \\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\,\\phi(\\mathbf{r}-\\mathbf{R})",
+      "meaning": "Constructs an extended crystal eigenstate from localized atomic orbitals weighted by Bloch phase factors; valid for an isolated band with modest interatomic overlap.",
+      "vars": [
+       [
+        "\\phi(\\mathbf{r}-\\mathbf{R})",
+        "atomic (or Wannier) orbital centered at lattice site $\\mathbf{R}$",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "N",
+        "total number of primitive cells",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "1D and 3D Simple-Cubic Nearest-Neighbor Dispersion",
+      "tex": "E_{\\text{1D}}(k) = \\varepsilon_0 - 2t\\cos(ka), \\qquad E_{\\text{SC}}(\\mathbf{k}) = \\varepsilon_0 - 2t\\big[\\cos(k_x a) + \\cos(k_y a) + \\cos(k_z a)\\big]",
+      "meaning": "Cosine bands obtained in the nearest-neighbor orthogonal-orbital approximation; neglects longer-range hopping and overlap integrals $S(\\boldsymbol{\\delta})$, yielding bandwidths $W_{\\text{1D}} = 4t$ and $W_{\\text{SC}} = 12t$.",
+      "vars": [
+       [
+        "\\varepsilon_0",
+        "on-site energy including crystal-field shift $E_0 - \\beta$",
+        "\\text{J}"
+       ],
+       [
+        "t",
+        "nearest-neighbor hopping integral $-\\int\\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$",
+        "\\text{J}"
+       ],
+       [
+        "a",
+        "lattice constant",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Band-Bottom Effective Mass and Group Velocity",
+      "tex": "m^* = \\frac{\\hbar^2}{2 t a^2}, \\qquad v_g(k) = \\frac{2 t a}{\\hbar}\\sin(ka)",
+      "meaning": "Effective mass from expanding $E_{\\text{1D}}(k)$ to $O(k^2)$ around $k=0$, and group velocity from $v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}$; $v_g$ vanishes at both band edges ($k = 0$ and $k = \\pi/a$).",
+      "vars": [
+       [
+        "m^*",
+        "electron effective mass at the band bottom",
+        "\\text{kg}"
+       ],
+       [
+        "v_g(k)",
+        "Bloch wavepacket group velocity at wavevector $k$",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Begin with isolated atomic orbitals obeying $\\hat{H}_{\\text{at}}\\phi(\\mathbf{r}-\\mathbf{R}) = E_0\\phi(\\mathbf{r}-\\mathbf{R})$, and partition the crystal Hamiltonian as $\\hat{H} = \\hat{H}_{\\text{at}} + \\Delta U(\\mathbf{r})$, where $\\Delta U(\\mathbf{r}) = V(\\mathbf{r}) - V_{\\text{at}}(\\mathbf{r})$ is the potential of all other ions.",
+     "Form the Bloch sum $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\frac{1}{\\sqrt{N}}\\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\phi(\\mathbf{r}-\\mathbf{R})$, which satisfies $\\psi_{\\mathbf{k}}(\\mathbf{r}+\\mathbf{R}') = e^{i\\mathbf{k}\\cdot\\mathbf{R}'}\\psi_{\\mathbf{k}}(\\mathbf{r})$ by shifting the summation index.",
+     "Evaluate the energy expectation value $E(\\mathbf{k}) = \\langle\\psi_{\\mathbf{k}}|\\hat{H}|\\psi_{\\mathbf{k}}\\rangle / \\langle\\psi_{\\mathbf{k}}|\\psi_{\\mathbf{k}}\\rangle$. For weakly overlapping orbitals ($\\langle\\phi_{\\mathbf{R}'}|\\phi_{\\mathbf{R}}\\rangle \\approx \\delta_{\\mathbf{R}',\\mathbf{R}}$), the denominator reduces to $1$.",
+     "Use translational invariance to fix one site at the origin, yielding $E(\\mathbf{k}) = E_0 + \\sum_{\\mathbf{R}} e^{i\\mathbf{k}\\cdot\\mathbf{R}}\\int \\phi^*(\\mathbf{r}-\\mathbf{R})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$.",
+     "Separate the on-site term ($\\mathbf{R}=\\mathbf{0}$) and retain only nearest neighbors ($\\mathbf{R}=\\boldsymbol{\\delta}$), defining $\\varepsilon_0 = E_0 - \\beta$ (with $\\beta = -\\int|\\phi(\\mathbf{r})|^2\\Delta U(\\mathbf{r})\\,d^3r$) and $t = -\\int\\phi^*(\\mathbf{r}-\\boldsymbol{\\delta})\\Delta U(\\mathbf{r})\\phi(\\mathbf{r})\\,d^3r$, to get $E(\\mathbf{k}) = \\varepsilon_0 - t\\sum_{\\boldsymbol{\\delta}} e^{i\\mathbf{k}\\cdot\\boldsymbol{\\delta}}$.",
+     "For a 1D chain with $\\delta = \\pm a$, combining $e^{ika}+e^{-ika} = 2\\cos(ka)$ gives $E(k) = \\varepsilon_0 - 2t\\cos(ka)$; expanding $\\cos(ka) \\approx 1 - \\frac{1}{2}k^2 a^2$ around $k=0$ and matching $\\frac{\\hbar^2 k^2}{2m^*}$ yields $m^* = \\frac{\\hbar^2}{2ta^2}$."
+    ],
+    "example": "Consider a 1D chain of $s$-orbitals (or a simple-cubic band along $[100]$) with lattice constant $a = 3.5\\,\\text{Å} = 0.35\\,\\text{nm}$, on-site reference $\\varepsilon_0 = 0$, and nearest-neighbor hopping $t = 0.50\\,\\text{eV} = 8.01\\times 10^{-20}\\,\\text{J}$. (1) The band runs from $-2t = -1.00\\,\\text{eV}$ at $k=0$ to $+2t = +1.00\\,\\text{eV}$ at $k=\\pm\\pi/a$, giving a bandwidth $W = 4t = 2.00\\,\\text{eV}$ (in 3D simple cubic with 6 nearest neighbors, $W = 12t = 6.00\\,\\text{eV}$). (2) At the band bottom, $m^*/m_e = \\frac{\\hbar^2/(2m_e)}{ta^2} = \\frac{3.810\\,\\text{eV}\\cdot\\text{Å}^2}{0.50\\,\\text{eV}\\times(3.5\\,\\text{Å})^2} = \\frac{3.810}{6.125} = 0.622$ (i.e., $m^* = 5.67\\times 10^{-31}\\,\\text{kg}$). (3) The peak group velocity occurs at the inflection point $ka = \\pi/2$: $v_{\\max} = \\frac{2ta}{\\hbar} = \\frac{2\\times 8.01\\times 10^{-20}\\times 3.5\\times 10^{-10}}{1.055\\times 10^{-34}} = 5.32\\times 10^5\\,\\text{m/s}$. (4) Switching to more localized orbitals with $t = 0.05\\,\\text{eV}$ shrinks the bandwidth tenfold to $0.20\\,\\text{eV}$ and boosts the effective mass tenfold to $6.22\\,m_e$.",
+    "numbers": "Graphene $p_z$ hopping $t \\approx 2.7\\text{–}2.8\\,\\text{eV}$ ($\\pi$-bandwidth $\\approx 16\\,\\text{eV}$); transition-metal (Cu, Fe, Ni) $3d$ bandwidths $\\sim 3\\text{–}5\\,\\text{eV}$ ($t \\sim 0.3\\text{–}0.6\\,\\text{eV}$); molecular crystals (e.g., pentacene) $t \\sim 0.05\\text{–}0.15\\,\\text{eV}$; deep core states $t < 10^{-6}\\,\\text{eV}$ (virtually unbroadened atomic lines).",
+    "history": "Felix Bloch introduced the tight-binding ansatz alongside Bloch’s theorem in his landmark 1928 paper. P. R. Wallace used it in 1947 to predict graphene’s linear Dirac cones, and John Slater and George Koster (1954) formalized multi-orbital tight binding into a practical interpolation tool for realistic $s,p,d$ crystal bands.",
+    "applications": "Tight-binding Hamiltonians are the workhorse models for transition-metal $d$-band magnetism, graphene and carbon nanotubes, topological insulators (SSH, Haldane, and BHZ models), and flat bands in moiré superlattices such as magic-angle twisted bilayer graphene.",
+    "misconceptions": [
+     "Misconception: \"Tightly bound electrons are stuck on individual atoms and cannot conduct electricity.\" Correction: As long as $t \\neq 0$, localized atomic orbitals are no longer eigenstates; electrons delocalize across the entire crystal as Bloch waves. \"Tight binding\" describes the localized basis used to build the band, not immobility.",
+     "Misconception: \"Wider bands mean stronger binding and heavier effective mass.\" Correction: The opposite is true—larger overlap increases $t$, which widens the band ($W \\propto t$) and sharpens band curvature, reducing the effective mass ($m^* = \\hbar^2/(2ta^2) \\propto 1/t$).",
+     "Misconception: \"States at the top of a tight-binding $s$-band look smooth and nodeless like the band bottom.\" Correction: For $t > 0$, the $k=0$ bottom is an in-phase bonding-like superposition, whereas the $k=\\pi/a$ top has alternating orbital signs with nodes midway between every pair of atoms, explaining its higher energy."
+    ],
+    "quiz": [
+     {
+      "q": "For a 1D chain of $s$-orbitals with lattice spacing $a$ and nearest-neighbor hopping $t > 0$, what are the total bandwidth $W$ and band-bottom ($k=0$) effective mass $m^*$?",
+      "options": [
+       "$W = 2t$, $m^* = \\frac{\\hbar^2}{ta^2}$",
+       "$W = 4t$, $m^* = \\frac{\\hbar^2}{ta^2}$",
+       "$W = 4t$, $m^* = \\frac{\\hbar^2}{2ta^2}$",
+       "$W = 8t$, $m^* = \\frac{\\hbar^2}{4ta^2}$"
+      ],
+      "answer": 2,
+      "explain": "Because $E(k) = \\varepsilon_0 - 2t\\cos(ka)$ spans from $\\varepsilon_0 - 2t$ to $\\varepsilon_0 + 2t$, the bandwidth is $W = 4t$; at $k=0$, $d^2E/dk^2 = 2ta^2$, giving $m^* = \\hbar^2/(2ta^2)$."
+     },
+     {
+      "q": "If high pressure compresses a crystal so the interatomic spacing $a$ decreases and orbital overlap grows, what happens to a tight-binding band?",
+      "options": [
+       "The hopping $t$ decreases, narrowing the band and increasing $m^*$",
+       "The hopping $t$ increases, broadening the band and decreasing the band-bottom effective mass",
+       "The bandwidth stays constant and the band only shifts rigidly downward",
+       "The band collapses back into sharp atomic levels"
+      ],
+      "answer": 1,
+      "explain": "Shorter interatomic distances enhance orbital overlap and boost $t$, which widens the band ($W \\propto t$) and steepens $E(k)$ so electrons become lighter—sometimes driving pressure-induced insulator-to-metal transitions."
+     },
+     {
+      "q": "At the top ($k = \\pi/a$) of a 1D $s$-orbital tight-binding band ($t > 0$), what is the phase relationship between orbitals on adjacent atoms?",
+      "options": [
+       "Alternating opposite signs ($e^{i\\pi} = -1$), forming an antibonding-like state with nodes between atoms",
+       "Identical sign ($e^{i0} = +1$), forming a bonding-like state",
+       "A $90^\\circ$ phase shift corresponding to a pure traveling wave",
+       "Completely random phases from site to site"
+      ],
+      "answer": 0,
+      "explain": "Evaluating the Bloch phase factor $e^{ikna}$ at $k = \\pi/a$ gives $(-1)^n$, so neighboring orbitals alternate sign and create antibonding nodes between atoms, maximizing the energy."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "bands": {
+   "zh": "能带理论以布洛赫定理为总纲，分别从近自由电子的布拉格反射与紧束缚的原子轨道交叠两个互补视角出发，配合克龙尼克–彭尼精确模型，阐明周期晶格如何将电子能谱分割为允带与禁带。结合泡利不相容原理与电子填充，能带结构从根本上解释了金属、半导体与绝缘体横跨二十余个数量级的电导率差异，并成为理解有效质量、费米面与现代拓扑物态的起点。",
+   "en": "Anchored by Bloch’s theorem, band theory unites two complementary limits—Bragg reflection of nearly-free electrons and overlap broadening of tightly bound atomic orbitals, bridged analytically by the Kronig–Penney model—to show why periodic crystals split electronic spectra into allowed bands and forbidden gaps. Combined with the Pauli exclusion principle, band filling explains the more than twenty-order-of-magnitude conductivity span separating metals, semiconductors, and insulators, and lays the foundation for effective mass, Fermi surfaces, and topological band physics."
+  }
+ }
+}

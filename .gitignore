@@ -1,0 +1,14 @@
+# collaboration scratch (briefs and reviews are kept; raw logs and backups are not)
+docs/briefs/*log*.txt
+docs/briefs/codex-last*.txt
+docs/briefs/agy/*.bak.js
+docs/briefs/agy/*log*.txt
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude/
+docs/briefs/agy/err-*.txt
+docs/briefs/agy/raw-*.txt
+docs/ported/

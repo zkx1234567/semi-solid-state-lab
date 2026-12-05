@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>SolidLab lab gallery (dev)</title>
+<link rel="stylesheet" href="../css/anim.css">
+<style>body{background:#0b0f14;color:#d7e0ea;font:14px system-ui;margin:0;padding:12px}#nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}#nav a{color:#8ab4f8;padding:2px 6px;border:1px solid #253141;border-radius:4px;text-decoration:none;font-size:12px}#nav a.on{background:#24486e;color:#fff}#lab{max-width:1100px}</style>
+</head><body>
+<div id="nav"></div><div id="lab"></div>
+<script src="../data/catalog.js"></script>
+<script src="../js/phys.js"></script>
+<script src="../js/anim/core.js"></script>
+<script src="../js/anim/physx.js"></script>
+<script src="../js/anim/labs-bl-dl-basics.js"></script>
+<script src="../js/anim/labs-bl-crystal.js"></script>
+<script src="../js/anim/labs-bl-bands.js"></script>
+<script src="../js/anim/labs-bl-dynamics.js"></script>
+<script src="../js/anim/labs-bl-stats.js"></script>
+<script src="../js/anim/labs-bl-impurity.js"></script>
+<script src="../js/anim/labs-bl-optical.js"></script>
+<script src="../js/anim/labs-bl-quantum.js"></script>
+<script src="../js/anim/labs-bl-other.js"></script>
+<script src="../js/anim/labs-structure.js"></script>
+<script src="../js/anim/labs-diffraction.js"></script>
+<script src="../js/anim/labs-bonding.js"></script>
+<script src="../js/anim/labs-phonons.js"></script>
+<script src="../js/anim/labs-thermal.js"></script>
+<script src="../js/anim/labs-metals.js"></script>
+<script src="../js/anim/labs-bands.js"></script>
+<script src="../js/anim/labs-magnetotransport.js"></script>
+<script src="../js/anim/labs-semi.js"></script>
+<script src="../js/anim/labs-dielectric.js"></script>
+<script src="../js/anim/labs-magnetism.js"></script>
+<script src="../js/anim/labs-supercond.js"></script>
+<script src="../js/anim/labs-defects.js"></script>
+<script src="../js/anim/labs-frontier.js"></script>
+<script src="../js/anim/api.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), lang = q.get('lang') || 'zh';
+  const ids = SolidCatalog.TOPICS.map((t) => t.id), cur = q.get('id') || ids.find((i) => SolidAnim.has(i));
+  const nav = document.getElementById('nav');
+  ids.forEach((id) => { const a = document.createElement('a'); a.href = '?id=' + id + '&lang=' + lang; a.textContent = (SolidAnim.has(id) ? '' : '· ') + id; if (id === cur) a.className = 'on'; if (!SolidAnim.has(id)) a.style.opacity = 0.4; nav.appendChild(a); });
+  SolidAnim.setLang(lang);
+  if (SolidAnim.has(cur)) window.lab = SolidAnim.createLab(document.getElementById('lab'), cur, { lang });
+  for (const [k, v] of q) if (k.startsWith('p.')) window.lab.set(k.slice(2), isNaN(+v) ? v : +v);
+  if (q.get('nav') === '0') nav.style.display = 'none';
+  if (q.get('t')) setTimeout(() => window.lab.seek(+q.get('t')), 50);
+</script>
+</body></html>

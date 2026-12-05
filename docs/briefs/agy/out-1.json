@@ -1,0 +1,1030 @@
+{
+ "topic": {
+  "wigner_seitz": {
+   "zh": {
+    "summary": "原胞是只含一个布拉维格点的最小重复单元，而维格纳–塞茨（Wigner–Seitz）原胞则通过垂直平分面构造，在保持单格点体积的同时完整保留了晶格的全部点群对称性。",
+    "analogy": "想象一片均匀种植的果树林，你把每一寸土地划归给距离它最近的那棵树——每棵树分得的“势力范围”就是数学上的沃罗诺伊（Voronoi）多边形，放到晶体格点上便是维格纳–塞茨原胞。这个类比直观地说明了为什么它天然对称且无缝拼接；但它的局限在于，真实晶体并非只有几何点，每个格点上可能挂着多原子基元，而且原胞内部的电子云是受量子力学边界条件约束的连续波函数，不能简单看作互不渗透的土地边界。",
+    "principle": [
+     "在布拉维格子 $\\mathbf{R} = n_1\\mathbf{a}_1 + n_2\\mathbf{a}_2 + n_3\\mathbf{a}_3$ 中，任意能够仅凭平移操作无空隙、无重叠地铺满全空间的最小单元都称为原胞（primitive cell）。尽管原胞的取法有无穷多种，但所有原胞都恰好包含 $1$ 个格点，且具有完全相同的体积 $\\Omega = |\\mathbf{a}_1 \\cdot (\\mathbf{a}_2 \\times \\mathbf{a}_3)|$。然而，最常用的平行六面体原胞常常会“隐藏”晶格的对称性——例如面心立方（FCC）的平行六面体原胞是一个顶角为 $60^\\circ$ 的菱面体，从外形上完全看不出立方对称性。",
+     "1933 年维格纳和塞茨提出了一种唯一且保持全部点群对称性的原胞构造方法：任选一个格点作为原点 $\\mathbf{0}$，向周围所有其他格点 $\\mathbf{R} \\neq \\mathbf{0}$ 连线并作这些连线的垂直平分面，这些平面所围成的包含原点的最小凸多面体即为维格纳–塞茨原胞。等价地说，它是空间中到原点距离不超过到任何其他格点距离的所有点的集合。由于所有格点在对称操作下彼此等价，该多面体自动具备布拉维格子的完整点群对称性。",
+     "不同布拉维格子的维格纳–塞茨原胞形态各异：简单立方（SC）是正方体（$6$ 个面）；面心立方（FCC）是由 $12$ 个最近邻垂直平分面围成的菱形十二面体（$12$ 个菱形面）；而体心立方（BCC）不仅由 $8$ 个最近邻截出正八面体，还会被 $6$ 个次近邻削去六个顶角，最终形成 $14$ 面的截角八面体（$8$ 个正六边形面与 $6$ 个正方形面）。在交互动画中，当你拖动二维晶格的边长比或夹角滑块，从正方晶格连续变形为斜方或六角晶格时，可以看到某对次近邻垂直平分面逐渐逼近并“切入”多边形顶点，使正方形平滑演变为六边形；切换三维晶型并开关次近邻平面时，则能直接观察到 BCC 的 $6$ 个次近邻面如何将正八面体削成截角八面体。",
+     "需注意，维格纳–塞茨原胞的定义严格建立在理想无限周期布拉维格子的前提下（忽略表面、缺陷与热振动）。在用于计算金属电子态的维格纳–塞茨元胞法中，常进一步把多面体原胞近似为等体积球体（半径为 $r_s$），这一球形近似对钠、钾等单价简单金属（近自由 $s$ 电子）非常成功，但在共价键方向性很强的硅（Si）或 $d$ 电子高度局域化的过渡金属（如 Fe、Ni）中会失效。"
+    ],
+    "equations": [
+     {
+      "name": "原胞体积不变量",
+      "tex": "\\Omega = |\\mathbf{a}_1 \\cdot (\\mathbf{a}_2 \\times \\mathbf{a}_3)|",
+      "meaning": "任意一组原胞基矢张成的平行六面体体积都等于维格纳–塞茨原胞的体积，且每个原胞恰好对应一个布拉维格点；仅适用于理想三维周期布拉维格子。",
+      "vars": [
+       [
+        "\\Omega",
+        "原胞体积",
+        "\\text{Å}^3"
+       ],
+       [
+        "\\mathbf{a}_1, \\mathbf{a}_2, \\mathbf{a}_3",
+        "布拉维格子原胞基矢",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "维格纳–塞茨原胞定义（半空间交集）",
+      "tex": "\\mathbf{r} \\cdot \\mathbf{R} \\le \\frac{1}{2}|\\mathbf{R}|^2 \\quad (\\forall\\, \\mathbf{R} \\neq \\mathbf{0})",
+      "meaning": "等价于 $|\\mathbf{r}| \\le |\\mathbf{r}-\\mathbf{R}|$，表示原胞内任意点到原点的距离都不大于到其他格点的距离；取等号时即垂直平分面方程。严格适用于理想无缺陷布拉维格子。",
+      "vars": [
+       [
+        "\\mathbf{r}",
+        "原胞内点的位置矢量",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{R}",
+        "非零布拉维格矢",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "维格纳–塞茨球半径",
+      "tex": "r_s = \\left(\\frac{3\\Omega}{4\\pi}\\right)^{1/3}",
+      "meaning": "与单原胞（对单价金属亦即单价电子）等体积的球体半径，是衡量金属电子气密度的核心无量纲参数 $r_s/a_0$ 的基础；在维格纳–塞茨球形元胞近似中要求价电子电荷分布近乎各向同性。",
+      "vars": [
+       [
+        "r_s",
+        "维格纳–塞茨半径",
+        "\\text{Å}"
+       ],
+       [
+        "\\Omega",
+        "原胞体积",
+        "\\text{Å}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从最近邻归属条件出发：点 $\\mathbf{r}$ 属于原点格点的维格纳–塞茨原胞，当且仅当对所有非零格矢 $\\mathbf{R} \\neq \\mathbf{0}$ 满足 $|\\mathbf{r}| \\le |\\mathbf{r} - \\mathbf{R}|$。",
+     "两边平方展开得 $|\\mathbf{r}|^2 \\le |\\mathbf{r}|^2 - 2\\mathbf{r}\\cdot\\mathbf{R} + |\\mathbf{R}|^2$，消去 $|\\mathbf{r}|^2$ 即得半空间不等式 $\\mathbf{r}\\cdot\\mathbf{R} \\le \\frac{1}{2}|\\mathbf{R}|^2$，其边界正是连线 $\\mathbf{R}$ 的垂直平分面。",
+     "以晶格常数为 $a$ 的体心立方（BCC）晶格为例，首先代入 $8$ 个最近邻格矢 $\\mathbf{R}_1 = \\frac{a}{2}(\\pm 1, \\pm 1, \\pm 1)$（模长 $|\\mathbf{R}_1| = \\frac{\\sqrt{3}}{2}a$），得到 $|x| + |y| + |z| \\le \\frac{3}{4}a$。",
+     "上述 $8$ 个不等式单独围成一个正八面体，其 $6$ 个尖顶位于 $(\\pm \\frac{3}{4}a, 0, 0)$、$(0, \\pm \\frac{3}{4}a, 0)$ 与 $(0, 0, \\pm \\frac{3}{4}a)$。",
+     "再代入 $6$ 个次近邻格矢 $\\mathbf{R}_2 = (\\pm a, 0, 0)$ 及其轮换，得到额外约束 $|x| \\le \\frac{a}{2}$、$|y| \\le \\frac{a}{2}$、$|z| \\le \\frac{a}{2}$。",
+     "由于 $\\frac{a}{2} < \\frac{3}{4}a$，这 $6$ 个平面恰好削去正八面体的 $6$ 个顶角，截出 $6$ 个正方形面，同时把原来的 $8$ 个正三角形面削成 $8$ 个正六边形面；更远的格矢对应的垂直平分面全部落在该多面体之外，因此 BCC 的维格纳–塞茨原胞是一个 $14$ 面的截角八面体，体积与原胞一致为 $\\Omega = a^3/2$。"
+    ],
+    "example": "计算室温下体心立方金属钠（Na，惯用晶格常数 $a = 4.29\\text{ Å}$）的维格纳–塞茨原胞体积、各晶面距原点的垂直距离以及维格纳–塞茨半径 $r_s$。\n1. 原胞体积：BCC 惯用单胞含 $2$ 个格点，故 $\\Omega = a^3 / 2 = (4.29\\text{ Å})^3 / 2 = 78.95 / 2 = 39.48\\text{ Å}^3$。\n2. 六边形面与正方形面距原点的距离：最近邻距离 $d_1 = \\frac{\\sqrt{3}}{2}a = 3.715\\text{ Å}$，故 $8$ 个正六边形面到原点的距离为 $d_1/2 = 1.858\\text{ Å}$；次近邻距离 $d_2 = a = 4.29\\text{ Å}$，故 $6$ 个正方形面到原点的距离为 $d_2/2 = 2.145\\text{ Å}$。\n3. 维格纳–塞茨半径：$r_s = (3\\Omega / 4\\pi)^{1/3} = (3 \\times 39.48 / 12.566)^{1/3} = (9.425)^{1/3} = 2.11\\text{ Å}$。以玻尔半径 $a_0 = 0.529\\text{ Å}$ 为单位，$r_s / a_0 = 2.11 / 0.529 \\approx 3.99$，这正是碱金属典型的高 $r_s$、低电子密度区间。",
+    "numbers": "常见金属原胞体积与维格纳–塞茨半径：FCC 铜（Cu，$a = 3.61\\text{ Å}$）$\\Omega = 11.76\\text{ Å}^3$、$r_s = 1.41\\text{ Å} \\approx 2.67\\,a_0$；FCC 铝（Al，$a = 4.05\\text{ Å}$）$\\Omega = 16.61\\text{ Å}^3$；BCC 钠（Na，$a = 4.29\\text{ Å}$）$\\Omega = 39.48\\text{ Å}^3$、$r_s = 2.11\\text{ Å} \\approx 3.99\\,a_0$。",
+    "history": "1933 年，尤金·维格纳（Eugene Wigner）与弗雷德里克·塞茨（Frederick Seitz）在计算金属钠的结合能与波函数时，提出了这一对称原胞构造与元胞法（cellular method）。这是人类首次基于量子力学从第一性原理定量算出真实金属的结合能与平衡晶格常数，奠定了现代固体电子结构计算的基石。",
+    "applications": "维格纳–塞茨原胞是固体物理中“第一布里渊区”（倒格子中的维格纳–塞茨原胞）的直接几何蓝本，也广泛用于分子动力学模拟中的原子体积分析、金属电子气参数 $r_s$ 标定以及局域电荷配分计算。",
+    "misconceptions": [
+     "误区：“构造维格纳–塞茨原胞只需要作最近邻格点的垂直平分面。”纠正：这对 FCC 和二维六角晶格恰好成立，但在 BCC 和扁长的二维长方/斜方晶格中，次近邻平面也会切入多面体内部（例如 BCC 的 $6$ 个正方形面就是次近邻切出来的）。",
+     "误区：“维格纳–塞茨原胞的体积比惯用原胞更小，或者只含一个原子。”纠正：同一布拉维格子的任何原胞体积完全相同，都恰好含 $1$ 个布拉维格点；但若晶体带有多原子基元（如金刚石结构的硅每格点含 $2$ 个原子），原胞内仍包含 $2$ 个原子。",
+     "误区：“惯用晶胞（如 FCC 立方晶胞）本身就是维格纳–塞茨原胞。”纠正：FCC 立方晶胞含 $4$ 个格点，属于复式晶胞（conventional cell），而其真正的维格纳–塞茨原胞是只含 $1$ 个格点的菱形十二面体，体积仅为立方晶胞的 $1/4$。"
+    ],
+    "quiz": [
+     {
+      "q": "对于体心立方（BCC）布拉维格子，其维格纳–塞茨原胞的几何形状与面数来源分别是？",
+      "options": [
+       "菱形十二面体，由 12 个最近邻面围成",
+       "截角八面体，由 8 个最近邻六边形面与 6 个次近邻正方形面围成",
+       "正八面体，仅由 8 个最近邻三角形面围成",
+       "立方体，由 6 个次近邻正方形面围成"
+      ],
+      "answer": 1,
+      "explain": "BCC 的 8 个最近邻形成正八面体，顶点距原点 3a/4，而 6 个次近邻垂直平分面距原点仅 a/2 < 3a/4，因此削去六个顶角形成 14 面的截角八面体。"
+     },
+     {
+      "q": "与常用的平行六面体原胞相比，维格纳–塞茨原胞最核心的独特优势是什么？",
+      "options": [
+       "它的体积严格小于平行六面体原胞",
+       "它总是只包含一个原子，即使晶体有复杂基元",
+       "它在保持单格点原胞体积的同时，完整保留了布拉维格子的全部点群对称性",
+       "它的所有面必然彼此正交"
+      ],
+      "answer": 2,
+      "explain": "所有原胞体积相等且都含 1 个格点（而非一定 1 个原子），其面也不必正交；维格纳–塞茨原胞的独特价值在于唯一地保持了晶格的全部点群对称性。"
+     },
+     {
+      "q": "面心立方（FCC）铜的惯用立方晶格常数为 $a$，则其维格纳–塞茨原胞体积为：",
+      "options": [
+       "$a^3$",
+       "$a^3 / 2$",
+       "$a^3 / 4$",
+       "$\\sqrt{2}\\,a^3 / 4$"
+      ],
+      "answer": 2,
+      "explain": "FCC 惯用立方单胞包含 4 个布拉维格点，任何原胞（包括维格纳–塞茨原胞）恰好含 1 个格点，因此体积必为 $a^3/4$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A primitive cell is the smallest repeating unit containing one Bravais lattice point, and the Wigner–Seitz cell constructs it via perpendicular bisectors so that it preserves the full point-group symmetry of the lattice.",
+    "analogy": "Imagine a regularly planted orchard where every patch of ground is assigned to whichever tree is closest—each tree's territory is its Voronoi polygon, which for a crystal lattice is the Wigner–Seitz cell. This captures why the cell is naturally symmetric and tiles space without gaps; however, real crystals are not bare geometric points—each lattice site can host a multi-atom basis, and electrons inside the cell are continuous quantum wavefunctions obeying periodic boundary conditions rather than fenced-off plots of soil.",
+    "principle": [
+     "In a Bravais lattice $\\mathbf{R} = n_1\\mathbf{a}_1 + n_2\\mathbf{a}_2 + n_3\\mathbf{a}_3$, any minimum-volume unit that tiles all space under lattice translations without gaps or overlaps is a primitive cell. Although infinitely many shapes work, every primitive cell encloses exactly one lattice point and has the same invariant volume $\\Omega = |\\mathbf{a}_1 \\cdot (\\mathbf{a}_2 \\times \\mathbf{a}_3)|$. Standard parallelepiped primitive cells often mask crystal symmetry—for instance, the primitive parallelepiped of a face-centered cubic (FCC) lattice is a $60^\\circ$ rhombohedron that conceals its cubic symmetry.",
+     "In 1933, Wigner and Seitz introduced a canonical construction that preserves all point-group symmetries: pick one lattice point as the origin $\\mathbf{0}$, draw segments to neighboring lattice points $\\mathbf{R} \\neq \\mathbf{0}$, and erect their perpendicular bisecting planes. The smallest convex polyhedron around $\\mathbf{0}$ bounded by these planes is the Wigner–Seitz (WS) cell—equivalently, the set of all points at least as close to $\\mathbf{0}$ as to any other lattice site. Because every symmetry operation of the lattice permutes the set of lattice vectors, the WS cell automatically inherits the full point-group symmetry of the Bravais lattice.",
+     "The resulting polyhedra depend strongly on lattice geometry: simple cubic (SC) gives a cube ($6$ faces); FCC gives a rhombic dodecahedron bounded solely by its $12$ nearest-neighbor bisectors; and body-centered cubic (BCC) gives a $14$-faced truncated octahedron, where $8$ nearest-neighbor planes form an octahedron whose $6$ sharp corners are sliced off by the $6$ next-nearest-neighbor planes ($8$ hexagonal faces and $6$ square faces). In the interactive animation, dragging the 2D lattice aspect ratio or shear angle lets you watch a next-nearest-neighbor bisector move inward and slice the polygon vertices as a square morphs smoothly into a hexagon; in 3D, toggling next-nearest-neighbor planes reveals directly how the BCC octahedron becomes truncated.",
+     "The WS construction assumes an ideal, infinite, defect-free Bravais lattice. In the Wigner–Seitz cellular method for metals, one often makes the further spherical approximation—replacing the polyhedron by a sphere of equal volume and radius $r_s$. This works remarkably well for monovalent simple metals (such as Na and K) with nearly isotropic $s$-like valence electrons, but breaks down in directional covalent crystals (like Si) or transition metals with localized $d$-bands (like Fe or Ni)."
+    ],
+    "equations": [
+     {
+      "name": "Primitive Cell Volume Invariance",
+      "tex": "\\Omega = |\\mathbf{a}_1 \\cdot (\\mathbf{a}_2 \\times \\mathbf{a}_3)|",
+      "meaning": "Every primitive cell—including the Wigner–Seitz cell—shares the same volume and encloses exactly one Bravais lattice point; valid for any ideal 3D periodic Bravais lattice.",
+      "vars": [
+       [
+        "\\Omega",
+        "Primitive cell volume",
+        "\\text{Å}^3"
+       ],
+       [
+        "\\mathbf{a}_1, \\mathbf{a}_2, \\mathbf{a}_3",
+        "Primitive Bravais lattice vectors",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Wigner–Seitz Half-Space Condition",
+      "tex": "\\mathbf{r} \\cdot \\mathbf{R} \\le \\frac{1}{2}|\\mathbf{R}|^2 \\quad (\\forall\\, \\mathbf{R} \\neq \\mathbf{0})",
+      "meaning": "Equivalent to $|\\mathbf{r}| \\le |\\mathbf{r}-\\mathbf{R}|$, defining all points closest to the origin; equality gives the perpendicular bisecting planes. Strictly applies to an ideal infinite Bravais lattice.",
+      "vars": [
+       [
+        "\\mathbf{r}",
+        "Position vector inside the cell",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{R}",
+        "Nonzero Bravais lattice vector",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Wigner–Seitz Radius",
+      "tex": "r_s = \\left(\\frac{3\\Omega}{4\\pi}\\right)^{1/3}",
+      "meaning": "Radius of a sphere with the same volume as one primitive cell (or per conduction electron in a monovalent metal), setting the dimensionless electron-gas density parameter $r_s/a_0$; spherical approximation assumes nearly isotropic valence charge.",
+      "vars": [
+       [
+        "r_s",
+        "Wigner–Seitz sphere radius",
+        "\\text{Å}"
+       ],
+       [
+        "\\Omega",
+        "Primitive cell volume",
+        "\\text{Å}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the Voronoi nearest-site condition: a point $\\mathbf{r}$ belongs to the Wigner–Seitz cell of the origin iff $|\\mathbf{r}| \\le |\\mathbf{r} - \\mathbf{R}|$ for all nonzero Bravais lattice vectors $\\mathbf{R} \\neq \\mathbf{0}$.",
+     "Square both sides to obtain $|\\mathbf{r}|^2 \\le |\\mathbf{r}|^2 - 2\\mathbf{r}\\cdot\\mathbf{R} + |\\mathbf{R}|^2$, which simplifies to the half-space inequality $\\mathbf{r}\\cdot\\mathbf{R} \\le \\frac{1}{2}|\\mathbf{R}|^2$, whose boundary is the perpendicular bisecting plane of $\\mathbf{R}$.",
+     "Apply this to a BCC lattice of conventional lattice constant $a$: substituting the $8$ nearest-neighbor vectors $\\mathbf{R}_1 = \\frac{a}{2}(\\pm 1, \\pm 1, \\pm 1)$ (length $\\frac{\\sqrt{3}}{2}a$) yields $|x| + |y| + |z| \\le \\frac{3}{4}a$.",
+     "These $8$ inequalities alone define a regular octahedron whose $6$ vertices sit at $(\\pm \\frac{3}{4}a, 0, 0)$, $(0, \\pm \\frac{3}{4}a, 0)$, and $(0, 0, \\pm \\frac{3}{4}a)$.",
+     "Next include the $6$ next-nearest-neighbor vectors $\\mathbf{R}_2 = (\\pm a, 0, 0)$ and permutations, which impose $|x| \\le \\frac{a}{2}$, $|y| \\le \\frac{a}{2}$, and $|z| \\le \\frac{a}{2}$.",
+     "Because $\\frac{a}{2} < \\frac{3}{4}a$, those $6$ planes slice off all $6$ corners of the octahedron, creating $6$ square faces and turning the $8$ triangular faces into regular hexagons; all farther bisectors lie strictly outside, proving that the BCC Wigner–Seitz cell is a $14$-faced truncated octahedron of volume $\\Omega = a^3/2$."
+    ],
+    "example": "Compute the Wigner–Seitz cell volume, face distances from the origin, and Wigner–Seitz radius $r_s$ for room-temperature BCC sodium (Na, conventional lattice constant $a = 4.29\\text{ Å}$).\n1. Primitive volume: a BCC conventional cube holds $2$ lattice points, so $\\Omega = a^3 / 2 = (4.29\\text{ Å})^3 / 2 = 78.95 / 2 = 39.48\\text{ Å}^3$.\n2. Face distances: nearest neighbors lie at $d_1 = \\frac{\\sqrt{3}}{2}a = 3.715\\text{ Å}$, placing the $8$ hexagonal faces at $d_1/2 = 1.858\\text{ Å}$ from the origin; next-nearest neighbors lie at $d_2 = a = 4.29\\text{ Å}$, placing the $6$ square faces at $d_2/2 = 2.145\\text{ Å}$.\n3. Wigner–Seitz radius: $r_s = (3\\Omega / 4\\pi)^{1/3} = (3 \\times 39.48 / 12.566)^{1/3} = (9.425)^{1/3} = 2.11\\text{ Å}$. In Bohr radii ($a_0 = 0.529\\text{ Å}$), $r_s / a_0 = 2.11 / 0.529 \\approx 3.99$, characteristic of a low-density alkali-metal electron gas.",
+    "numbers": "Typical metallic primitive volumes and WS radii: FCC Cu ($a = 3.61\\text{ Å}$) has $\\Omega = 11.76\\text{ Å}^3$, $r_s = 1.41\\text{ Å} \\approx 2.67\\,a_0$; FCC Al ($a = 4.05\\text{ Å}$) has $\\Omega = 16.61\\text{ Å}^3$; BCC Na ($a = 4.29\\text{ Å}$) has $\\Omega = 39.48\\text{ Å}^3$, $r_s = 2.11\\text{ Å} \\approx 3.99\\,a_0$.",
+    "history": "In 1933, Eugene Wigner and Frederick Seitz invented this symmetric cell and the cellular method to calculate the cohesive energy and ground-state wavefunction of metallic sodium. It was the first quantitative quantum-mechanical calculation of the binding energy and equilibrium spacing of a real metal, launching modern electronic-structure theory.",
+    "applications": "The Wigner–Seitz construction is the direct geometric blueprint for the first Brillouin zone (the WS cell of the reciprocal lattice) and is widely used in molecular-dynamics Voronoi analysis, electron-gas density parameterization ($r_s$), and atomic-charge partitioning.",
+    "misconceptions": [
+     "Misconception: \"Only nearest-neighbor bisecting planes are needed to build any Wigner–Seitz cell.\" Correction: While true for FCC and 2D hexagonal lattices, next-nearest neighbors also cut faces in BCC (creating the $6$ square faces) and in elongated oblique or rectangular lattices.",
+     "Misconception: \"A Wigner–Seitz cell has a smaller volume than a parallelepiped primitive cell, or always contains exactly one atom.\" Correction: All primitive cells of a Bravais lattice have the exact same volume and contain $1$ lattice point; if the crystal has a multi-atom basis (like Si, with $2$ atoms per lattice point), the WS cell holds $2$ atoms.",
+     "Misconception: \"The conventional cubic cell of FCC is its Wigner–Seitz cell.\" Correction: The FCC conventional cube holds $4$ lattice points, whereas its WS cell is a $1$-point rhombic dodecahedron with one-fourth the volume."
+    ],
+    "quiz": [
+     {
+      "q": "What is the shape of the Wigner–Seitz cell of a BCC lattice, and which neighbors form its faces?",
+      "options": [
+       "Rhombic dodecahedron formed by 12 nearest neighbors",
+       "Truncated octahedron formed by 8 nearest neighbors (hexagons) and 6 next-nearest neighbors (squares)",
+       "Regular octahedron formed solely by 8 nearest neighbors",
+       "Cube formed solely by 6 next-nearest neighbors"
+      ],
+      "answer": 1,
+      "explain": "The 8 nearest-neighbor bisectors form an octahedron with corners at distance 3a/4, which are sliced off by the 6 next-nearest-neighbor planes at distance a/2 < 3a/4, leaving a 14-faced truncated octahedron."
+     },
+     {
+      "q": "What is the key advantage of the Wigner–Seitz cell over a parallelepiped primitive cell?",
+      "options": [
+       "It has a strictly smaller volume than any parallelepiped primitive cell",
+       "It always contains exactly one atom regardless of the crystal basis",
+       "It retains the full point-group symmetry of the Bravais lattice while containing exactly one lattice point",
+       "All of its faces meet at right angles"
+      ],
+      "answer": 2,
+      "explain": "Every primitive cell has the same volume and one Bravais lattice point, and WS faces need not be orthogonal; the WS cell's defining virtue is preserving the full point-group symmetry."
+     },
+     {
+      "q": "For FCC copper with conventional cubic lattice constant $a$, what is the volume of its Wigner–Seitz cell?",
+      "options": [
+       "$a^3$",
+       "$a^3 / 2$",
+       "$a^3 / 4$",
+       "$\\sqrt{2}\\,a^3 / 4$"
+      ],
+      "answer": 2,
+      "explain": "An FCC conventional cube contains 4 lattice points, so any primitive cell—including the Wigner–Seitz cell—has volume $a^3/4$."
+     }
+    ]
+   }
+  },
+  "reciprocal_lattice": {
+   "zh": {
+    "summary": "倒格子是正格子在波矢空间中的傅里叶对偶，每一个倒格矢都垂直于正空间的一族晶面，其长度等于该晶面间距的倒数乘以 $2\\pi$。",
+    "analogy": "把晶体想象成一首由无数周期性节拍叠加而成的乐曲：正格子标出节拍在空间中出现的位置，而倒格子就是这首乐曲的“频谱图”——哪些空间频率（波数）能够恰好与晶格共振合拍，谱图上就会在那里亮起一个尖峰。这个类比很准确地抓住了傅里叶对偶与“实空间越密、频谱越疏”的倒数关系；但它也有局限：音频是一维时间信号，而晶体倒格子是三维矢量点阵，不仅编码间距大小，还严格编码晶面的三维取向，且倒格点本身不含原子基元导致的衍射消光信息。",
+    "principle": [
+     "晶体中任意具有晶格周期性的物理量——例如电子电荷密度 $n(\\mathbf{r})$ 或周期势场 $V(\\mathbf{r})$——都满足 $n(\\mathbf{r} + \\mathbf{R}) = n(\\mathbf{r})$。将其作三维傅里叶展开 $n(\\mathbf{r}) = \\sum_{\\mathbf{G}} n_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$，平移不变性要求展开式中允许出现的波矢 $\\mathbf{G}$ 必须对一切正格矢 $\\mathbf{R}$ 满足 $e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1$，即 $\\mathbf{G}\\cdot\\mathbf{R} = 2\\pi m$（$m \\in \\mathbb{Z}$）。满足该条件的全体波矢 $\\mathbf{G}$ 在波矢空间中自身也构成一个布拉维格子，称为倒格子（reciprocal lattice）。",
+     "由正格子原胞基矢 $\\mathbf{a}_1, \\mathbf{a}_2, \\mathbf{a}_3$ 可唯一构造倒格子原胞基矢 $\\mathbf{b}_1, \\mathbf{b}_2, \\mathbf{b}_3$，满足双正交关系 $\\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}$。由此立刻得出正、倒原胞体积互为倒数关系 $\\Omega^* = (2\\pi)^3 / \\Omega$，并且倒格子的倒格子恰好回到原正格子。对常见立方晶系，简单立方（SC）的倒格子仍是 SC，而面心立方（FCC）与体心立方（BCC）互为倒格子；六角晶格的倒格子仍是六角晶格，但面内旋转了 $30^\\circ$。",
+     "倒格子与正空间晶面族存在一一几何对偶：任何整数线性组合 $\\mathbf{G}_{hkl} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$ 都严格垂直于密勒指数为 $(hkl)$ 的晶面族；当 $h, k, l$ 互质时，它是沿该方向最短的非零倒格矢，其模长满足 $|\\mathbf{G}_{hkl}| = 2\\pi / d_{hkl}$。在交互动画中，当你拉长正格子某一轴向基矢 $a_1$ 或改变基矢夹角 $\\gamma$ 时，可以看到倒格子沿对应方向反向收缩并同步偏转以保持 $\\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}$；调整密勒指数 $(h,k)$ 时，晶面变密、间距 $d$ 变小，对应的倒格矢 $\\mathbf{G}$ 则始终垂直于晶面且成反比地变长。",
+     "需要强调适用边界：倒格子是理想无限大布拉维格子的纯几何傅里叶对偶。在真实晶体中，有限尺寸 $L$ 会把理想 $\\delta$ 函数状的倒格点展宽为宽度约 $2\\pi/L$ 的衍射峰；有限温度下的晶格热振动通过德拜–瓦勒因子（Debye–Waller factor）衰减高 $|\\mathbf{G}|$ 处的傅里叶分量，但不改变倒格点位置；此外，多原子基元通过几何结构因子 $S_{\\mathbf{G}}$ 调制各倒格点的衍射强度，某些倒格点可能发生系统消光，但这并不意味着该倒格点从倒格子中消失。"
+    ],
+    "equations": [
+     {
+      "name": "倒格子定义与双正交关系",
+      "tex": "e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1 \\iff \\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}",
+      "meaning": "倒格矢定义为一个平面波在所有布拉维格点上相位差为 $2\\pi$ 整数倍的条件；固体物理惯例含因子 $2\\pi$（X 射线晶体学有时省去 $2\\pi$）。适用于理想无限周期布拉维格子。",
+      "vars": [
+       [
+        "\\mathbf{G}",
+        "倒格矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{R}",
+        "正格矢",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{a}_i, \\mathbf{b}_j",
+        "正、倒原胞基矢",
+        "\\text{Å},\\ \\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "三维倒格子基矢显式构造",
+      "tex": "\\mathbf{b}_1 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_2 \\times \\mathbf{a}_3), \\quad \\mathbf{b}_2 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_3 \\times \\mathbf{a}_1), \\quad \\mathbf{b}_3 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_1 \\times \\mathbf{a}_2)",
+      "meaning": "直接由正格子原胞基矢和有向体积 $\\Omega = \\mathbf{a}_1\\cdot(\\mathbf{a}_2\\times\\mathbf{a}_3)$ 算出倒格子基矢；可见 $\\mathbf{b}_1$ 垂直于 $\\mathbf{a}_2, \\mathbf{a}_3$ 所张平面，适用于任意三斜至立方布拉维格子。",
+      "vars": [
+       [
+        "\\mathbf{b}_1, \\mathbf{b}_2, \\mathbf{b}_3",
+        "倒格子原胞基矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\Omega",
+        "正原胞体积",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "正倒原胞体积对偶关系",
+      "tex": "\\Omega^* = |\\mathbf{b}_1 \\cdot (\\mathbf{b}_2 \\times \\mathbf{b}_3)| = \\frac{(2\\pi)^3}{\\Omega}",
+      "meaning": "正空间原胞越大，倒空间原胞越小，二者乘积恒为 $(2\\pi)^3$；在二维中对应面积关系 $A^* = (2\\pi)^2 / A$。",
+      "vars": [
+       [
+        "\\Omega^*",
+        "倒格子原胞体积",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "\\Omega",
+        "正格子原胞体积",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "倒格矢与晶面间距关系",
+      "tex": "d_{hkl} = \\frac{2\\pi}{|\\mathbf{G}_{hkl}|}",
+      "meaning": "当整数 $h,k,l$ 互质时，$\\mathbf{G}_{hkl} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$ 为垂直于 $(hkl)$ 晶面族的最短倒格矢，其模长与面间距成反比；若基元引起消光，衍射可能仅在更高阶 $n\\mathbf{G}_{hkl}$ 出现。",
+      "vars": [
+       [
+        "d_{hkl}",
+        "(hkl) 晶面族的面间距",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{G}_{hkl}",
+        "对应晶面族的最短倒格矢",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设晶体周期场满足 $n(\\mathbf{r}+\\mathbf{R}) = n(\\mathbf{r})$，展开为 $n(\\mathbf{r}) = \\sum_{\\mathbf{G}} n_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$，要求对任意整数 $n_1, n_2, n_3$ 恒有 $e^{i\\mathbf{G}\\cdot(n_1\\mathbf{a}_1+n_2\\mathbf{a}_2+n_3\\mathbf{a}_3)} = 1$。",
+     "令 $\\mathbf{G} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$，若构造 $\\mathbf{b}_1 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_2\\times\\mathbf{a}_3)$ 及其轮换，容易验证 $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$，从而 $\\mathbf{G}\\cdot\\mathbf{R} = 2\\pi(hn_1 + kn_2 + ln_3)$ 为 $2\\pi$ 的整数倍，充要条件正是 $h,k,l \\in \\mathbb{Z}$。",
+     "考虑密勒指数为 $(hkl)$（互质）且离原点最近的晶面，它与三条晶轴的交点分别为 $\\mathbf{a}_1/h$、$\\mathbf{a}_2/k$、$\\mathbf{a}_3/l$，因此面内两条独立矢量是 $\\mathbf{v}_1 = \\frac{\\mathbf{a}_1}{h} - \\frac{\\mathbf{a}_2}{k}$ 与 $\\mathbf{v}_2 = \\frac{\\mathbf{a}_2}{k} - \\frac{\\mathbf{a}_3}{l}$。",
+     "计算点积 $\\mathbf{G}_{hkl}\\cdot\\mathbf{v}_1 = (h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3)\\cdot(\\frac{\\mathbf{a}_1}{h}-\\frac{\\mathbf{a}_2}{k}) = 2\\pi - 2\\pi = 0$，同理 $\\mathbf{G}_{hkl}\\cdot\\mathbf{v}_2 = 0$，证毕 $\\mathbf{G}_{hkl}$ 严格垂直于 $(hkl)$ 晶面。",
+     "取单位法矢 $\\hat{\\mathbf{n}} = \\mathbf{G}_{hkl}/|\\mathbf{G}_{hkl}|$，该晶面到原点（原点所在晶面）的垂直距离即面间距 $d_{hkl} = \\hat{\\mathbf{n}}\\cdot(\\mathbf{a}_1/h) = \\frac{\\mathbf{G}_{hkl}\\cdot\\mathbf{a}_1}{h|\\mathbf{G}_{hkl}|} = \\frac{2\\pi}{|\\mathbf{G}_{hkl}|}$。",
+     "最后，对 FCC 正原胞基矢 $\\mathbf{a}_1 = \\frac{a}{2}(\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$ 等代入显式公式，得 $\\mathbf{b}_1 = \\frac{2\\pi}{a}(-\\hat{\\mathbf{x}}+\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$ 等，正好是立方边长 $b = 4\\pi/a$ 的 BCC 晶格的原胞基矢，从而证明 FCC 与 BCC 互为倒格子。"
+    ],
+    "example": "求面心立方金属铜（Cu，惯用晶格常数 $a = 3.61\\text{ Å}$）的倒格子类型、倒原胞体积，以及 $(111)$ 晶面族对应的倒格矢模长与面间距。\n1. 正原胞体积：$\\Omega = a^3/4 = (3.61\\text{ Å})^3/4 = 47.05/4 = 11.76\\text{ Å}^3$。\n2. 倒格子与倒原胞体积：FCC 的倒格子是惯用边长 $b = 4\\pi/a = 12.566/3.61 = 3.48\\text{ Å}^{-1}$ 的 BCC 格子；倒原胞体积 $\\Omega^* = (2\\pi)^3 / \\Omega = 248.05 / 11.76 = 21.09\\text{ Å}^{-3}$（也可由 $b^3/2 = 3.481^3/2 = 21.09\\text{ Å}^{-3}$ 交叉验证）。\n3. $(111)$ 倒格矢与面间距：最短倒格矢之一为 $\\mathbf{G}_{111} = \\frac{2\\pi}{a}(\\hat{\\mathbf{x}}+\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$，其模长 $|\\mathbf{G}_{111}| = \\frac{2\\pi\\sqrt{3}}{a} = \\frac{10.883}{3.61} = 3.01\\text{ Å}^{-1}$，于是 $(111)$ 晶面间距 $d_{111} = \\frac{2\\pi}{|\\mathbf{G}_{111}|} = \\frac{a}{\\sqrt{3}} = 2.08\\text{ Å}$。",
+    "numbers": "典型固体正格常数 $a \\sim 3\\text{–}6\\text{ Å}$，对应基本倒格矢模长 $|\\mathbf{G}| \\sim 1\\text{–}3\\text{ Å}^{-1}$、倒原胞体积 $\\Omega^* \\sim 3\\text{–}25\\text{ Å}^{-3}$（如 Si 约 $6.19\\text{ Å}^{-3}$，Cu 约 $21.09\\text{ Å}^{-3}$）。",
+    "history": "互易矢量的数学形式最早由吉布斯（J. W. Gibbs）在 1881 年的矢量分析中引入；1921 年，保罗·埃瓦尔德（Paul Peter Ewald）在劳厄发现 X 射线晶体衍射之后，将其系统发展为晶体学中的“倒格子”与埃瓦尔德球作图法。倒格子从此成为连接晶体衍射实验与固体波动力学（电子能带、声子色散）的通用语言。",
+    "applications": "倒格子是 X 射线、中子和低能电子衍射（LEED）标定晶体结构与取向的直接数学工具，也是构建布里渊区、计算能带结构和声子谱的基础坐标系。",
+    "misconceptions": [
+     "误区：“倒格子和正格子一样，是存在于真实实验室空间里的另一种原子排列。”纠正：倒格子存在于波矢（傅里叶）空间，量纲为长度的倒数（$\\text{Å}^{-1}$），它描述的是周期晶格所支持的平面波波矢集合，而非真实原子位置。",
+     "误区：“若某倒格矢 $\\mathbf{G}$ 在 X 射线衍射中测不到峰，说明它不属于该晶体的倒格子。”纠正：倒格子仅由布拉维格子决定；当原胞含多原子基元（如硅、氯化钠）时，基元内原子的相消干涉会使结构因子 $S_{\\mathbf{G}} = 0$（系统消光），但这只是该倒格点上的傅里叶振幅为零，点本身仍在倒格子上。",
+     "误区：“教科书里写 $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$ 和 $\\delta_{ij}$ 是矛盾的。”纠正：二者只是傅里叶变换惯例不同：固体物理（黄昆、Kittel）保留 $2\\pi$ 以便波矢 $k = 2\\pi/\\lambda$ 与动量 $p = \\hbar k$ 简洁一致，而 X 射线晶体学常把 $2\\pi$ 写入指数 $e^{i2\\pi\\mathbf{G}\\cdot\\mathbf{R}}$ 而令 $\\mathbf{a}_i\\cdot\\mathbf{b}_j = \\delta_{ij}$。"
+    ],
+    "quiz": [
+     {
+      "q": "若把一个二维长方晶格沿 $x$ 方向拉长一倍（$a_1 \\to 2a_1$，$a_2$ 不变），其倒格子基矢 $\\mathbf{b}_1$ 会如何变化？",
+      "options": [
+       "长度变为原来的 2 倍，方向不变",
+       "长度变为原来的 1/2，方向仍沿 $x$ 方向",
+       "长度变为原来的 1/2，方向旋转 $90^\\circ$",
+       "长度与方向均保持不变"
+      ],
+      "answer": 1,
+      "explain": "长方晶格中 $\\mathbf{b}_1 = (2\\pi/a_1)\\hat{\\mathbf{x}}$，因此 $a_1$ 加倍时 $|\\mathbf{b}_1|$ 减半而方向保持沿 $x$ 轴。"
+     },
+     {
+      "q": "以下关于面心立方（FCC）晶体倒格子的表述中，哪一项是正确的？",
+      "options": [
+       "其倒格子仍是 FCC，倒原胞体积为 $(2\\pi)^3/a^3$",
+       "其倒格子是 BCC，且最短倒格矢垂直于 $(111)$ 晶面族",
+       "其倒格子是 SC，且倒格矢平行于晶面而非垂直于晶面",
+       "其倒格子是 BCC，且倒格矢长度与晶面间距 $d_{hkl}$ 成正比"
+      ],
+      "answer": 1,
+      "explain": "FCC 的倒格子是 BCC，任意倒格矢 $\\mathbf{G}_{hkl}$ 垂直于 $(hkl)$ 晶面且 $|\\mathbf{G}_{hkl}| = 2\\pi/d_{hkl}$（成反比）；BCC 倒格子的最短矢量正是沿着 $\\langle 111\\rangle$ 方向。"
+     },
+     {
+      "q": "金刚石结构的硅（Si，FCC 布拉维格子配双原子基元）在 $(200)$ 衍射处强度为零，这是因为：",
+      "options": [
+       "$(200)$ 对应的矢量不在 FCC 的倒格子中",
+       "硅不是周期晶体，不满足布拉格条件",
+       "该矢量属于倒格子，但双原子基元的几何结构因子在此处相消为零",
+       "热振动使 $(200)$ 衍射峰完全消失"
+      ],
+      "answer": 2,
+      "explain": "$\\mathbf{G}_{200} = (4\\pi/a)\\hat{\\mathbf{x}}$ 是 FCC 倒格子（即 BCC 倒格子）的合法格点，但金刚石基元位于 $(0,0,0)$ 和 $(\\frac{1}{4},\\frac{1}{4},\\frac{1}{4})$，相位差为 $\\pi$，导致结构因子 $1 + e^{i\\pi} = 0$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The reciprocal lattice is the Fourier dual of the direct Bravais lattice in wavevector space, where every vector is perpendicular to a family of crystal planes with length $2\\pi$ divided by the interplanar spacing.",
+    "analogy": "Think of a crystal as a musical chord built from repeating beats: the direct lattice marks where the beats land in real space, while the reciprocal lattice is its frequency spectrum—sharp spikes at the spatial frequencies that fit the crystal's rhythm. This neatly captures why tighter spacing in real space produces wider spacing in reciprocal space; however, unlike a 1D sound wave, a crystal's reciprocal lattice is a full 3D vector lattice encoding plane orientations as well as spacings, and it alone does not specify diffraction extinctions caused by a multi-atom basis.",
+    "principle": [
+     "Any lattice-periodic crystal field—such as the electron density $n(\\mathbf{r})$ or crystal potential $V(\\mathbf{r})$—obeys $n(\\mathbf{r} + \\mathbf{R}) = n(\\mathbf{r})$ for all Bravais lattice vectors $\\mathbf{R}$. Expanding in a 3D Fourier series $n(\\mathbf{r}) = \\sum_{\\mathbf{G}} n_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$, translational invariance restricts the allowed wavevectors $\\mathbf{G}$ to those satisfying $e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1$, i.e., $\\mathbf{G}\\cdot\\mathbf{R} = 2\\pi m$ ($m \\in \\mathbb{Z}$) for every $\\mathbf{R}$. The set of all such wavevectors forms a Bravais lattice in wavevector space: the reciprocal lattice.",
+     "Given direct primitive vectors $\\mathbf{a}_1, \\mathbf{a}_2, \\mathbf{a}_3$, the reciprocal primitive vectors $\\mathbf{b}_1, \\mathbf{b}_2, \\mathbf{b}_3$ are uniquely defined by the biorthogonality relation $\\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}$. This immediately guarantees the inverse volume law $\\Omega^* = (2\\pi)^3 / \\Omega$ and ensures that the reciprocal of the reciprocal lattice recovers the original direct lattice. Among common lattices, SC is self-dual, FCC and BCC are reciprocal duals of each other, and a hexagonal lattice maps to a hexagonal lattice rotated by $30^\\circ$.",
+     "Geometrically, every reciprocal lattice vector $\\mathbf{G}_{hkl} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$ is strictly normal to the family of crystal planes with Miller indices $(hkl)$. When $h, k, l$ share no common factor, $\\mathbf{G}_{hkl}$ is the shortest nonzero reciprocal vector along that normal and its magnitude satisfies $|\\mathbf{G}_{hkl}| = 2\\pi / d_{hkl}$. In the interactive animation, stretching a direct lattice vector $a_1$ or shearing the interaxial angle $\\gamma$ causes the reciprocal lattice to contract inversely and pivot so that $\\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}$ holds continuously; changing the Miller indices $(h,k)$ packs the direct planes closer together while $\\mathbf{G}_{hkl}$ stays perpendicular to them and grows in inverse proportion to $d_{hkl}$.",
+     "Keep the idealizations in mind: the reciprocal lattice is strictly defined for an infinite, perfectly periodic Bravais lattice. In real samples, finite crystal size $L$ broadens delta-function reciprocal points into peaks of width $\\sim 2\\pi/L$, thermal lattice vibrations attenuate high-$|\\mathbf{G}|$ Fourier amplitudes via the Debye–Waller factor without shifting peak positions, and a multi-atom basis modulates reflection intensities via the structure factor $S_{\\mathbf{G}}$—causing systematic absences without removing those points from the reciprocal lattice itself."
+    ],
+    "equations": [
+     {
+      "name": "Reciprocal Lattice Definition & Biorthogonality",
+      "tex": "e^{i\\mathbf{G}\\cdot\\mathbf{R}} = 1 \\iff \\mathbf{a}_i \\cdot \\mathbf{b}_j = 2\\pi\\delta_{ij}",
+      "meaning": "Selects plane waves having the exact periodicity of the Bravais lattice; solid-state physics includes the $2\\pi$ factor (X-ray crystallography often omits it). Strictly valid for ideal infinite periodic Bravais lattices.",
+      "vars": [
+       [
+        "\\mathbf{G}",
+        "Reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{R}",
+        "Direct Bravais lattice vector",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{a}_i, \\mathbf{b}_j",
+        "Direct and reciprocal primitive vectors",
+        "\\text{Å},\\ \\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "3D Reciprocal Primitive Vectors",
+      "tex": "\\mathbf{b}_1 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_2 \\times \\mathbf{a}_3), \\quad \\mathbf{b}_2 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_3 \\times \\mathbf{a}_1), \\quad \\mathbf{b}_3 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_1 \\times \\mathbf{a}_2)",
+      "meaning": "Explicit cross-product construction using the signed primitive volume $\\Omega = \\mathbf{a}_1\\cdot(\\mathbf{a}_2\\times\\mathbf{a}_3)$; shows directly that $\\mathbf{b}_1$ is normal to the $(\\mathbf{a}_2, \\mathbf{a}_3)$ plane for any 3D Bravais lattice.",
+      "vars": [
+       [
+        "\\mathbf{b}_1, \\mathbf{b}_2, \\mathbf{b}_3",
+        "Reciprocal primitive vectors",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\Omega",
+        "Direct primitive cell volume",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Reciprocal Volume Duality",
+      "tex": "\\Omega^* = |\\mathbf{b}_1 \\cdot (\\mathbf{b}_2 \\times \\mathbf{b}_3)| = \\frac{(2\\pi)^3}{\\Omega}",
+      "meaning": "Larger direct primitive cells correspond to smaller reciprocal primitive cells, with a fixed product $(2\\pi)^3$ (or $(2\\pi)^2$ for 2D areas).",
+      "vars": [
+       [
+        "\\Omega^*",
+        "Reciprocal primitive cell volume",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "\\Omega",
+        "Direct primitive cell volume",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Interplanar Spacing Relation",
+      "tex": "d_{hkl} = \\frac{2\\pi}{|\\mathbf{G}_{hkl}|}",
+      "meaning": "For coprime integers $(h,k,l)$, $\\mathbf{G}_{hkl} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$ is the shortest reciprocal vector normal to the $(hkl)$ planes; basis extinctions may suppress the first-order peak so only harmonics $n\\mathbf{G}_{hkl}$ diffract.",
+      "vars": [
+       [
+        "d_{hkl}",
+        "Interplanar spacing of (hkl) planes",
+        "\\text{Å}"
+       ],
+       [
+        "\\mathbf{G}_{hkl}",
+        "Shortest reciprocal vector normal to (hkl)",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Impose lattice periodicity $n(\\mathbf{r}+\\mathbf{R}) = n(\\mathbf{r})$ on the Fourier expansion $n(\\mathbf{r}) = \\sum_{\\mathbf{G}} n_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$, which requires $e^{i\\mathbf{G}\\cdot(n_1\\mathbf{a}_1+n_2\\mathbf{a}_2+n_3\\mathbf{a}_3)} = 1$ for all integers $n_1, n_2, n_3$.",
+     "Construct $\\mathbf{b}_1 = \\frac{2\\pi}{\\Omega}(\\mathbf{a}_2\\times\\mathbf{a}_3)$ and cyclic permutations; direct dot products confirm $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$, so $\\mathbf{G} = h\\mathbf{b}_1 + k\\mathbf{b}_2 + l\\mathbf{b}_3$ satisfies $\\mathbf{G}\\cdot\\mathbf{R} = 2\\pi(hn_1+kn_2+ln_3)$ iff $h,k,l \\in \\mathbb{Z}$.",
+     "Take the $(hkl)$ plane (with coprime $h,k,l$) nearest to the origin: it intersects the crystal axes at $\\mathbf{a}_1/h$, $\\mathbf{a}_2/k$, and $\\mathbf{a}_3/l$, so two independent vectors lying in the plane are $\\mathbf{v}_1 = \\frac{\\mathbf{a}_1}{h} - \\frac{\\mathbf{a}_2}{k}$ and $\\mathbf{v}_2 = \\frac{\\mathbf{a}_2}{k} - \\frac{\\mathbf{a}_3}{l}$.",
+     "Evaluate $\\mathbf{G}_{hkl}\\cdot\\mathbf{v}_1 = 2\\pi - 2\\pi = 0$ and $\\mathbf{G}_{hkl}\\cdot\\mathbf{v}_2 = 0$, proving that $\\mathbf{G}_{hkl}$ is strictly perpendicular to the $(hkl)$ plane family.",
+     "Using the unit normal $\\hat{\\mathbf{n}} = \\mathbf{G}_{hkl}/|\\mathbf{G}_{hkl}|$, project $\\mathbf{a}_1/h$ onto $\\hat{\\mathbf{n}}$ to get the interplanar spacing $d_{hkl} = \\hat{\\mathbf{n}}\\cdot(\\mathbf{a}_1/h) = \\frac{\\mathbf{G}_{hkl}\\cdot\\mathbf{a}_1}{h|\\mathbf{G}_{hkl}|} = \\frac{2\\pi}{|\\mathbf{G}_{hkl}|}$.",
+     "Finally, plugging the FCC primitive vectors $\\mathbf{a}_1 = \\frac{a}{2}(\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$ (and cyclic permutations) into the cross-product formula yields $\\mathbf{b}_1 = \\frac{2\\pi}{a}(-\\hat{\\mathbf{x}}+\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$ etc.—the primitive vectors of a BCC lattice of conventional side $b = 4\\pi/a$—proving FCC $\\leftrightarrow$ BCC duality."
+    ],
+    "example": "Find the reciprocal lattice type, reciprocal primitive volume, $|\\mathbf{G}_{111}|$, and $(111)$ interplanar spacing for FCC copper (Cu, conventional lattice constant $a = 3.61\\text{ Å}$).\n1. Direct primitive volume: $\\Omega = a^3/4 = (3.61\\text{ Å})^3/4 = 47.05/4 = 11.76\\text{ Å}^3$.\n2. Reciprocal lattice and volume: the dual of FCC is BCC with conventional cube edge $b = 4\\pi/a = 12.566/3.61 = 3.48\\text{ Å}^{-1}$, giving $\\Omega^* = (2\\pi)^3/\\Omega = 248.05/11.76 = 21.09\\text{ Å}^{-3}$ (matching $b^3/2 = 3.481^3/2 = 21.09\\text{ Å}^{-3}$).\n3. $(111)$ vector and spacing: $\\mathbf{G}_{111} = \\frac{2\\pi}{a}(\\hat{\\mathbf{x}}+\\hat{\\mathbf{y}}+\\hat{\\mathbf{z}})$ has magnitude $|\\mathbf{G}_{111}| = \\frac{2\\pi\\sqrt{3}}{a} = 10.883/3.61 = 3.01\\text{ Å}^{-1}$, yielding $d_{111} = \\frac{2\\pi}{|\\mathbf{G}_{111}|} = \\frac{a}{\\sqrt{3}} = 2.08\\text{ Å}$.",
+    "numbers": "Typical direct lattice constants $a \\sim 3\\text{–}6\\text{ Å}$ yield fundamental reciprocal vectors $|\\mathbf{G}| \\sim 1\\text{–}3\\text{ Å}^{-1}$ and reciprocal primitive volumes $\\Omega^* \\sim 3\\text{–}25\\text{ Å}^{-3}$ (e.g., $6.19\\text{ Å}^{-3}$ for Si, $21.09\\text{ Å}^{-3}$ for Cu).",
+    "history": "Reciprocal vector triads were introduced by J. Willard Gibbs in 1881 vector analysis, and Paul Peter Ewald adapted them in 1921 into the crystallographic reciprocal lattice and Ewald-sphere construction following Max von Laue's 1912 discovery of X-ray diffraction. It quickly became the universal coordinate framework for both diffraction experiments and wave mechanics (electrons and phonons) in crystals.",
+    "applications": "The reciprocal lattice directly indexes X-ray, neutron, and LEED diffraction patterns for structure determination and serves as the wavevector arena for constructing Brillouin zones, electronic band structures, and phonon dispersion curves.",
+    "misconceptions": [
+     "Misconception: \"The reciprocal lattice is another arrangement of atoms sitting in physical space.\" Correction: It lives in wavevector (Fourier) space with units of inverse length ($\\text{Å}^{-1}$) and catalogs the spatial frequencies compatible with the crystal's translational symmetry.",
+     "Misconception: \"If a diffraction peak at $\\mathbf{G}$ has zero intensity, $\\mathbf{G}$ is not in the reciprocal lattice.\" Correction: The reciprocal lattice depends solely on the Bravais lattice; a multi-atom basis (as in Si or NaCl) can make the structure factor $S_{\\mathbf{G}} = 0$ via destructive interference without deleting the reciprocal lattice point.",
+     "Misconception: \"Books using $\\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$ and those using $\\delta_{ij}$ contradict each other.\" Correction: They are equivalent Fourier conventions: solid-state physics (Kittel, Ashcroft & Mermin) keeps $2\\pi$ so $k = 2\\pi/\\lambda$ and $p = \\hbar k$ stay clean, whereas crystallographers often place $2\\pi$ in the phase $e^{i2\\pi\\mathbf{G}\\cdot\\mathbf{R}}$."
+    ],
+    "quiz": [
+     {
+      "q": "If a 2D rectangular direct lattice is stretched by a factor of $2$ along $x$ ($a_1 \\to 2a_1$, $a_2$ unchanged), how does the reciprocal primitive vector $\\mathbf{b}_1$ change?",
+      "options": [
+       "Its magnitude doubles and its direction stays along $x$",
+       "Its magnitude halves and its direction stays along $x$",
+       "Its magnitude halves and its direction rotates by $90^\\circ$",
+       "Both its magnitude and direction remain unchanged"
+      ],
+      "answer": 1,
+      "explain": "For a rectangular lattice, $\\mathbf{b}_1 = (2\\pi/a_1)\\hat{\\mathbf{x}}$, so doubling $a_1$ cuts $|\\mathbf{b}_1|$ in half without changing its direction."
+     },
+     {
+      "q": "Which statement about the reciprocal lattice of an FCC crystal is correct?",
+      "options": [
+       "It is also FCC, with reciprocal primitive volume $(2\\pi)^3/a^3$",
+       "It is BCC, and its shortest nonzero vectors are perpendicular to the $(111)$ planes",
+       "It is SC, and its vectors lie parallel to the crystal planes",
+       "It is BCC, and $|\\mathbf{G}_{hkl}|$ is directly proportional to $d_{hkl}$"
+      ],
+      "answer": 1,
+      "explain": "The reciprocal lattice of FCC is BCC; every $\\mathbf{G}_{hkl}$ is normal to $(hkl)$ with $|\\mathbf{G}_{hkl}| = 2\\pi/d_{hkl}$ (inversely proportional), and the shortest BCC vectors point along $\\langle 111\\rangle$."
+     },
+     {
+      "q": "Diamond-structure silicon (FCC Bravais lattice + 2-atom basis) shows zero X-ray intensity at the $(200)$ reflection because:",
+      "options": [
+       "The $(200)$ vector does not belong to the FCC reciprocal lattice",
+       "Silicon lacks long-range translational periodicity",
+       "The vector belongs to the reciprocal lattice, but the two-atom basis causes destructive interference ($S_{200} = 0$)",
+       "Thermal vibrations erase the $(200)$ peak completely"
+      ],
+      "answer": 2,
+      "explain": "$\\mathbf{G}_{200} = (4\\pi/a)\\hat{\\mathbf{x}}$ is a valid point of the BCC reciprocal lattice of FCC, but the basis atoms at $(0,0,0)$ and $(\\frac{1}{4},\\frac{1}{4},\\frac{1}{4})$ differ in phase by $\\pi$, yielding $S_{200} = 1 + e^{i\\pi} = 0$."
+     }
+    ]
+   }
+  },
+  "brillouin_zones": {
+   "zh": {
+    "summary": "第一布里渊区是倒格子的维格纳–塞茨原胞，其边界正是发生布拉格反射并打开能隙的布拉格面，而区内全部高对称点与不可约楔块就足以完整刻画晶体的电子能带与声子谱。",
+    "analogy": "可以把布里渊区想象成音乐键盘上的“一个标准八度”：所有音符每隔一个八度（对应平移一个倒格矢 $\\mathbf{G}$）在音名上周期重复，所以只需要把一个八度内的音高和和弦画清楚，就能表达整架钢琴的音阶。这个类比很好地解释了为何只需在第一布里渊区内绘制能带（简约区图式）；但它忽略了一个关键物理机制——在布里渊区的边界（布拉格面）上，前进波与反射波会强耦合形成驻波，把连续谱撕开能量禁带，这是普通音乐八度边界所没有的。",
+    "principle": [
+     "根据布洛赫（Bloch）定理，周期晶体中的电子波函数 $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}} u_{n\\mathbf{k}}(\\mathbf{r})$ 以及格波（声子）本征频率在波矢空间中都以倒格矢 $\\mathbf{G}$ 为周期：$E_n(\\mathbf{k} + \\mathbf{G}) = E_n(\\mathbf{k})$。因此，晶体中所有物理上互不相同的波动状态只需用倒格子某一个原胞内的波矢 $\\mathbf{k}$ 加上能带（或色散支）指标 $n$ 即可无冗余地全部标记。选择倒格子的维格纳–塞茨原胞，便得到了保持晶格完整点群对称性的第一布里渊区（First Brillouin Zone, 1st BZ）。",
+     "构造布里渊区的几何平面是原点到各非零倒格矢 $\\mathbf{G}$ 连线的垂直平分面，方程为 $2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2$。这恰恰与弹性布拉格衍射的劳厄条件 $|\\mathbf{k} - \\mathbf{G}|^2 = |\\mathbf{k}|^2$ 完全等价！因此布里渊区的边界面就是布拉格面：当电子或声子的波矢落在这些平面上时，入射波 $|\\mathbf{k}\\rangle$ 与衍射波 $|\\mathbf{k}-\\mathbf{G}\\rangle$ 能量简并，微弱周期势 $V_{\\mathbf{G}}$ 会把它们混成驻波，在布拉格面处打开大小为 $2|V_{\\mathbf{G}}|$ 的带隙，并使垂直于区界的群速度分量趋近于零。",
+     "从原点出发恰好穿过 $n-1$ 个布拉格面才能到达的区域定义为第 $n$ 布里渊区。虽然高阶布里渊区在空间上支离破碎，但任意第 $n$ 布里渊区的总体积都严格等于第一布里渊区的体积 $\\Omega^* = (2\\pi)^3/\\Omega$，且每一碎片都可通过平移某个倒格矢 $\\mathbf{G}$ 无缝拼回第一布里渊区。在玻恩–冯·卡门（Born–von Kármán）周期性边界条件下，含 $N$ 个原胞的晶体在第一布里渊区内恰好容纳 $N$ 个独立的 $\\mathbf{k}$ 态（计入自旋后每条能带可容纳 $2N$ 个电子）。由于正、倒晶格互易，FCC 晶体（如 Cu、Si）的倒格子是 BCC，所以其第一布里渊区是 $14$ 面的截角八面体；而 BCC 晶体（如 Na、Fe）的第一布里渊区是 $12$ 面的菱形十二面体。",
+     "为了高效展示三维能带 $E_n(\\mathbf{k})$，利用晶格点群对称性（如立方群 $O_h$ 有 $48$ 个操作）只需计算占总体积 $1/48$ 的不可约布里渊区（IBZ），并沿其边界上的高对称点连线作图。按照 BSW 记号，中心记作 $\\Gamma$（$\\mathbf{k}=\\mathbf{0}$）；在 FCC 截角八面体布里渊区中，正方形面中心为 $X = \\frac{2\\pi}{a}(1,0,0)$，六边形面中心为 $L = \\frac{\\pi}{a}(1,1,1)$，棱角与棱中点分别为 $W, K, U$。在交互动画中，切换高阶区号并点击“简约折叠”开关，可以看到第 $2$、第 $3$ 布里渊区的碎片沿倒格矢平移后严丝合缝地拼满第一布里渊区；拖动周期势强度 $|V_{\\mathbf{G}}|$ 滑块并沿 $\\Gamma\\text{–}X\\text{–}W\\text{–}K\\text{–}\\Gamma\\text{–}L$ 移动波矢，能实时看到自由电子抛物线在 $X$、$L$ 等区界处被撕开能隙。",
+     "需注意，布里渊区与简约能带图像依赖于晶格平移不变性与独立（或有效单粒子）准粒子近似。在强无序材料或非晶固体中，波矢 $\\mathbf{k}$ 不再是好量子数，布里渊区概念失效；在强关联莫特绝缘体（如 MnO）中，即便按照布里渊区填充计数理应半满导电，电子间强烈的库仑排斥也会在无晶格周期倍增的情况下打开关联能隙。"
+    ],
+    "equations": [
+     {
+      "name": "布拉格面（布里渊区边界）方程",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2 \\iff |\\mathbf{k} - \\mathbf{G}|^2 = |\\mathbf{k}|^2",
+      "meaning": "倒格矢 $\\mathbf{G}$ 的垂直平分面恰好对应弹性布拉格反射条件；当电子或声子波矢落在此面上时满足相干衍射条件。适用于理想周期晶格。",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "波矢（准动量除以 $\\hbar$）",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "非零倒格矢",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "布里渊区体积与态总数",
+      "tex": "\\Omega_{\\text{BZ}} = \\Omega^* = \\frac{(2\\pi)^3}{\\Omega}, \\qquad N_{\\mathbf{k}} = \\frac{\\Omega_{\\text{BZ}}}{(2\\pi)^3/V} = \\frac{V}{\\Omega} = N",
+      "meaning": "第一（及任意第 $n$）布里渊区体积等于倒原胞体积，在玻恩–冯·卡门周期性边界条件下恰好包含 $N$ 个允许 $\\mathbf{k}$ 态（每条非简并电子能带计入自旋可容 $2N$ 个电子）。要求宏观测度 $N \\gg 1$ 且具平移对称性。",
+      "vars": [
+       [
+        "\\Omega_{\\text{BZ}}",
+        "布里渊区体积",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "N_{\\mathbf{k}}",
+        "第一布里渊区内独立 $\\mathbf{k}$ 态数",
+        "1"
+       ],
+       [
+        "N",
+        "晶体所含原胞总数",
+        "1"
+       ],
+       [
+        "V",
+        "晶体宏观体积",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "近自由电子区界带隙（二波近似）",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\frac{E_{\\mathbf{k}}^0 + E_{\\mathbf{k}-\\mathbf{G}}^0}{2} \\pm \\sqrt{\\left(\\frac{E_{\\mathbf{k}}^0 - E_{\\mathbf{k}-\\mathbf{G}}^0}{2}\\right)^2 + |V_{\\mathbf{G}}|^2}",
+      "meaning": "在布拉格面 $E_{\\mathbf{k}}^0 = E_{\\mathbf{k}-\\mathbf{G}}^0$ 处，周期势的傅里叶分量 $V_{\\mathbf{G}}$ 将简并态劈裂出带隙 $\\Delta E = 2|V_{\\mathbf{G}}|$；适用于单电子弱周期势近似（$|V_{\\mathbf{G}}| \\ll E_{\\mathbf{k}}^0$）且远离多布拉格面交汇角点。",
+      "vars": [
+       [
+        "E_{\\mathbf{k}}^0",
+        "自由电子动能 $\\hbar^2 k^2 / (2m_e)$",
+        "\\text{eV}"
+       ],
+       [
+        "V_{\\mathbf{G}}",
+        "周期势对应倒格矢 $\\mathbf{G}$ 的傅里叶分量",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑一维或三维周期势 $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} V_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$ 中的单电子薛定谔方程 $\\left(-\\frac{\\hbar^2}{2m_e}\\nabla^2 + V(\\mathbf{r})\\right)\\psi = E\\psi$。",
+     "按布洛赫定理展开 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}} c_{\\mathbf{k}-\\mathbf{G}} e^{i(\\mathbf{k}-\\mathbf{G})\\cdot\\mathbf{r}}$，代入薛定谔方程得到中心方程：$(E_{\\mathbf{k}-\\mathbf{G}}^0 - E)c_{\\mathbf{k}-\\mathbf{G}} + \\sum_{\\mathbf{G}'} V_{\\mathbf{G}'-\\mathbf{G}} c_{\\mathbf{k}-\\mathbf{G}'} = 0$。",
+     "当波矢 $\\mathbf{k}$ 靠近某一倒格矢 $\\mathbf{G}$ 的垂直平分面（布拉格面 $2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2$）时，$|\\mathbf{k}| \\approx |\\mathbf{k}-\\mathbf{G}|$，自由电子动能 $E_{\\mathbf{k}}^0$ 与 $E_{\\mathbf{k}-\\mathbf{G}}^0$ 发生近简并，微扰法必须在这两个态构成的子空间内严格对角化。",
+     "保留 $c_{\\mathbf{k}}$ 与 $c_{\\mathbf{k}-\\mathbf{G}}$ 两个主导分量，得到 $2\\times 2$ 久期方程：$(E_{\\mathbf{k}}^0 - E)(E_{\\mathbf{k}-\\mathbf{G}}^0 - E) - |V_{\\mathbf{G}}|^2 = 0$。",
+     "求解二次方程并在恰好位于区界 $E_{\\mathbf{k}}^0 = E_{\\mathbf{k}-\\mathbf{G}}^0$ 时代入，得 $E_{\\pm} = E_{\\mathbf{k}}^0 \\pm |V_{\\mathbf{G}}|$，带隙宽度为 $\\Delta E = 2|V_{\\mathbf{G}}|$；对应的本征态为 $c_{\\mathbf{k}-\\mathbf{G}} = \\pm c_{\\mathbf{k}}$，构成驻波 $\\cos(\\mathbf{G}\\cdot\\mathbf{r}/2)$ 与 $\\sin(\\mathbf{G}\\cdot\\mathbf{r}/2)$。",
+     "同时对 $E_{\\pm}(\\mathbf{k})$ 求垂直于布拉格面的导数：由于 $(E_{\\mathbf{k}}^0 - E_{\\mathbf{k}-\\mathbf{G}}^0)^2$ 在区界处取极小值 $0$，其一阶导数为零，故电子群速度垂直分量 $v_{\\perp} = \\frac{1}{\\hbar}\\frac{\\partial E}{\\partial k_{\\perp}} = 0$，能量等值面垂直交于布里渊区边界。"
+    ],
+    "example": "计算室温硅（Si，金刚石结构，FCC 布拉维格子，$a = 5.431\\text{ Å}$）第一布里渊区的体积、高对称点 $X$ 与 $L$ 到 $\\Gamma$ 的波矢距离、对应的自由电子参考能量，以及每立方厘米中第一布里渊区容纳的 $\\mathbf{k}$ 态数。\n1. 原胞与布里渊区体积：$\n\\Omega = a^3 / 4 = (5.431\\text{ Å})^3 / 4 = 160.19 / 4 = 40.05\\text{ Å}^3$，故第一布里渊区（截角八面体）体积 $\\Omega_{\\text{BZ}} = (2\\pi)^3 / \\Omega = 248.05 / 40.05 = 6.19\\text{ Å}^{-3}$。\n2. 高对称点波矢与自由电子能量：正方形面中心 $k_X = \\frac{2\\pi}{a} = 1.157\\text{ Å}^{-1}$，六边形面中心 $k_L = \\frac{\\sqrt{3}\\pi}{a} = 1.002\\text{ Å}^{-1}$。取 $\\frac{\\hbar^2}{2m_e} = 3.810\\text{ eV}\\cdot\\text{Å}^2$，得自由电子参考能 $E_X^0 = 3.810 \\times 1.157^2 = 5.10\\text{ eV}$，$E_L^0 = 3.810 \\times 1.002^2 = 3.82\\text{ eV}$。\n3. 态计数与满带：$1\\text{ cm}^3$ 硅含原胞数 $N = 1 / (40.05 \\times 10^{-24}\\text{ cm}^3) = 2.50 \\times 10^{22}$，因此第一布里渊区含 $2.50 \\times 10^{22}$ 个独立 $\\mathbf{k}$ 态，每条能带可容纳 $2N = 5.00 \\times 10^{22}$ 个电子；硅每个原胞有 $2$ 个原子共 $8$ 个价电子，恰好填满 $4$ 条价带。",
+    "numbers": "典型固体第一布里渊区边界尺度 $k_{\\text{BZ}} \\sim \\pi/a \\approx 0.6\\text{–}1.5\\text{ Å}^{-1}$：Si 的 $k_X = 1.16\\text{ Å}^{-1}$、$k_L = 1.00\\text{ Å}^{-1}$；Cu 的 $k_X = 1.74\\text{ Å}^{-1}$、$k_L = 1.51\\text{ Å}^{-1}$；石墨烯六角区角点 $K$ 距 $\\Gamma$ 为 $4\\pi/(3a) \\approx 1.70\\text{ Å}^{-1}$（$a = 2.46\\text{ Å}$）。",
+    "history": "1930 年，法国物理学家莱昂·布里渊（Léon Brillouin）在研究电子与弹性波在周期晶格中的传播时，首次系统划定了倒空间中的波矢分区（布里渊区），阐明了布拉格反射与能带禁带的内在联系。1936 年，Bouckaert、Smoluchowski 和 Wigner（BSW）运用群论为立方晶系布里渊区的高对称点（$\\Gamma, X, L, W, K$ 等）建立了沿用至今的标准命名体系。",
+    "applications": "布里渊区高对称路径是第一性原理计算（DFT）和角分辨光电子能谱（ARPES）展示电子能带与拓扑能带（如石墨烯 $K$ 点狄拉克锥、硅导带底位于 $\\Gamma\\text{–}X$ 的 $85\\%$ 处）的通用地图，也用于非弹性中子散射测绘声子色散。",
+    "misconceptions": [
+     "误区：“高阶布里渊区（第 $2$、第 $3$ 布里渊区）越来越大，能容纳更多电子态。”纠正：每一阶布里渊区的总体积都严格相等，均等于 $\\Omega^* = (2\\pi)^3/\\Omega$，容纳完全相同的 $N$ 个 $\\mathbf{k}$ 态（即 $2N$ 个电子）。",
+     "误区：“FCC 晶体的第一布里渊区和它的正空间维格纳–塞茨原胞一样，是菱形十二面体。”纠正：正好相反！第一布里渊区是倒格子的维格纳–塞茨原胞；FCC 的倒格子是 BCC，因此 FCC 的第一布里渊区是 $14$ 面截角八面体，BCC 的第一布里渊区才是 $12$ 面菱形十二面体。",
+     "误区：“布里渊区能带图只画了 $\\Gamma\\text{–}X\\text{–}L$ 几条折线，说明晶体里电子只能沿这几个方向运动。”纠正：电子波矢遍布整个三维第一布里渊区，能带极值和重要交点大多落在对称性最高的点、线上，画高对称路径只是为了把三维函数 $E_n(\\mathbf{k})$ 压缩成直观的二维剖面图。"
+    ],
+    "quiz": [
+     {
+      "q": "对于同一二维或三维周期晶体，第一、第二、第三布里渊区的体积（或面积）关系为：",
+      "options": [
+       "依次递增，第 $n$ 区是第一区的 $n$ 倍",
+       "依次递减，因为外层区域被更多布拉格面切碎",
+       "完全相等，均等于倒格子原胞体积 $\\Omega^*$",
+       "仅在简单立方晶格中相等，在 FCC 和 BCC 中不相等"
+      ],
+      "answer": 2,
+      "explain": "无论晶体属于哪种布拉维格子，任意第 $n$ 布里渊区的各个碎片都能通过倒格矢平移无重叠地填满第一布里渊区，因此各阶布里渊区体积恒等于 $\\Omega^*$。"
+     },
+     {
+      "q": "面心立方金属铜（Cu）第一布里渊区的几何形状是：",
+      "options": [
+       "立方体",
+       "截角八面体（14 面）",
+       "菱形十二面体（12 面）",
+       "正六棱柱（8 面）"
+      ],
+      "answer": 1,
+      "explain": "Cu 是 FCC 晶格，其倒格子为 BCC，而 BCC 的维格纳–塞茨原胞是 14 面的截角八面体。"
+     },
+     {
+      "q": "一块含 $N$ 个原胞的三维周期晶体，在玻恩–冯·卡门周期性边界条件下，第一布里渊区内共有多少个独立 $\\mathbf{k}$ 态？单条非简并电子能带（含自旋）最多容纳多少个电子？",
+      "options": [
+       "$N$ 个 $\\mathbf{k}$ 态，$N$ 个电子",
+       "$N$ 个 $\\mathbf{k}$ 态，$2N$ 个电子",
+       "$2N$ 个 $\\mathbf{k}$ 态，$2N$ 个电子",
+       "$N/2$ 个 $\\mathbf{k}$ 态，$N$ 个电子"
+      ],
+      "answer": 1,
+      "explain": "每个 $\\mathbf{k}$ 态在倒空间占据体积 $(2\\pi)^3/V$，故第一布里渊区含 $\\Omega^*/[(2\\pi)^3/V] = V/\\Omega = N$ 个独立 $\\mathbf{k}$ 态；计入自旋向上与向下，每条能带可容 $2N$ 个电子。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The first Brillouin zone is the Wigner–Seitz cell of the reciprocal lattice, bounded by Bragg planes where diffraction opens band gaps, and its high-symmetry points and irreducible wedge capture all unique wave states of a crystal.",
+    "analogy": "Think of the first Brillouin zone as a single octave on a piano keyboard: pitch classes repeat every octave (every shift by a reciprocal lattice vector $\\mathbf{G}$), so mastering one octave suffices to label every note across the keyboard. That captures the reduced-zone scheme cleanly; where the analogy breaks down is at the zone boundaries themselves—on Bragg planes, forward and diffracted crystal waves mix into standing waves and open forbidden energy gaps, a physical interference effect absent at the edge of a musical octave.",
+    "principle": [
+     "By Bloch's theorem, both electronic eigenstates $\\psi_{n\\mathbf{k}}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}} u_{n\\mathbf{k}}(\\mathbf{r})$ and phonon frequencies $\\omega_s(\\mathbf{k})$ are periodic in reciprocal space: $E_n(\\mathbf{k} + \\mathbf{G}) = E_n(\\mathbf{k})$. Consequently, every physically distinct crystal wave state is uniquely labeled by a wavevector $\\mathbf{k}$ inside a single reciprocal primitive cell together with a band (or branch) index $n$. Choosing the Wigner–Seitz cell of the reciprocal lattice gives the first Brillouin zone (1st BZ), which preserves the crystal's full point-group symmetry.",
+     "The bounding planes of the Brillouin zones are the perpendicular bisectors of nonzero reciprocal lattice vectors $\\mathbf{G}$, satisfying $2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2$. Rearranging gives $|\\mathbf{k} - \\mathbf{G}|^2 = |\\mathbf{k}|^2$, which is identically the Laue condition for elastic Bragg diffraction. When an electron or phonon wavevector lies on a Bragg plane, the degenerate plane waves $|\\mathbf{k}\\rangle$ and $|\\mathbf{k}-\\mathbf{G}\\rangle$ are coupled by the periodic crystal potential $V_{\\mathbf{G}}$ into standing waves, opening an energy gap $\\Delta E = 2|V_{\\mathbf{G}}|$ (in the weak-potential limit) and driving the normal component of the group velocity to zero.",
+     "The $n$-th Brillouin zone is the set of points in $\\mathbf{k}$-space reached from the origin by crossing exactly $n-1$ Bragg planes. Although higher zones split into disconnected fragments, every Brillouin zone has the exact same total volume $\\Omega^* = (2\\pi)^3/\\Omega$ and folds piece by piece via reciprocal lattice translations $\\mathbf{G}$ to tile the 1st BZ completely. Under Born–von Kármán periodic boundary conditions for a crystal of $N$ primitive cells, the 1st BZ contains exactly $N$ allowed $\\mathbf{k}$-states (holding up to $2N$ electrons per band including spin). Because FCC and BCC are reciprocal duals, an FCC crystal (Cu, Si) has a $14$-faced truncated octahedron as its 1st BZ, while a BCC crystal (Na, Fe) has a $12$-faced rhombic dodecahedron.",
+     "Point-group symmetry collapses the required region even further into the irreducible Brillouin zone (IBZ)—only $1/48$ of the 1st BZ for cubic $O_h$ symmetry. Using standard BSW notation, the zone center is $\\Gamma$ ($\\mathbf{k}=\\mathbf{0}$); in the FCC truncated octahedron, square-face centers are $X = \\frac{2\\pi}{a}(1,0,0)$, hexagonal-face centers are $L = \\frac{\\pi}{a}(1,1,1)$, and corners/edges are $W, K, U$. In the interactive animation, toggling zone order and clicking the reduced-zone folding control shows pieces of the 2nd and 3rd zones translating by $\\mathbf{G}$ to fill the 1st BZ without overlap; turning up the periodic potential $|V_{\\mathbf{G}}|$ while sweeping $\\mathbf{k}$ along $\\Gamma\\text{–}X\\text{–}W\\text{–}K\\text{–}\\Gamma\\text{–}L$ reveals gaps opening directly at zone boundaries like $X$ and $L$.",
+     "The Brillouin-zone band picture relies on translational periodicity and an independent-quasiparticle description. In amorphous solids or strongly disordered alloys, $\\mathbf{k}$ ceases to be a good quantum number and the BZ framework breaks down; in strongly correlated Mott insulators (such as MnO), electron–electron repulsion opens an insulating gap even when BZ electron counting predicts a half-filled metallic band."
+    ],
+    "equations": [
+     {
+      "name": "Bragg Plane (Zone Boundary) Condition",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2 \\iff |\\mathbf{k} - \\mathbf{G}|^2 = |\\mathbf{k}|^2",
+      "meaning": "Perpendicular bisectors of reciprocal lattice vectors coincide with the elastic Laue diffraction condition; wavevectors on these planes experience resonant Bragg reflection. Valid for ideal periodic lattices.",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "Crystal wavevector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "Nonzero reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Brillouin Zone Volume & State Count",
+      "tex": "\\Omega_{\\text{BZ}} = \\Omega^* = \\frac{(2\\pi)^3}{\\Omega}, \\qquad N_{\\mathbf{k}} = \\frac{\\Omega_{\\text{BZ}}}{(2\\pi)^3/V} = \\frac{V}{\\Omega} = N",
+      "meaning": "Every Brillouin zone has volume $\\Omega^*$ and contains exactly $N$ distinct $\\mathbf{k}$-states under Born–von Kármán boundary conditions ($2N$ electron states per band with spin); requires translational symmetry and macroscopic $N \\gg 1$.",
+      "vars": [
+       [
+        "\\Omega_{\\text{BZ}}",
+        "Brillouin zone volume",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "N_{\\mathbf{k}}",
+        "Number of distinct $\\mathbf{k}$-states in 1st BZ",
+        "1"
+       ],
+       [
+        "N",
+        "Number of primitive cells in crystal",
+        "1"
+       ],
+       [
+        "V",
+        "Macroscopic crystal volume",
+        "\\text{Å}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Nearly-Free-Electron Two-Wave Band Gap",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\frac{E_{\\mathbf{k}}^0 + E_{\\mathbf{k}-\\mathbf{G}}^0}{2} \\pm \\sqrt{\\left(\\frac{E_{\\mathbf{k}}^0 - E_{\\mathbf{k}-\\mathbf{G}}^0}{2}\\right)^2 + |V_{\\mathbf{G}}|^2}",
+      "meaning": "At the Bragg plane ($E_{\\mathbf{k}}^0 = E_{\\mathbf{k}-\\mathbf{G}}^0$), the Fourier component $V_{\\mathbf{G}}$ opens a gap $\\Delta E = 2|V_{\\mathbf{G}}|$. Valid for weak periodic potentials ($|V_{\\mathbf{G}}| \\ll E_{\\mathbf{k}}^0$) away from multi-plane zone corners.",
+      "vars": [
+       [
+        "E_{\\mathbf{k}}^0",
+        "Free-electron energy $\\hbar^2 k^2 / (2m_e)$",
+        "\\text{eV}"
+       ],
+       [
+        "V_{\\mathbf{G}}",
+        "Fourier component of crystal potential at $\\mathbf{G}$",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Begin with the single-electron Schrödinger equation $\\left(-\\frac{\\hbar^2}{2m_e}\\nabla^2 + V(\\mathbf{r})\\right)\\psi = E\\psi$ in a periodic potential $V(\\mathbf{r}) = \\sum_{\\mathbf{G}} V_{\\mathbf{G}} e^{i\\mathbf{G}\\cdot\\mathbf{r}}$.",
+     "Expand the Bloch state as $\\psi_{\\mathbf{k}}(\\mathbf{r}) = \\sum_{\\mathbf{G}} c_{\\mathbf{k}-\\mathbf{G}} e^{i(\\mathbf{k}-\\mathbf{G})\\cdot\\mathbf{r}}$ to obtain the central equations: $(E_{\\mathbf{k}-\\mathbf{G}}^0 - E)c_{\\mathbf{k}-\\mathbf{G}} + \\sum_{\\mathbf{G}'} V_{\\mathbf{G}'-\\mathbf{G}} c_{\\mathbf{k}-\\mathbf{G}'} = 0$.",
+     "When $\\mathbf{k}$ approaches the Bragg plane $2\\mathbf{k}\\cdot\\mathbf{G} = |\\mathbf{G}|^2$, $|\\mathbf{k}| \\approx |\\mathbf{k}-\\mathbf{G}|$ makes $E_{\\mathbf{k}}^0$ and $E_{\\mathbf{k}-\\mathbf{G}}^0$ nearly degenerate, so degenerate perturbation theory must diagonalize the coupled pair exactly.",
+     "Retaining only the two dominant amplitudes $c_{\\mathbf{k}}$ and $c_{\\mathbf{k}-\\mathbf{G}}$ yields the $2\\times 2$ secular equation $(E_{\\mathbf{k}}^0 - E)(E_{\\mathbf{k}-\\mathbf{G}}^0 - E) - |V_{\\mathbf{G}}|^2 = 0$.",
+     "Solving for $E$ and evaluating right on the zone boundary ($E_{\\mathbf{k}}^0 = E_{\\mathbf{k}-\\mathbf{G}}^0$) gives $E_{\\pm} = E_{\\mathbf{k}}^0 \\pm |V_{\\mathbf{G}}|$, opening a gap $\\Delta E = 2|V_{\\mathbf{G}}|$ with standing-wave eigenstates $c_{\\mathbf{k}-\\mathbf{G}} = \\pm c_{\\mathbf{k}}$ ($\\cos$ and $\\sin$ charge modulations).",
+     "Differentiating $E_{\\pm}(\\mathbf{k})$ normal to the Bragg plane shows that the derivative of $(E_{\\mathbf{k}}^0 - E_{\\mathbf{k}-\\mathbf{G}}^0)^2$ vanishes at the boundary, so the normal group velocity $v_{\\perp} = \\frac{1}{\\hbar}\\frac{\\partial E}{\\partial k_{\\perp}} = 0$ and constant-energy contours meet the zone face orthogonally."
+    ],
+    "example": "For room-temperature silicon (Si, diamond structure, FCC Bravais lattice, $a = 5.431\\text{ Å}$), find the 1st BZ volume, the wavevector distances and free-electron energies at $X$ and $L$, and the number of $\\mathbf{k}$-states per $\\text{cm}^3$.\n1. Primitive and 1st BZ volumes: $\\Omega = a^3/4 = (5.431\\text{ Å})^3/4 = 160.19/4 = 40.05\\text{ Å}^3$, giving $\\Omega_{\\text{BZ}} = (2\\pi)^3/\\Omega = 248.05/40.05 = 6.19\\text{ Å}^{-3}$ (a truncated octahedron).\n2. High-symmetry points: $k_X = \\frac{2\\pi}{a} = 1.157\\text{ Å}^{-1}$ and $k_L = \\frac{\\sqrt{3}\\pi}{a} = 1.002\\text{ Å}^{-1}$. With $\\frac{\\hbar^2}{2m_e} = 3.810\\text{ eV}\\cdot\\text{Å}^2$, the free-electron reference energies are $E_X^0 = 3.810 \\times 1.157^2 = 5.10\\text{ eV}$ and $E_L^0 = 3.810 \\times 1.002^2 = 3.82\\text{ eV}$.\n3. State counting: $1\\text{ cm}^3$ of Si contains $N = 1/(40.05 \\times 10^{-24}\\text{ cm}^3) = 2.50 \\times 10^{22}$ primitive cells, so the 1st BZ holds $2.50 \\times 10^{22}$ $\\mathbf{k}$-states ($5.00 \\times 10^{22}$ electrons per band including spin); with $2$ atoms $\\times 4 = 8$ valence electrons per primitive cell, Si fills exactly $4$ valence bands.",
+    "numbers": "Typical zone-boundary wavevectors are $k_{\\text{BZ}} \\sim \\pi/a \\approx 0.6\\text{–}1.5\\text{ Å}^{-1}$: Si has $k_X = 1.16\\text{ Å}^{-1}$, $k_L = 1.00\\text{ Å}^{-1}$; Cu has $k_X = 1.74\\text{ Å}^{-1}$, $k_L = 1.51\\text{ Å}^{-1}$; graphene's hexagonal $K$ corner lies at $4\\pi/(3a) \\approx 1.70\\text{ Å}^{-1}$ ($a = 2.46\\text{ Å}$).",
+    "history": "In 1930, French physicist Léon Brillouin introduced wavevector-space zones while studying electron and elastic wave propagation in crystals, connecting Bragg reflection directly to forbidden energy bands. In 1936, Bouckaert, Smoluchowski, and Wigner (BSW) applied group theory to establish the standard high-symmetry point notation ($\\Gamma, X, L, W, K, \\dots$) still used across condensed-matter physics.",
+    "applications": "High-symmetry paths across the Brillouin zone serve as the universal map for DFT band-structure calculations, ARPES electronic measurements (such as graphene's Dirac cones at $K$ and Si's indirect conduction-band minimum $85\\%$ along $\\Gamma\\text{–}X$), and inelastic neutron-scattering phonon spectra.",
+    "misconceptions": [
+     "Misconception: \"Higher Brillouin zones (2nd, 3rd, ...) have larger volumes and hold more states than the 1st BZ.\" Correction: Every Brillouin zone has the exact same volume $\\Omega^* = (2\\pi)^3/\\Omega$ and holds the exact same $N$ distinct $\\mathbf{k}$-states ($2N$ electrons with spin).",
+     "Misconception: \"An FCC crystal's 1st BZ is a rhombic dodecahedron, just like its real-space Wigner–Seitz cell.\" Correction: It is the opposite! The 1st BZ is the Wigner–Seitz cell of the reciprocal lattice: FCC has a BCC reciprocal lattice, so its 1st BZ is a $14$-faced truncated octahedron, whereas BCC has a $12$-faced rhombic dodecahedron.",
+     "Misconception: \"Because band diagrams plot only lines like $\\Gamma\\text{–}X\\text{–}L$, electrons can only travel along those directions.\" Correction: Wavevectors populate the entire 3D 1st BZ; band extrema usually occur along high-symmetry lines, so plotting those segments is simply a compact 2D slice of the 3D function $E_n(\\mathbf{k})$."
+    ],
+    "quiz": [
+     {
+      "q": "How do the volumes of the 1st, 2nd, and 3rd Brillouin zones of a given crystal compare?",
+      "options": [
+       "They grow linearly, with the $n$-th zone having $n$ times the 1st BZ volume",
+       "They shrink steadily as outer regions get sliced by more Bragg planes",
+       "They are all strictly equal to the reciprocal primitive cell volume $\\Omega^*$",
+       "They are equal only for simple cubic lattices, not for FCC or BCC"
+      ],
+      "answer": 2,
+      "explain": "For every Bravais lattice, the fragments of any $n$-th Brillouin zone translate by reciprocal lattice vectors $\\mathbf{G}$ to tile the 1st BZ with zero gaps or overlaps, so all zones share the exact volume $\\Omega^*$."
+     },
+     {
+      "q": "What is the geometric shape of the first Brillouin zone of FCC copper (Cu)?",
+      "options": [
+       "Cube",
+       "Truncated octahedron (14 faces)",
+       "Rhombic dodecahedron (12 faces)",
+       "Hexagonal prism (8 faces)"
+      ],
+      "answer": 1,
+      "explain": "FCC has a BCC reciprocal lattice, and the Wigner–Seitz cell of a BCC lattice is a 14-faced truncated octahedron."
+     },
+     {
+      "q": "In a 3D crystal of $N$ primitive cells under Born–von Kármán boundary conditions, how many distinct $\\mathbf{k}$-states lie in the 1st BZ, and how many electrons can fill one non-degenerate band (including spin)?",
+      "options": [
+       "$N$ $\\mathbf{k}$-states and $N$ electrons",
+       "$N$ $\\mathbf{k}$-states and $2N$ electrons",
+       "$2N$ $\\mathbf{k}$-states and $2N$ electrons",
+       "$N/2$ $\\mathbf{k}$-states and $N$ electrons"
+      ],
+      "answer": 1,
+      "explain": "Each $\\mathbf{k}$-state occupies reciprocal volume $(2\\pi)^3/V$, yielding $\\Omega^*/[(2\\pi)^3/V] = V/\\Omega = N$ distinct $\\mathbf{k}$-states, or $2N$ electron states once spin up and spin down are counted."
+     }
+    ]
+   }
+  },
+  "quasicrystal": {
+   "zh": {
+    "summary": "准晶是缺乏平移周期性却具有长程准周期有序的新型固体，它能产生如晶体般锐利的布拉格衍射斑，却展现出传统晶体学限制定理所禁止的五重、十重等旋转对称性。",
+    "analogy": "想象一面用胖、瘦两种菱形瓷砖按“彭罗斯规则”铺成的巨大广场：无论走多远，你永远找不到一个可以整块平移重合的重复图案，但整片广场绝非杂乱无章的碎石堆，而是处处隐藏着按黄金比例 $\\tau$ 嵌套的五角星花纹。这个类比直观展现了“无周期却长程有序”的本质；但真实三维准晶（如 Al-Pd-Mn 合金）并非只有两种刚性瓦片，而是由二十面体原子团簇交织而成的三维结构，还拥有热激发的声子与特有的“相子”（局部瓦片翻转）动力学。",
+    "principle": [
+     "经典晶体学有一条著名的晶体学限制定理（crystallographic restriction theorem）：任何具有二维或三维平移周期性的布拉维格子，其旋转对称轴只能是 $1, 2, 3, 4, 6$ 重，严格禁止 $5, 7, 8, 10, 12$ 重对称。这是因为晶格旋转矩阵在整格基下的迹必为整数，在二维中要求 $2\\cos(2\\pi/n) \\in \\mathbb{Z}$，而五重旋转给出 $2\\cos 72^\\circ = (\\sqrt{5}-1)/2 \\approx 0.618$，显然不是整数。正因如此，长久以来人们认为“锐利衍射斑 = 周期晶格 = 不存在五重对称”。",
+     "准晶（quasicrystal）打破了这一百年定论：它没有单一周期平移对称性，却由不可公度（无理数比）的频率叠加构成严格的长程准周期序。二维中最经典的几何模型是彭罗斯拼图（Penrose tiling）：利用顶角分别为 $72^\\circ/108^\\circ$ 的胖菱形与 $36^\\circ/144^\\circ$ 的瘦菱形并施加坡口匹配规则，可无缝铺满无限平面却永不周期重复，无限大拼图中胖、瘦菱形数量之比精确收敛于黄金分割比 $\\tau = (1+\\sqrt{5})/2 \\approx 1.618$，且局部五重星斑在全空间呈现长程取向一致。",
+     "理解准晶结构与衍射的最有力工具是高维切割投影法（cut-and-project method）：把一个 $D$ 维周期超立方晶格沿无理斜率切出一个带状条带（垂直空间 $E_\\perp$ 中的接收窗 $W$），再把条带内的所有高维格点正交投影到 $d$ 维物理空间 $E_\\parallel$ 上。例如，把二维正方格子沿斜率 $1/\\tau$ 投影到一维直线，就得到由长段 $L$、短段 $S$（$L/S = \\tau$）按斐波那契序列 $LSLLSLSL\\cdots$ 排列的一维准晶；二维彭罗斯拼图来自五维超立方格子 $\\mathbb{Z}^5$ 的投影，而三维二十面体准晶（如 $\\text{Al}_{86}\\text{Mn}_{14}$、$\\text{Al}_{70}\\text{Pd}_{20}\\text{Mn}_{10}$）则是六维超立方格子 $\\mathbb{Z}^6$ 的投影，因此需要 $6$ 个整数指标才能标定其全部布拉格衍射峰。",
+     "高维投影立刻解释了准晶衍射的一大奇观：由于 $\\tau$ 是无理数，高维倒格点投影到物理倒空间 $E_\\parallel^*$ 后在实轴上处处稠密，那为何实验上看到的却是分立锐利的斑点而非一片模糊背景？答案在于每个衍射峰的振幅受接收窗傅里叶变换（$\\mathrm{sinc}$ 函数）调制，强度仅取决于垂直倒空间分量 $|G_\\perp|$：只有当整数指标之比逼近黄金比（斐波那契数列比）使 $|G_\\perp|$ 很小时，衍射峰才明亮可见，其余稠密峰的强度呈幂律衰减至远低于探测阈。此外，接收窗沿 $E_\\parallel$ 平移对应普通声子，而沿内部空间 $E_\\perp$ 平移则引发局部原子重排（瓦片翻转），形成准晶独有的低能元激发——相子（phason）。",
+     "在交互动画中，当你把切割投影的斜率从有理数（如 $1/1, 2/3, 3/5$ 对应的周期“近似相” approximant）连续调到无理数 $1/\\tau$ 时，可以看到布拉格衍射斑分裂并呈现出按 $\\tau$ 倍自相似缩放的五重对称图样；上下平移垂直空间接收窗（施加相子位移）时，物理空间中会出现成对的局部瓦片翻转；调节衍射显示阈值则能直观看出密集弱峰如何隐入背景，只留下锐利的分立亮点。需注意，理想准晶模型假设零相子应变和无限相干长度，而真实合金准晶中往往存在淬火相子无序（导致高 $|G_\\perp|$ 峰宽化）和化学无序，且实验上需通过高分辨像与衍射精细区分真正准晶与多孪晶微晶或高阶周期近似相。"
+    ],
+    "equations": [
+     {
+      "name": "晶体学限制条件（周期晶格）",
+      "tex": "\\mathrm{Tr}(R(\\theta)) = 2\\cos\\left(\\frac{2\\pi}{n}\\right) \\in \\mathbb{Z} \\implies n \\in \\{1,2,3,4,6\\}",
+      "meaning": "二维周期布拉维格子的旋转对称阶数限制（三维为 $1 + 2\\cos\\theta \\in \\mathbb{Z}$，结果相同）；当 $n=5$ 时 $2\\cos 72^\\circ = \\tau - 1 \\approx 0.618 \\notin \\mathbb{Z}$，故严格禁止周期晶格具五重对称。仅适用于具备离散平移周期的晶格。",
+      "vars": [
+       [
+        "R(\\theta)",
+        "晶格旋转变换矩阵",
+        "1"
+       ],
+       [
+        "n",
+        "旋转对称轴的阶数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "一维斐波那契准晶的二维投影坐标",
+      "tex": "x_\\parallel = \\frac{a_0}{\\sqrt{1+\\tau^2}}(\\tau n_1 + n_2), \\qquad x_\\perp = \\frac{a_0}{\\sqrt{1+\\tau^2}}(-n_1 + \\tau n_2) \\in [0, w)",
+      "meaning": "由晶格常数 $a_0$ 的二维正方格子沿斜率 $1/\\tau$（$\\tau = (1+\\sqrt{5})/2$）切割投影生成一维准晶；接收窗宽 $w = L + S = \\frac{(1+\\tau)a_0}{\\sqrt{1+\\tau^2}}$ 保证长短段满足 $L/S = \\tau$ 且 $N_L/N_S = \\tau$。理想无相子应变模型。",
+      "vars": [
+       [
+        "x_\\parallel, x_\\perp",
+        "物理空间与垂直（内部）空间坐标",
+        "\\text{Å}"
+       ],
+       [
+        "n_1, n_2",
+        "高维正方格子整数指标",
+        "1"
+       ],
+       [
+        "\\tau",
+        "黄金分割比 $(1+\\sqrt{5})/2 \\approx 1.618$",
+        "1"
+       ],
+       [
+        "w",
+        "垂直空间接收窗宽度",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "准晶布拉格衍射位置与强度调制",
+      "tex": "G_\\parallel(m_1, m_2) = \\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}}(\\tau m_1 + m_2), \\qquad I(G_\\parallel) \\propto \\left[\\frac{\\sin(G_\\perp w / 2)}{G_\\perp w / 2}\\right]^2",
+      "meaning": "其中 $G_\\perp = \\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}}(-m_1 + \\tau m_2)$；尽管 $G_\\parallel$ 在倒空间稠密，但只有 $|G_\\perp|$ 极小的斐波那契指标对给出强锐布拉格峰。适用于理想一维斐波那契准晶运动学衍射。",
+      "vars": [
+       [
+        "G_\\parallel, G_\\perp",
+        "物理倒空间与垂直倒空间波矢分量",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "I(G_\\parallel)",
+        "布拉格峰相对衍射强度",
+        "1"
+       ],
+       [
+        "m_1, m_2",
+        "二维高维倒格点整数指标",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "先证晶体学限制定理：设二维周期晶格在原胞基矢下具 $n$ 重旋转对称，旋转把任意格矢映为整系数格矢组合，因此矩阵 $R(\\theta)$ 元素全为整数，其迹必为整数；而矩阵的迹是相似不变量，在直角坐标系下等于 $2\\cos(2\\pi/n)$，故 $2\\cos(2\\pi/n) \\in \\{-2,-1,0,1,2\\}$，仅允许 $n=1,2,3,4,6$，$n=5$ 被排除。",
+     "构造破除周期限制的准晶：取边长 $a_0$ 的二维正方格子 $\\mathbb{Z}^2$，定义相互正交的物理空间单位矢 $\\hat{\\mathbf{e}}_\\parallel = \\frac{1}{\\sqrt{1+\\tau^2}}(\\tau, 1)$ 与垂直空间单位矢 $\\hat{\\mathbf{e}}_\\perp = \\frac{1}{\\sqrt{1+\\tau^2}}(-1, \\tau)$，其中 $\\tau = (1+\\sqrt{5})/2$ 满足 $\\tau^2 = \\tau + 1$。",
+     "格点 $(n_1, n_2)a_0$ 的投影坐标为 $x_\\parallel = n_1 L + n_2 S$ 和 $x_\\perp = -n_1 S + n_2 L$，其中 $L = \\frac{\\tau a_0}{\\sqrt{1+\\tau^2}}$、$S = \\frac{a_0}{\\sqrt{1+\\tau^2}}$，显然 $L/S = \\tau$。",
+     "选取垂直接收窗 $x_\\perp \\in [0, L+S)$：若当前点落在 $[S, L+S)$，步进 $(1,0)$ 使 $x_\\perp$ 减 $S$ 仍在窗内，产生长步 $L$；若落在 $[0, S)$，步进 $(0,1)$ 使 $x_\\perp$ 加 $L$ 落入 $[L, L+S)$，产生短步 $S$。由此唯一连成斐波那契链，且长短步占比分别为 $L/(L+S) = 1/\\tau$ 与 $S/(L+S) = 1/\\tau^2$，数目之比 $N_L/N_S = \\tau$。",
+     "求其衍射振幅：高维结构密度是二维格点狄拉克梳与带状接收窗函数 $W(x_\\perp)$ 的乘积；根据卷积定理，三维/二维傅里叶变换把乘积变为高维倒格子 $\\frac{2\\pi}{a_0}(m_1, m_2)$ 与窗函数傅里叶变换 $\\widetilde{W}(G_\\perp) \\propto \\frac{\\sin(G_\\perp w/2)}{G_\\perp w/2}$ 的卷积。",
+     "取物理空间切片 $q_\\parallel = G_\\parallel$，即得准晶的布拉格峰精确位于投影倒格点 $G_\\parallel(m_1, m_2)$ 处，其强度 $I \\propto |\\widetilde{W}(G_\\perp)|^2$ 在 $m_1/m_2 \\approx \\tau$（如 $2/1, 3/2, 5/3$）时最大，并自然形成间距按 $\\tau$ 倍自相似缩放的锐利衍射谱。"
+    ],
+    "example": "取二维正方晶格常数 $a_0 = 4.00\\text{ Å}$，通过斜率 $1/\\tau$ 切割投影构造一维斐波那契准晶，比较斐波那契指标峰 $(2,1)$、$(3,2)$ 与非斐波那契峰 $(1,3)$ 的倒空间位置和相对衍射强度。\n1. 几何参数：$\\tau = 1.6180$，$\\sqrt{1+\\tau^2} = 1.9021$，故短段 $S = 4.00/1.9021 = 2.10\\text{ Å}$，长段 $L = \\tau S = 3.40\\text{ Å}$，接收窗宽 $w = L+S = 5.51\\text{ Å}$，换算因子 $\\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}} = 0.8258\\text{ Å}^{-1}$。\n2. 斐波那契强峰 $(2,1)$ 与 $(3,2)$：\n   - $(2,1)$：$G_\\parallel = 0.8258(2\\tau+1) = 3.50\\text{ Å}^{-1}$，$G_\\perp = 0.8258(-2+\\tau) = -0.315\\text{ Å}^{-1}$，$u = |G_\\perp|w/2 = 0.868\\text{ rad}$，相对强度 $(\\sin u / u)^2 = (0.763/0.868)^2 = 0.773$。\n   - $(3,2)$：$G_\\parallel = 0.8258(3\\tau+2) = 5.66\\text{ Å}^{-1}$（恰好是 $3.50\\text{ Å}^{-1}$ 的 $\\tau = 1.618$ 倍！），$G_\\perp = 0.8258(-3+2\\tau) = 0.195\\text{ Å}^{-1}$，$u = 0.537\\text{ rad}$，相对强度 $(\\sin u / u)^2 = (0.511/0.537)^2 = 0.908$。\n3. 邻近的弱峰 $(1,3)$：$G_\\parallel = 0.8258(\\tau+3) = 3.81\\text{ Å}^{-1}$（紧邻 $3.50\\text{ Å}^{-1}$），但 $G_\\perp = 0.8258(-1+3\\tau) = 3.18\\text{ Å}^{-1}$，$u = 8.76\\text{ rad}$，相对强度仅为 $(\\sin 8.76 / 8.76)^2 = 0.0050$，比 $(2,1)$ 峰弱了 $150$ 倍以上，因此实验图谱呈现清晰分立的锐峰。",
+    "numbers": "二十面体合金准晶（如 $\\text{Al}_{65}\\text{Cu}_{20}\\text{Fe}_{15}$、$\\text{Al}_{70}\\text{Pd}_{20}\\text{Mn}_{10}$）的六维超晶格常数 $a_{6\\text{D}} \\approx 6.3\\text{–}6.5\\text{ Å}$，主布拉格峰位于 $G \\sim 2.8\\text{–}3.1\\text{ Å}^{-1}$；室温电阻率高达 $10^3\\text{–}10^4\\ \\mu\\Omega\\cdot\\text{cm}$（比纯铝高上千倍）且具有反常负温度系数。",
+    "history": "1982 年 4 月，丹·谢赫特曼（Dan Shechtman）在急冷 $\\text{Al}_{86}\\text{Mn}_{14}$ 合金中拍到了令人震惊的锐利十重电子衍射斑，并于 1984 年发表；几周后，Levine 与 Steinhardt 提出“准晶”概念并将其与三维彭罗斯拼图联系起来。尽管起初遭到鲍林等权威强烈质疑，但 1987 年蔡安邦（Tsai）等合成出热力学稳定的毫米级单晶准晶彻底平息争议；1992 年国际晶体学联合会（IUCr）修改了“晶体”定义，谢赫特曼于 2011 年获诺贝尔化学奖。",
+    "applications": "准晶合金具有低表面摩擦系数、高硬度、低热导率及优异抗氧化性，已被用于耐磨不粘涂层、手术刀片与特种马氏体钢析出强化相，此外人工光子准晶和扭转双层石墨烯 $30^\\circ$ 准晶也成为调控波局域与奇异电子态的前沿平台。",
+    "misconceptions": [
+     "误区：“准晶既然没有周期性，就和玻璃、非晶态差不多，只是稍微整齐一点。”纠正：非晶只有短程有序，衍射呈宽阔弥散晕环；准晶拥有严格的长程取向序和长程准周期位置序，衍射图样由与完美晶体同样锐利的布拉格斑点组成。",
+     "误区：“准晶的发现推翻了晶体学限制定理，说明周期晶格也可以有五重对称。”纠正：晶体学限制定理作为数学定理完全没有错，它依然严格适用于周期布拉维格子；准晶能出现五重对称，恰恰是因为它放弃了平移周期性，用准周期序绕开了该定理的前提。",
+     "误区：“准晶全是铝合金金属，所以一定像铜、铝一样导电导热极好。”纠正：由于众多高对称伪布里渊区布拉格面在费米面附近打开“赝能隙”（pseudogap）并增强电子局域化，优质二十面体铝基准晶的电导率和热导率反而极低，甚至接近半导体或绝缘体边界。"
+    ],
+    "quiz": [
+     {
+      "q": "晶体学限制定理为什么严格禁止二维或三维周期布拉维格子存在五重旋转对称轴？",
+      "options": [
+       "因为自然界中没有五价元素可以形成五重化学键",
+       "因为保格旋转矩阵的迹 $2\\cos(2\\pi/n)$ 必为整数，而 $2\\cos 72^\\circ \\approx 0.618$ 不是整数",
+       "因为五边形面积大于六边形，能量上不稳定",
+       "因为五重对称违背时间反演对称性"
+      ],
+      "answer": 1,
+      "explain": "周期晶格的旋转矩阵在原胞基矢下元素全为整数，故其迹 $2\\cos(2\\pi/n)$（三维为 $1+2\\cos(2\\pi/n)$）必须为整数；$n=5$ 给出无理数 $(\\sqrt{5}-1)/2$，因此被严格禁止。"
+     },
+     {
+      "q": "一维斐波那契准晶投影得到的物理倒格矢 $G_\\parallel$ 在实轴上是处处稠密的，但实验衍射谱为何仍表现为清晰分立的锐利亮峰？",
+      "options": [
+       "因为电子或 X 射线波长不够短，分辨不出其他峰",
+       "因为绝大多数倒格矢被吸收截面完全屏蔽",
+       "因为衍射强度受垂直空间接收窗傅里叶变换调制，仅 $|G_\\perp|$ 极小的斐波那契指标峰才具可观强度",
+       "因为实际样品中只存在有限个整数指标 $(m_1, m_2)$"
+      ],
+      "answer": 2,
+      "explain": "衍射强度按 $[\\sin(G_\\perp w/2)/(G_\\perp w/2)]^2$ 随 $|G_\\perp|$ 快速衰减，只有 $m_1/m_2$ 接近黄金比 $\\tau$ 使 $|G_\\perp|$ 很小的峰明亮突出，其余稠密峰极微弱。"
+     },
+     {
+      "q": "在高维切割投影图像中，把接收窗沿垂直（内部）空间 $E_\\perp$ 缓慢平移，在物理空间中对应的物理现象是？",
+      "options": [
+       "整块准晶做刚体均匀平移（声学声子零模）",
+       "准晶发生相变熔化为非晶玻璃",
+       "引发局部原子重排或瓦片翻转，即准晶特有的相子（phason）激发",
+       "改变晶格常数使所有布拉格峰均匀向外扩张"
+      ],
+      "answer": 2,
+      "explain": "沿物理空间 $E_\\parallel$ 平移对应刚体平移（声子），而沿垂直空间 $E_\\perp$ 移动接收窗会改变哪些高维格点落入条带边界，在物理空间表现为局域的瓦片翻转，即相子模式。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Quasicrystals are ordered solids that lack translational periodicity yet possess long-range quasiperiodic order, producing sharp Bragg diffraction peaks with crystallographically \"forbidden\" rotational symmetries such as five-fold and ten-fold axes.",
+    "analogy": "Picture a vast courtyard paved with fat and thin rhombuses following Penrose matching rules: no matter how far you walk, the pattern never repeats by a simple shift, yet it is far from a random heap of stones—five-fold stars appear everywhere in nested golden-ratio proportions. This vividly illustrates long-range order without periodicity; however, real 3D quasicrystals (such as Al–Pd–Mn alloys) are built from interpenetrating icosahedral atomic clusters rather than two rigid tiles, and they host dynamic excitations including both phonons and unique \"phason\" tile-flip modes.",
+    "principle": [
+     "Classical crystallography rests on the crystallographic restriction theorem: any 2D or 3D periodic Bravais lattice can only possess $1$-, $2$-, $3$-, $4$-, or $6$-fold rotational axes, strictly forbidding $5$-, $7$-, $8$-, $10$-, and $12$-fold symmetries. In a primitive lattice basis, any symmetry rotation matrix must have integer entries and therefore an integer trace; in 2D this demands $2\\cos(2\\pi/n) \\in \\mathbb{Z}$, whereas $n = 5$ gives $2\\cos 72^\\circ = (\\sqrt{5}-1)/2 \\approx 0.618$. For a century, sharp diffraction peaks were therefore equated with periodic lattices and forbidden from displaying five-fold symmetry.",
+     "Quasicrystals broke that equivalence by realizing long-range positional and orientational order without translational periodicity. The canonical 2D geometric model is the Penrose tiling: two rhombuses—fat ($72^\\circ/108^\\circ$) and thin ($36^\\circ/144^\\circ$)—subject to edge-matching rules that force an aperiodic tiling of the plane. In an infinite Penrose tiling, the ratio of fat to thin tiles converges to the golden ratio $\\tau = (1+\\sqrt{5})/2 \\approx 1.618$, and local pentagonal motifs maintain global five-fold orientational order across macroscopic distances.",
+     "The cleanest mathematical route to quasicrystals is the cut-and-project method: start from a periodic hypercubic lattice in a higher dimension $D$, slice a strip parallel to an irrationally sloped $d$-dimensional physical space $E_\\parallel$ defined by an acceptance window $W$ in perpendicular (internal) space $E_\\perp$, and project every lattice point inside the strip onto $E_\\parallel$. Projecting a 2D square lattice at slope $1/\\tau$ onto a line generates the 1D Fibonacci quasicrystal of Long ($L$) and Short ($S$) segments ($L/S = \\tau$, sequence $LSLLSLSL\\cdots$). Likewise, the 2D Penrose tiling projects from $\\mathbb{Z}^5$, and 3D icosahedral quasicrystals (such as $\\text{Al}_{86}\\text{Mn}_{14}$ and $\\text{Al}_{70}\\text{Pd}_{20}\\text{Mn}_{10}$) project from $\\mathbb{Z}^6$, requiring six integer indices to label every Bragg peak.",
+     "Cut-and-project immediately resolves a central diffraction paradox: because $\\tau$ is irrational, the projected reciprocal vectors $G_\\parallel$ are dense along the real line—so why do experiments show sharp, isolated diffraction spots instead of a diffuse smudge? Because each reflection amplitude is weighted by the Fourier transform of the acceptance window in $E_\\perp$, giving $I(G_\\parallel) \\propto [\\sin(G_\\perp w/2)/(G_\\perp w/2)]^2$. Only integer pairs with small $|G_\\perp|$ (approximating $\\tau$ via Fibonacci ratios) are bright; the dense remainder have large $|G_\\perp|$ and negligible intensity. Moreover, while shifting the strip along $E_\\parallel$ gives ordinary phonons, shifting the acceptance window along $E_\\perp$ triggers local atomic hops (tile flips)—a hydrodynamic Goldstone mode unique to quasicrystals called a phason.",
+     "In the interactive animation, sweeping the projection slope from rational approximants ($1/1, 2/3, 3/5$) to the irrational golden ratio $1/\\tau$ splits periodic Bragg spots into a self-similar, $\\tau$-scaled five-fold pattern; translating the perpendicular acceptance window (applying phason drift) triggers localized tile flips in physical space; and adjusting the intensity threshold demonstrates how the dense sea of weak peaks drops below visibility, leaving crisp discrete spots. Note that the ideal cut-and-project model assumes zero phason strain and infinite coherence; real alloy quasicrystals exhibit quenched phason disorder (broadening high-$|G_\\perp|$ peaks) and chemical disorder, and must be carefully distinguished experimentally from multiply twinned crystals or high-order periodic approximants."
+    ],
+    "equations": [
+     {
+      "name": "Crystallographic Restriction Theorem",
+      "tex": "\\mathrm{Tr}(R(\\theta)) = 2\\cos\\left(\\frac{2\\pi}{n}\\right) \\in \\mathbb{Z} \\implies n \\in \\{1,2,3,4,6\\}",
+      "meaning": "Restricts rotational symmetry orders of periodic 2D Bravais lattices (in 3D, $1 + 2\\cos\\theta \\in \\mathbb{Z}$ gives the same allowed set); for $n = 5$, $2\\cos 72^\\circ = \\tau - 1 \\approx 0.618 \\notin \\mathbb{Z}$. Valid strictly for lattices with discrete translational periodicity.",
+      "vars": [
+       [
+        "R(\\theta)",
+        "Lattice rotation matrix",
+        "1"
+       ],
+       [
+        "n",
+        "Order of rotational symmetry axis",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "1D Fibonacci Cut-and-Project Coordinates",
+      "tex": "x_\\parallel = \\frac{a_0}{\\sqrt{1+\\tau^2}}(\\tau n_1 + n_2), \\qquad x_\\perp = \\frac{a_0}{\\sqrt{1+\\tau^2}}(-n_1 + \\tau n_2) \\in [0, w)",
+      "meaning": "Projects points $(n_1, n_2)$ of a 2D square lattice (spacing $a_0$) onto a line of slope $1/\\tau$; acceptance window $w = L + S = \\frac{(1+\\tau)a_0}{\\sqrt{1+\\tau^2}}$ produces a Fibonacci chain with $L/S = N_L/N_S = \\tau$. Assumes an ideal, unstrained quasicrystal.",
+      "vars": [
+       [
+        "x_\\parallel, x_\\perp",
+        "Physical-space and perpendicular-space coordinates",
+        "\\text{Å}"
+       ],
+       [
+        "n_1, n_2",
+        "2D parent-lattice integers",
+        "1"
+       ],
+       [
+        "\\tau",
+        "Golden ratio $(1+\\sqrt{5})/2 \\approx 1.618$",
+        "1"
+       ],
+       [
+        "w",
+        "Acceptance-window width in $E_\\perp$",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Quasicrystal Bragg Positions & Intensity Envelope",
+      "tex": "G_\\parallel(m_1, m_2) = \\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}}(\\tau m_1 + m_2), \\qquad I(G_\\parallel) \\propto \\left[\\frac{\\sin(G_\\perp w / 2)}{G_\\perp w / 2}\\right]^2",
+      "meaning": "With $G_\\perp = \\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}}(-m_1 + \\tau m_2)$, the dense set of $G_\\parallel$ collapses visually into sharp, $\\tau$-scaled peaks because only Fibonacci-like pairs with small $|G_\\perp|$ carry strong intensity. Valid for kinematic diffraction of an ideal 1D Fibonacci quasicrystal.",
+      "vars": [
+       [
+        "G_\\parallel, G_\\perp",
+        "Physical and perpendicular reciprocal components",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "I(G_\\parallel)",
+        "Relative Bragg peak intensity",
+        "1"
+       ],
+       [
+        "m_1, m_2",
+        "2D reciprocal-lattice integer indices",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "First establish the crystallographic restriction: a rotation mapping a periodic lattice onto itself must have integer entries in a primitive lattice basis, so its trace is an integer. Since the trace is basis-independent and equals $2\\cos(2\\pi/n)$ in Cartesian coordinates (or $1+2\\cos(2\\pi/n)$ in 3D), $2\\cos(2\\pi/n) \\in \\{-2,-1,0,1,2\\}$, allowing only $n \\in \\{1,2,3,4,6\\}$ and forbidding $n = 5$.",
+     "To build an aperiodic ordered structure, take a 2D square lattice $\\mathbb{Z}^2$ of spacing $a_0$ and define orthonormal unit vectors along physical space $\\hat{\\mathbf{e}}_\\parallel = \\frac{1}{\\sqrt{1+\\tau^2}}(\\tau, 1)$ and perpendicular space $\\hat{\\mathbf{e}}_\\perp = \\frac{1}{\\sqrt{1+\\tau^2}}(-1, \\tau)$, where $\\tau = (1+\\sqrt{5})/2$ satisfies $\\tau^2 = \\tau + 1$.",
+     "Each lattice point $(n_1, n_2)a_0$ projects to $x_\\parallel = n_1 L + n_2 S$ and $x_\\perp = -n_1 S + n_2 L$, with $L = \\frac{\\tau a_0}{\\sqrt{1+\\tau^2}}$ and $S = \\frac{a_0}{\\sqrt{1+\\tau^2}}$, so $L/S = \\tau$.",
+     "Choose the acceptance window $x_\\perp \\in [0, L+S)$: from $[S, L+S)$, a step $(1,0)$ shifts $x_\\perp$ by $-S$ inside the window (yielding a Long segment $L$); from $[0, S)$, a step $(0,1)$ shifts $x_\\perp$ by $+L$ into $[L, L+S)$ (yielding a Short segment $S$). The sub-interval lengths give exact frequencies $N_L/(N_L+N_S) = L/(L+S) = 1/\\tau$ and $N_L/N_S = \\tau$.",
+     "Compute the diffraction amplitude: the 2D density of selected points is the product of a 2D lattice Dirac comb and the strip window function $W(x_\\perp)$. By the convolution theorem, its 2D Fourier transform convolves the 2D reciprocal lattice $\\frac{2\\pi}{a_0}(m_1, m_2)$ with $\\widetilde{W}(G_\\perp) \\propto \\frac{\\sin(G_\\perp w/2)}{G_\\perp w/2}$.",
+     "Evaluating the slice along the physical reciprocal axis ($q_\\parallel = G_\\parallel$) places sharp Bragg delta peaks at $G_\\parallel(m_1, m_2)$ with intensities $I \\propto |\\widetilde{W}(G_\\perp)|^2$, peaking sharply whenever $m_1/m_2 \\approx \\tau$ (e.g., $2/1, 3/2, 5/3$) and generating a self-similar spectrum scaled by $\\tau$."
+    ],
+    "example": "Construct a 1D Fibonacci quasicrystal from a 2D square lattice with $a_0 = 4.00\\text{ Å}$ at slope $1/\\tau$, and compare the Bragg positions and relative intensities of the Fibonacci-indexed reflections $(2,1)$ and $(3,2)$ against the non-Fibonacci reflection $(1,3)$.\n1. Geometry: $\\tau = 1.6180$, $\\sqrt{1+\\tau^2} = 1.9021$, giving $S = 4.00/1.9021 = 2.10\\text{ Å}$, $L = \\tau S = 3.40\\text{ Å}$, window width $w = L+S = 5.51\\text{ Å}$, and scale factor $\\frac{2\\pi}{a_0\\sqrt{1+\\tau^2}} = 0.8258\\text{ Å}^{-1}$.\n2. Bright Fibonacci peaks $(2,1)$ and $(3,2)$:\n   - $(2,1)$: $G_\\parallel = 0.8258(2\\tau+1) = 3.50\\text{ Å}^{-1}$, $G_\\perp = 0.8258(-2+\\tau) = -0.315\\text{ Å}^{-1}$, $u = |G_\\perp|w/2 = 0.868\\text{ rad}$, giving relative intensity $(\\sin u/u)^2 = (0.763/0.868)^2 = 0.773$.\n   - $(3,2)$: $G_\\parallel = 0.8258(3\\tau+2) = 5.66\\text{ Å}^{-1}$ (exactly $\\tau = 1.618$ times $3.50\\text{ Å}^{-1}$), $G_\\perp = 0.8258(-3+2\\tau) = 0.195\\text{ Å}^{-1}$, $u = 0.537\\text{ rad}$, giving $(\\sin u/u)^2 = (0.511/0.537)^2 = 0.908$.\n3. Nearby weak peak $(1,3)$: $G_\\parallel = 0.8258(\\tau+3) = 3.81\\text{ Å}^{-1}$ sits close to $3.50\\text{ Å}^{-1}$, yet $G_\\perp = 0.8258(-1+3\\tau) = 3.18\\text{ Å}^{-1}$ gives $u = 8.76\\text{ rad}$ and relative intensity $(\\sin 8.76/8.76)^2 = 0.0050$—more than $150$ times weaker than $(2,1)$, explaining why diffraction patterns show crisp, isolated spots.",
+    "numbers": "Icosahedral alloy quasicrystals (e.g., $\\text{Al}_{65}\\text{Cu}_{20}\\text{Fe}_{15}$, $\\text{Al}_{70}\\text{Pd}_{20}\\text{Mn}_{10}$) have 6D hypercubic lattice constants $a_{6\\text{D}} \\approx 6.3\\text{–}6.5\\text{ Å}$ and primary Bragg peaks near $G \\sim 2.8\\text{–}3.1\\text{ Å}^{-1}$; their room-temperature resistivities reach $10^3\\text{–}10^4\\ \\mu\\Omega\\cdot\\text{cm}$ (orders of magnitude above pure Al) with a negative temperature coefficient.",
+    "history": "In April 1982, Dan Shechtman recorded an astonishingly sharp ten-fold electron diffraction pattern from rapidly solidified $\\text{Al}_{86}\\text{Mn}_{14}$, publishing it in November 1984; weeks later, Dov Levine and Paul Steinhardt coined the term \"quasicrystal\" and linked it to 3D Penrose tilings. Despite fierce initial skepticism from Linus Pauling and others, thermodynamically stable millimeter-sized single quasicrystals (such as $\\text{Al}_{65}\\text{Cu}_{20}\\text{Fe}_{15}$, Tsai et al., 1987) settled the debate; the IUCr redefined \"crystal\" in 1992, and Shechtman received the 2011 Nobel Prize in Chemistry.",
+    "applications": "Quasicrystalline alloys offer low friction, high hardness, low thermal conductivity, and oxidation resistance, finding use in non-stick/wear-resistant coatings, surgical blades, and precipitation-hardened steels; engineered photonic quasicrystals and $30^\\circ$ twisted bilayer graphene also serve as playgrounds for wave localization and exotic electronic states.",
+    "misconceptions": [
+     "Misconception: \"Because quasicrystals are non-periodic, they are essentially glasses or amorphous solids with slightly better local order.\" Correction: Amorphous solids possess only short-range order and give broad diffuse halos, whereas quasicrystals have long-range quasiperiodic positional and orientational order that yields sharp Bragg peaks.",
+     "Misconception: \"Quasicrystals disproved the crystallographic restriction theorem, showing periodic lattices can have five-fold symmetry.\" Correction: The theorem remains mathematically airtight for periodic Bravais lattices; quasicrystals exhibit five-fold symmetry precisely because they abandon translational periodicity.",
+     "Misconception: \"Because most quasicrystals are aluminum-rich metallic alloys, they must be good electrical and thermal conductors like Al or Cu.\" Correction: Dense high-symmetry pseudo-Brillouin-zone planes open a deep electronic pseudogap at the Fermi level and enhance electron localization, making high-quality icosahedral quasicrystals remarkably poor conductors of electricity and heat."
+    ],
+    "quiz": [
+     {
+      "q": "Why does the crystallographic restriction theorem forbid five-fold rotational symmetry in 2D and 3D periodic Bravais lattices?",
+      "options": [
+       "No chemical element can form five-fold coordination bonds",
+       "A lattice-preserving rotation matrix must have an integer trace $2\\cos(2\\pi/n) \\in \\mathbb{Z}$, whereas $2\\cos 72^\\circ \\approx 0.618$ is irrational",
+       "Pentagons have larger area than hexagons and are energetically unstable",
+       "Five-fold rotations violate time-reversal symmetry"
+      ],
+      "answer": 1,
+      "explain": "In a primitive lattice basis, every symmetry rotation has integer matrix entries and thus an integer trace; $2\\cos(2\\pi/5) = (\\sqrt{5}-1)/2$ is irrational, ruling out $n = 5$ for any periodic lattice."
+     },
+     {
+      "q": "Although the projected reciprocal vectors $G_\\parallel$ of a 1D Fibonacci quasicrystal are dense on the real line, why does its diffraction pattern display sharp, isolated bright peaks?",
+      "options": [
+       "X-ray wavelengths are too long to resolve the remaining peaks",
+       "Atomic absorption completely blocks almost all reciprocal vectors",
+       "Peak intensities are weighted by the Fourier transform of the perpendicular-space acceptance window, so only Fibonacci-ratio indices with small $|G_\\perp|$ are bright",
+       "Only finitely many integer pairs $(m_1, m_2)$ exist in a real sample"
+      ],
+      "answer": 2,
+      "explain": "The intensity envelope $[\\sin(G_\\perp w/2)/(G_\\perp w/2)]^2$ drops steeply with $|G_\\perp|$, leaving only pairs with $m_1/m_2 \\approx \\tau$ strongly visible above background."
+     },
+     {
+      "q": "In the cut-and-project picture, what does shifting the acceptance window along perpendicular space $E_\\perp$ produce in physical space?",
+      "options": [
+       "A uniform rigid translation of the entire quasicrystal (acoustic phonon zero mode)",
+       "Melting of the quasicrystal into an amorphous glass",
+       "Localized tile flips and atomic rearrangements—the phason mode unique to quasicrystals",
+       "Uniform expansion of all Bragg peak positions"
+      ],
+      "answer": 2,
+      "explain": "Shifting along $E_\\parallel$ translates the whole crystal rigidly (phonon), whereas shifting the window along $E_\\perp$ moves boundary lattice points into and out of the strip, appearing in physical space as local tile flips (phasons)."
+     }
+    ]
+   }
+  }
+ }
+}

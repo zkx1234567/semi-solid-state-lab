@@ -1,0 +1,744 @@
+{
+ "topic": {
+  "quantum_hall": {
+   "zh": {
+    "summary": "在低温强垂直磁场下的二维电子气中，霍尔电阻率不再随磁场线性增长，而是在 $\\rho_{xy} = h/(\\nu e^2)$（$\\nu$ 为正整数）处形成极其平坦且受拓扑保护的量子化平台，同时纵向电阻率 $\\rho_{xx}$ 趋近于零。",
+    "analogy": "可以把量子霍尔体系的边界想象成一条双向完全隔离的高速公路：样本上边界的车道只允许电子向右单向行驶，下边界只允许向左行驶，中间是不能通行的隔离带（局域化的体态）。即使路边有坑洼（杂质），单向车流也无法掉头逆行，只能绕过障碍继续前进，因此沿路几乎没有能量耗散（$\\rho_{xx}=0$），每一条开放的车道都精确贡献一个电导量子 $e^2/h$。这一类比的局限在于：它容易让人把边缘态误当成经典小球沿墙弹跳的轨迹，而忽略了平台宽度离不开无序导致的体态局域化、以及平台高度由能带陈数这一全局拓扑不变量严格锁定的量子本质。",
+    "principle": [
+     "当二维电子气（2DEG，如 Si MOSFET 反型层或 GaAs/AlGaAs 异质结界面）置于强垂直磁场 $B$ 中时，电子的平面回旋运动量子化为一系列等间距的朗道能级 $E_n = \\hbar\\omega_c(n + 1/2)$，其中 $\\omega_c = eB/m^*$。每个自旋分辨的朗道能级具有极高但有限的态简并度，单位面积可容纳的电子数为 $n_B = eB/h = B/\\Phi_0$（$\\Phi_0 = h/e$ 为磁通量子）。定义填充因子 $\\nu = n_s / n_B = n_s h/(eB)$；当调节磁场 $B$（或栅压改变面密度 $n_s$）使费米能级 $E_F$ 恰好位于第 $\\nu$ 个与第 $\\nu+1$ 个朗道能级之间时，体态存在能隙，体系成为体内绝缘体。",
+     "若体系完全没有杂质（理想洁净且满足伽利略不变性），洛伦兹变换会强制霍尔电阻率严格遵循经典直线 $\\rho_{xy} = B/(n_s e)$，根本不会出现宽阔的量子化平台。真实样品中适度的弱无序起着决定性作用：杂质势将原本尖锐的朗道能级展宽为有限宽度的能带，带尾处的电子态被局域在杂质势峰或势谷周围（安德森局域化，无法长程导电），唯有能带中心极窄能量区间内的态保持为扩展态（退局域态）。当调节磁场使 $E_F$ 滑过局域态区间（迁移率隙）时，占据的扩展态数量保持不变，因此霍尔电导率锁定在 $\\sigma_{xy} = \\nu e^2/h$ 的平台上，同时由于费米面处无扩展态可供散射，$\\sigma_{xx} = 0$。",
+     "在二维各向异性磁输运张量求逆下，$\\sigma_{xx} = 0$ 与 $\\sigma_{xy} \\neq 0$ 会同时给出 $\\rho_{xx} = 0$（无耗散纵向输运）与 $\\rho_{xy} = 1/\\sigma_{xy} = h/(\\nu e^2)$。从实空间看，样品边界的限制势使朗道能级在边缘向上弯曲并穿过 $E_F$，形成 $\\nu$ 条手性边缘态（chiral edge states）：同一侧边缘的所有通道只沿单一方向传播，反向通道远在样品另一侧。只要样品宽度远大于磁长度 $\\ell_B$，杂质无法引起跨样品的背散射。从动量空间看，TKNN 理论证明 $\\sigma_{xy}$ 等于所有占据磁布洛赫能带的贝里曲率积分——即第一陈数（Chern number）之和乘以 $e^2/h$，这种拓扑不变量对样品几何形状、材料细节和弱无序完全不敏感。",
+     "本效应在独立电子（无相互作用）近似下即可成立，其观测条件是热涨落远小于朗道能隙（$k_B T \\ll \\hbar\\omega_c$）且无序展宽 $\\Gamma < \\hbar\\omega_c$，同时需要非零无序来产生局域态平台。在交互动画中：当你增大磁场 $B$，朗道能级依次扫过费米面，可以看到 $\\rho_{xy}$ 走出一级级台阶，而 $\\rho_{xx}$ 在能级中心穿过 $E_F$ 时出现舒勃尼科夫–德哈斯（SdH）尖峰、在平台区彻底落回零；适度增加无序会让平台变宽，但过强无序会使能级重叠并摧毁量子化；升高温度 $T$ 则会通过热激发跨过迁移率隙，使 $\\rho_{xx}$ 谷底抬升、平台边缘被抹圆。此外，当电流密度过高导致霍尔电场倾斜朗道能级引发齐纳隧穿，或在极高迁移率样品中电子-电子库仑相互作用占主导时，单粒子整数量子霍尔图像将失效（后者会衍生出分数量子霍尔效应）。"
+    ],
+    "equations": [
+     {
+      "name": "量子化霍尔电阻率",
+      "tex": "\\rho_{xy} = R_{xy} = \\frac{h}{\\nu e^2} = \\frac{R_K}{\\nu}",
+      "meaning": "在二维体系中霍尔电阻率与霍尔电阻量纲相同，第 $\\nu$（$\\nu = 1, 2, 3, \\dots$）个平台的值仅由普朗克常数 $h$ 与元电荷 $e$ 决定，精度可达 $10^{-10}$。适用于低温（$k_B T \\ll \\Delta$）、弱无序且体态处于迁移率隙的二维电子气。",
+      "vars": [
+       [
+        "\\rho_{xy}",
+        "霍尔电阻率（二维下等于霍尔电阻 $R_{xy}$）",
+        "\\Omega"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\nu",
+        "朗道能级填充因子（正整数）",
+        "1"
+       ],
+       [
+        "R_K",
+        "冯·克里青常数（$h/e^2 \\approx 25\\,812.807\\ \\Omega$）",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "朗道能级简并度与填充因子",
+      "tex": "\\nu = \\frac{n_s}{n_B} = \\frac{n_s h}{eB} = 2\\pi \\ell_B^2 n_s, \\quad \\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "给出每个自旋分辨的朗道能级单位面积可容纳的电子数 $n_B = eB/h$ 以及填充因子 $\\nu$。当 $\\nu$ 处于整数附近时出现整数量子霍尔平台；若自旋简并未劈裂，则平台仅出现在偶数 $\\nu$。",
+      "vars": [
+       [
+        "n_s",
+        "二维电子气面密度",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "n_B",
+        "单个朗道能级面简并度",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "B",
+        "垂直磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "\\ell_B",
+        "磁长度",
+        "\\text{m}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "二维电阻率与电导率张量转换",
+      "tex": "\\rho_{xx} = \\frac{\\sigma_{xx}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}, \\quad \\rho_{xy} = \\frac{\\sigma_{xy}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}",
+      "meaning": "揭示量子霍尔平台上的核心反直觉现象：只要 $\\sigma_{xy} \\neq 0$，纵向电导率 $\\sigma_{xx} = 0$（体内绝缘）必然同时导致纵向电阻率 $\\rho_{xx} = 0$（无耗散输运）。适用于各向同性二维线性响应区。",
+      "vars": [
+       [
+        "\\rho_{xx}",
+        "纵向电阻率",
+        "\\Omega"
+       ],
+       [
+        "\\sigma_{xx}",
+        "纵向电导率",
+        "\\text{S}"
+       ],
+       [
+        "\\sigma_{xy}",
+        "霍尔电导率",
+        "\\text{S}"
+       ]
+      ]
+     },
+     {
+      "name": "TKNN 拓扑陈数公式",
+      "tex": "\\sigma_{xy} = \\frac{e^2}{h} \\sum_{n \\in \\text{occ}} C_n, \\quad C_n = \\frac{1}{2\\pi} \\int_{\\text{BZ}} \\Omega_n(\\mathbf{k}) \\, d^2 k \\in \\mathbb{Z}",
+      "meaning": "将量子化霍尔电导率表达为所有被占据能带第一陈数 $C_n$ 之和。由于闭合二维环面（布里渊区）上的贝里曲率积分必然是整数，只要能隙不闭合，$\\sigma_{xy}$ 对微扰免疫。",
+      "vars": [
+       [
+        "C_n",
+        "第 $n$ 条能带的第一陈数（整数拓扑不变量）",
+        "1"
+       ],
+       [
+        "\\Omega_n(\\mathbf{k})",
+        "第 $n$ 条能带的贝里曲率",
+        "\\text{m}^2"
+       ],
+       [
+        "\\mathbf{k}",
+        "二维晶体波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "纵向电阻率的热激活行为",
+      "tex": "\\rho_{xx}(T) \\propto \\exp\\left(-\\frac{\\Delta}{2 k_B T}\\right)",
+      "meaning": "在平台中心区域，体态激发需要跨越迁移率隙 $\\Delta$，因此有限温度下 $\\rho_{xx}$ 按阿伦尼乌斯规律随 $1/T$ 指数衰减（极低温下还会过渡到变程跳跃导电）。",
+      "vars": [
+       [
+        "\\Delta",
+        "迁移率隙（激活能隙）",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从二维自由电子在垂直磁场 $\\mathbf{B} = B\\hat{z}$ 中的薛定谔方程出发，选取朗道规范 $\\mathbf{A} = (0, Bx, 0)$，哈密顿量为 $H = \\frac{p_x^2}{2m^*} + \\frac{(p_y + eBx)^2}{2m^*}$。沿 $y$ 方向平移不变使 $k_y$ 守恒，波函数在 $x$ 方向退化为以引导中心 $x_0 = -\\ell_B^2 k_y$ 为平衡位置的简谐振子，本征能量为 $E_n = \\hbar\\omega_c(n + 1/2)$。",
+     "对尺寸为 $L_x \\times L_y$ 的样品施加沿 $y$ 方向的周期性边界条件 $k_y = 2\\pi j / L_y$，并要求引导中心落在样品内部 $0 \\le |x_0| \\le L_x$，由此得出每个自旋分辨朗道能级的总态数为 $N_B = \\frac{L_x L_y}{2\\pi \\ell_B^2} = \\frac{eB}{h} L_x L_y$，即每穿过一个磁通量子 $\\Phi_0 = h/e$ 对应一个量子态。",
+     "考察无杂质的理想二维电子气：在交叉电场 $E_x$ 与磁场 $B$ 下，转换到以漂移速度 $v_y = E_x/B$ 运动的参考系中电场消失，回到实验室系即得电流密度 $j_y = -n_s e v_y = -(n_s e/B) E_x$，从而 $\\rho_{xy} = B/(n_s e)$，呈无平台的斜直线。这说明真实平台必须引入无序。",
+     "引入弱无序势后，朗道能级展宽，除能带中心附近的扩展态外，带尾态发生局域化。将样品卷成周长为 $L_y$ 的空心圆筒（劳克林规范论证），让沿轴向的假想磁通 $\\Phi$ 从 $0$ 绝热增加到 $\\Phi_0 = h/e$，等效于在 $y$ 方向施加规范势变化 $\\Delta A_y = \\Phi_0 / L_y$。",
+     "绝热插入一个磁通量子后，系统哈密顿量回到原状，每个局域态因不环绕圆筒一圈而仅改变相位、对净能量无贡献；但所有扩展态的引导中心整体平移一个格距 $\\Delta x_0 = -\\ell_B^2 (2\\pi / L_y)$，从而把精确整数 $\\nu$ 个电子从圆筒一端输运到另一端，引起总能量变化 $\\Delta U = \\nu e V_H$（$V_H$ 为两端霍尔电压）。",
+     "由法拉第定律与热力学关系 $I_y = \\frac{\\partial U}{\\partial \\Phi} = \\frac{\\Delta U}{\\Phi_0} = \\frac{\\nu e V_H}{h/e} = \\nu \\frac{e^2}{h} V_H$，立得霍尔电导率 $\\sigma_{xy} = \\nu e^2/h$。由于费米能级处于局域态区，$\\sigma_{xx} = 0$，代入张量求逆公式即得 $\\rho_{xx} = 0$ 与 $\\rho_{xy} = h/(\\nu e^2)$。"
+    ],
+    "example": "已知 GaAs/AlGaAs 二维电子气的面密度 $n_s = 2.4 \\times 10^{15}\\ \\text{m}^{-2}$，电子有效质量 $m^* = 0.067 m_e$。求 $\\nu = 2$ 量子霍尔平台中心对应的磁场 $B$、霍尔电阻 $R_{xy}$、朗道能级间距 $\\hbar\\omega_c$ 与磁长度 $\\ell_B$。\n1. 磁场：利用 $\\Phi_0 = h/e \\approx 4.136 \\times 10^{-15}\\ \\text{Wb}$，得 $B = \\frac{n_s \\Phi_0}{\\nu} = \\frac{2.4 \\times 10^{15} \\times 4.136 \\times 10^{-15}}{2} \\approx 4.96\\ \\text{T}$。\n2. 霍尔电阻：$R_{xy} = \\frac{R_K}{2} = \\frac{25\\,812.807\\ \\Omega}{2} \\approx 12\\,906.40\\ \\Omega \\approx 12.91\\ \\text{k}\\Omega$。\n3. 朗道能级间距（$\\nu=2$ 填满 $n=0$ 的两个自旋子能级，上方能隙主要是回旋能隙）：$\\hbar\\omega_c = \\frac{\\hbar e B}{m^*} = \\frac{0.1158\\ \\text{meV/T}}{0.067} \\times 4.96\\ \\text{T} \\approx 8.58\\ \\text{meV}$，对应特征温度 $\\hbar\\omega_c/k_B \\approx 100\\ \\text{K}$（因此 $T = 1.5\\ \\text{K}$ 时 $k_B T \\ll \\hbar\\omega_c$ 极易满足）。\n4. 磁长度：$\\ell_B = \\sqrt{\\hbar/(eB)} \\approx 25.66\\ \\text{nm} / \\sqrt{4.96} \\approx 11.5\\ \\text{nm}$。",
+    "numbers": "冯·克里青常数 $R_K = h/e^2 = 25\\,812.807\\,45\\dots\\ \\Omega$（2019 SI 精确定义）；典型观测条件：Si MOSFET 或 GaAs/AlGaAs 2DEG，$n_s \\sim 10^{15}\\text{–}10^{16}\\ \\text{m}^{-2}$，$B \\sim 2\\text{–}15\\ \\text{T}$，$T \\lesssim 4\\ \\text{K}$（石墨烯因狄拉克色散大能隙甚至可在室温与 $B \\sim 30\\ \\text{T}$ 下观测到）；平台量化复现精度优于 $10^{-9}$。",
+    "history": "1980 年 2 月，德国物理学家克劳斯·冯·克里青（Klaus von Klitzing）与合作者在法国格勒诺布尔高磁场实验室测量 Si MOSFET 时，意外发现霍尔电阻在强磁场低温下锁定为 $h/(\\nu e^2)$，且与样品细节无关，他因此独享 1985 年诺贝尔物理学奖。随后劳克林（1981）的规范论证与索利斯等人（TKNN，1982）的陈数理论揭示了该现象的拓扑本质，直接开启了拓扑绝缘体与拓扑物态的现代凝聚态物理学时代。",
+    "applications": "整数量子霍尔效应是国际单位制（SI）中电阻基准的实现核心——通过测量 $\\nu = 2$ 平台（$R_K/2 \\approx 12\\,906.4\\ \\Omega$）可直接复现欧姆标准，并与约瑟夫森电压基准联用精确标定精细结构常数 $\\alpha$。基于单层石墨烯的量子霍尔电阻标准已可在更低磁场与更高温度下运行。",
+    "misconceptions": [
+     "误区：「样品越纯净、杂质越少，量子霍尔平台就越宽越容易观测。」纠正：恰恰相反，完全没有杂质的理想二维电子气受伽利略不变性制约，霍尔电阻率只是一条光滑斜线，平台宽度为零；必须存在适度无序制造局域态（迁移率隙）才能撑起有限宽度的平台（当然无序过强也会破坏朗道能级间距）。",
+     "误区：「纵向电阻率 $\\rho_{xx} = 0$ 意味着体内是像超导体一样的完美导体，纵向电导率 $\\sigma_{xx} = \\infty$。」纠正：在量子霍尔平台上，体内实际上是绝缘体（$\\sigma_{xx} = 0$）；由于非对角霍尔电导率 $\\sigma_{xy} \\neq 0$，根据二维张量求逆 $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2)$，$\\sigma_{xx} = 0$ 反而给出 $\\rho_{xx} = 0$，电流是由边缘态无耗散承载的。",
+     "误区：「平台上的电阻值严格为 $h/(\\nu e^2)$ 是因为样品经过特殊精密加工，消除了接触和几何误差。」纠正：量子化精度源于贝里曲率积分（陈数）的拓扑不变性以及手性边缘态免于背散射，只要体态有能隙且边缘相距远大于 $\\ell_B$，即使样品形状不规则、含有大量弱杂质，四端霍尔电阻依然精确到 $10^{-9}$ 量级。"
+    ],
+    "quiz": [
+     {
+      "q": "在一个绝对洁净（无任何杂质与晶格势）、无限大的二维电子气中，施加垂直强磁场时霍尔电阻率 $\\rho_{xy}(B)$ 将呈现什么特征？",
+      "options": [
+       "出现无限宽且无限陡峭的整数量子霍尔平台",
+       "退化为经典线性关系 $\\rho_{xy} = B/(n_s e)$，没有量子化平台",
+       "只在奇数填充因子处出现平台",
+       "$\\rho_{xy}$ 恒等于零"
+      ],
+      "answer": 1,
+      "explain": "在无杂质的平移不变体系中，伽利略不变性保证转换到漂移速度 $v = E/B$ 的参考系后电场为零，因此 $\\rho_{xy} = B/(n_s e)$ 严格呈直线；真实样品中的平台依赖于无序造成的朗道能级带尾局域态。"
+     },
+     {
+      "q": "在整数量子霍尔平台中心，关于二维电子气的纵向电导率 $\\sigma_{xx}$ 与纵向电阻率 $\\rho_{xx}$，下列说法正确的是？",
+      "options": [
+       "$\\sigma_{xx} \\to \\infty$ 且 $\\rho_{xx} \\to 0$",
+       "$\\sigma_{xx} \\to 0$ 且 $\\rho_{xx} \\to \\infty$",
+       "$\\sigma_{xx} \\to 0$ 且 $\\rho_{xx} \\to 0$",
+       "$\\sigma_{xx}$ 与 $\\rho_{xx}$ 均达到极大值"
+      ],
+      "answer": 2,
+      "explain": "由于体态费米面位于迁移率隙中，$\\sigma_{xx} = 0$；而在二维磁输运张量中 $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2)$，只要 $\\sigma_{xy} \\neq 0$，$\\sigma_{xx} = 0$ 就会同时给出 $\\rho_{xx} = 0$。"
+     },
+     {
+      "q": "为什么整数量子霍尔态下的手性边缘态能够实现宏观距离上的几乎无背散射输运？",
+      "options": [
+       "同一侧样品边缘只存在单向传播的通道，反向通道位于宏观距离之外的对侧边缘",
+       "边缘处磁场完全消失，电子退化为弹道自由电子",
+       "杂质只分布在样品内部，物理上不会出现在样品边界",
+       "边缘态电子形成了库珀对，具有超导能隙"
+      ],
+      "answer": 0,
+      "explain": "强磁场破缺了时间反演对称性，使同一条边界上的边缘态呈手性单向传播；弹性散射要实现背散射必须把电子散射到相距远大于 $\\ell_B$ 的另一侧边界，其跃迁概率指数趋近于零。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a two-dimensional electron gas under a strong perpendicular magnetic field at low temperature, the Hall resistivity departs from the classical linear law and locks onto extraordinarily flat, topologically protected plateaus at $\\rho_{xy} = h/(\\nu e^2)$ for integer $\\nu$, accompanied by vanishing longitudinal resistivity $\\rho_{xx} \\to 0$.",
+    "analogy": "Picture the edges of a quantum Hall bar as a divided multi-lane highway where all lanes along the top edge carry traffic strictly eastbound, all lanes along the bottom edge run strictly westbound, and the wide median in between (the localized bulk) is impassable. Even if potholes (impurities) dot the road, cars cannot make a U-turn into oncoming traffic—they simply detour around each obstacle with zero net backscattering ($\\rho_{xx} = 0$), and each open lane contributes an exact conductance quantum $e^2/h$. The analogy breaks down because it invites a classical picture of electrons bouncing along walls, hiding both the crucial role of disorder-induced bulk localization in creating finite plateau widths and the global topological origin (Chern number) of the exact quantization.",
+    "principle": [
+     "When a two-dimensional electron gas (2DEG)—such as an inversion layer in a Si MOSFET or a GaAs/AlGaAs heterostructure—is subjected to a strong perpendicular magnetic field $B$, orbital cyclotron motion quantizes into discrete, evenly spaced Landau levels $E_n = \\hbar\\omega_c(n + 1/2)$ with $\\omega_c = eB/m^*$. Each spin-resolved Landau level has a massive but finite areal degeneracy $n_B = eB/h = B/\\Phi_0$, where $\\Phi_0 = h/e$ is the flux quantum. Defining the filling factor $\\nu = n_s/n_B = n_s h/(eB)$, sweeping $B$ (or the carrier density $n_s$) places the Fermi level $E_F$ between the $\\nu$-th and $(\\nu+1)$-th Landau levels, opening a bulk energy gap.",
+     "Remarkably, a perfectly clean, translationally invariant 2DEG would show no plateaus at all: Galilean invariance forces $\\rho_{xy} = B/(n_s e)$ strictly along the classical straight line. Moderate disorder is therefore essential. Impurity potentials broaden each delta-function Landau level into a band whose tails consist of Anderson-localized states trapped on potential hills and valleys, leaving only a narrow band of extended (delocalized) states near each Landau-level center. As $B$ is varied and $E_F$ moves through the localized tails (the mobility gap), the number of filled extended states does not change, locking the Hall conductivity onto a flat plateau $\\sigma_{xy} = \\nu e^2/h$ while driving $\\sigma_{xx} \\to 0$.",
+     "In two dimensions, inverting the conductivity tensor with $\\sigma_{xx} = 0$ and $\\sigma_{xy} \\neq 0$ produces the famous dual condition $\\rho_{xx} = 0$ (dissipationless flow) and $\\rho_{xy} = 1/\\sigma_{xy} = h/(\\nu e^2)$. In real space, the confining potential bends each Landau level upward at the sample boundaries to cross $E_F$, creating $\\nu$ one-dimensional chiral edge channels that propagate in opposite directions on opposite edges; elastic backscattering is exponentially suppressed because reverse-moving states reside a macroscopic sample width away ($W \\gg \\ell_B$). In momentum space, the TKNN theorem shows that $\\sigma_{xy}$ equals $e^2/h$ times the sum of first Chern numbers—integrals of the Berry curvature over filled magnetic Bloch bands—making the quantization a topological invariant insensitive to sample shape, material, or microscopic disorder.",
+     "The integer quantum Hall effect (IQHE) is well captured within the independent-electron approximation, provided thermal energy is much smaller than the gap ($k_B T \\ll \\hbar\\omega_c$) and disorder broadening stays below the level spacing ($\\Gamma < \\hbar\\omega_c$) while remaining non-zero. In the interactive animation, sweeping $B$ moves Landau levels across $E_F$, generating crisp $\\rho_{xy}$ staircases while $\\rho_{xx}$ exhibits Shubnikov–de Haas spikes at level centers and drops to zero across every plateau; increasing disorder initially widens the plateaus until adjacent levels merge and destroy the gaps; raising $T$ thermally excites carriers across the mobility gap, lifting $\\rho_{xx}$ off zero and rounding the plateau edges. The single-particle picture breaks down at high current density (breakdown via Hall-field-induced Zener tunneling) or in ultra-clean samples where electron-electron Coulomb interactions dominate, giving rise to the fractional quantum Hall effect."
+    ],
+    "equations": [
+     {
+      "name": "Quantized Hall Resistivity",
+      "tex": "\\rho_{xy} = R_{xy} = \\frac{h}{\\nu e^2} = \\frac{R_K}{\\nu}",
+      "meaning": "In 2D, Hall resistivity and Hall resistance coincide. On the $\\nu$-th plateau ($\\nu = 1, 2, 3, \\dots$), $R_{xy}$ depends solely on fundamental constants $h$ and $e$, reproducible to parts in $10^{10}$. Valid for a 2DEG at low temperature ($k_B T \\ll \\Delta$) with $E_F$ inside a mobility gap.",
+      "vars": [
+       [
+        "\\rho_{xy}",
+        "Hall resistivity (equals Hall resistance $R_{xy}$ in 2D)",
+        "\\Omega"
+       ],
+       [
+        "h",
+        "Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "\\nu",
+        "Landau-level filling factor (positive integer)",
+        "1"
+       ],
+       [
+        "R_K",
+        "von Klitzing constant ($h/e^2 \\approx 25\\,812.807\\ \\Omega$)",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "Landau-Level Degeneracy & Filling Factor",
+      "tex": "\\nu = \\frac{n_s}{n_B} = \\frac{n_s h}{eB} = 2\\pi \\ell_B^2 n_s, \\quad \\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "Relates the sheet density $n_s$ to the areal degeneracy $n_B = eB/h$ of one spin-resolved Landau level. Integer plateaus center around integer $\\nu$ (only even $\\nu$ appear if Zeeman spin splitting is unresolved).",
+      "vars": [
+       [
+        "n_s",
+        "2D sheet electron density",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "n_B",
+        "Degeneracy per unit area per Landau level",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "B",
+        "Perpendicular magnetic field",
+        "\\text{T}"
+       ],
+       [
+        "\\ell_B",
+        "Magnetic length",
+        "\\text{m}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "2D Resistivity-Conductivity Inversion",
+      "tex": "\\rho_{xx} = \\frac{\\sigma_{xx}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}, \\quad \\rho_{xy} = \\frac{\\sigma_{xy}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}",
+      "meaning": "Resolves the apparent paradox that an insulating bulk ($\\sigma_{xx} = 0$) simultaneously exhibits zero longitudinal resistivity ($\\rho_{xx} = 0$) whenever $\\sigma_{xy} \\neq 0$. Valid in the isotropic 2D linear-response regime.",
+      "vars": [
+       [
+        "\\rho_{xx}",
+        "Longitudinal resistivity",
+        "\\Omega"
+       ],
+       [
+        "\\sigma_{xx}",
+        "Longitudinal conductivity",
+        "\\text{S}"
+       ],
+       [
+        "\\sigma_{xy}",
+        "Hall conductivity",
+        "\\text{S}"
+       ]
+      ]
+     },
+     {
+      "name": "TKNN Topological Chern-Number Formula",
+      "tex": "\\sigma_{xy} = \\frac{e^2}{h} \\sum_{n \\in \\text{occ}} C_n, \\quad C_n = \\frac{1}{2\\pi} \\int_{\\text{BZ}} \\Omega_n(\\mathbf{k}) \\, d^2 k \\in \\mathbb{Z}",
+      "meaning": "Expresses the quantized Hall conductivity in terms of the first Chern numbers $C_n$ of filled bands. Because the integral of Berry curvature over a closed 2D Brillouin zone is strictly an integer, $\\sigma_{xy}$ cannot vary continuously unless the bulk gap closes.",
+      "vars": [
+       [
+        "C_n",
+        "First Chern number of band $n$ (integer topological invariant)",
+        "1"
+       ],
+       [
+        "\\Omega_n(\\mathbf{k})",
+        "Berry curvature of band $n$",
+        "\\text{m}^2"
+       ],
+       [
+        "\\mathbf{k}",
+        "2D crystal wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermally Activated Longitudinal Resistivity",
+      "tex": "\\rho_{xx}(T) \\propto \\exp\\left(-\\frac{\\Delta}{2 k_B T}\\right)",
+      "meaning": "Describes the exponential suppression of longitudinal dissipation at plateau centers as $T$ drops below the mobility gap $\\Delta$ (crossing over to variable-range hopping at the lowest temperatures).",
+      "vars": [
+       [
+        "\\Delta",
+        "Mobility (activation) gap",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the 2D Schrödinger equation in a perpendicular field $\\mathbf{B} = B\\hat{z}$ using the Landau gauge $\\mathbf{A} = (0, Bx, 0)$: $H = \\frac{p_x^2}{2m^*} + \\frac{(p_y + eBx)^2}{2m^*}$. Translation invariance along $y$ conserves $k_y$, reducing the $x$-motion to a harmonic oscillator centered at $x_0 = -\\ell_B^2 k_y$ with energies $E_n = \\hbar\\omega_c(n + 1/2)$.",
+     "Imposing periodic boundary conditions $k_y = 2\\pi j / L_y$ on an $L_x \\times L_y$ sheet and requiring the guiding center to lie within $0 \\le |x_0| \\le L_x$ yields $N_B = \\frac{L_x L_y}{2\\pi\\ell_B^2} = \\frac{eB}{h} L_x L_y$ states per spin-resolved Landau level—exactly one state per magnetic flux quantum $\\Phi_0 = h/e$.",
+     "For a disorder-free, Galilean-invariant 2DEG in crossed $E_x$ and $B$, boosting to the drift frame $v_y = E_x/B$ eliminates the electric field; transforming back gives $j_y = -n_s e E_x / B$, so $\\rho_{xy} = B/(n_s e)$ with no plateaus. Disorder is therefore required to create plateaus.",
+     "Adding weak disorder broadens each Landau level into localized tails surrounding a narrow band of extended states. Following Laughlin's gauge argument, roll the 2DEG into a cylinder of circumference $L_y$ and adiabatically thread a fictitious flux $\\Phi$ along its axis from $0$ to $\\Phi_0 = h/e$, shifting the vector potential by $\\Delta A_y = \\Phi_0/L_y$.",
+     "After threading one flux quantum, the Hamiltonian returns to itself. Localized states do not encircle the cylinder and suffer no net spectral flow, whereas every extended state shifts its guiding center by $\\Delta x_0 = -\\ell_B^2(2\\pi/L_y)$, pumping an exact integer $\\nu$ of electrons from one edge of the cylinder to the other and changing the energy by $\\Delta U = \\nu e V_H$.",
+     "Using $I_y = \\frac{\\partial U}{\\partial \\Phi} = \\frac{\\Delta U}{\\Phi_0} = \\frac{\\nu e V_H}{h/e} = \\nu \\frac{e^2}{h} V_H$ directly yields $\\sigma_{xy} = \\nu e^2/h$. With $E_F$ inside the localized states, $\\sigma_{xx} = 0$, and tensor inversion immediately gives $\\rho_{xx} = 0$ and $\\rho_{xy} = h/(\\nu e^2)$."
+    ],
+    "example": "Consider a GaAs/AlGaAs 2DEG with sheet density $n_s = 2.4 \\times 10^{15}\\ \\text{m}^{-2}$ and effective mass $m^* = 0.067 m_e$. Find the magnetic field $B$, Hall resistance $R_{xy}$, cyclotron spacing $\\hbar\\omega_c$, and magnetic length $\\ell_B$ at the center of the $\\nu = 2$ plateau.\n1. Magnetic field: With $\\Phi_0 = h/e \\approx 4.136 \\times 10^{-15}\\ \\text{Wb}$, $B = \\frac{n_s \\Phi_0}{\\nu} = \\frac{2.4 \\times 10^{15} \\times 4.136 \\times 10^{-15}}{2} \\approx 4.96\\ \\text{T}$.\n2. Hall resistance: $R_{xy} = \\frac{R_K}{2} = \\frac{25\\,812.807\\ \\Omega}{2} \\approx 12\\,906.40\\ \\Omega \\approx 12.91\\ \\text{k}\\Omega$.\n3. Cyclotron energy (at $\\nu = 2$, both spin branches of $n=0$ are filled, so the gap is predominantly the cyclotron gap): $\\hbar\\omega_c = \\frac{\\hbar e B}{m^*} = \\frac{0.1158\\ \\text{meV/T}}{0.067} \\times 4.96\\ \\text{T} \\approx 8.58\\ \\text{meV}$, corresponding to $\\hbar\\omega_c / k_B \\approx 100\\ \\text{K}$ (easily satisfying $k_B T \\ll \\hbar\\omega_c$ at $T = 1.5\\ \\text{K}$).\n4. Magnetic length: $\\ell_B = \\sqrt{\\hbar/(eB)} \\approx 25.66\\ \\text{nm} / \\sqrt{4.96} \\approx 11.5\\ \\text{nm}$.",
+    "numbers": "von Klitzing constant $R_K = h/e^2 = 25\\,812.807\\,45\\dots\\ \\Omega$ (exact in the 2019 SI); typical IQHE conditions: Si MOSFET or GaAs/AlGaAs 2DEG with $n_s \\sim 10^{15}\\text{–}10^{16}\\ \\text{m}^{-2}$, $B \\sim 2\\text{–}15\\ \\text{T}$, $T \\lesssim 4\\ \\text{K}$ (graphene exhibits IQHE even at room temperature near $30\\ \\text{T}$); quantization reproducibility better than $10^{-9}$.",
+    "history": "In February 1980, Klaus von Klitzing, Gerhard Dorda, and Michael Pepper discovered the integer quantum Hall effect in a Si MOSFET at the Grenoble High Magnetic Field Laboratory, earning von Klitzing the 1985 Nobel Prize in Physics. Laughlin's gauge argument (1981) and the TKNN Chern-number formulation (1982, honored in the 2016 Nobel Prize) revealed that the quantized conductance is a topological invariant, inaugurating modern topological condensed-matter physics.",
+    "applications": "The IQHE underpins the international SI resistance standard: metrology labs calibrate the ohm directly against the $\\nu = 2$ plateau ($R_K/2 \\approx 12\\,906.4\\ \\Omega$) and combine it with the Josephson effect to determine the fine-structure constant $\\alpha$. Graphene-based quantum Hall standards now operate at lower fields and higher temperatures than traditional GaAs devices.",
+    "misconceptions": [
+     "Misconception: \"The cleaner the sample, the wider and sharper the integer quantum Hall plateaus.\" Correction: In a perfectly disorder-free 2DEG, Galilean invariance eliminates plateaus altogether, leaving only the classical straight line $\\rho_{xy} = B/(n_s e)$. Moderate disorder is required to produce localized states that pin $E_F$ across a finite field range.",
+     "Misconception: \"Zero longitudinal resistivity ($\\rho_{xx} = 0$) means the bulk is a perfect conductor with $\\sigma_{xx} = \\infty$, like a superconductor.\" Correction: On a plateau, the bulk is actually an insulator ($\\sigma_{xx} = 0$). Because $\\sigma_{xy} \\neq 0$, inverting the 2D conductivity tensor gives $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2) = 0$; current flows without dissipation along the chiral edges.",
+     "Misconception: \"Precision quantization to $10^{-9}$ requires atomically perfect bar geometry.\" Correction: Because $\\sigma_{xy}$ is set by an integer topological invariant (Chern number) and chiral edge modes cannot backscatter across a wide sample ($W \\gg \\ell_B$), the four-terminal Hall resistance is immune to irregular edges and weak impurities."
+    ],
+    "quiz": [
+     {
+      "q": "What does the Hall resistivity $\\rho_{xy}(B)$ look like in an idealized, infinitely clean (zero-disorder) 2D electron gas?",
+      "options": [
+       "Infinitely wide, razor-sharp integer plateaus",
+       "The classical straight line $\\rho_{xy} = B/(n_s e)$ with no plateaus",
+       "Plateaus only at odd filling factors",
+       "$\\rho_{xy} = 0$ at all magnetic fields"
+      ],
+      "answer": 1,
+      "explain": "Without disorder, Galilean invariance guarantees that boosting to the $\\mathbf{E}\\times\\mathbf{B}$ drift frame removes the electric field, locking $\\rho_{xy} = B/(n_s e)$ everywhere. Localized states created by disorder are required for finite plateaus."
+     },
+     {
+      "q": "At the center of an integer quantum Hall plateau, what are the values of the longitudinal conductivity $\\sigma_{xx}$ and longitudinal resistivity $\\rho_{xx}$?",
+      "options": [
+       "$\\sigma_{xx} \\to \\infty$ and $\\rho_{xx} \\to 0$",
+       "$\\sigma_{xx} \\to 0$ and $\\rho_{xx} \\to \\infty$",
+       "$\\sigma_{xx} \\to 0$ and $\\rho_{xx} \\to 0$",
+       "Both $\\sigma_{xx}$ and $\\rho_{xx}$ peak simultaneously"
+      ],
+      "answer": 2,
+      "explain": "With $E_F$ in the mobility gap, the bulk is insulating ($\\sigma_{xx} = 0$). Because $\\sigma_{xy} \\neq 0$, tensor inversion $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2)$ forces $\\rho_{xx} = 0$ at the same time."
+     },
+     {
+      "q": "Why can chiral edge states in the IQHE carry current over macroscopic distances without elastic backscattering?",
+      "options": [
+       "All channels on a given edge propagate in only one direction, while reverse-moving channels reside on the opposite edge far away",
+       "The magnetic field vanishes at the sample edges, restoring ballistic free electrons",
+       "Impurities physically segregate away from the sample boundaries",
+       "Edge electrons pair into Cooper pairs with a superconducting gap"
+      ],
+      "answer": 0,
+      "explain": "Strong magnetic fields break time-reversal symmetry, making edge modes unidirectional (chiral). Backscattering requires scattering an electron across the entire insulating bulk ($W \\gg \\ell_B$) to the opposite edge, which is exponentially suppressed."
+     }
+    ]
+   }
+  },
+  "fractional_qhe": {
+   "zh": {
+    "summary": "在极高迁移率、极低温和超强磁场的二维电子气中，强烈的电子-电子库仑相互作用使部分填充的最低朗道能级凝聚为不可压缩拓扑量子液体，产生分数填充因子 $\\nu = p/q$（如 $1/3, 2/5, 3/7$）处的霍尔平台、分数电荷准粒子，并可优雅地映射为复合费米子的整数量子霍尔效应。",
+    "analogy": "如果说整数量子霍尔效应像是把座位有限的剧场一层层坐满，那么分数量子霍尔效应则是当一楼只坐了三分之一观众时，观众之间极度厌恶挨着坐（库仑排斥），于是大家自发跳起高度同步的集体圆舞，在彼此周围留出固定宽度的空白（每名电子绑定偶数个磁通涡旋，变成「复合费米子」），从而形成一种极其稳定的集体液态。在这个集体舞阵里，抽出一个空位再均摊给整个舞阵，竟等价于一个只带 $e/3$ 电荷的激发！这一类比的局限在于：经典舞者只是保持空间距离，而真实电子的劳克林波函数携带量子相位缠绕，使准粒子不仅电荷分数化，连量子交换统计也变成介于玻色子与费米子之间的「任意子」（anyon）。",
+    "principle": [
+     "当磁场强到使所有电子都挤入自旋极化的最低朗道能级（LLL，$n=0$，填充因子 $\\nu < 1$）时，所有单粒子态的动能被完全冻结在 $\\frac{1}{2}\\hbar\\omega_c$，单粒子理论预测能级内部没有任何能隙。然而 1982 年在超高迁移率 GaAs/AlGaAs 样品中，实验在 $\\nu = 1/3$ 等分数处发现了精确的霍尔平台 $\\rho_{xy} = h/(\\nu e^2)$ 与 $\\rho_{xx} \\to 0$。这宣告独立电子近似彻底失效：在动能淬灭后，电子间的库仑排斥能 $E_C = e^2/(4\\pi\\varepsilon_0\\varepsilon_r \\ell_B)$ 成为唯一主导能量，驱使电子形成强关联的不可压缩量子液体（而非维格纳晶体，后者仅在极低填充 $\\nu \\lesssim 1/7$ 时胜出）。",
+     "劳克林（Laughlin）为 $\\nu = 1/m$（$m = 1, 3, 5, \\dots$）写出了极具洞察力的多体试探波函数 $\\Psi_m \\propto \\prod_{j<k}(z_j - z_k)^m \\exp(-\\sum_i |z_i|^2 / 4\\ell_B^2)$。由于任意两个电子靠近时波函数以 $m$ 阶零点迅速衰减，电子之间保持很高的相对角动量，极大幅度降低了库仑排斥能；而自旋极化费米子的交换反对称性要求 $m$ 必须为奇数。在该液体中绝热插入一个磁通量子 $\\Phi_0 = h/e$ 会激发出一个「准空穴」；插入 $m$ 个磁通量子才恰好移走一个完整电子，因此单个准空穴携带分数电荷 $e^* = +e/m$（如 $e/3$），且交换两个准粒子会产生分数相位 $e^{i\\pi/m}$，它们是遵循分数统计的阿贝尔任意子（Abelian anyons）。",
+     "为统一解释 $\\nu = 1/3, 2/5, 3/7, 2/3, 3/5, \\dots$ 等丰富的奇数分母层级，贾因（Jain）提出了复合费米子（Composite Fermion, CF）理论：想象每个电子绑定偶数个（$2s$ 个）量子化磁通涡旋形成复合费米子。由于绑定偶数个涡旋只给交换相位增加 $2\\pi$ 的整数倍，复合费米子依然服从费米统计。在平均场近似下，被绑定的磁通抵消掉一部分外磁场，复合费米子只感受到减弱后的有效磁场 $B^* = B - 2s n_s \\Phi_0 = B(1 - 2s\\nu)$。于是，强相互作用电子在 $\\nu = \\frac{p}{2sp \\pm 1}$（贾因序列）处的分数量子霍尔效应，被惊人地等价为近自由复合费米子填满 $p$ 个有效朗道能级（$\\Lambda$ 能级）的整数量子霍尔效应！更令人赞叹的是，在 $\\nu = 1/2$（$s=1$）处 $B^* = 0$，复合费米子感受到零有效磁场，形成无能隙的「复合费米子费米海」，这一预言已为声表面波和磁聚焦实验直接证实。",
+     "劳克林与复合费米子理论基于最低朗道能级投影（假设朗道能级混合参数 $E_C/(\\hbar\\omega_c)$ 较小）、自旋完全极化及极低无序近似，且平均场 CF 图像忽略了陈-西蒙斯规范场涨落与残余 CF 间相互作用（在偶分母态 $\\nu = 5/2$ 处，残余吸引相互作用反而可使复合费米子配对，形成可能承载非阿贝尔任意子的 Moore–Read 态）。在交互动画中：扫描磁场 $B$（或 $\\nu$）可以看到贾因序列平台（$1/3, 2/5, 3/7, \\dots$ 与 $2/3, 3/5, \\dots$）对称地收敛于 $\\nu = 1/2$，而在 $\\nu = 1/2$ 处 $B^*$ 过零变号、$\\rho_{xy}$ 平滑穿过 $2h/e^2$ 且无平台；因为相互作用能隙 $\\Delta_{\\text{FQHE}} \\sim 0.05\\text{–}0.1 E_C$ 比回旋能隙小一个量级，调高温度 $T$ 或无序强度时，高阶分数平台（如 $3/7, 4/9$）会率先融化消失，最后连 $1/3$ 也被抹平；而一旦关闭电子间库仑相互作用，所有分数平台立刻坍缩消失。"
+    ],
+    "equations": [
+     {
+      "name": "分数量子霍尔电阻率与贾因序列",
+      "tex": "\\rho_{xy} = \\frac{h}{\\nu e^2}, \\quad \\nu = \\frac{p}{2sp \\pm 1}",
+      "meaning": "给出主系列（贾因序列）分数量子霍尔平台的精确量化值，其中 $s = 1, 2, \\dots$ 表示每个电子绑定的磁通对数，$p = 1, 2, 3, \\dots$ 为复合费米子填满的 $\\Lambda$ 能级数。适用于超高迁移率、低温强磁场下的二维电子气。",
+      "vars": [
+       [
+        "\\rho_{xy}",
+        "霍尔电阻率",
+        "\\Omega"
+       ],
+       [
+        "\\nu",
+        "分数填充因子（奇数分母）",
+        "1"
+       ],
+       [
+        "p",
+        "复合费米子填充的 $\\Lambda$ 能级数",
+        "1"
+       ],
+       [
+        "2s",
+        "每个复合费米子绑定的磁通量子数（偶数）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "劳克林多体基态波函数",
+      "tex": "\\Psi_m(z_1,\\dots,z_N) = \\prod_{1 \\le j < k \\le N} (z_j - z_k)^m \\exp\\left(-\\sum_{i=1}^N \\frac{|z_i|^2}{4\\ell_B^2}\\right)",
+      "meaning": "精确描述 $\\nu = 1/m$（$m$ 为奇数）不可压缩量子液体的多体波函数。$m$ 阶零点强烈抑制电子近距离相遇，极小化短程库仑排斥能。有效条件：电子完全处于最低朗道能级且自旋极化。",
+      "vars": [
+       [
+        "z_j",
+        "第 $j$ 个电子的复坐标（$z_j = x_j - i y_j$）",
+        "\\text{m}"
+       ],
+       [
+        "m",
+        "奇数整数（对应 $\\nu = 1/m$）",
+        "1"
+       ],
+       [
+        "\\ell_B",
+        "磁长度（$\\sqrt{\\hbar/(eB)}$）",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "特征库仑相互作用能标",
+      "tex": "E_C = \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r \\ell_B}, \\quad \\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "设定分数量子霍尔能隙的基本能量尺度（$\\nu = 1/3$ 理想激发能隙约 $0.10 E_C$），随 $\\sqrt{B}$ 增长而非线性随 $B$ 增长。要求无序展宽与热能均远小于激发能隙。",
+      "vars": [
+       [
+        "E_C",
+        "最低朗道能级特征库仑能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\text{F/m}"
+       ],
+       [
+        "\\varepsilon_r",
+        "半导体背景相对介电常数（GaAs 约 12.9）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "准粒子分数电荷与任意子统计角",
+      "tex": "e^* = \\pm \\frac{e}{m}, \\quad \\theta = \\frac{\\pi}{m}",
+      "meaning": "劳克林态的基本元激发（准空穴/准粒子）携带精确的分数电荷 $\\pm e/m$，交换两个全同准粒子时多体波函数获得相位 $e^{i\\theta}$，突破了三维空间只有玻色子（$\\theta=0$）与费米子（$\\theta=\\pi$）的限制。",
+      "vars": [
+       [
+        "e^*",
+        "准粒子有效电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\theta",
+        "二维任意子交换统计角",
+        "\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "复合费米子有效磁场",
+      "tex": "B^* = B - 2s n_s \\Phi_0 = B(1 - 2s\\nu)",
+      "meaning": "平均场近似下，复合费米子因绑定 $2s$ 个反向等效磁通量子而感受到的净有效磁场。当 $\\nu = 1/(2s)$（如 $\\nu = 1/2$）时 $B^* = 0$，体系形成无能隙复合费米子金属态。",
+      "vars": [
+       [
+        "B^*",
+        "复合费米子有效磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "\\Phi_0",
+        "磁通量子（$h/e$）",
+        "\\text{Wb}"
+       ],
+       [
+        "n_s",
+        "二维电子面密度",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在对称规范 $\\mathbf{A} = \\frac{1}{2}\\mathbf{B} \\times \\mathbf{r}$ 下求解二维单粒子薛定谔方程，最低朗道能级（$n=0$）的所有简并本征态均具有全纯多项式乘以高斯因子的形式 $\\phi_l(z) \\propto z^l e^{-|z|^2/(4\\ell_B^2)}$，其中 $z = x - iy$，整数 $l = 0, 1, 2, \\dots$ 为轨道角动量量子数。",
+     "投影到最低朗道能级后，所有电子动能相同，哈密顿量纯由库仑排斥 $V = \\sum_{j<k} \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r |z_j - z_k|}$ 决定。构造包含 $N$ 个自旋极化电子的多体全纯态 $\\Psi_m = \\prod_{j<k}(z_j - z_k)^m e^{-\\sum |z_i|^2/(4\\ell_B^2)}$：交换任意两电子 $z_j \\leftrightarrow z_k$ 引入因子 $(-1)^m$，故泡利反对称性要求 $m$ 必为奇数；同时 $m$ 次零点使电子两两回避，与数值精确对角化基态的重叠度超过 $99\\%$。",
+     "计算液滴的填充因子：对任一坐标 $z_1$，多项式最高次幂为 $M_{\\max} = m(N-1)$，对应最外层轨道半径 $R \\approx \\sqrt{2 M_{\\max}}\\ell_B$，圆盘面积 $\\pi R^2 \\approx 2\\pi m N \\ell_B^2$ 穿过的磁通量子数为 $N_\\Phi = \\frac{\\pi R^2}{2\\pi \\ell_B^2} \\approx m N$，故 $\\nu = N/N_\\Phi = 1/m$。",
+     "在位置 $z_0$ 绝热插入一个磁通量子 $\\Phi_0$，可将角动量各提升 $1$，生成劳克林准空穴态 $\\Psi_{\\text{qh}} = \\prod_{i=1}^N (z_i - z_0)\\Psi_m$。连续插入 $m$ 个磁通量子得到的 $\\prod_i (z_i - z_0)^m \\Psi_m$ 在形式上与在 $z_0$ 处移走一个真实电子（带电 $+e$ 的空穴）完全等价，由此证明单个准空穴必带分数电荷 $e^* = +e/m$。",
+     "推广至一般奇数分母（复合费米子构造）：令每个电子通过规范变换绑定 $2s$ 个磁通量子（波函数乘以贾斯特罗因子 $\\prod_{j<k}(z_j - z_k)^{2s}$），这不改变费米统计，但将外磁场在平均场下部分抵消为 $B^* = B - 2s n_s \\Phi_0$。",
+     "当复合费米子在有效磁场 $B^*$ 中恰好填满 $p$ 个有效朗道能级（$\\Lambda$ 能级）时，满足整数填充条件 $n_s = p \\frac{e|B^*|}{h} = p \\frac{|B - 2s n_s \\Phi_0|}{\\Phi_0}$。将等式两边同除以 $B/\\Phi_0$（注意 $\\nu = n_s \\Phi_0 / B$），即得 $\\nu = p|1 - 2s\\nu|$，解出贾因序列 $\\nu = \\frac{p}{2sp \\pm 1}$；当 $p \\to \\infty$ 时收敛至 $\\nu = \\frac{1}{2s}$ 且 $B^* = 0$。"
+    ],
+    "example": "考虑一块高迁移率 GaAs/AlGaAs 二维电子气样品，背景相对介电常数 $\\varepsilon_r = 12.9$，面密度 $n_s = 1.2 \\times 10^{15}\\ \\text{m}^{-2}$。求 $\\nu = 1/3$ 平台的磁场 $B$、霍尔电阻 $R_{xy}$、特征库仑能 $E_C$、估算的激发能隙 $\\Delta_{1/3}$，以及 $\\nu = 1/3, 2/5, 1/2$ 处复合费米子（$s=1$）的有效磁场 $B^*$。\n1. 基准磁通密度 $n_s \\Phi_0 = 1.2 \\times 10^{15} \\times 4.136 \\times 10^{-15} \\approx 4.963\\ \\text{T}$。故 $\\nu = 1/3$ 对应 $B_{1/3} = 3 n_s \\Phi_0 \\approx 14.89\\ \\text{T}$，霍尔电阻 $R_{xy} = 3 R_K \\approx 77.44\\ \\text{k}\\Omega$。\n2. 在 $B = 14.89\\ \\text{T}$ 处，磁长度 $\\ell_B = 25.66\\ \\text{nm} / \\sqrt{14.89} \\approx 6.65\\ \\text{nm}$。\n3. 特征库仑能：$E_C = \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r \\ell_B} = \\frac{1.440\\ \\text{eV}\\cdot\\text{nm}}{12.9 \\times 6.65\\ \\text{nm}} \\approx 16.8\\ \\text{meV}$（折合温度 $E_C/k_B \\approx 195\\ \\text{K}$）。理想 $\\nu=1/3$ 激发能隙 $\\Delta_{1/3} \\approx 0.10 E_C \\approx 1.68\\ \\text{meV}$（约 $19.5\\ \\text{K}$；真实样品因有限阱宽、能级混合和无序会降至约 $5\\text{–}12\\ \\text{K}$，需在 $T < 1\\ \\text{K}$ 观测）。\n4. 复合费米子有效磁场 $B^* = B - 2 n_s \\Phi_0 = B - 9.93\\ \\text{T}$：在 $\\nu = 1/3$（$14.89\\ \\text{T}$）处 $B^* = +4.96\\ \\text{T}$（对应 $p = n_s \\Phi_0/B^* = 1$）；在 $\\nu = 2/5$（$12.41\\ \\text{T}$）处 $B^* = +2.48\\ \\text{T}$（对应 $p = 2$）；在 $\\nu = 1/2$（$9.93\\ \\text{T}$）处 $B^* = 0\\ \\text{T}$。",
+    "numbers": "典型样品：超高迁移率 GaAs/AlGaAs（$\\mu \\sim 10^6\\text{–}3\\times 10^7\\ \\text{cm}^2/(\\text{V}\\cdot\\text{s})$）或六方氮化硼封装石墨烯；$B \\sim 10\\text{–}30\\ \\text{T}$，$T \\sim 10\\text{–}500\\ \\text{mK}$；库仑能标 $E_C \\sim 10\\text{–}25\\ \\text{meV}$，实测 $\\nu = 1/3$ 激活能隙 $\\Delta \\sim 0.5\\text{–}1.5\\ \\text{meV}$（约 $5\\text{–}15\\ \\text{K}$）。",
+    "history": "1982 年，崔琦（Daniel Tsui）、霍斯特·施特默（Horst Störmer）与材料学家阿瑟·戈萨德（Arthur Gossard）在极纯净的 GaAs/AlGaAs 异质结中首次发现了 $\\nu = 1/3$ 的分数量子霍尔平台；翌年罗伯特·劳克林（Robert Laughlin）提出著名的多体波函数并预言了分数电荷准粒子，三人共同获得 1998 年诺贝尔物理学奖。1989 年贾因（Jainendra Jain）提出复合费米子理论，1997 年散粒噪声实验直接测得 $e/3$ 分数电荷，2020 年代任意子干涉仪更直接验证了分数编织统计。",
+    "applications": "分数量子霍尔态是研究强关联拓扑序、电荷分数化与任意子统计的首要实验平台。特别是偶分母态（如 $\\nu = 5/2$）候选承载的非阿贝尔任意子（non-Abelian anyons），有望用于构筑对局部退相干天然免疫的容错拓扑量子计算机；近年来在转角双层 $\\text{MoTe}_2$ 等莫尔材料中发现的零磁场分数量子反常霍尔效应更打开了无外磁场拓扑器件的新方向。",
+    "misconceptions": [
+     "误区：「分数电荷 $e/3$ 意味着电子本身在强磁场下被劈裂成了三个像夸克一样的更小基本粒子。」纠正：真空中电子仍是不可分割的基本粒子；$e/3$ 是整个多体强关联电子液体中的集体拓扑元激发（准粒子）所携带的局域电荷亏缺，只有在二维拓扑液体的整体背景下才存在。",
+     "误区：「分数量子霍尔效应和整数量子霍尔效应一样，不需要任何杂质就能出现平台，或者越脏平台越宽。」纠正：FQHE 的核心能隙来自极其脆弱的库仑相互作用（仅几开尔文），因此它要求极高的样品纯度（超高迁移率）以免无序彻底抹平能隙；但一旦能隙打开，仍需极其微弱的残余无序来钉扎分数电荷准粒子，从而形成有限宽度的霍尔平台。",
+     "误区：「由于 $\\nu = 1/2$ 处复合费米子感受到的有效磁场为零，所以 $\\nu = 1/2$ 是一个普通的分数量子霍尔平台。」纠正：在最低朗道能级的 $\\nu = 1/2$ 处，体系形成的是无能隙的复合费米子费米海（金属态），因此 $\\rho_{xy}$ 平滑穿过 $2h/e^2$ 且 $\\rho_{xx}$ 保持有限值，没有平台；真正出现偶分母平台的是第二朗道能级的 $\\nu = 5/2$，那源于复合费米子之间的配对不稳定性。"
+    ],
+    "quiz": [
+     {
+      "q": "在劳克林描述 $\\nu = 1/m$ 分数量子霍尔态的波函数 $\\Psi_m \\propto \\prod_{j<k}(z_j - z_k)^m e^{-\\sum |z_i|^2/(4\\ell_B^2)}$ 中，为什么整数 $m$ 必须是奇数？",
+      "options": [
+       "为了使磁通量子数为整数",
+       "为了满足自旋极化电子作为费米子的交换反对称性（泡利原理）",
+       "因为偶数 $m$ 会导致库仑能发散为无穷大",
+       "为了使复合费米子有效磁场大于零"
+      ],
+      "answer": 1,
+      "explain": "交换任意两个电子坐标 $z_j \\leftrightarrow z_k$ 会使乘积项乘以 $(-1)^m$。由于电子在最低朗道能级中自旋极化（自旋部分对称），空间波函数必须反对称，因此 $(-1)^m = -1$，强制 $m$ 为奇数。"
+     },
+     {
+      "q": "在最低朗道能级的半满填充 $\\nu = 1/2$ 处，依据绑定两个磁通量子（$s=1$）的复合费米子理论，系统会呈现什么物理状态？",
+      "options": [
+       "最宽且能隙最大的分数量子霍尔平台",
+       "三维维格纳晶体绝缘态",
+       "有效磁场 $B^* = 0$，形成无能隙的复合费米子费米海（金属态）",
+       "所有电子退化为经典自由气体"
+      ],
+      "answer": 2,
+      "explain": "将 $s=1, \\nu = 1/2$ 代入 $B^* = B(1 - 2s\\nu)$ 得到 $B^* = 0$。复合费米子仿佛处于零磁场中，形成具有明确费米波矢 $k_F^* = \\sqrt{4\\pi n_s}$ 的无能隙费米海，因而此处不出现霍尔平台。"
+     },
+     {
+      "q": "相比于整数量子霍尔效应，为什么分数量子霍尔效应通常需要迁移率高出几个数量级的样品以及更低的温度（往往低于 $1\\ \\text{K}$）？",
+      "options": [
+       "FQHE 的能隙源于电子间库仑相互作用（$\\Delta \\sim 0.1 E_C$），远小于回旋能隙，极易被无序展宽和热激发破坏",
+       "FQHE 只能在超导转变温度以下才能产生磁通量子",
+       "低温下电子有效质量 $m^*$ 会急剧减小从而放大霍尔电压",
+       "高迁移率样品中的朗道能级完全没有简并度"
+      ],
+      "answer": 0,
+      "explain": "FQHE 的多体激发能隙仅约为特征库仑能的 $5\\%\\text{–}10\\%$（通常只有几个开尔文），比 IQHE 的回旋能隙小一个量级以上，因此必须使用超高迁移率样品压低无序展宽，并在亚开尔文温区抑制热激发。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In ultra-clean two-dimensional electron gases at very low temperature and high magnetic field, strong electron-electron Coulomb interactions condense a partially filled lowest Landau level into an incompressible topological quantum liquid, producing quantized Hall plateaus at fractional fillings $\\nu = p/q$ (such as $1/3, 2/5, 3/7$), fractionally charged anyonic quasiparticles, and an elegant mapping onto the integer quantum Hall effect of composite fermions.",
+    "analogy": "If the integer quantum Hall effect is like filling entire balconies of a theater one by one, the fractional quantum Hall effect occurs when the ground floor is only one-third full, yet guests strongly repel one another and spontaneously organize into a synchronized choreographed dance—each dancer binding an even number of empty vortex spaces (becoming a \"composite fermion\") to stay maximally apart. Removing one dance spot and spreading the deficit across the collective choreography leaves behind an excitation carrying just one-third of a dancer's charge! The analogy breaks down because classical dancers merely maintain spatial separation, whereas the quantum Laughlin wavefunction encodes topological phase winding that endows quasiparticles not only with fractional charge ($\\pm e/3$) but also with fractional exchange statistics (anyons), neither boson nor fermion.",
+    "principle": [
+     "When the magnetic field is strong enough to place all electrons into the spin-polarized lowest Landau level (LLL, $n = 0$, filling factor $\\nu < 1$), single-particle kinetic energy is completely quenched at $\\frac{1}{2}\\hbar\\omega_c$ and non-interacting band theory predicts zero energy gap. The 1982 discovery of a quantized plateau at $\\nu = 1/3$ ($\\rho_{xy} = 3h/e^2$, $\\rho_{xx} \\to 0$) in ultra-high-mobility GaAs/AlGaAs proved that the independent-electron approximation fails completely: once kinetic energy freezes out, Coulomb repulsion ($E_C = e^2/(4\\pi\\varepsilon_0\\varepsilon_r \\ell_B)$) becomes the sole dominant energy scale, condensing the electrons into a strongly correlated, incompressible quantum liquid (winning out over a Wigner crystal except at very low fillings $\\nu \\lesssim 1/7$).",
+     "Robert Laughlin explained the primary $\\nu = 1/m$ states ($m = 1, 3, 5, \\dots$) with the variational many-body wavefunction $\\Psi_m \\propto \\prod_{j<k}(z_j - z_k)^m \\exp(-\\sum_i |z_i|^2 / 4\\ell_B^2)$. Because $\\Psi_m$ vanishes as the $m$-th power whenever two electrons approach each other, particles keep high relative angular momentum and dramatically lower their Coulomb energy; Fermi antisymmetry for spin-polarized electrons forces $m$ to be an odd integer. Adiabatically piercing the liquid with one flux quantum $\\Phi_0 = h/e$ creates a localized quasihole. Since inserting $m$ flux quanta removes one complete electron (charge $+e$), a single quasihole carries exact fractional charge $e^* = +e/m$, and braiding two quasiparticles imparts a fractional phase $e^{i\\pi/m}$—realizing Abelian anyons.",
+     "To unify the rich hierarchy of odd-denominator fractions ($1/3, 2/5, 3/7, 2/3, 3/5, \\dots$), Jainendra Jain introduced composite fermions (CFs): each electron binds an even number ($2s$) of quantized magnetic vortices (flux quanta). Attaching an even number of vortices adds an integer multiple of $2\\pi$ to the exchange phase, preserving Fermi statistics. In mean-field theory, the bound flux cancels part of the external field, leaving CFs moving in a reduced effective field $B^* = B - 2s n_s \\Phi_0 = B(1 - 2s\\nu)$. The fractional quantum Hall effect of interacting electrons along the Jain sequence $\\nu = \\frac{p}{2sp \\pm 1}$ thus maps directly onto the integer quantum Hall effect of weakly interacting CFs filling $p$ effective Landau levels ($\\Lambda$-levels). Remarkably, at $\\nu = 1/2$ ($s = 1$), $B^* = 0$: CFs experience zero net magnetic field and form a gapless composite-fermion Fermi sea, confirmed directly by surface acoustic wave and magnetic focusing experiments.",
+     "Laughlin and CF theories rely on the LLL projection (assuming small Landau-level mixing $E_C/(\\hbar\\omega_c)$), full spin polarization, and ultra-low disorder; mean-field CF theory further neglects Chern-Simons gauge fluctuations and residual CF-CF interactions (which at the even-denominator state $\\nu = 5/2$ can pair CFs into a candidate non-Abelian Moore–Read state). In the interactive animation, sweeping $B$ (or $\\nu$) displays Jain-sequence plateaus ($1/3, 2/5, 3/7, \\dots$ and $2/3, 3/5, \\dots$) converging symmetrically toward $\\nu = 1/2$, where $B^*$ crosses zero and $\\rho_{xy}$ passes smoothly through $2h/e^2$ with no plateau. Because interaction gaps ($\\Delta_{\\text{FQHE}} \\sim 0.05\\text{–}0.1 E_C$) are an order of magnitude smaller than cyclotron gaps, raising $T$ or disorder quickly washes out higher-order fractions ($3/7, 4/9$) before eroding $1/3$; dialing Coulomb interaction strength to zero collapses all fractional plateaus instantaneously."
+    ],
+    "equations": [
+     {
+      "name": "Fractional Hall Quantization & Jain Sequence",
+      "tex": "\\rho_{xy} = \\frac{h}{\\nu e^2}, \\quad \\nu = \\frac{p}{2sp \\pm 1}",
+      "meaning": "Gives the quantized Hall resistivity across the primary odd-denominator Jain sequence, where $2s$ is the number of bound vortices per composite fermion ($s = 1, 2, \\dots$) and $p = 1, 2, 3, \\dots$ is the number of filled CF $\\Lambda$-levels. Valid in ultra-high-mobility 2DEGs at low $T$ and high $B$.",
+      "vars": [
+       [
+        "\\rho_{xy}",
+        "Hall resistivity",
+        "\\Omega"
+       ],
+       [
+        "\\nu",
+        "Fractional filling factor (odd denominator)",
+        "1"
+       ],
+       [
+        "p",
+        "Number of filled composite-fermion $\\Lambda$-levels",
+        "1"
+       ],
+       [
+        "2s",
+        "Even number of flux quanta bound per electron",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Laughlin Many-Body Ground State",
+      "tex": "\\Psi_m(z_1,\\dots,z_N) = \\prod_{1 \\le j < k \\le N} (z_j - z_k)^m \\exp\\left(-\\sum_{i=1}^N \\frac{|z_i|^2}{4\\ell_B^2}\\right)",
+      "meaning": "Variational ground state for the $\\nu = 1/m$ ($m$ odd) incompressible quantum liquid. The $m$-th order zeros strongly suppress short-range repulsion. Valid in the spin-polarized lowest-Landau-level limit.",
+      "vars": [
+       [
+        "z_j",
+        "Complex coordinate of electron $j$ ($z_j = x_j - i y_j$)",
+        "\\text{m}"
+       ],
+       [
+        "m",
+        "Odd positive integer ($\\nu = 1/m$)",
+        "1"
+       ],
+       [
+        "\\ell_B",
+        "Magnetic length ($\\sqrt{\\hbar/(eB)}$)",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Characteristic Coulomb Energy Scale",
+      "tex": "E_C = \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r \\ell_B}, \\quad \\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "Sets the interaction energy scale governing FQHE excitation gaps (ideal $\\nu = 1/3$ gap $\\approx 0.10 E_C$), scaling as $\\sqrt{B}$ rather than linearly with $B$. Observation requires disorder broadening and $k_B T$ to lie well below this gap.",
+      "vars": [
+       [
+        "E_C",
+        "Lowest-Landau-level Coulomb energy scale",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "\\varepsilon_0",
+        "Vacuum permittivity",
+        "\\text{F/m}"
+       ],
+       [
+        "\\varepsilon_r",
+        "Host semiconductor dielectric constant ($\\approx 12.9$ in GaAs)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Quasiparticle Charge & Anyon Exchange Angle",
+      "tex": "e^* = \\pm \\frac{e}{m}, \\quad \\theta = \\frac{\\pi}{m}",
+      "meaning": "Elementary excitations of the $\\nu = 1/m$ Laughlin liquid carry exact fractional charge $\\pm e/m$ and acquire a fractional statistical phase $e^{i\\theta}$ upon pairwise exchange, interpolating between bosons ($\\theta = 0$) and fermions ($\\theta = \\pi$).",
+      "vars": [
+       [
+        "e^*",
+        "Quasiparticle effective charge",
+        "\\text{C}"
+       ],
+       [
+        "\\theta",
+        "2D anyonic exchange statistical angle",
+        "\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "Composite-Fermion Effective Magnetic Field",
+      "tex": "B^* = B - 2s n_s \\Phi_0 = B(1 - 2s\\nu)",
+      "meaning": "Mean-field residual magnetic field experienced by composite fermions after each electron binds $2s$ opposing flux quanta. Vanishes at $\\nu = 1/(2s)$ (e.g., $\\nu = 1/2$), yielding a gapless composite-fermion Fermi sea.",
+      "vars": [
+       [
+        "B^*",
+        "Effective magnetic field for composite fermions",
+        "\\text{T}"
+       ],
+       [
+        "\\Phi_0",
+        "Magnetic flux quantum ($h/e$)",
+        "\\text{Wb}"
+       ],
+       [
+        "n_s",
+        "2D sheet electron density",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Solve the 2D single-particle Schrödinger equation in the symmetric gauge $\\mathbf{A} = \\frac{1}{2}\\mathbf{B}\\times\\mathbf{r}$: every degenerate lowest-Landau-level ($n=0$) eigenstate takes the holomorphic form $\\phi_l(z) \\propto z^l e^{-|z|^2/(4\\ell_B^2)}$, where $z = x - iy$ and $l = 0, 1, 2, \\dots$ is the angular momentum quantum number.",
+     "Projecting into the LLL freezes kinetic energy, leaving pure Coulomb repulsion $V = \\sum_{j<k} \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r |z_j - z_k|}$. Construct Laughlin's ansatz $\\Psi_m = \\prod_{j<k}(z_j - z_k)^m e^{-\\sum |z_i|^2/(4\\ell_B^2)}$: exchanging $z_j \\leftrightarrow z_k$ produces $(-1)^m$, so Pauli antisymmetry for spin-polarized electrons forces $m$ to be odd, while the $m$-th order zeros keep particles apart (achieving $>99\\%$ overlap with exact small-$N$ diagonalization).",
+     "Determine the filling factor: the maximum power of any coordinate $z_1$ is $M_{\\max} = m(N-1)$, setting the droplet radius $R \\approx \\sqrt{2 M_{\\max}}\\ell_B$. The enclosed area $\\pi R^2 \\approx 2\\pi m N \\ell_B^2$ contains $N_\\Phi = \\frac{\\pi R^2}{2\\pi\\ell_B^2} \\approx mN$ flux quanta, giving $\\nu = N/N_\\Phi = 1/m$.",
+     "Adiabatically insert one flux quantum $\\Phi_0$ at $z_0$ to raise every orbital angular momentum by $1$, generating the quasihole state $\\Psi_{\\text{qh}} = \\prod_{i=1}^N (z_i - z_0)\\Psi_m$. Repeating this $m$ times produces $\\prod_i (z_i - z_0)^m \\Psi_m$, which is identical to removing one full electron (charge $+e$) at $z_0$; hence each single quasihole carries fractional charge $e^* = +e/m$.",
+     "Generalize to arbitrary odd-denominator fractions via Jain's composite-fermion construction: attach $2s$ flux quanta to each electron (multiplying the wavefunction by the Jastrow factor $\\prod_{j<k}(z_j - z_k)^{2s}$), which preserves Fermi statistics while cancelling part of the external field to leave the mean-field effective field $B^* = B - 2s n_s \\Phi_0$.",
+     "Require composite fermions to fill exactly $p$ effective Landau levels ($\\Lambda$-levels) in $B^*$: $n_s = p \\frac{e|B^*|}{h} = p \\frac{|B - 2s n_s \\Phi_0|}{\\Phi_0}$. Dividing both sides by $B/\\Phi_0$ (using $\\nu = n_s \\Phi_0 / B$) gives $\\nu = p|1 - 2s\\nu|$, which solves directly to the Jain sequence $\\nu = \\frac{p}{2sp \\pm 1}$ and converges as $p \\to \\infty$ to the $B^* = 0$ Fermi sea at $\\nu = \\frac{1}{2s}$."
+    ],
+    "example": "Consider a high-mobility GaAs/AlGaAs 2DEG with dielectric constant $\\varepsilon_r = 12.9$ and sheet density $n_s = 1.2 \\times 10^{15}\\ \\text{m}^{-2}$. Compute the magnetic field $B$, Hall resistance $R_{xy}$, Coulomb energy scale $E_C$, and estimated activation gap $\\Delta_{1/3}$ at $\\nu = 1/3$, as well as the composite-fermion effective field $B^*$ ($s = 1$) at $\\nu = 1/3, 2/5,$ and $1/2$.\n1. First compute $n_s \\Phi_0 = 1.2 \\times 10^{15} \\times 4.136 \\times 10^{-15} \\approx 4.963\\ \\text{T}$. At $\\nu = 1/3$, $B_{1/3} = 3 n_s \\Phi_0 \\approx 14.89\\ \\text{T}$, and $R_{xy} = 3 R_K \\approx 77.44\\ \\text{k}\\Omega$.\n2. At $B = 14.89\\ \\text{T}$, the magnetic length is $\\ell_B = 25.66\\ \\text{nm} / \\sqrt{14.89} \\approx 6.65\\ \\text{nm}$.\n3. Coulomb scale: $E_C = \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r \\ell_B} = \\frac{1.440\\ \\text{eV}\\cdot\\text{nm}}{12.9 \\times 6.65\\ \\text{nm}} \\approx 16.8\\ \\text{meV}$ ($E_C/k_B \\approx 195\\ \\text{K}$). The ideal $\\nu = 1/3$ gap is $\\Delta_{1/3} \\approx 0.10 E_C \\approx 1.68\\ \\text{meV}$ ($\\approx 19.5\\ \\text{K}$; finite quantum-well thickness, Landau-level mixing, and disorder reduce measured gaps to $\\sim 5\\text{–}12\\ \\text{K}$, requiring $T < 1\\ \\text{K}$).\n4. Composite-fermion effective field $B^* = B - 2 n_s \\Phi_0 = B - 9.93\\ \\text{T}$: at $\\nu = 1/3$ ($14.89\\ \\text{T}$), $B^* = +4.96\\ \\text{T}$ ($p = n_s \\Phi_0/B^* = 1$); at $\\nu = 2/5$ ($12.41\\ \\text{T}$), $B^* = +2.48\\ \\text{T}$ ($p = 2$); at $\\nu = 1/2$ ($9.93\\ \\text{T}$), $B^* = 0\\ \\text{T}$.",
+    "numbers": "Ultra-high-mobility GaAs/AlGaAs ($\\mu \\sim 10^6\\text{–}3\\times 10^7\\ \\text{cm}^2/(\\text{V}\\cdot\\text{s})$) or hBN-encapsulated graphene; $B \\sim 10\\text{–}30\\ \\text{T}$, $T \\sim 10\\text{–}500\\ \\text{mK}$; Coulomb scale $E_C \\sim 10\\text{–}25\\ \\text{meV}$, measured $\\nu = 1/3$ activation gaps $\\Delta \\sim 0.5\\text{–}1.5\\ \\text{meV}$ ($\\sim 5\\text{–}15\\ \\text{K}$).",
+    "history": "In 1982, Daniel Tsui, Horst Störmer, and crystal grower Arthur Gossard discovered the $\\nu = 1/3$ plateau in an ultra-clean GaAs/AlGaAs heterostructure, and Robert Laughlin explained it in 1983 with his celebrated many-body wavefunction and prediction of fractional charge—work awarded the 1998 Nobel Prize in Physics. Jainendra Jain unified the hierarchy via composite fermions in 1989, shot-noise experiments directly measured $e/3$ quasiparticles in 1997, and Fabry–Pérot anyon interferometers in the 2020s directly observed their fractional braiding phase.",
+    "applications": "The FQHE is the premier laboratory for strongly correlated topological order, charge fractionalization, and anyon physics. Even-denominator states such as $\\nu = 5/2$ are leading candidates to host non-Abelian anyons for fault-tolerant topological quantum computation, while recent discoveries of zero-field fractional quantum anomalous Hall states in twisted moiré semiconductors (e.g., $\\text{MoTe}_2$) open paths toward magnet-free topological devices.",
+    "misconceptions": [
+     "Misconception: \"Fractional charge $e/3$ means an electron splits into three smaller fundamental particles like quarks inside a magnetic field.\" Correction: Electrons remain indivisible elementary particles; $e/3$ is an emergent collective excitation (localized charge deficit) of the entire strongly correlated 2D quantum liquid, which cannot exist outside the host medium.",
+     "Misconception: \"Just like the IQHE, adding more disorder makes FQHE plateaus easier to see.\" Correction: FQHE energy gaps are delicate Coulomb gaps of only a few kelvin, so ultra-high sample purity (mobility $\\gtrsim 10^6\\ \\text{cm}^2/(\\text{V}\\cdot\\text{s})$) is mandatory so disorder does not destroy the gap—yet tiny residual disorder is still needed to pin quasiparticles and produce finite plateau widths.",
+     "Misconception: \"Since $\\nu = 1/2$ sits in the middle of the lowest Landau level, it forms the strongest fractional Hall plateau.\" Correction: At $\\nu = 1/2$ in the LLL, composite fermions experience $B^* = 0$ and form a gapless metallic Fermi sea with no plateau ($\\rho_{xy}$ crosses $2h/e^2$ smoothly and $\\rho_{xx} > 0$). An even-denominator plateau appears instead at $\\nu = 5/2$ in the second Landau level due to CF pairing."
+    ],
+    "quiz": [
+     {
+      "q": "In Laughlin's wavefunction $\\Psi_m \\propto \\prod_{j<k}(z_j - z_k)^m e^{-\\sum |z_i|^2/(4\\ell_B^2)}$ for $\\nu = 1/m$, why must $m$ be an odd integer?",
+      "options": [
+       "To ensure the total magnetic flux is an integer multiple of $\\Phi_0$",
+       "To enforce Fermi-Dirac antisymmetry under particle exchange for spin-polarized electrons",
+       "Because even $m$ makes the Coulomb repulsion diverge",
+       "To guarantee that the composite-fermion effective field $B^*$ stays positive"
+      ],
+      "answer": 1,
+      "explain": "Swapping $z_j \\leftrightarrow z_k$ multiplies the Jastrow product by $(-1)^m$. Since electrons in the spin-polarized LLL have a symmetric spin state, their spatial wavefunction must be antisymmetric, forcing $(-1)^m = -1$ and therefore odd $m$."
+     },
+     {
+      "q": "At half filling of the lowest Landau level ($\\nu = 1/2$), what state is predicted by the $s = 1$ composite-fermion picture?",
+      "options": [
+       "The widest, largest-gap fractional quantum Hall plateau",
+       "A 3D Wigner crystal insulator",
+       "A gapless composite-fermion Fermi sea (metallic state) in zero effective magnetic field $B^* = 0$",
+       "A classical non-interacting electron gas"
+      ],
+      "answer": 2,
+      "explain": "Substituting $s = 1$ and $\\nu = 1/2$ into $B^* = B(1 - 2s\\nu)$ gives $B^* = 0$. Composite fermions behave like free fermions in zero magnetic field, forming a compressible Fermi sea with wavevector $k_F^* = \\sqrt{4\\pi n_s}$ and no Hall plateau."
+     },
+     {
+      "q": "Why does observing the FQHE typically demand orders-of-magnitude higher sample mobility and lower temperatures (often below $1\\ \\text{K}$) than the IQHE?",
+      "options": [
+       "FQHE gaps arise from subtle Coulomb correlations ($\\Delta \\sim 0.1 E_C$) that are far smaller than cyclotron gaps and easily destroyed by disorder broadening or thermal excitation",
+       "Magnetic flux quanta only exist below superconducting transition temperatures",
+       "Lower temperatures shrink the effective mass $m^*$ and amplify the Hall voltage",
+       "High-mobility samples eliminate Landau-level degeneracy"
+      ],
+      "answer": 0,
+      "explain": "Typical FQHE excitation gaps are only $5\\%\\text{–}10\\%$ of the Coulomb scale (a few kelvin), much smaller than the single-particle cyclotron gap $\\hbar\\omega_c$, so ultra-low disorder and sub-kelvin temperatures are essential to resolve them."
+     }
+    ]
+   }
+  }
+ }
+}

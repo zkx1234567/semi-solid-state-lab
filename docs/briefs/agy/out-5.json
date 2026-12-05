@@ -1,0 +1,366 @@
+{
+ "topic": {
+  "elastic_constants": {
+   "zh": {
+    "summary": "在长波小形变极限下，晶体对外加应力的线性可逆响应由对称性约束的四阶弹性刚度张量 $C_{\\lambda\\mu}$ 完整描述，它架起了微观原子键合势与宏观形变及声波传播之间的桥梁。",
+    "analogy": "可以把晶体想象成由无数微小弹簧连成的三维立体脚手架：沿不同方向拉扯或扭转时，参与受力的“弹簧”角度与密度不同，因此沿正方体棱边拉与沿体对角线拉的手感可能截然不同。然而这个类比有两个重要局限：第一，真实的金属电子气和共价键的键角弯曲并非简单的两体中心弹簧（这正是柯西关系 $C_{12}=C_{44}$ 在多数真实晶体中失效的原因）；第二，当应变超过约 $10^{-4}\\text{–}10^{-3}$ 时，金属中的位错滑移会触发不可逆的塑性变形，而脆性晶体则直接断裂，不再像理想弹簧那样回弹。",
+    "principle": [
+     "在“范德瓦尔斯力与 Lennard-Jones 势”中，我们看到平衡间距附近的原子间势能可按位移做二次谐波展开，对应微观键的“劲度系数”。当形变的空间变化尺度远大于晶格常数（$\\lambda \\gg a$，即连续介质长波极限）时，无需逐一追踪每个原子，而是用连续的位移场 $\\mathbf{u}(\\mathbf{r})$ 及其空间导数构成的小应变张量 $\\varepsilon_{ij}$ 描述局部拉伸与剪切，同时用二阶对称应力张量 $\\sigma_{ij}$ 表示单位面积上的内力分量。",
+     "在线性弹性与简谐近似下（$|\\varepsilon_{ij}| \\ll 1$），单位体积的弹性自由能密度 $U$ 是应变的齐次二次型，由此导出广义胡克定律 $\\sigma_{ij}=\\sum_{k,l} C_{ijkl}\\varepsilon_{kl}$。虽然四阶张量 $C_{ijkl}$ 共有 $3^4=81$ 个分量，但应力与应变的对称性将其缩减为 $6\\times 6=36$ 个；在 Voigt 缩并记号（$1\\to xx, 2\\to yy, 3\\to zz, 4\\to yz, 5\\to zx, 6\\to xy$，且工程切应变 $e_4=2\\varepsilon_{yz}$ 等）下，弹性能密度二阶偏导可交换性进一步保证 $C_{\\lambda\\mu}=C_{\\mu\\lambda}$，使最低对称性（三斜晶系）也至多只有 $21$ 个独立弹性常数。",
+     "晶体的点群对称性会大幅削减独立常数数目。对于常见的立方晶体（如 Cu、Al、Fe、Si、NaCl），三个晶轴等价且满足反射与旋转对称，仅剩 $3$ 个独立常数：$C_{11}$（沿晶轴纵向刚度）、$C_{12}$（横向泊松耦合）和 $C_{44}$（剪切刚度）。唯有当 Zener 各向异性比 $A=2C_{44}/(C_{11}-C_{12})=1$ 时，立方晶体才表现为弹性各向同性（此时仅剩 $2$ 个独立常数，对应各向同性介质的拉梅常数 $\\lambda=C_{12}$ 与 $\\mu=C_{44}$）。在交互动画中调节应力方向或改变 $C_{11}, C_{12}, C_{44}$ 滑块时，你会看到三维杨氏模量曲面在 $A=1$ 时是完美球面；当 $A>1$（如 Cu）时曲面沿 $\\langle 111\\rangle$ 体对角线方向凸起，而在 $A<1$（如 NaCl）时则沿 $\\langle 100\\rangle$ 晶轴方向更硬。",
+     "力学稳定性要求任何非零小应变都必须使弹性能密度 $U>0$，对立方晶体这等价于著名的 Born 稳定性判据：$C_{11}+2C_{12}>0$（体模量 $B>0$，抗压缩）、$C_{11}-C_{12}>0$（四方剪切模量 $C'>0$）以及 $C_{44}>0$。若在交互参数中将任一组合调至零附近，晶胞会在对应形变模式下发生软化失稳——这正是许多结构相变（如马氏体相变）的前兆。此外，需要区分绝热弹性常数 $C_{\\lambda\\mu}^S$（超声脉冲等高频测量，热量来不及扩散）与等温弹性常数 $C_{\\lambda\\mu}^T$（静态缓慢加载），室温下两者因热弹耦合通常相差约 $1\\%\\text{–}5\\%$；而在强应变（非谐三阶弹性常数显露）、微观短波（$\\lambda \\sim a$，晶格色散）或高应力（位错屈服与断裂）下，线性连续弹性理论均告失效。"
+    ],
+    "equations": [
+     {
+      "name": "小应变张量",
+      "tex": "\\varepsilon_{ij} = \\frac{1}{2}\\left(\\frac{\\partial u_i}{\\partial x_j} + \\frac{\\partial u_j}{\\partial x_i}\\right)",
+      "meaning": "从位移梯度中剔除刚体纯转动后的对称形变张量，仅在小形变（$|\\partial u_i/\\partial x_j| \\ll 1$）与连续介质极限下成立。",
+      "vars": [
+       [
+        "\\varepsilon_{ij}",
+        "应变张量分量",
+        "1"
+       ],
+       [
+        "u_i",
+        "沿第 $i$ 轴的位移分量",
+        "\\text{m}"
+       ],
+       [
+        "x_j",
+        "第 $j$ 轴空间坐标",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "广义胡克定律（Voigt 记号）",
+      "tex": "\\sigma_\\lambda = \\sum_{\\mu=1}^{6} C_{\\lambda\\mu} e_\\mu",
+      "meaning": "在线性简谐小应变范围内给出应力与工程应变的线性关系；其中 $e_{1,2,3}=\\varepsilon_{xx,yy,zz}$，$e_4=2\\varepsilon_{yz}, e_5=2\\varepsilon_{zx}, e_6=2\\varepsilon_{xy}$，刚度矩阵对称（$C_{\\lambda\\mu}=C_{\\mu\\lambda}$）。",
+      "vars": [
+       [
+        "\\sigma_\\lambda",
+        "Voigt 记号应力分量",
+        "\\text{Pa}"
+       ],
+       [
+        "C_{\\lambda\\mu}",
+        "弹性刚度常数（劲度系数）",
+        "\\text{Pa}"
+       ],
+       [
+        "e_\\mu",
+        "Voigt 工程应变分量",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "立方晶体弹性能密度",
+      "tex": "U = \\frac{1}{2}C_{11}(e_1^2 + e_2^2 + e_3^2) + C_{12}(e_1 e_2 + e_2 e_3 + e_3 e_1) + \\frac{1}{2}C_{44}(e_4^2 + e_5^2 + e_6^2)",
+      "meaning": "立方点群对称性将 21 个弹性常数缩减为 3 个后的单位体积弹性能；正定性 $U>0$ 直接给出 Born 稳定性条件 $C_{11}+2C_{12}>0$、$C_{11}-C_{12}>0$、$C_{44}>0$。",
+      "vars": [
+       [
+        "U",
+        "弹性应变能密度",
+        "\\text{J/m}^3"
+       ],
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "立方晶体三个独立弹性常数",
+        "\\text{Pa}"
+       ],
+       [
+        "e_1,\\dots,e_6",
+        "正应变与工程切应变",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "体弹性模量与 Zener 各向异性比",
+      "tex": "B = \\frac{C_{11} + 2C_{12}}{3}, \\quad A = \\frac{2C_{44}}{C_{11} - C_{12}}",
+      "meaning": "$B$ 度量立方晶体抵抗静水压缩的能力（与方向无关）；$A$ 定量衡量弹性各向异性程度，$A=1$ 为各向同性，$A>1$ 时 $\\langle 111\\rangle$ 最硬，$A<1$ 时 $\\langle 100\\rangle$ 最硬。",
+      "vars": [
+       [
+        "B",
+        "体弹性模量",
+        "\\text{Pa}"
+       ],
+       [
+        "A",
+        "Zener 弹性各向异性比",
+        "1"
+       ],
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "立方晶体弹性刚度常数",
+        "\\text{Pa}"
+       ]
+      ]
+     },
+     {
+      "name": "弹性动力学波动方程",
+      "tex": "\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j=1}^{3} \\frac{\\partial \\sigma_{ij}}{\\partial x_j}",
+      "meaning": "无外体力时的连续介质牛顿第二定律，代入广义胡克定律即得声波色散方程，适用于长波长声学声子（$ka \\ll 1$），也是超声回波法测定 $C_{\\lambda\\mu}$ 的理论依据。",
+      "vars": [
+       [
+        "\\rho",
+        "晶体质量密度",
+        "\\text{kg/m}^3"
+       ],
+       [
+        "u_i",
+        "位移场第 $i$ 分量",
+        "\\text{m}"
+       ],
+       [
+        "t",
+        "时间",
+        "\\text{s}"
+       ],
+       [
+        "\\sigma_{ij}",
+        "应力张量分量",
+        "\\text{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从连续位移场 $\\mathbf{u}(\\mathbf{r})$ 出发，将相邻两点的相对位移梯度分解为对称部分与反对称部分：$\\frac{\\partial u_i}{\\partial x_j} = \\varepsilon_{ij} + \\omega_{ij}$，其中 $\\omega_{ij}=\\frac{1}{2}(\\frac{\\partial u_i}{\\partial x_j}-\\frac{\\partial u_j}{\\partial x_i})$ 代表不引起原子间距变化的刚体微小转动，真正的局部形变仅由对称张量 $\\varepsilon_{ij}$ 描述。",
+     "在无体力矩平衡下应力张量同样对称（$\\sigma_{ij}=\\sigma_{ji}$）。对单位体积微元施加虚应变 $\\delta\\varepsilon_{ij}$ 时，内力做功密度为 $\\delta U = \\sum_{i,j}\\sigma_{ij}\\delta\\varepsilon_{ij}$；引入 Voigt 工程应变 $e_1=\\varepsilon_{xx},\\dots,e_4=2\\varepsilon_{yz},e_5=2\\varepsilon_{zx},e_6=2\\varepsilon_{xy}$ 后，交叉项的因子 $2$ 被自然吸收，化为简洁内积 $\\delta U = \\sum_{\\lambda=1}^{6}\\sigma_\\lambda \\delta e_\\lambda$。",
+     "在平衡态（$e_\\lambda=0$）附近按简谐近似将弹性能密度 $U$ 展开至二阶：$U = \\frac{1}{2}\\sum_{\\lambda,\\mu=1}^{6} C_{\\lambda\\mu} e_\\lambda e_\\mu$。由热力学关系 $\\sigma_\\lambda = \\frac{\\partial U}{\\partial e_\\lambda}$ 即得广义胡克定律 $\\sigma_\\lambda = \\sum_{\\mu} C_{\\lambda\\mu} e_\\mu$，且 $C_{\\lambda\\mu}=\\frac{\\partial^2 U}{\\partial e_\\lambda \\partial e_\\mu}=C_{\\mu\\lambda}$，从而将 $36$ 个分量缩减为至多 $21$ 个。",
+     "对立方晶体施加点群对称操作（如 $x\\to -x$ 反射、三轴轮换与绕晶轴 $90^\\circ$ 旋转）：由于 $U$ 在对称操作下必须不变，正应变与切应变的交叉项（如 $e_1 e_4$）以及不同切应变交叉项（如 $e_4 e_5$）在反射下变号而系数必为零；三个晶轴等价使 $C_{11}=C_{22}=C_{33}$、$C_{12}=C_{23}=C_{31}$、$C_{44}=C_{55}=C_{66}$，于是仅剩 $C_{11}, C_{12}, C_{44}$ 三个独立常数。",
+     "考察均匀静水膨胀 $e_1=e_2=e_3=\\Delta/3$（体应变 $\\Delta=\\delta V/V$，切应变为零），代入立方弹性能公式得 $U = \\frac{1}{6}(C_{11}+2C_{12})\\Delta^2 \\equiv \\frac{1}{2}B\\Delta^2$，立得 $B=(C_{11}+2C_{12})/3$；进一步将正应变二次型对角化为体变模式与两个四方剪切模式，即可证明 $U$ 正定的充要条件为 Born 稳定性判据 $C_{11}+2C_{12}>0$、$C_{11}-C_{12}>0$ 和 $C_{44}>0$。",
+     "把立方晶体的应力-应变关系代入动力学方程 $\\rho \\ddot{u}_i = \\sum_j \\partial\\sigma_{ij}/\\partial x_j$，对沿 $[100]$ 方向传播的平面波 $\\mathbf{u}\\propto e^{i(kx-\\omega t)}$ 求解，纵波与两支简并横波完全解耦，立即得到纵波声速 $v_L=\\sqrt{C_{11}/\\rho}$ 与横波声速 $v_T=\\sqrt{C_{44}/\\rho}$（而沿 $[110]$ 传播、偏振沿 $[1\\bar{1}0]$ 的横波声速为 $\\sqrt{(C_{11}-C_{12})/(2\\rho)}$），从而可通过超声脉冲回波法精确测定全部三个弹性常数。"
+    ],
+    "example": "已知 $300\\text{ K}$ 下铜（Cu，面心立方）单晶的弹性常数与密度为 $C_{11}=168.4\\text{ GPa}$，$C_{12}=121.4\\text{ GPa}$，$C_{44}=75.4\\text{ GPa}$，$\\rho=8960\\text{ kg/m}^3$。计算其体模量 $B$、Zener 各向异性比 $A$、沿 $[100]$ 与 $[111]$ 的单轴杨氏模量及 $[100]$ 方向声速。\\n1. 体弹性模量：$B = \\frac{C_{11}+2C_{12}}{3} = \\frac{168.4 + 2\\times 121.4}{3} = \\frac{411.2}{3} \\approx 137.1\\text{ GPa}$。\\n2. 各向异性比：$A = \\frac{2C_{44}}{C_{11}-C_{12}} = \\frac{2\\times 75.4}{168.4 - 121.4} = \\frac{150.8}{47.0} \\approx 3.21$，表明单晶铜弹性各向异性很强。\\n3. 沿 $[100]$ 施加单轴应力 $\\sigma_1=\\sigma$（$\\sigma_2=\\sigma_3=0$），由横向无应力条件 $C_{12}e_1+(C_{11}+C_{12})e_2=0$ 得 $e_2=-\\frac{C_{12}}{C_{11}+C_{12}}e_1$，代回 $\\sigma_1=C_{11}e_1+2C_{12}e_2$ 得 $E_{[100]} = \\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}} = \\frac{47.0\\times 411.2}{289.8} \\approx 66.7\\text{ GPa}$。\\n4. 沿 $[111]$ 方向利用立方晶体方向杨氏模量公式 $\\frac{1}{E_{[111]}} = \\frac{1}{9B} + \\frac{1}{3C_{44}} = \\frac{1}{3\\times 411.2} + \\frac{1}{3\\times 75.4} = (8.11\\times 10^{-4} + 4.42\\times 10^{-3})\\text{ GPa}^{-1} = 5.23\\times 10^{-3}\\text{ GPa}^{-1}$，故 $E_{[111]} \\approx 191.1\\text{ GPa}$，几乎是 $[100]$ 方向的 $2.9$ 倍！\\n5. 沿 $[100]$ 传播的声速：$v_L = \\sqrt{C_{11}/\\rho} = \\sqrt{168.4\\times 10^9 / 8960} \\approx 4335\\text{ m/s}$，$v_T = \\sqrt{C_{44}/\\rho} = \\sqrt{75.4\\times 10^9 / 8960} \\approx 2901\\text{ m/s}$。",
+    "numbers": "典型 $300\\text{ K}$ 弹性常数（单位 $\\text{GPa}$）：金刚石 $C_{11}=1076, C_{12}=125, C_{44}=576$（$B\\approx 442$）；钨（W）$C_{11}=523, C_{12}=205, C_{44}=161$（$A\\approx 1.01$，近各向同性）；硅（Si）$C_{11}=165.7, C_{12}=63.9, C_{44}=79.6$（$A\\approx 1.56$）；铜（Cu）$C_{11}=168.4, C_{12}=121.4, C_{44}=75.4$（$A\\approx 3.21$）；食盐（NaCl）$C_{11}=48.7, C_{12}=12.4, C_{44}=12.6$（$A\\approx 0.69$，近满足柯西关系）。一般金属线弹性极限应变约 $10^{-4}\\text{–}10^{-3}$，声速量级 $2\\text{–}12\\text{ km/s}$。",
+    "history": "1822 年，奥古斯丁-路易·柯西（Augustin-Louis Cauchy）建立了现代连续介质应力与应变张量理论，将罗伯特·胡克 1678 年的一维弹簧定律推广至三维各向异性晶体，并在中心两体力假设下预言了柯西关系。19 世纪末至 1910 年，沃尔德马尔·沃伊特（Woldemar Voigt）系统阐明了晶体点群对称性与弹性张量约化的关系并确立了沿用至今的 6 指标缩并记号；1940 年马克斯·玻恩（Max Born）提出晶格力学稳定性判据，将宏观弹性常数与相变失稳紧密联结。",
+    "applications": "弹性常数是设计航空发动机单晶镍基涡轮叶片（利用 $\\langle 100\\rangle$ 低模量降低热应力）、硅基微机电系统（MEMS）谐振器、声表面波（SAW）滤波器以及应变硅（strained-Si）半导体沟道迁移率增强工程的核心输入参数，也用于地震波反演地球内部矿物相态。",
+    "misconceptions": [
+     "误区：“立方晶体三个坐标轴完全等价，因此它的力学性能是各向同性的。” 纠正：立方对称性只保证二阶张量（如电导率、介电常数）各向同性，但弹性刚度是四阶张量，立方晶体仍有 $3$ 个独立常数；除非额外满足 $C_{11}-C_{12}=2C_{44}$（$A=1$，如钨），否则不同晶向的杨氏模量与声速会显著不同（如单晶铜 $E_{[111]}\\approx 2.9\\,E_{[100]}$）。",
+     "误区：“沿 $[100]$ 方向拉伸立方晶体时，杨氏模量 $E_{[100]}$ 就等于 $C_{11}$。” 纠正：$C_{11}$ 对应横向完全约束（$e_2=e_3=0$）的纯单轴应变模量，而单轴拉伸允许侧面自由泊松收缩（$\\sigma_2=\\sigma_3=0$），因此只要 $C_{12}>0$，必有 $E_{[100]}=\\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}} < C_{11}$（例如 Cu 中 $E_{[100]}=66.7\\text{ GPa}$ 远小于 $C_{11}=168.4\\text{ GPa}$）。",
+     "误区：“Voigt 记号里的切应变 $e_6$ 就等于应变张量分量 $\\varepsilon_{xy}$。” 纠正：工程切应变 $e_6=2\\varepsilon_{xy}=\\frac{\\partial u_x}{\\partial y}+\\frac{\\partial u_y}{\\partial x}$ 包含因子 $2$，这正是为了使弹性能密度写成简洁的 $\\frac{1}{2}C_{44}e_6^2$ 与 $\\delta U=\\sum \\sigma_\\lambda \\delta e_\\lambda$；若误漏因子 $2$，计算剪切模量或柔顺常数 $S_{44}$ 时会差出 $2$ 倍或 $4$ 倍。",
+     "误区：“只要是立方晶体，就一定满足柯西关系 $C_{12}=C_{44}$。” 纠正：柯西关系仅当原子间相互作用为严格的两体中心力且每个原子处于反演中心时才成立。碱卤离子晶体（如 NaCl）近似满足该关系，而金属中的自由电子体积能与半导体（如 Si）中的定向共价键角力均为非中心力，导致 $C_{12}$ 与 $C_{44}$ 明显偏离。"
+    ],
+    "quiz": [
+     {
+      "q": "一个立方晶系单晶拥有多少个独立的二阶弹性刚度常数？在什么条件下它才表现为弹性各向同性？",
+      "options": [
+       "$2$ 个独立常数；无需额外条件，立方晶体天然各向同性",
+       "$3$ 个独立常数（$C_{11}, C_{12}, C_{44}$）；当 $C_{11} - C_{12} = 2C_{44}$ 时弹性各向同性",
+       "$6$ 个独立常数；当 $C_{12} = C_{44}$ 时弹性各向同性",
+       "$3$ 个独立常数（$C_{11}, C_{12}, C_{44}$）；当 $C_{12} = C_{44}$ 时弹性各向同性"
+      ],
+      "answer": 1,
+      "explain": "四阶弹性张量经立方点群对称性约化后仍保留 $C_{11}, C_{12}, C_{44}$ 共 $3$ 个独立分量；只有当 Zener 各向异性比 $A = 2C_{44}/(C_{11}-C_{12}) = 1$（即 $C_{11}-C_{12}=2C_{44}$）时才退化为各向同性介质。$C_{12}=C_{44}$ 是中心力下的柯西关系，并不保证各向同性。"
+     },
+     {
+      "q": "对大多数立方晶体（$C_{12} > 0$），沿 $[100]$ 晶向测得的单轴杨氏模量 $E_{[100]}$ 与弹性常数 $C_{11}$ 相比满足什么关系？为什么？",
+      "options": [
+       "$E_{[100]} = C_{11}$，因为拉力与伸长均沿 $[100]$ 方向",
+       "$E_{[100]} > C_{11}$，因为晶体侧面的约束增强了抗拉刚度",
+       "$E_{[100]} < C_{11}$，因为单轴拉伸允许侧面自由泊松收缩，减小了达到相同纵向应变所需的应力",
+       "$E_{[100]}$ 与 $C_{11}$ 的大小关系仅取决于 Zener 比 $A$ 是否大于 $1$"
+      ],
+      "answer": 2,
+      "explain": "$C_{11}=\\sigma_1/e_1|_{e_2=e_3=0}$ 是横向零应变条件下的纵向模量；而单轴拉伸的边界条件是横向零应力（$\\sigma_2=\\sigma_3=0$），泊松收缩产生负的 $e_2=e_3$，使 $E_{[100]} = C_{11} - \\frac{2C_{12}^2}{C_{11}+C_{12}} < C_{11}$。"
+     },
+     {
+      "q": "对一个立方晶体施加体积守恒的四方剪切应变 $e_1 = \\delta,\\; e_2 = -\\delta,\\; e_3 = e_4 = e_5 = e_6 = 0$，其弹性能密度 $U$ 等于多少？当哪一组合趋近于零时晶体将首先对此模式失稳？",
+      "options": [
+       "$U = (C_{11} - C_{12})\\delta^2$；当 $C_{11} - C_{12} \\to 0$ 时失稳",
+       "$U = \\frac{1}{2}C_{44}\\delta^2$；当 $C_{44} \\to 0$ 时失稳",
+       "$U = (C_{11} + 2C_{12})\\delta^2$；当 $C_{11} + 2C_{12} \\to 0$ 时失稳",
+       "$U = C_{11}\\delta^2$；当 $C_{11} \\to 0$ 时失稳"
+      ],
+      "answer": 0,
+      "explain": "将 $e_1=\\delta, e_2=-\\delta$ 及其他应变为零代入立方弹性能密度公式，得 $U = \\frac{1}{2}C_{11}(\\delta^2+\\delta^2) + C_{12}(-\\delta^2) = (C_{11}-C_{12})\\delta^2$。因此当 $C_{11}-C_{12}\\to 0$（即四方剪切模量 $C'=\\frac{1}{2}(C_{11}-C_{12})\\to 0$）时，晶体失去抵抗该剪切形变的回复力，触发 Born 稳定性失稳。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In the long-wavelength, small-deformation limit, a crystal's linear reversible response to mechanical stress is completely governed by the symmetry-constrained fourth-rank elastic stiffness tensor $C_{\\lambda\\mu}$, bridging microscopic interatomic potentials with macroscopic elasticity and acoustic wave propagation.",
+    "analogy": "Picture a crystal as a 3D scaffold of tiny springs connecting neighboring atoms: pulling along a cube edge engages a different geometry of springs than pulling along the body diagonal, so the stiffness naturally depends on direction. The analogy breaks down in two key ways: first, real metallic electron gases and directional covalent bonds are not simple central pair springs (which is why the Cauchy relation $C_{12} = C_{44}$ fails in most real crystals); second, beyond strains of roughly $10^{-4}\\text{–}10^{-3}$, dislocation glide causes irreversible plastic yield in metals and brittle fracture in ionic or covalent solids, ending the reversible spring-like regime.",
+    "principle": [
+     "In \"Van der Waals Bonding & Lennard-Jones Potential\", we saw that expanding an interatomic potential around equilibrium yields a harmonic bond stiffness. When deformation varies slowly over the lattice constant ($\\lambda \\gg a$, the continuum long-wavelength limit), we replace discrete atomic coordinates with a smooth displacement field $\\mathbf{u}(\\mathbf{r})$. Local stretch and shear are captured by the symmetric infinitesimal strain tensor $\\varepsilon_{ij}$, while internal forces per unit area are described by the symmetric Cauchy stress tensor $\\sigma_{ij}$.",
+     "Within linear elasticity and the harmonic approximation ($|\\varepsilon_{ij}| \\ll 1$), the elastic strain energy density $U$ is a quadratic form in the strains, yielding generalized Hooke's law $\\sigma_{ij} = \\sum_{k,l} C_{ijkl}\\varepsilon_{kl}$. Although a general fourth-rank tensor has $3^4 = 81$ components, stress and strain symmetry reduces this to $6 \\times 6 = 36$. Adopting Voigt contracted indices ($1 \\to xx, 2 \\to yy, 3 \\to zz, 4 \\to yz, 5 \\to zx, 6 \\to xy$) with engineering shear strains $e_4 = 2\\varepsilon_{yz}$, $e_5 = 2\\varepsilon_{zx}$, $e_6 = 2\\varepsilon_{xy}$, the symmetry of mixed second derivatives $C_{\\lambda\\mu} = \\partial^2 U / (\\partial e_\\lambda \\partial e_\\mu) = C_{\\mu\\lambda}$ leaves at most $21$ independent constants even for a triclinic crystal.",
+     "Crystal point-group symmetry dramatically prunes this $6 \\times 6$ matrix. For a cubic crystal (such as Cu, Al, Fe, Si, or NaCl), invariance under axis permutations and reflections leaves only $3$ independent constants: $C_{11}$ (longitudinal axial stiffness), $C_{12}$ (transverse coupling), and $C_{44}$ (shear stiffness). Only when the Zener anisotropy ratio $A = 2C_{44}/(C_{11}-C_{12}) = 1$ does a cubic crystal become elastically isotropic (reducing to $2$ independent Lamé constants $\\lambda = C_{12}$ and $\\mu = C_{44}$). As you sweep loading direction or tune $C_{11}, C_{12}, C_{44}$ in the interactive animation, watch the 3D directional Young's modulus surface transform from a perfect sphere at $A = 1$ into a lobed surface stiffest along $\\langle 111\\rangle$ for $A > 1$ (like Cu) or stiffest along $\\langle 100\\rangle$ for $A < 1$ (like NaCl).",
+     "Mechanical stability demands $U > 0$ for every nonzero infinitesimal strain, giving the Born stability criteria for cubic crystals: $C_{11} + 2C_{12} > 0$ (positive bulk modulus $B$), $C_{11} - C_{12} > 0$ (positive tetragonal shear modulus $C'$), and $C_{44} > 0$. Driving any of these combinations toward zero in the controls makes the unit cell soften and collapse along the corresponding mode—the hallmark of incipient structural (e.g., martensitic) phase transitions. Finally, note the distinction between adiabatic constants $C_{\\lambda\\mu}^S$ (measured by ultrasonic waves, too fast for heat flow) and isothermal constants $C_{\\lambda\\mu}^T$ (static loading), which typically differ by $1\\%\\text{–}5\\%$ at room temperature; and remember that linear continuum elasticity fails at high strains (third-order anharmonicity), short wavelengths ($\\lambda \\sim a$, lattice dispersion), and stresses above yield or fracture."
+    ],
+    "equations": [
+     {
+      "name": "Infinitesimal Strain Tensor",
+      "tex": "\\varepsilon_{ij} = \\frac{1}{2}\\left(\\frac{\\partial u_i}{\\partial x_j} + \\frac{\\partial u_j}{\\partial x_i}\\right)",
+      "meaning": "Symmetric part of the displacement gradient, isolating pure local deformation from rigid-body rotation; valid in the continuum small-strain limit ($|\\partial u_i / \\partial x_j| \\ll 1$).",
+      "vars": [
+       [
+        "\\varepsilon_{ij}",
+        "strain tensor component",
+        "1"
+       ],
+       [
+        "u_i",
+        "displacement component along axis $i$",
+        "\\text{m}"
+       ],
+       [
+        "x_j",
+        "spatial coordinate along axis $j$",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Generalized Hooke's Law (Voigt Notation)",
+      "tex": "\\sigma_\\lambda = \\sum_{\\mu=1}^{6} C_{\\lambda\\mu} e_\\mu",
+      "meaning": "Linear stress–strain constitutive relation in the harmonic small-strain regime, using engineering strains $e_{1,2,3} = \\varepsilon_{xx,yy,zz}$ and $e_4 = 2\\varepsilon_{yz}, e_5 = 2\\varepsilon_{zx}, e_6 = 2\\varepsilon_{xy}$ with symmetric stiffness matrix $C_{\\lambda\\mu} = C_{\\mu\\lambda}$.",
+      "vars": [
+       [
+        "\\sigma_\\lambda",
+        "stress component in Voigt notation",
+        "\\text{Pa}"
+       ],
+       [
+        "C_{\\lambda\\mu}",
+        "elastic stiffness constant",
+        "\\text{Pa}"
+       ],
+       [
+        "e_\\mu",
+        "engineering strain component",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Cubic Crystal Elastic Energy Density",
+      "tex": "U = \\frac{1}{2}C_{11}(e_1^2 + e_2^2 + e_3^2) + C_{12}(e_1 e_2 + e_2 e_3 + e_3 e_1) + \\frac{1}{2}C_{44}(e_4^2 + e_5^2 + e_6^2)",
+      "meaning": "Strain energy per unit volume after cubic symmetry collapses 21 elastic constants to 3; requiring $U > 0$ for all nonzero strains yields the Born stability inequalities $C_{11} + 2C_{12} > 0$, $C_{11} - C_{12} > 0$, and $C_{44} > 0$.",
+      "vars": [
+       [
+        "U",
+        "elastic strain energy density",
+        "\\text{J/m}^3"
+       ],
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "independent cubic stiffness constants",
+        "\\text{Pa}"
+       ],
+       [
+        "e_1,\\dots,e_6",
+        "normal and engineering shear strains",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Bulk Modulus and Zener Anisotropy Ratio",
+      "tex": "B = \\frac{C_{11} + 2C_{12}}{3}, \\quad A = \\frac{2C_{44}}{C_{11} - C_{12}}",
+      "meaning": "$B$ measures a cubic crystal's resistance to hydrostatic compression (independent of direction), while $A$ quantifies elastic anisotropy: $A = 1$ is isotropic, $A > 1$ is stiffest along $\\langle 111\\rangle$, and $A < 1$ is stiffest along $\\langle 100\\rangle$.",
+      "vars": [
+       [
+        "B",
+        "bulk modulus",
+        "\\text{Pa}"
+       ],
+       [
+        "A",
+        "Zener anisotropy ratio",
+        "1"
+       ],
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "cubic elastic stiffness constants",
+        "\\text{Pa}"
+       ]
+      ]
+     },
+     {
+      "name": "Elastodynamic Wave Equation",
+      "tex": "\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j=1}^{3} \\frac{\\partial \\sigma_{ij}}{\\partial x_j}",
+      "meaning": "Newton's second law for a continuous elastic element with no body forces; substituting Hooke's law yields acoustic sound velocities in the long-wavelength limit ($ka \\ll 1$), forming the basis for ultrasonic measurement of $C_{\\lambda\\mu}$.",
+      "vars": [
+       [
+        "\\rho",
+        "mass density of the crystal",
+        "\\text{kg/m}^3"
+       ],
+       [
+        "u_i",
+        "displacement field component",
+        "\\text{m}"
+       ],
+       [
+        "t",
+        "time",
+        "\\text{s}"
+       ],
+       [
+        "\\sigma_{ij}",
+        "stress tensor component",
+        "\\text{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from a smooth displacement field $\\mathbf{u}(\\mathbf{r})$ and split the displacement gradient into symmetric and antisymmetric parts: $\\frac{\\partial u_i}{\\partial x_j} = \\varepsilon_{ij} + \\omega_{ij}$. The antisymmetric part $\\omega_{ij} = \\frac{1}{2}(\\frac{\\partial u_i}{\\partial x_j} - \\frac{\\partial u_j}{\\partial x_i})$ represents an infinitesimal rigid rotation that leaves interatomic distances unchanged, so only $\\varepsilon_{ij}$ stores elastic energy.",
+     "In mechanical equilibrium without body torques, the stress tensor is symmetric ($\\sigma_{ij} = \\sigma_{ji}$). The mechanical work density for a virtual strain is $\\delta U = \\sum_{i,j} \\sigma_{ij}\\delta\\varepsilon_{ij}$. Defining Voigt engineering strains $e_1 = \\varepsilon_{xx},\\dots, e_4 = 2\\varepsilon_{yz}, e_5 = 2\\varepsilon_{zx}, e_6 = 2\\varepsilon_{xy}$ absorbs the factors of $2$ on off-diagonal terms, giving $\\delta U = \\sum_{\\lambda=1}^{6} \\sigma_\\lambda \\delta e_\\lambda$.",
+     "Expanding the elastic energy density $U$ to quadratic order around equilibrium ($e_\\lambda = 0$) in the harmonic approximation gives $U = \\frac{1}{2}\\sum_{\\lambda,\\mu=1}^{6} C_{\\lambda\\mu} e_\\lambda e_\\mu$. Differentiating via $\\sigma_\\lambda = \\partial U / \\partial e_\\lambda$ produces generalized Hooke's law $\\sigma_\\lambda = \\sum_\\mu C_{\\lambda\\mu} e_\\mu$, and equality of mixed partial derivatives enforces $C_{\\lambda\\mu} = C_{\\mu\\lambda}$, reducing $36$ entries to at most $21$.",
+     "Impose cubic point-group symmetry (axis permutations and reflections such as $x \\to -x$): invariance of $U$ forbids normal–shear couplings (e.g., $e_1 e_4$) and distinct shear–shear couplings (e.g., $e_4 e_5$) because they change sign under reflection, while equivalence of the three cube axes forces $C_{11} = C_{22} = C_{33}$, $C_{12} = C_{23} = C_{31}$, and $C_{44} = C_{55} = C_{66}$, leaving just $C_{11}, C_{12}, C_{44}$.",
+     "Apply a uniform hydrostatic dilation $e_1 = e_2 = e_3 = \\Delta/3$ (with $\\Delta = \\delta V / V$ and zero shear) to obtain $U = \\frac{1}{6}(C_{11} + 2C_{12})\\Delta^2 \\equiv \\frac{1}{2}B\\Delta^2$, giving $B = (C_{11} + 2C_{12})/3$. Diagonalizing the normal-strain quadratic form into the dilation mode and two volume-conserving tetragonal shear modes proves that $U > 0$ holds if and only if $C_{11} + 2C_{12} > 0$, $C_{11} - C_{12} > 0$, and $C_{44} > 0$.",
+     "Insert the cubic stress–strain relation into the equation of motion $\\rho \\ddot{u}_i = \\sum_j \\partial\\sigma_{ij}/\\partial x_j$ and test a plane wave $\\mathbf{u} \\propto e^{i(kx - \\omega t)}$ along $[100]$. The longitudinal and two degenerate transverse modes decouple directly to give $v_L = \\sqrt{C_{11}/\\rho}$ and $v_T = \\sqrt{C_{44}/\\rho}$ (while a $[110]$ wave polarized along $[1\\bar{1}0]$ travels at $\\sqrt{(C_{11}-C_{12})/(2\\rho)}$), enabling precision determination of all three constants via ultrasonic pulse-echo measurements."
+    ],
+    "example": "Consider a copper (Cu, fcc) single crystal at $300\\text{ K}$ with $C_{11} = 168.4\\text{ GPa}$, $C_{12} = 121.4\\text{ GPa}$, $C_{44} = 75.4\\text{ GPa}$, and density $\\rho = 8960\\text{ kg/m}^3$. Compute its bulk modulus $B$, Zener anisotropy ratio $A$, directional Young's moduli $E_{[100]}$ and $E_{[111]}$, and $[100]$ sound speeds.\\n1. Bulk modulus: $B = \\frac{C_{11} + 2C_{12}}{3} = \\frac{168.4 + 2 \\times 121.4}{3} = \\frac{411.2}{3} \\approx 137.1\\text{ GPa}$.\\n2. Zener anisotropy ratio: $A = \\frac{2C_{44}}{C_{11} - C_{12}} = \\frac{2 \\times 75.4}{168.4 - 121.4} = \\frac{150.8}{47.0} \\approx 3.21$, revealing strong elastic anisotropy.\\n3. For uniaxial tension along $[100]$ ($\\sigma_1 = \\sigma$, $\\sigma_2 = \\sigma_3 = 0$), transverse stress-free equilibrium $C_{12} e_1 + (C_{11} + C_{12}) e_2 = 0$ gives $e_2 = -\\frac{C_{12}}{C_{11}+C_{12}} e_1$. Substituting into $\\sigma_1 = C_{11} e_1 + 2C_{12} e_2$ yields $E_{[100]} = \\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}} = \\frac{47.0 \\times 411.2}{289.8} \\approx 66.7\\text{ GPa}$.\\n4. Along $[111]$, the cubic directional modulus identity gives $\\frac{1}{E_{[111]}} = \\frac{1}{9B} + \\frac{1}{3C_{44}} = \\frac{1}{3 \\times 411.2} + \\frac{1}{3 \\times 75.4} = (8.11 \\times 10^{-4} + 4.42 \\times 10^{-3})\\text{ GPa}^{-1} = 5.23 \\times 10^{-3}\\text{ GPa}^{-1}$, so $E_{[111]} \\approx 191.1\\text{ GPa}$—nearly $2.9$ times stiffer than along $[100]$!\\n5. Acoustic wave speeds along $[100]$: $v_L = \\sqrt{C_{11}/\\rho} = \\sqrt{168.4 \\times 10^9 / 8960} \\approx 4335\\text{ m/s}$ and $v_T = \\sqrt{C_{44}/\\rho} = \\sqrt{75.4 \\times 10^9 / 8960} \\approx 2901\\text{ m/s}$.",
+    "numbers": "Typical $300\\text{ K}$ stiffness constants (in $\\text{GPa}$): diamond $C_{11}=1076, C_{12}=125, C_{44}=576$ ($B \\approx 442$); W $C_{11}=523, C_{12}=205, C_{44}=161$ ($A \\approx 1.01$, nearly isotropic); Si $C_{11}=165.7, C_{12}=63.9, C_{44}=79.6$ ($A \\approx 1.56$); Cu $C_{11}=168.4, C_{12}=121.4, C_{44}=75.4$ ($A \\approx 3.21$); NaCl $C_{11}=48.7, C_{12}=12.4, C_{44}=12.6$ ($A \\approx 0.69$, nearly satisfies the Cauchy relation). Linear elastic strain limit in metals: $\\sim 10^{-4}\\text{–}10^{-3}$; acoustic velocities: $2\\text{–}12\\text{ km/s}$.",
+    "history": "In 1822, Augustin-Louis Cauchy established the modern continuum theory of stress and strain tensors, generalizing Robert Hooke's 1678 scalar spring law to three-dimensional anisotropic crystals and deriving the Cauchy relations for central pair forces. In the late 19th century through his 1910 *Lehrbuch der Kristallphysik*, Woldemar Voigt systematized symmetry reductions and introduced the 6-index contracted notation still used today, while Max Born (1940) formulated the mechanical stability conditions connecting macroscopic elastic moduli to structural phase transitions.",
+    "applications": "Elastic constants are foundational for orienting single-crystal Ni-based superalloy jet-engine turbine blades (exploiting low $\\langle 100\\rangle$ stiffness to reduce thermal stress), engineering Si MEMS resonators, surface acoustic wave (SAW) filters, and strained-Si transistor channels, as well as interpreting seismic waves through Earth's mineral mantle.",
+    "misconceptions": [
+     "Misconception: \"Cubic crystals are elastically isotropic because all three axes are equivalent.\" Correction: Cubic symmetry guarantees isotropy for second-rank tensors (like conductivity or dielectric permittivity), not fourth-rank tensors like $C_{ijkl}$. Cubic crystals retain $3$ independent constants and are isotropic only if $C_{11} - C_{12} = 2C_{44}$ ($A = 1$, nearly true for W); in Cu ($A = 3.21$), $E_{[111]}$ is nearly $3\\times$ larger than $E_{[100]}$.",
+     "Misconception: \"When pulling a cubic crystal along $[100]$, Young's modulus $E_{[100]}$ equals $C_{11}$.\" Correction: $C_{11}$ measures stiffness under laterally clamped uniaxial strain ($e_2 = e_3 = 0$), whereas uniaxial tension leaves the sides stress-free ($\\sigma_2 = \\sigma_3 = 0$). Lateral Poisson contraction relieves axial stress, so for $C_{12} > 0$ we always have $E_{[100]} = \\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}} < C_{11}$ (e.g., $66.7\\text{ GPa}$ vs. $168.4\\text{ GPa}$ in Cu).",
+     "Misconception: \"The Voigt shear strain $e_6$ is identical to the tensor component $\\varepsilon_{xy}$.\" Correction: The engineering shear strain $e_6 = 2\\varepsilon_{xy} = \\frac{\\partial u_x}{\\partial y} + \\frac{\\partial u_y}{\\partial x}$ includes a factor of $2$ so that $\\delta U = \\sum \\sigma_\\lambda \\delta e_\\lambda$ and $U$ contains $\\frac{1}{2}C_{44}e_6^2$ cleanly; dropping this factor introduces factors of $2$ or $4$ errors in shear stiffness and compliance conversions.",
+     "Misconception: \"All cubic crystals obey the Cauchy relation $C_{12} = C_{44}$.\" Correction: The Cauchy relation requires strictly central two-body forces and every atom at a center of inversion. Ionic salts like NaCl come close, but metallic electron-gas volume energies and covalent bond-bending forces (as in Si) are strongly non-central, causing large departures from $C_{12} = C_{44}$."
+    ],
+    "quiz": [
+     {
+      "q": "How many independent second-order elastic stiffness constants does a cubic crystal have, and what additional condition makes it elastically isotropic?",
+      "options": [
+       "$2$ independent constants; cubic symmetry automatically guarantees elastic isotropy",
+       "$3$ independent constants ($C_{11}, C_{12}, C_{44}$); it is elastically isotropic when $C_{11} - C_{12} = 2C_{44}$",
+       "$6$ independent constants; it is elastically isotropic when $C_{12} = C_{44}$",
+       "$3$ independent constants ($C_{11}, C_{12}, C_{44}$); it is elastically isotropic when $C_{12} = C_{44}$"
+      ],
+      "answer": 1,
+      "explain": "Cubic symmetry reduces the 21 independent constants of a general fourth-rank stiffness tensor to $3$ ($C_{11}, C_{12}, C_{44}$). Elastic isotropy requires the additional condition $A = 2C_{44}/(C_{11}-C_{12}) = 1$, i.e., $C_{11} - C_{12} = 2C_{44}$. By contrast, $C_{12} = C_{44}$ is the Cauchy relation for central forces and does not imply isotropy."
+     },
+     {
+      "q": "For a typical cubic crystal with $C_{12} > 0$, how does the uniaxial Young's modulus $E_{[100]}$ compare with $C_{11}$, and why?",
+      "options": [
+       "$E_{[100]} = C_{11}$, because both stress and strain lie along $[100]$",
+       "$E_{[100]} > C_{11}$, because lateral atomic planes stiffen the response",
+       "$E_{[100]} < C_{11}$, because stress-free lateral Poisson contraction reduces the axial stress needed for a given strain $e_1$",
+       "Whether $E_{[100]}$ exceeds $C_{11}$ depends solely on whether $A > 1$"
+      ],
+      "answer": 2,
+      "explain": "$C_{11} = \\sigma_1 / e_1|_{e_2=e_3=0}$ describes laterally clamped deformation. Under uniaxial tension ($\\sigma_2 = \\sigma_3 = 0$), the crystal contracts transversely ($e_2 = e_3 < 0$), reducing the required axial stress so that $E_{[100]} = C_{11} - \\frac{2C_{12}^2}{C_{11}+C_{12}} < C_{11}$."
+     },
+     {
+      "q": "If a cubic crystal undergoes a volume-conserving tetragonal shear $e_1 = \\delta,\\; e_2 = -\\delta,\\; e_3 = e_4 = e_5 = e_6 = 0$, what is its strain energy density $U$, and which Born stability bound governs instability against this mode?",
+      "options": [
+       "$U = (C_{11} - C_{12})\\delta^2$; instability occurs as $C_{11} - C_{12} \\to 0$",
+       "$U = \\frac{1}{2}C_{44}\\delta^2$; instability occurs as $C_{44} \\to 0$",
+       "$U = (C_{11} + 2C_{12})\\delta^2$; instability occurs as $C_{11} + 2C_{12} \\to 0$",
+       "$U = C_{11}\\delta^2$; instability occurs as $C_{11} \\to 0$"
+      ],
+      "answer": 0,
+      "explain": "Substituting $e_1 = \\delta$, $e_2 = -\\delta$, and all other strain components equal to zero into the cubic strain energy density gives $U = \\frac{1}{2}C_{11}(\\delta^2 + \\delta^2) + C_{12}(-\\delta^2) = (C_{11} - C_{12})\\delta^2$. The restoring force vanishes when $C_{11} - C_{12} \\to 0$, violating the Born tetragonal shear stability criterion."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,878 @@
+{
+ "topic": {
+  "magnetic_domains": {
+   "zh": {
+    "summary": "铁磁体在居里温度以下会自发分裂为内部磁化饱和但取向各异的磁畴，以交换能和磁晶各向异性能的微小代价大幅削减退磁场能，而畴壁在缺陷钉扎下的不可逆运动造就了磁滞回线。",
+    "analogy": "可以把磁畴想象成一排被严密装盒的强力条形磁铁：如果所有磁铁同向排列，盒外会产生强烈的漏磁场，彼此还会剧烈排斥；若把它们首尾交替排布，外部磁场几乎抵消，整个系统反而更稳定。不过，这一类比在微观机制上会失效：条形磁铁之间只存在长程磁偶极作用，而铁磁体中相邻原子自旋被极强的短程交换作用锁紧，磁化方向无法在单个原子面内突变，必须通过几十到数百个原子层宽的连续过渡带——磁畴壁——平缓翻转。",
+    "principle": [
+     "在 Weiss 分子场模型中，低于居里温度 $T_C$ 的铁磁体似乎应当整体沿同一方向达到自发饱和磁化 $M_s$。然而，一块均匀磁化的宏观铁磁体会在表面产生束缚磁荷，在样品内外激发出退磁场 $\\mathbf{H}_d$，储存巨大的静磁（退磁）能 $E_{\\text{ms}} = -\\frac{1}{2}\\mu_0 \\int \\mathbf{M}\\cdot\\mathbf{H}_d\\,dV$。为降低这项与体积成正比的静磁能，晶体自发分裂成多个内部磁化均达饱和 $M_s$、但磁化矢量指向不同易磁化轴的微观区域，称为磁畴（magnetic domains）；若在表面进一步形成闭合畴（closure domains），几乎可消除外部漏磁场。",
+     "相邻磁畴之间的过渡区称为磁畴壁（domain wall），最典型的是磁化矢量在壁面内逐层旋转 $180^\\circ$ 的布洛赫壁（Bloch wall）。畴壁的结构由两种相互竞争的能量决定：海森堡交换作用倾向于让相邻自旋夹角尽可能小，因此偏好极宽的畴壁；而源于自旋-轨道耦合的磁晶各向异性（magnetocrystalline anisotropy）惩罚偏离易磁化轴的自旋，因此偏好极窄的畴壁。二者的平衡给出了特征畴壁宽度 $\\delta_{\\text{dw}} = \\pi\\sqrt{A/K}$ 与单位面积畴壁能 $\\sigma_{\\text{dw}} = 4\\sqrt{AK}$。在厚度薄于畴壁宽度的磁性薄膜中，布洛赫壁会在上下表面暴露磁荷，于是自旋改为在膜面内旋转，形成奈尔壁（Néel wall）。",
+     "施加外磁场 $\\mathbf{H}$ 并改变其大小与方向时，系统总自由能还需计入塞曼能 $-\\mu_0\\int \\mathbf{M}\\cdot\\mathbf{H}\\,dV$，与外场同向的磁畴扩张，反向的磁畴收缩。在交互动画中拖动外场滑块从零增大：弱场下畴壁发生可逆微弯；中等场强下，畴壁挣脱位错、杂质、晶界等缺陷的钉扎势阱，发生突跳式不可逆位移——这正是实验中可听到离散电磁脉冲的巴克豪森效应（Barkhausen effect）；强场下剩余磁畴的磁化矢量整体转向外场方向，最终达到饱和磁化强度 $M_s$。",
+     "由于畴壁脱钉与成核过程伴随能量耗散（转化为焦耳涡流与晶格热），将外场降回零时磁化不会回到原点，而保留剩磁 $M_r$；必须施加反向矫顽场 $H_c$ 才能使宏观磁化归零，循环扫描外场便勾勒出闭合的磁滞回线（hysteresis loop）。在动画中调大各向异性常数 $K$ 或无序钉扎强度，可见畴壁变窄、矫顽力 $H_c$ 增大、回线变宽（由软磁向硬磁过渡）；若升高温度 $T$ 逼近 $T_C$，$M_s$ 与 $K$ 迅速衰减，磁滞回线不断收缩并最终在 $T_C$ 处消失。需要注意的是，上述一维连续介质与均匀磁化模型忽略了偶极-偶极长程耦合在壁内的精细结构以及热激活蠕动，而真实多晶材料的矫顽力通常远低于单畴一致转动的 Stoner–Wohlfarth 理论上限 $H_K = 2K/(\\mu_0 M_s)$（即布朗佯谬），因为反磁化总是优先从局部低能垒处形核并借由畴壁扫过样品。"
+    ],
+    "equations": [
+     {
+      "name": "一维布洛赫壁能量泛函",
+      "tex": "\\sigma = \\int_{-\\infty}^{\\infty} \\left[ A\\left(\\frac{d\\theta}{dx}\\right)^2 + K\\sin^2\\theta \\right] dx",
+      "meaning": "单轴各向异性铁磁体中 $180^\\circ$ 布洛赫壁的单位面积能量，由交换刚度项与单轴磁晶各向异性项相加而成；在连续介质近似（畴壁宽度远大于晶格常数 $a$）且忽略壁内退磁能时成立。",
+      "vars": [
+       [
+        "\\sigma",
+        "单位面积畴壁能",
+        "\\text{J/m}^2"
+       ],
+       [
+        "A",
+        "交换刚度常数",
+        "\\text{J/m}"
+       ],
+       [
+        "K",
+        "单轴磁晶各向异性常数",
+        "\\text{J/m}^3"
+       ],
+       [
+        "\\theta(x)",
+        "磁化矢量与易磁化轴夹角",
+        "\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "布洛赫壁宽度与壁能",
+      "tex": "\\delta_{\\text{dw}} = \\pi\\sqrt{\\frac{A}{K}}, \\qquad \\sigma_{\\text{dw}} = 4\\sqrt{AK}",
+      "meaning": "能量泛函取极小值时得到的 Lilley 切线定义畴壁宽度与平衡单位面积壁能。$A$ 越大畴壁越宽，$K$ 越大畴壁越窄且壁能越高；适用于单轴晶体及块体材料（薄膜需修正为奈尔壁）。",
+      "vars": [
+       [
+        "\\delta_{\\text{dw}}",
+        "布洛赫畴壁宽度",
+        "\\text{m}"
+       ],
+       [
+        "\\sigma_{\\text{dw}}",
+        "平衡单位面积畴壁能",
+        "\\text{J/m}^2"
+       ],
+       [
+        "A",
+        "交换刚度常数",
+        "\\text{J/m}"
+       ],
+       [
+        "K",
+        "单轴各向异性常数",
+        "\\text{J/m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "磁滞损耗与各向异性场上限",
+      "tex": "w_{\\text{loss}} = \\oint H\\,dB = \\mu_0 \\oint H\\,dM, \\qquad H_K = \\frac{2K}{\\mu_0 M_s}",
+      "meaning": "每完成一次完整磁滞循环，单位体积铁磁体因不可逆畴壁运动与转动而耗散为热的能量等于 $B\\text{-}H$ 回线所围面积；$H_K$ 为单畴单轴粒子沿易轴发生一致转动（Stoner–Wohlfarth 模型）时的理论矫顽力上限。",
+      "vars": [
+       [
+        "w_{\\text{loss}}",
+        "单位体积单周期磁滞损耗",
+        "\\text{J/m}^3"
+       ],
+       [
+        "H",
+        "外磁场强度",
+        "\\text{A/m}"
+       ],
+       [
+        "B",
+        "磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "H_K",
+        "各向异性场",
+        "\\text{A/m}"
+       ],
+       [
+        "M_s",
+        "饱和磁化强度",
+        "\\text{A/m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑单轴铁磁体中沿 $x$ 方向过渡的 $180^\\circ$ 布洛赫壁：磁化矢量始终位于 $yz$ 平面内，与易轴 $z$ 的夹角 $\\theta(x)$ 满足边界条件 $\\theta(-\\infty)=0$、$\\theta(+\\infty)=\\pi$。",
+     "在连续介质近似下，单位体积交换能密度为 $A(d\\theta/dx)^2$（对简单立方晶格 $A = JS^2/a$），单轴各向异性能密度为 $K\\sin^2\\theta$，故单位面积畴壁总能量为 $\\sigma = \\int_{-\\infty}^{\\infty} [A(\\theta')^2 + K\\sin^2\\theta]\\,dx$。",
+     "由于被积函数 $f(\\theta,\\theta') = A(\\theta')^2 + K\\sin^2\\theta$ 不显含自变量 $x$，变分极值满足 Beltrami 恒等式 $f - \\theta'\\frac{\\partial f}{\\partial \\theta'} = C$，化简得 $K\\sin^2\\theta - A(\\theta')^2 = C$。",
+     "在 $x \\to \\pm\\infty$ 处 $\\theta \\to 0,\\pi$ 且 $\\theta' \\to 0$，由此定出积分常数 $C = 0$，即在畴壁内处处存在局部能量均分：$A(d\\theta/dx)^2 = K\\sin^2\\theta$。",
+     "取正根积分 $\\int \\frac{d\\theta}{\\sin\\theta} = \\sqrt{\\frac{K}{A}}\\int dx$，引入特征长度 $\\delta_0 = \\sqrt{A/K}$，得到精确壁剖面 $\\ln\\tan(\\theta/2) = x/\\delta_0$，等价于 $\\cos\\theta(x) = -\\tanh(x/\\delta_0)$。",
+     "在壁中心 $x=0$（$\\theta=\\pi/2$）处转角梯度最大，$(d\\theta/dx)_{\\max} = 1/\\delta_0 = \\sqrt{K/A}$；按该切线斜率线性外推至完成 $\\pi$ 旋转，得标准布洛赫壁宽度 $\\delta_{\\text{dw}} = \\pi\\delta_0 = \\pi\\sqrt{A/K}$。",
+     "将 $A(\\theta')^2 = K\\sin^2\\theta$ 与 $dx = \\sqrt{A/K}\\,d\\theta/\\sin\\theta$ 代回能量泛函，算得单位面积畴壁能 $\\sigma_{\\text{dw}} = \\int_{-\\infty}^{\\infty} 2K\\sin^2\\theta\\,dx = 2\\sqrt{AK}\\int_0^\\pi \\sin\\theta\\,d\\theta = 4\\sqrt{AK}$。"
+    ],
+    "example": "计算室温下六方密排钴（hcp Co）的 $180^\\circ$ 布洛赫壁宽度、单位面积壁能及 Stoner–Wohlfarth 理论各向异性场。已知室温参数：$A = 3.0 \\times 10^{-11}\\,\\text{J/m}$，$K_1 = 4.5 \\times 10^5\\,\\text{J/m}^3$，$M_s = 1.44 \\times 10^6\\,\\text{A/m}$，$\\mu_0 = 4\\pi \\times 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$。第一步，求特征长度 $\\delta_0 = \\sqrt{A/K_1} = \\sqrt{3.0\\times 10^{-11} / (4.5\\times 10^5)} = \\sqrt{6.67\\times 10^{-17}} = 8.17\\,\\text{nm}$，于是布洛赫壁宽度 $\\delta_{\\text{dw}} = \\pi\\delta_0 = 3.1416 \\times 8.17\\,\\text{nm} \\approx 25.7\\,\\text{nm}$（约 100 个原子层厚）。第二步，求单位面积壁能 $\\sigma_{\\text{dw}} = 4\\sqrt{A K_1} = 4\\sqrt{3.0\\times 10^{-11} \\times 4.5\\times 10^5} = 4 \\times 3.674\\times 10^{-3} = 1.47 \\times 10^{-2}\\,\\text{J/m}^2 = 14.7\\,\\text{mJ/m}^2$。第三步，求各向异性场 $\\mu_0 H_K = 2K_1 / M_s = 9.0\\times 10^5 / (1.44\\times 10^6) = 0.625\\,\\text{T}$，即 $H_K = 0.625 / (4\\pi\\times 10^{-7}) \\approx 5.0 \\times 10^5\\,\\text{A/m}$；实际块体单晶 Co 的矫顽力仅约 $10^3\\,\\text{A/m}$，远小于 $H_K$，印证了反磁化由畴壁形核与运动主导。",
+    "numbers": "畴壁宽度 $\\delta_{\\text{dw}}$：软磁铁（Fe）约 $60\\text{--}100\\,\\text{nm}$，hcp Co 约 $26\\,\\text{nm}$，强硬磁 $\\text{Nd}_2\\text{Fe}_{14}\\text{B}$ 仅约 $4\\,\\text{nm}$；壁能 $\\sigma_{\\text{dw}} \\sim 1\\text{--}30\\,\\text{mJ/m}^2$；矫顽力 $H_c$ 跨度超 6 个量级，坡莫合金（$\\text{Ni}_{80}\\text{Fe}_{20}$）与硅钢约 $1\\text{--}50\\,\\text{A/m}$，$\\text{Nd}_2\\text{Fe}_{14}\\text{B}$ 可达 $10^6\\,\\text{A/m}$。",
+    "history": "1907 年 Pierre Weiss 提出磁畴假说，成功解释了为何低于居里温度的铁块在无外场时通常不显宏观磁性。1919 年 Heinrich Barkhausen 通过放大线圈中的离散电压脉冲首次提供了畴壁跳跃的实验证据，1931 年 Francis Bitter 利用胶体磁粉直接拍出了磁畴图案；随后 Felix Bloch（1932）与 Landau、Lifshitz（1935）建立了畴壁结构与磁畴尺度的定量理论。",
+    "applications": "软磁材料（硅钢、坡莫合金、软磁铁氧体）凭借极窄磁滞回线与低损耗广泛用于变压器铁芯、电机与高频电感；硬磁材料（$\\text{Nd}_2\\text{Fe}_{14}\\text{B}$、$\\text{SmCo}_5$）则凭借高剩磁与高矫顽力用于永磁电机、风力发电与高密度磁存储介质。",
+    "misconceptions": [
+     "「未磁化的铁块内部原子自旋是杂乱无章的，像顺磁体一样。」——错误。低于 $T_C$ 时，每个磁畴内部都已达到近乎 $100\\%$ 的自发饱和磁化；宏观磁矩为零是因为不同磁畴的磁化矢量指向相互抵消。",
+     "「外磁场增大时，磁畴内的原子会一个接一个缓慢翻转到外场方向。」——错误。中低磁场下磁化主要通过磁畴壁的平移扩张实现，只有接近饱和的高场阶段，各磁畴的磁化矢量才整体偏离易轴转向外场。",
+     "「单畴颗粒越小越容易退磁，或者块体矫顽力就等于各向异性场 $H_K$。」——错误。尺寸降到单畴临界尺寸以下时因无法容纳畴壁，反磁化被迫转向一致转动，矫顽力反而先升至峰值；继续缩小到超顺磁极限以下时热涨落才会导致矫顽力消失。块体因存在缺陷形核，实测 $H_c$ 往往比 $H_K$ 小一到两个量级。"
+    ],
+    "quiz": [
+     {
+      "q": "一块孤立的宏观铁磁体在低于居里温度 $T_C$ 时，为何会自发分裂为多个磁畴？",
+      "options": [
+       "为了通过让相邻原子自旋反平行来降低交换能",
+       "为了以相对较小的畴壁能代价，大幅降低体系的静磁（退磁场）能",
+       "因为低于 $T_C$ 时热涨落能量高于交换作用能",
+       "为了使磁晶各向异性能在难磁化轴方向达到极大值"
+      ],
+      "answer": 1,
+      "explain": "单一磁畴会在表面产生强磁荷和巨大外部漏磁场（高退磁场能）；分裂为多畴后外部漏磁场被大幅削弱，只要节省的静磁能超过引入畴壁所需的能量，多畴态就更稳定。"
+     },
+     {
+      "q": "在连续介质布洛赫壁模型中，$\\delta_{\\text{dw}} = \\pi\\sqrt{A/K}$ 且 $\\sigma_{\\text{dw}} = 4\\sqrt{AK}$。若交换刚度 $A$ 不变而单轴各向异性常数 $K$ 增大为原来的 $4$ 倍，畴壁宽度和单位面积壁能如何变化？",
+      "options": [
+       "宽度加倍，壁能减半",
+       "宽度减半，壁能加倍",
+       "宽度和壁能均加倍",
+       "宽度不变，壁能变为原来的 4 倍"
+      ],
+      "answer": 1,
+      "explain": "$\\delta_{\\text{dw}} \\propto K^{-1/2}$，故 $K$ 增为 4 倍时宽度减半；$\\sigma_{\\text{dw}} \\propto K^{1/2}$，故壁能加倍。"
+     },
+     {
+      "q": "交流电力变压器铁芯需要选用软磁材料，其磁滞回线应具备哪项核心特征？",
+      "options": [
+       "高矫顽力 $H_c$、高剩磁 $M_r$ 与极宽的磁滞回线",
+       "极高的电导率与极强的晶界畴壁钉扎",
+       "低矫顽力 $H_c$、窄磁滞回线与极小的单周期损耗 $\\oint H\\,dB$",
+       "低于居里温度时饱和磁化强度 $M_s$ 严格为零"
+      ],
+      "answer": 2,
+      "explain": "交流励磁下铁芯每秒反复磁化数十至数百次，磁滞损耗正比于回线面积 $\\oint H\\,dB$，因此软磁铁芯必须具有极低的矫顽力 $H_c$ 和窄回线（并配合高电阻率硅钢叠片以抑制涡流损耗）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Below the Curie temperature, a ferromagnet spontaneously breaks into uniformly saturated magnetic domains to slash its magnetostatic stray-field energy at a modest cost in domain-wall energy, while irreversible wall motion across pinning sites produces the hysteresis loop.",
+    "analogy": "Picture packing strong bar magnets tightly into a box: aligning every magnet the same way creates a huge stray field outside the box and strong mutual repulsion, whereas alternating their north and south poles cancels the external field and lowers the total energy. The analogy breaks down at the microscopic boundary: bar magnets interact only through long-range dipole fields, whereas neighboring atomic spins in a ferromagnet are locked by powerful short-range exchange, preventing an abrupt $180^\\circ$ flip in one atomic plane and forcing a smooth twist across a domain wall tens to hundreds of atoms thick.",
+    "principle": [
+     "In the Weiss mean-field picture, a ferromagnet below $T_C$ should be uniformly magnetized to its spontaneous saturation magnetization $M_s$. Yet a uniformly magnetized macroscopic crystal carries surface magnetic poles that generate an internal demagnetizing field $\\mathbf{H}_d$ and an external stray field, storing large magnetostatic energy $E_{\\text{ms}} = -\\frac{1}{2}\\mu_0\\int \\mathbf{M}\\cdot\\mathbf{H}_d\\,dV$ that scales with sample volume. To reduce this energy, the crystal subdivides into magnetic domains—regions each saturated at $M_s$ along different easy crystallographic axes—often capped by closure domains at the surface to virtually eliminate external flux.",
+     "Separating adjacent domains is a transition layer called a domain wall. In bulk crystals, the most common $180^\\circ$ boundary is a Bloch wall, in which the magnetization rotates smoothly in the plane of the wall. Its thickness is set by a tug-of-war between Heisenberg exchange, which penalizes spin misalignment and favors an infinitely wide wall, and spin-orbit-driven magnetocrystalline anisotropy, which penalizes spins pointing away from easy axes and favors an abrupt wall. Minimizing the sum yields the characteristic wall width $\\delta_{\\text{dw}} = \\pi\\sqrt{A/K}$ and wall energy per unit area $\\sigma_{\\text{dw}} = 4\\sqrt{AK}$. In ultrathin films thinner than $\\delta_{\\text{dw}}$, surface poles make Bloch walls costly, so spins rotate in-plane instead to form a Néel wall.",
+     "Applying an external magnetic field $\\mathbf{H}$ adds Zeeman energy $-\\mu_0\\int\\mathbf{M}\\cdot\\mathbf{H}\\,dV$, favoring domains aligned with $\\mathbf{H}$. As you sweep the field slider from zero in the interactive animation, three regimes unfold: at low fields, walls bow reversibly; at intermediate fields, walls depin from defects (dislocations, inclusions, grain boundaries) and jump irreversibly from one pinning site to the next—producing the discrete voltage spikes of the Barkhausen effect; at high fields, the remaining domain magnetizations rotate coherently toward $\\mathbf{H}$ until saturation $M_s$ is reached.",
+     "Because wall depinning and domain nucleation dissipate energy as heat and microscopic eddy currents, reducing $H$ back to zero leaves a remanent magnetization $M_r$, and a reverse coercive field $H_c$ is required to bring $M$ back to zero, tracing out a closed hysteresis loop. Raising the anisotropy $K$ or defect pinning in the animation narrows the wall, widens the loop, and increases $H_c$ (moving from soft to hard magnetic behavior), whereas raising temperature $T$ toward $T_C$ shrinks $M_s$ and $K$ until hysteresis vanishes at $T_C$. Note that the 1D continuum Bloch-wall model neglects fine internal dipolar structure and thermal creep; furthermore, real bulk magnets almost always reverse at $H_c$ far below the coherent-rotation Stoner–Wohlfarth upper bound $H_K = 2K/(\\mu_0 M_s)$ (Brown's paradox) because reversal nucleates locally at defects and spreads by wall propagation."
+    ],
+    "equations": [
+     {
+      "name": "1D Bloch Wall Energy Functional",
+      "tex": "\\sigma = \\int_{-\\infty}^{\\infty} \\left[ A\\left(\\frac{d\\theta}{dx}\\right)^2 + K\\sin^2\\theta \\right] dx",
+      "meaning": "Energy per unit area of a $180^\\circ$ Bloch wall in a uniaxial ferromagnet, combining continuum exchange stiffness and magnetocrystalline anisotropy. Valid when wall width greatly exceeds the lattice constant $a$ and internal wall demagnetizing fields are negligible.",
+      "vars": [
+       [
+        "\\sigma",
+        "domain-wall energy per unit area",
+        "\\text{J/m}^2"
+       ],
+       [
+        "A",
+        "exchange stiffness constant",
+        "\\text{J/m}"
+       ],
+       [
+        "K",
+        "uniaxial magnetocrystalline anisotropy constant",
+        "\\text{J/m}^3"
+       ],
+       [
+        "\\theta(x)",
+        "angle of magnetization relative to the easy axis",
+        "\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "Bloch Wall Width and Wall Energy",
+      "tex": "\\delta_{\\text{dw}} = \\pi\\sqrt{\\frac{A}{K}}, \\qquad \\sigma_{\\text{dw}} = 4\\sqrt{AK}",
+      "meaning": "Equilibrium Lilley tangent wall width and energy per unit area obtained by minimizing the wall functional. Stronger exchange $A$ widens the wall, while stronger anisotropy $K$ narrows it and raises the wall energy. Holds for bulk uniaxial crystals (thin films cross over to Néel walls).",
+      "vars": [
+       [
+        "\\delta_{\\text{dw}}",
+        "Bloch domain-wall width",
+        "\\text{m}"
+       ],
+       [
+        "\\sigma_{\\text{dw}}",
+        "equilibrium wall energy per unit area",
+        "\\text{J/m}^2"
+       ],
+       [
+        "A",
+        "exchange stiffness constant",
+        "\\text{J/m}"
+       ],
+       [
+        "K",
+        "uniaxial anisotropy constant",
+        "\\text{J/m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Hysteresis Loss and Anisotropy Field",
+      "tex": "w_{\\text{loss}} = \\oint H\\,dB = \\mu_0 \\oint H\\,dM, \\qquad H_K = \\frac{2K}{\\mu_0 M_s}",
+      "meaning": "Energy dissipated as heat per unit volume per full hysteresis cycle equals the area enclosed by the $B\\text{-}H$ loop. $H_K$ is the Stoner–Wohlfarth upper bound on coercivity for coherent rotation of a single-domain uniaxial particle along its easy axis.",
+      "vars": [
+       [
+        "w_{\\text{loss}}",
+        "hysteresis energy loss per unit volume per cycle",
+        "\\text{J/m}^3"
+       ],
+       [
+        "H",
+        "applied magnetic field",
+        "\\text{A/m}"
+       ],
+       [
+        "B",
+        "magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "H_K",
+        "anisotropy field",
+        "\\text{A/m}"
+       ],
+       [
+        "M_s",
+        "saturation magnetization",
+        "\\text{A/m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model a $180^\\circ$ Bloch wall varying along $x$ in a uniaxial ferromagnet, with $\\mathbf{M}$ rotating inside the $yz$-plane by angle $\\theta(x)$ from the easy $z$-axis under boundary conditions $\\theta(-\\infty)=0$ and $\\theta(+\\infty)=\\pi$.",
+     "In the continuum limit, the exchange energy density is $A(d\\theta/dx)^2$ (with $A = JS^2/a$ for a simple cubic lattice) and the uniaxial anisotropy energy density is $K\\sin^2\\theta$, giving wall energy per unit area $\\sigma = \\int_{-\\infty}^{\\infty}[A(\\theta')^2 + K\\sin^2\\theta]\\,dx$.",
+     "Because the integrand $f(\\theta,\\theta') = A(\\theta')^2 + K\\sin^2\\theta$ has no explicit $x$-dependence, the Euler–Lagrange equation integrates via Beltrami's identity $f - \\theta'\\frac{\\partial f}{\\partial \\theta'} = C$, yielding $K\\sin^2\\theta - A(\\theta')^2 = C$.",
+     "As $x\\to\\pm\\infty$, $\\theta\\to 0,\\pi$ and $\\theta'\\to 0$, fixing $C=0$. Thus exchange and anisotropy densities are locally equal everywhere inside the wall: $A(d\\theta/dx)^2 = K\\sin^2\\theta$.",
+     "Integrating $\\int \\frac{d\\theta}{\\sin\\theta} = \\sqrt{K/A}\\int dx$ with length scale $\\delta_0 = \\sqrt{A/K}$ gives $\\ln\\tan(\\theta/2) = x/\\delta_0$, or equivalently $\\cos\\theta(x) = -\\tanh(x/\\delta_0)$.",
+     "At the wall center $x=0$ ($\\theta=\\pi/2$), the rotation gradient peaks at $(d\\theta/dx)_{\\max} = 1/\\delta_0 = \\sqrt{K/A}$; linearly extrapolating this central slope across a full $\\pi$ rotation defines the Bloch wall width $\\delta_{\\text{dw}} = \\pi\\delta_0 = \\pi\\sqrt{A/K}$.",
+     "Substituting $A(\\theta')^2 = K\\sin^2\\theta$ and $dx = \\sqrt{A/K}\\,d\\theta/\\sin\\theta$ back into $\\sigma$ yields the exact wall energy $\\sigma_{\\text{dw}} = \\int_{-\\infty}^{\\infty} 2K\\sin^2\\theta\\,dx = 2\\sqrt{AK}\\int_0^\\pi \\sin\\theta\\,d\\theta = 4\\sqrt{AK}$."
+    ],
+    "example": "Estimate the $180^\\circ$ Bloch-wall width, wall energy, and Stoner–Wohlfarth anisotropy field of uniaxial hcp cobalt (Co) at $300\\,\\text{K}$, given $A = 3.0\\times 10^{-11}\\,\\text{J/m}$, $K_1 = 4.5\\times 10^5\\,\\text{J/m}^3$, and $M_s = 1.44\\times 10^6\\,\\text{A/m}$. First, compute the characteristic length $\\delta_0 = \\sqrt{A/K_1} = \\sqrt{3.0\\times 10^{-11}/(4.5\\times 10^5)} = \\sqrt{6.67\\times 10^{-17}} = 8.17\\,\\text{nm}$, giving a wall width $\\delta_{\\text{dw}} = \\pi\\delta_0 = 3.1416 \\times 8.17\\,\\text{nm} \\approx 25.7\\,\\text{nm}$ (roughly 100 atomic spacings). Second, compute the wall energy $\\sigma_{\\text{dw}} = 4\\sqrt{AK_1} = 4\\sqrt{3.0\\times 10^{-11}\\times 4.5\\times 10^5} = 4\\times 3.674\\times 10^{-3} = 1.47\\times 10^{-2}\\,\\text{J/m}^2 = 14.7\\,\\text{mJ/m}^2$. Third, evaluate the anisotropy field $\\mu_0 H_K = 2K_1/M_s = 9.0\\times 10^5/(1.44\\times 10^6) = 0.625\\,\\text{T}$, corresponding to $H_K = 0.625/(4\\pi\\times 10^{-7}) \\approx 5.0\\times 10^5\\,\\text{A/m}$; real bulk Co single crystals reverse near $H_c \\sim 10^3\\,\\text{A/m}$, showing how wall nucleation undercuts coherent rotation.",
+    "numbers": "Wall width $\\delta_{\\text{dw}}$: $\\sim 60\\text{--}100\\,\\text{nm}$ in soft Fe, $\\sim 26\\,\\text{nm}$ in hcp Co, and $\\sim 4\\,\\text{nm}$ in hard $\\text{Nd}_2\\text{Fe}_{14}\\text{B}$; wall energy $\\sigma_{\\text{dw}} \\sim 1\\text{--}30\\,\\text{mJ/m}^2$; coercivity $H_c$ spans over six orders of magnitude, from $1\\text{--}50\\,\\text{A/m}$ in permalloy ($\\text{Ni}_{80}\\text{Fe}_{20}$) and silicon steel to $\\sim 10^6\\,\\text{A/m}$ in $\\text{Nd}_2\\text{Fe}_{14}\\text{B}$.",
+    "history": "Pierre Weiss postulated magnetic domains in 1907 to explain why iron below $T_C$ can appear unmagnetized in zero field. Heinrich Barkhausen (1919) detected discrete voltage clicks from jumping domain walls, and Francis Bitter (1931) directly imaged domains with magnetic colloids, while Felix Bloch (1932) and Lev Landau & Evgeny Lifshitz (1935) established the quantitative theory of wall structure and domain energetics.",
+    "applications": "Soft magnets (silicon steel, permalloy, soft ferrites) minimize hysteresis loss in transformer cores, motors, and inductors, whereas hard magnets ($\\text{Nd}_2\\text{Fe}_{14}\\text{B}$, $\\text{SmCo}_5$) maximize coercivity and energy product $(BH)_{\\max}$ for permanent-magnet motors, wind turbines, and magnetic recording media.",
+    "misconceptions": [
+     "\"An unmagnetized piece of iron has randomly oriented atomic spins like a paramagnet.\" — False. Below $T_C$, spins inside every domain are spontaneously aligned nearly to full saturation $M_s$; the net magnetization vanishes only because different domains point in compensating directions.",
+     "\"When an external field is applied, individual spins slowly rotate one by one toward the field.\" — False. At low and moderate fields, magnetization rises chiefly by domain-wall displacement growing favorably aligned domains; coherent rotation of domain magnetization dominates only near saturation.",
+     "\"Coercivity of a bulk magnet equals its anisotropy field $H_K$, and smaller particles always have lower coercivity.\" — False. Shrinking a magnet below the single-domain size initially raises $H_c$ toward $H_K$ by suppressing walls (until thermal fluctuations trigger superparamagnetism at ultrasmall sizes), whereas bulk crystals reverse via defect-nucleated wall motion at $H_c \\ll H_K$."
+    ],
+    "quiz": [
+     {
+      "q": "Why does an isolated macroscopic ferromagnet spontaneously break into multiple magnetic domains below $T_C$?",
+      "options": [
+       "To minimize exchange energy by aligning neighboring spins antiparallel",
+       "To reduce magnetostatic stray-field energy at a smaller cost in domain-wall energy",
+       "Because thermal energy exceeds exchange energy below $T_C$",
+       "To maximize magnetocrystalline anisotropy energy along hard axes"
+      ],
+      "answer": 1,
+      "explain": "A single-domain state carries large surface magnetic poles and external stray-field energy; subdividing into domains slashes this volume-scaling magnetostatic energy at a modest surface-energy cost for creating domain walls."
+     },
+     {
+      "q": "In the continuum Bloch-wall formulas $\\delta_{\\text{dw}} = \\pi\\sqrt{A/K}$ and $\\sigma_{\\text{dw}} = 4\\sqrt{AK}$, what happens if the uniaxial anisotropy $K$ quadruples while exchange stiffness $A$ remains fixed?",
+      "options": [
+       "Wall width doubles and wall energy halves",
+       "Wall width halves and wall energy doubles",
+       "Both wall width and wall energy double",
+       "Wall width stays unchanged and wall energy quadruples"
+      ],
+      "answer": 1,
+      "explain": "Since $\\delta_{\\text{dw}} \\propto K^{-1/2}$ and $\\sigma_{\\text{dw}} \\propto K^{1/2}$, increasing $K$ by a factor of $4$ halves the wall width and doubles the wall energy per unit area."
+     },
+     {
+      "q": "Which hysteresis-loop properties are most desirable for a soft magnetic material in an AC transformer core?",
+      "options": [
+       "High coercivity $H_c$, high remanence $M_r$, and a wide loop",
+       "High electrical conductivity and strong defect pinning of domain walls",
+       "Low coercivity $H_c$, a narrow loop, and minimal area $\\oint H\\,dB$",
+       "Zero saturation magnetization $M_s$ below $T_C$"
+      ],
+      "answer": 2,
+      "explain": "Because AC operation sweeps the core through the hysteresis loop dozens of times per second, minimizing energy loss $w_{\\text{loss}} = \\oint H\\,dB$ requires low coercivity and a narrow loop."
+     }
+    ]
+   }
+  },
+  "magnetic_resonance": {
+   "zh": {
+    "summary": "静态磁场中的原子核或电子自旋磁矩绕磁场以拉莫尔频率进动，施加同频横向交变磁场可在旋转参考系中将磁化矢量共振倾倒，从而以核磁共振（NMR）或电子自旋共振（ESR）精细探测固体局域磁场与弛豫动力学。",
+    "analogy": "可以把磁共振比作在重力场中旋转的陀螺，旁边再有人按节奏轻推：重力矩使倾斜的陀螺绕竖直轴缓慢进动；若侧向推力的频率恰好与陀螺进动频率同步，哪怕推力微弱，也能把陀螺的倾角一路推大甚至倒扣。这个类比在量子与多体层面会失效：经典陀螺的倾角和能量是连续的，且不会与晶格发生量子跃迁；而真实自旋的塞曼能级是分立的，且大量自旋还经历纵向能量弛豫 $T_1$ 与横向退相干 $T_2$。",
+    "principle": [
+     "带有角动量 $\\mathbf{J}$ 的粒子（电子自旋 $\\mathbf{S}$ 或原子核自旋 $\\mathbf{I}$）具有磁矩 $\\boldsymbol{\\mu} = \\gamma\\mathbf{J}$，其中 $\\gamma$ 为旋磁比。在静态磁场 $\\mathbf{B}_0 = B_0\\hat{\\mathbf{z}}$ 中，磁力矩 $\\boldsymbol{\\mu}\\times\\mathbf{B}_0$ 驱动磁矩满足运动方程 $d\\boldsymbol{\\mu}/dt = \\gamma\\boldsymbol{\\mu}\\times\\mathbf{B}_0$（根据 Ehrenfest 定理，量子期望值 $\\langle\\boldsymbol{\\mu}\\rangle$ 严格服从同一方程），结果磁矩绕 $\\mathbf{B}_0$ 以拉莫尔频率（Larmor frequency）$\\omega_0 = |\\gamma|B_0$ 等角速度进动。从量子视角看，塞曼哈密顿量 $\\mathcal{H} = -\\gamma B_0 J_z$ 将能级等距劈裂为 $E_m = -\\hbar\\gamma B_0 m$，磁偶极跃迁选择定则 $\\Delta m = \\pm 1$ 要求吸收光子能量 $\\hbar\\omega = \\hbar|\\gamma|B_0$，两种图像给出完全一致的共振条件 $\\omega = \\omega_0$。",
+     "由于电子质量远小于质子质量（$m_p/m_e \\approx 1836$），自由电子的旋磁比 $|\\gamma_e|/(2\\pi) \\approx 28.025\\,\\text{GHz/T}$ 约为质子（$^1\\text{H}$）$\\gamma_p/(2\\pi) \\approx 42.577\\,\\text{MHz/T}$ 的 $658$ 倍。因此，在实验室常见磁场（$0.3\\text{--}10\\,\\text{T}$）下，电子自旋共振（ESR/EPR）位于微波频段（GHz），主要探测顺磁杂质、色心、自由基与导电电子；而核磁共振（NMR）位于射频频段（MHz），对原子核周围的化学环境极其敏感。在固体中，轨道电子抗磁屏蔽引起化学位移（chemical shift），金属中传导电子的泡利自旋极化通过超精细接触作用引起奈特位移（Knight shift），均直接反映局域电子态密度与化学键合。",
+     "要驱动共振，需在垂直于 $\\mathbf{B}_0$ 的平面内施加弱交变磁场 $\\mathbf{B}_1(t)$。线偏振场 $2B_1\\cos(\\omega t)\\hat{\\mathbf{x}}$ 可分解为与进动同向和反向的两个圆偏振分量；在共振附近忽略反向分量的影响称为旋转波近似（RWA，$B_1 \\ll B_0$ 时极精确）。转入以角速度 $\\boldsymbol{\\Omega}$ 随 $\\mathbf{B}_1$ 同向旋转的参考系后，有效磁场变为 $\\mathbf{B}_{\\text{eff}} = (B_0 - \\omega/|\\gamma|)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'$。一旦扫频至精确共振 $\\omega = \\omega_0$，纵向有效场完全抵消，磁化矢量在旋转系中纯粹绕 $\\mathbf{B}_1$ 以拉比频率 $\\omega_1 = |\\gamma|B_1$ 翻转：持续 $t_{\\pi/2} = \\pi/(2\\omega_1)$ 的 $\\pi/2$ 脉冲可把磁化从 $z$ 轴倾倒至 $xy$ 平面，持续 $t_\\pi = \\pi/\\omega_1$ 的 $\\pi$ 脉冲则使其完全反转。",
+     "实际凝聚态体系中的宏观磁化强度 $\\mathbf{M}(t)$ 还受弛豫过程支配，常用唯象布洛赫方程（Bloch equations）描述：自旋-晶格（纵向）弛豫时间 $T_1$ 表征自旋系与晶格声子等热库交换能量、使 $M_z$ 恢复至热平衡值 $M_0$ 的速率；自旋-自旋（横向）弛豫时间 $T_2$ 表征邻近自旋局域场涨落破坏横向相位相干、使 $M_{x,y}$ 衰减的速率（总满足 $T_2 \\le 2T_1$）。在交互动画中调节扫频 $\\omega$ 或静态场 $B_0$，可见吸收峰在 $\\omega = \\omega_0$ 处尖锐出现；缩短 $T_2$ 会使洛伦兹吸收线半高半宽 $\\Delta\\omega = 1/T_2$ 明显展宽、自由感应衰减（FID）加速；增大 $B_1$ 则加快拉比翻转，且当 $\\gamma^2 B_1^2 T_1 T_2 \\gtrsim 1$ 时引起饱和与功率展宽。需注意，布洛赫方程本质上是唯象模型，在液体和存在运动致窄的稀磁体系中最为精确；对于存在强静态磁偶极耦合的刚性固体，NMR 谱线常呈高斯型或 Pake 双峰而非洛伦兹型，且磁场不均匀性导致的表观退相干时间 $T_2^*$ 需借助哈恩自旋回波（$\\pi/2 - \\tau - \\pi$）消除。"
+    ],
+    "equations": [
+     {
+      "name": "拉莫尔进动与共振条件",
+      "tex": "\\omega_0 = |\\gamma| B_0, \\qquad \\hbar\\omega_0 = g \\mu_{B\\text{ or }N} B_0",
+      "meaning": "自旋磁矩绕静磁场 $\\mathbf{B}_0$ 进动的角频率，恰好等于相邻塞曼能级跃迁（$\\Delta m = \\pm 1$）所需的电磁波角频率；电子取玻尔磁子 $\\mu_B$，原子核取核磁子 $\\mu_N$。",
+      "vars": [
+       [
+        "\\omega_0",
+        "拉莫尔共振角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "旋磁比",
+        "\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{T}^{-1}"
+       ],
+       [
+        "B_0",
+        "静磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "g",
+        "朗德或核 g 因子",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "旋转坐标系中的有效磁场",
+      "tex": "\\mathbf{B}_{\\text{eff}} = \\left(B_0 - \\frac{\\omega}{\\gamma}\\right)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'",
+      "meaning": "在旋转波近似下（取 $\\gamma > 0$ 且以 $\\boldsymbol{\\Omega} = -\\omega\\hat{\\mathbf{z}}$ 旋转），交变横向场 $B_1$ 变为静场；当 $\\omega = \\gamma B_0$ 时 $\\mathbf{B}_{\\text{eff}} = B_1\\hat{\\mathbf{x}}'$，磁化矢量以拉比频率 $\\omega_1 = \\gamma B_1$ 绕 $x'$ 轴翻转。",
+      "vars": [
+       [
+        "\\mathbf{B}_{\\text{eff}}",
+        "旋转系有效磁场",
+        "\\text{T}"
+       ],
+       [
+        "\\omega",
+        "外加射频或微波角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "B_1",
+        "同向圆偏振交变场幅值",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "布洛赫方程",
+      "tex": "\\frac{dM_z}{dt} = \\gamma(\\mathbf{M}\\times\\mathbf{B})_z - \\frac{M_z - M_0}{T_1}, \\qquad \\frac{dM_{x,y}}{dt} = \\gamma(\\mathbf{M}\\times\\mathbf{B})_{x,y} - \\frac{M_{x,y}}{T_2}",
+      "meaning": "描述宏观磁化强度在磁场进动与能量/相位弛豫共同作用下的演化。适用于弱耦合、快涨落局域场（液体、稀顺磁体）；在强偶极耦合刚性固体中不再给出精确洛伦兹线型。",
+      "vars": [
+       [
+        "\\mathbf{M}",
+        "宏观磁化强度",
+        "\\text{A/m}"
+       ],
+       [
+        "M_0",
+        "热平衡纵向磁化强度",
+        "\\text{A/m}"
+       ],
+       [
+        "T_1",
+        "自旋-晶格（纵向）弛豫时间",
+        "\\text{s}"
+       ],
+       [
+        "T_2",
+        "自旋-自旋（横向）弛豫时间",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "稳态吸收磁化率（洛伦兹线型）",
+      "tex": "\\chi''(\\omega) = \\frac{\\chi_0 \\omega_0 T_2}{2\\left[1 + (\\omega - \\omega_0)^2 T_2^2 + \\gamma^2 B_1^2 T_1 T_2\\right]}",
+      "meaning": "连续波共振实验中的虚部磁化率，决定射频/微波吸收功率 $P \\propto \\omega B_1^2 \\chi''(\\omega)$。未饱和区（$\\gamma^2 B_1^2 T_1 T_2 \\ll 1$）为半高半宽 $\\Delta\\omega = 1/T_2$ 的洛伦兹峰；强场下出现饱和与功率展宽。",
+      "vars": [
+       [
+        "\\chi''(\\omega)",
+        "吸收（虚部）交流磁化率",
+        "1"
+       ],
+       [
+        "\\chi_0",
+        "静态居里磁化率",
+        "1"
+       ],
+       [
+        "\\omega_0",
+        "拉莫尔角频率",
+        "\\text{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从单个磁矩的角动量定理出发：磁场对磁矩 $\\boldsymbol{\\mu} = \\gamma\\mathbf{J}$ 的力矩为 $\\boldsymbol{\\tau} = \\boldsymbol{\\mu}\\times\\mathbf{B}$，由 $d\\mathbf{J}/dt = \\boldsymbol{\\tau}$ 立即得无弛豫运动方程 $d\\mathbf{M}/dt = \\gamma\\mathbf{M}\\times\\mathbf{B}$。",
+     "在总磁场 $\\mathbf{B}(t) = B_0\\hat{\\mathbf{z}} + B_1(\\cos\\omega t\\,\\hat{\\mathbf{x}} - \\sin\\omega t\\,\\hat{\\mathbf{y}})$（对 $\\gamma > 0$ 的同向圆偏振场）下，引入绕 $z$ 轴以角速度 $\\boldsymbol{\\Omega} = -\\omega\\hat{\\mathbf{z}}$ 旋转的坐标系，矢量导数变换为 $\\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{lab}} = \\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{rot}} + \\boldsymbol{\\Omega}\\times\\mathbf{M}$。",
+     "将两式联立并移项，得到旋转系中的运动方程 $\\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{rot}} = \\gamma\\mathbf{M}\\times\\left(\\mathbf{B} + \\frac{\\boldsymbol{\\Omega}}{\\gamma}\\right) = \\gamma\\mathbf{M}\\times\\mathbf{B}_{\\text{eff}}$，其中 $\\mathbf{B}_{\\text{eff}} = (B_0 - \\omega/\\gamma)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'$ 为时不变矢量。",
+     "精确共振 $\\omega = \\omega_0 = \\gamma B_0$ 时，$\\mathbf{B}_{\\text{eff}} = B_1\\hat{\\mathbf{x}}'$，初始位于 $+\\hat{\\mathbf{z}}'$ 的磁化矢量绕 $\\hat{\\mathbf{x}}'$ 以拉比频率 $\\omega_1 = \\gamma B_1$ 匀角速进动，脉冲时长 $t$ 对应倾倒角 $\\theta = \\omega_1 t$。",
+     "在旋转系方程中加入唯象弛豫项 $-M_{x',y'}/T_2$ 与 $-(M_z - M_0)/T_1$，令稳态导数为零（$d\\mathbf{M}/dt|_{\\text{rot}} = 0$），记失谐 $\\Delta\\omega = \\omega_0 - \\omega$，联立三个线性代数方程。",
+     "先由 $x'$ 分量得 $M_{x'} = -\\Delta\\omega T_2 M_{y'}$，再代入 $z'$ 分量得 $M_z = M_0 + \\gamma B_1 T_1 M_{y'}$，最后代入 $y'$ 分量解出异相吸收分量 $M_{y'} = -\\frac{\\gamma B_1 T_2 M_0}{1 + (\\Delta\\omega T_2)^2 + \\gamma^2 B_1^2 T_1 T_2}$，利用 $M_0 = \\chi_0 B_0 / \\mu_0$ 即得吸收磁化率 $\\chi''(\\omega)$。"
+    ],
+    "example": "比较标准 $400\\,\\text{MHz}$ 核磁共振谱仪（$B_0 = 9.40\\,\\text{T}$）中的 $^1\\text{H}$ NMR 与常见 X 波段（$B_0 = 0.35\\,\\text{T}$）自由电子 ESR。对 $^1\\text{H}$：已知 $\\gamma_p/(2\\pi) = 42.577\\,\\text{MHz/T}$（$\\gamma_p = 2.6752\\times 10^8\\,\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{T}^{-1}$），共振频率 $\\nu_0 = 42.577 \\times 9.40 = 400.2\\,\\text{MHz}$（射频段），塞曼劈裂 $\\Delta E = h\\nu_0 = 6.626\\times 10^{-34}\\times 4.002\\times 10^8 = 2.652\\times 10^{-25}\\,\\text{J}$。室温 $T = 300\\,\\text{K}$ 下 $k_B T = 4.142\\times 10^{-21}\\,\\text{J}$，故平衡态自旋极化率仅 $P \\approx \\Delta E/(2k_B T) = 3.20\\times 10^{-5}$（约 $32\\,\\text{ppm}$），说明 NMR 固有灵敏度极低。若施加旋转射频场 $B_1 = 1.0\\,\\text{mT}$，拉比频率 $\\omega_1 = \\gamma_p B_1 = 2.675\\times 10^5\\,\\text{rad/s}$，$\\pi/2$ 脉冲时长为 $t_{\\pi/2} = \\pi/(2\\omega_1) = 5.87\\,\\mu\\text{s}$。相比之下，自由电子 $|\\gamma_e|/(2\\pi) = 28.025\\,\\text{GHz/T}$，在 $B_0 = 0.35\\,\\text{T}$ 处共振频率即达 $\\nu_e = 28.025\\times 0.35 = 9.81\\,\\text{GHz}$（微波 X 波段）。",
+    "numbers": "旋磁比：自由电子 $|\\gamma_e|/(2\\pi) \\approx 28.025\\,\\text{GHz/T}$，质子 $^1\\text{H}$ 约 $42.577\\,\\text{MHz/T}$，$^{13}\\text{C}$ 约 $10.708\\,\\text{MHz/T}$；弛豫时间：液体 NMR 中 $T_1,T_2 \\sim 0.1\\text{--}10\\,\\text{s}$，刚性固体 NMR 中 $T_2 \\sim 10\\text{--}100\\,\\mu\\text{s}$，电子 ESR 中 $T_1,T_2 \\sim 10^{-9}\\text{--}10^{-4}\\,\\text{s}$。",
+    "history": "1938 年 Isidor Rabi 在分子束中率先测得核磁共振；1944 年 Yevgeny Zavoisky 在顺磁盐中观测到电子自旋共振（ESR）；1945–1946 年 Felix Bloch 与 Edward Purcell 各自独立在凝聚态宏观样品（水与石蜡）中实现 NMR（同获 1952 年诺贝尔物理学奖）。1950 年 Erwin Hahn 发现自旋回波，奠定了现代脉冲傅里叶变换 NMR 与磁共振成像（MRI）的基础。",
+    "applications": "NMR 与 MRI 是化学结构解析、凝聚态电子态（超导能隙、自旋涨落与奈特位移）表征以及无创医学成像的支柱技术；ESR 广泛用于检测半导体点缺陷、自由基和自旋量子比特相干性操控。",
+    "misconceptions": [
+     "「NMR 信号来自单个原子核翻转时发出的剧烈辐射，且绝大多数核自旋在磁场中都已同向排列。」——错误。室温 $9.4\\,\\text{T}$ 下 $^1\\text{H}$ 上下能级布居数之差仅有百万分之三十二，宏观信号全靠约 $10^{22}$ 个核的微小净极化叠加产生。",
+     "「共振时交变磁场 $B_1$ 必须强到能盖过静磁场 $B_0$，才能把磁化扳倒。」——错误。哪怕 $B_1$ 比 $B_0$ 小一万倍，只要频率严格匹配拉莫尔频率 $\\omega_0$，在旋转系中 $B_0$ 的效应完全抵消，微弱的 $B_1$ 也能将磁化矢量完整翻转 $90^\\circ$ 或 $180^\\circ$。",
+     "「$T_2$ 总是等于 $T_1$，或者磁场不均匀导致的信号快速衰减就是本征 $T_2$。」——错误。任何能量弛豫都会破坏相位，且纯退相干过程不改变能量，故一般 $T_2 \\le 2T_1$（固体中常 $T_2 \\ll T_1$）；静态场不均匀引起的表观衰减 $T_2^*$ 是可逆的，可用哈恩自旋回波重新聚焦，而本征 $T_2$ 不可逆。"
+    ],
+    "quiz": [
+     {
+      "q": "在沿 $\\hat{\\mathbf{z}}$ 的静磁场 $B_0$ 中施加频率严格共振（$\\omega = \\omega_0 = |\\gamma|B_0$）的横向旋转磁场 $\\mathbf{B}_1$，忽略弛豫时，在以 $\\omega_0$ 旋转的参考系中磁化矢量 $\\mathbf{M}$ 如何运动？",
+      "options": [
+       "因 $B_1 \\ll B_0$ 而几乎静止在 $\\hat{\\mathbf{z}}$ 方向不动",
+       "绕横向场 $\\mathbf{B}_1$ 以拉比频率 $\\omega_1 = |\\gamma|B_1$ 进动",
+       "沿 $z$ 方向瞬间指数衰减为零",
+       "绕 $\\hat{\\mathbf{z}}$ 轴以两倍拉莫尔频率快速进动"
+      ],
+      "answer": 1,
+      "explain": "共振时旋转系中的纵向有效场 $B_0 - \\omega/|\\gamma|$ 恰好为零，有效场只剩横向分量 $\\mathbf{B}_1$，因此 $\\mathbf{M}$ 纯粹绕 $\\mathbf{B}_1$ 以拉比频率 $\\omega_1 = |\\gamma|B_1$ 转动。"
+     },
+     {
+      "q": "在相同静磁场下，为何自由电子 ESR 共振处于微波波段（GHz），而质子 $^1\\text{H}$ NMR 处于射频波段（MHz）？",
+      "options": [
+       "电子自旋为 $S=1$，而质子自旋为 $I=1/2$",
+       "质子无法在均匀静态磁场中发生拉莫尔进动",
+       "电子质量远小于质子质量，使其磁矩与旋磁比 $|\\gamma_e|$ 约为质子的 $658$ 倍",
+       "电子的自旋-晶格弛豫时间 $T_1$ 永远远长于原子核"
+      ],
+      "answer": 2,
+      "explain": "共振频率 $\\nu_0 = |\\gamma|B_0/(2\\pi)$ 正比于旋磁比，而玻尔磁子 $\\mu_B = e\\hbar/(2m_e)$ 远大于核磁子 $\\mu_N = e\\hbar/(2m_p)$，导致 $|\\gamma_e|/\\gamma_p \\approx 658$。"
+     },
+     {
+      "q": "在未饱和连续波共振区（$\\gamma^2 B_1^2 T_1 T_2 \\ll 1$），洛伦兹型共振吸收峰的均匀半高半宽 $\\Delta\\omega_{\\text{HWHM}}$ 由哪个物理量决定？",
+      "options": [
+       "$1/T_2$，取决于横向相位相干的衰减速率",
+       "仅由静磁场 $B_0$ 大小决定，与弛豫无关",
+       "仅由 $1/T_1$ 决定，与自旋-自旋退相干无关",
+       "直接等于热能与普朗克常数之比 $k_B T/\\hbar$"
+      ],
+      "answer": 0,
+      "explain": "由吸收磁化率 $\\chi''(\\omega) \\propto [1 + (\\omega-\\omega_0)^2 T_2^2]^{-1}$ 可知，半极大位置满足 $|\\omega-\\omega_0| T_2 = 1$，故半高半宽为 $1/T_2$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Nuclear or electronic magnetic moments in a static field precess at the Larmor frequency, and a matching transverse oscillating field tips the magnetization resonantly in the rotating frame—enabling NMR and ESR to probe local fields and relaxation dynamics in solids.",
+    "analogy": "Think of a spinning top tilted in gravity while someone nudges it sideways: gravity makes the top precess around the vertical axis, and if the sideways nudges stay synchronized with that precession, even tiny pushes steadily tip the top over. The analogy breaks down in two quantum and many-body respects: a classical top has a continuous energy spectrum and no thermal spin-lattice coupling, whereas real spins have discrete Zeeman levels and relax through distinct longitudinal ($T_1$) and transverse ($T_2$) relaxation channels.",
+    "principle": [
+     "A particle with angular momentum $\\mathbf{J}$ (electron spin $\\mathbf{S}$ or nuclear spin $\\mathbf{I}$) carries a magnetic moment $\\boldsymbol{\\mu} = \\gamma\\mathbf{J}$, where $\\gamma$ is the gyromagnetic ratio. In a static field $\\mathbf{B}_0 = B_0\\hat{\\mathbf{z}}$, the magnetic torque $\\boldsymbol{\\mu}\\times\\mathbf{B}_0$ drives $d\\boldsymbol{\\mu}/dt = \\gamma\\boldsymbol{\\mu}\\times\\mathbf{B}_0$ (which holds identically for the quantum expectation value $\\langle\\boldsymbol{\\mu}\\rangle$ by Ehrenfest's theorem), causing steady Larmor precession at angular frequency $\\omega_0 = |\\gamma|B_0$. Quantum mechanically, the Zeeman Hamiltonian $\\mathcal{H} = -\\gamma B_0 J_z$ splits levels evenly as $E_m = -\\hbar\\gamma B_0 m$; magnetic-dipole transitions ($\\Delta m = \\pm 1$) require photon energy $\\hbar\\omega = \\hbar|\\gamma|B_0$, reproducing the exact same resonance condition $\\omega = \\omega_0$.",
+     "Because the electron is $1836$ times lighter than the proton, the free-electron gyromagnetic ratio $|\\gamma_e|/(2\\pi) \\approx 28.025\\,\\text{GHz/T}$ is about $658$ times larger than the proton's $\\gamma_p/(2\\pi) \\approx 42.577\\,\\text{MHz/T}$. In laboratory magnets ($0.3\\text{--}10\\,\\text{T}$), electron spin resonance (ESR/EPR) therefore operates at microwave frequencies (GHz) and probes paramagnetic defects, radicals, and conduction electrons, whereas nuclear magnetic resonance (NMR) operates at radio frequencies (MHz) and acts as an atomic-scale sensor of local fields. Orbital diamagnetic shielding produces chemical shifts in molecules and insulators, while conduction-electron Pauli polarization produces hyperfine Knight shifts in metals—directly reporting the local electronic density of states.",
+     "To excite resonance, a weak oscillating transverse field $\\mathbf{B}_1(t)$ is applied perpendicular to $\\mathbf{B}_0$. A linearly polarized field $2B_1\\cos(\\omega t)\\hat{\\mathbf{x}}$ decomposes into co-rotating and counter-rotating circular components; neglecting the far-off-resonant counter-rotating part is the rotating-wave approximation (RWA, accurate for $B_1 \\ll B_0$). Transforming into the frame rotating with the co-rotating component yields a time-independent effective field $\\mathbf{B}_{\\text{eff}} = (B_0 - \\omega/|\\gamma|)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'$. Right on resonance ($\\omega = \\omega_0$), the $z'$-component cancels completely, and the magnetization precesses purely about $\\mathbf{B}_1$ at the Rabi frequency $\\omega_1 = |\\gamma|B_1$: a $\\pi/2$ pulse of duration $t_{\\pi/2} = \\pi/(2\\omega_1)$ tips $\\mathbf{M}$ into the $xy$-plane, while a $\\pi$ pulse ($t_\\pi = \\pi/\\omega_1$) inverts it.",
+     "In condensed matter, the macroscopic magnetization $\\mathbf{M}(t)$ also relaxes toward equilibrium, captured phenomenologically by the Bloch equations. The spin-lattice (longitudinal) relaxation time $T_1$ governs energy exchange with the thermal lattice (phonons or fluctuations) that restores $M_z \\to M_0$, whereas the spin-spin (transverse) relaxation time $T_2$ governs phase-coherence decay of $M_{x,y}$ from fluctuating local fields ($T_2 \\le 2T_1$). As you sweep frequency $\\omega$ or field $B_0$ in the interactive animation, absorption peaks sharply at $\\omega = \\omega_0$; shortening $T_2$ broadens the Lorentzian half-width $\\Delta\\omega = 1/T_2$ and accelerates free induction decay (FID), while increasing $B_1$ speeds up Rabi nutation and triggers saturation broadening once $\\gamma^2 B_1^2 T_1 T_2 \\gtrsim 1$. Keep in mind that Bloch's equations are phenomenological and work best in liquids or dilute paramagnets with rapid field fluctuations; rigid solids with strong static dipolar couplings exhibit Gaussian or Pake-doublet lineshapes rather than Lorentzians, and reversible dephasing from static field inhomogeneity ($1/T_2^*$) must be separated from true $T_2$ using a Hahn spin echo ($\\pi/2 - \\tau - \\pi$)."
+    ],
+    "equations": [
+     {
+      "name": "Larmor Precession and Resonance Condition",
+      "tex": "\\omega_0 = |\\gamma| B_0, \\qquad \\hbar\\omega_0 = g \\mu_{B\\text{ or }N} B_0",
+      "meaning": "Precession frequency of a magnetic moment in a static field $\\mathbf{B}_0$, identical to the $\\Delta m = \\pm 1$ Zeeman transition frequency. Use the Bohr magneton $\\mu_B$ for electrons and the nuclear magneton $\\mu_N$ for nuclei.",
+      "vars": [
+       [
+        "\\omega_0",
+        "Larmor resonance angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "gyromagnetic ratio",
+        "\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{T}^{-1}"
+       ],
+       [
+        "B_0",
+        "static magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "g",
+        "electronic or nuclear g-factor",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Effective Field in the Rotating Frame",
+      "tex": "\\mathbf{B}_{\\text{eff}} = \\left(B_0 - \\frac{\\omega}{\\gamma}\\right)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'",
+      "meaning": "Static effective field seen in the frame rotating at $\\boldsymbol{\\Omega} = -\\omega\\hat{\\mathbf{z}}$ (for $\\gamma > 0$) under the rotating-wave approximation ($B_1 \\ll B_0$). At resonance $\\omega = \\gamma B_0$, $\\mathbf{B}_{\\text{eff}} = B_1\\hat{\\mathbf{x}}'$ drives Rabi tipping at $\\omega_1 = \\gamma B_1$.",
+      "vars": [
+       [
+        "\\mathbf{B}_{\\text{eff}}",
+        "effective magnetic field in rotating frame",
+        "\\text{T}"
+       ],
+       [
+        "\\omega",
+        "driving RF or microwave angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "B_1",
+        "co-rotating transverse field amplitude",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Bloch Equations",
+      "tex": "\\frac{dM_z}{dt} = \\gamma(\\mathbf{M}\\times\\mathbf{B})_z - \\frac{M_z - M_0}{T_1}, \\qquad \\frac{dM_{x,y}}{dt} = \\gamma(\\mathbf{M}\\times\\mathbf{B})_{x,y} - \\frac{M_{x,y}}{T_2}",
+      "meaning": "Phenomenological equations of motion combining Larmor torque with longitudinal energy relaxation ($T_1$) and transverse dephasing ($T_2$). Accurate for liquids and motionally narrowed spin systems; breaks down for strongly dipolar-coupled rigid solids.",
+      "vars": [
+       [
+        "\\mathbf{M}",
+        "macroscopic magnetization",
+        "\\text{A/m}"
+       ],
+       [
+        "M_0",
+        "thermal-equilibrium magnetization along z",
+        "\\text{A/m}"
+       ],
+       [
+        "T_1",
+        "spin-lattice relaxation time",
+        "\\text{s}"
+       ],
+       [
+        "T_2",
+        "spin-spin relaxation time",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Steady-State Absorption Susceptibility",
+      "tex": "\\chi''(\\omega) = \\frac{\\chi_0 \\omega_0 T_2}{2\\left[1 + (\\omega - \\omega_0)^2 T_2^2 + \\gamma^2 B_1^2 T_1 T_2\\right]}",
+      "meaning": "Out-of-phase (absorptive) susceptibility controlling continuous-wave power absorption $P \\propto \\omega B_1^2 \\chi''(\\omega)$. Unsaturated regime ($\\gamma^2 B_1^2 T_1 T_2 \\ll 1$) gives a Lorentzian peak of HWHM $\\Delta\\omega = 1/T_2$; stronger $B_1$ causes saturation and power broadening.",
+      "vars": [
+       [
+        "\\chi''(\\omega)",
+        "absorptive AC susceptibility",
+        "1"
+       ],
+       [
+        "\\chi_0",
+        "static Curie susceptibility",
+        "1"
+       ],
+       [
+        "\\omega_0",
+        "Larmor angular frequency",
+        "\\text{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the angular-momentum torque equation $d\\mathbf{J}/dt = \\boldsymbol{\\mu}\\times\\mathbf{B}$ with $\\boldsymbol{\\mu} = \\gamma\\mathbf{J}$, giving the undamped magnetization equation $d\\mathbf{M}/dt = \\gamma\\mathbf{M}\\times\\mathbf{B}$.",
+     "Apply $\\mathbf{B}(t) = B_0\\hat{\\mathbf{z}} + B_1(\\cos\\omega t\\,\\hat{\\mathbf{x}} - \\sin\\omega t\\,\\hat{\\mathbf{y}})$ (co-rotating circular field for $\\gamma > 0$) and transform to a frame rotating at $\\boldsymbol{\\Omega} = -\\omega\\hat{\\mathbf{z}}$ using $\\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{lab}} = \\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{rot}} + \\boldsymbol{\\Omega}\\times\\mathbf{M}$.",
+     "Rearranging yields $\\left(\\frac{d\\mathbf{M}}{dt}\\right)_{\\text{rot}} = \\gamma\\mathbf{M}\\times\\left(\\mathbf{B} + \\frac{\\boldsymbol{\\Omega}}{\\gamma}\\right) = \\gamma\\mathbf{M}\\times\\mathbf{B}_{\\text{eff}}$, where $\\mathbf{B}_{\\text{eff}} = (B_0 - \\omega/\\gamma)\\hat{\\mathbf{z}}' + B_1\\hat{\\mathbf{x}}'$ is constant in time.",
+     "At exact resonance ($\\omega = \\omega_0 = \\gamma B_0$), $\\mathbf{B}_{\\text{eff}} = B_1\\hat{\\mathbf{x}}'$; a magnetization starting along $+\\hat{\\mathbf{z}}'$ rotates around $\\hat{\\mathbf{x}}'$ at the Rabi frequency $\\omega_1 = \\gamma B_1$, tipping by angle $\\theta = \\omega_1 t$ in pulse duration $t$.",
+     "Add phenomenological relaxation terms $-M_{x',y'}/T_2$ and $-(M_z - M_0)/T_1$ in the rotating frame and set steady-state derivatives to zero with detuning $\\Delta\\omega = \\omega_0 - \\omega$.",
+     "Solving the three linear equations gives $M_{x'} = -\\Delta\\omega T_2 M_{y'}$ and $M_z = M_0 + \\gamma B_1 T_1 M_{y'}$, hence $M_{y'} = -\\frac{\\gamma B_1 T_2 M_0}{1 + (\\Delta\\omega T_2)^2 + \\gamma^2 B_1^2 T_1 T_2}$; substituting $M_0 = \\chi_0 B_0/\\mu_0$ yields the Lorentzian absorption susceptibility $\\chi''(\\omega)$."
+    ],
+    "example": "Compare $^1\\text{H}$ NMR in a standard $400\\,\\text{MHz}$ spectrometer ($B_0 = 9.40\\,\\text{T}$) with free-electron X-band ESR ($B_0 = 0.35\\,\\text{T}$). For protons, $\\gamma_p/(2\\pi) = 42.577\\,\\text{MHz/T}$ ($\\gamma_p = 2.6752\\times 10^8\\,\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{T}^{-1}$), giving $\\nu_0 = 42.577 \\times 9.40 = 400.2\\,\\text{MHz}$ (radio frequency) and Zeeman splitting $\\Delta E = h\\nu_0 = 6.626\\times 10^{-34}\\times 4.002\\times 10^8 = 2.652\\times 10^{-25}\\,\\text{J}$. At $T = 300\\,\\text{K}$ ($k_B T = 4.142\\times 10^{-21}\\,\\text{J}$), the equilibrium fractional spin polarization is only $P \\approx \\Delta E/(2k_B T) = 3.20\\times 10^{-5}$ ($32\\,\\text{ppm}$), explaining why NMR has intrinsically low sensitivity. Under a rotating RF field $B_1 = 1.0\\,\\text{mT}$, the Rabi frequency is $\\omega_1 = \\gamma_p B_1 = 2.675\\times 10^5\\,\\text{rad/s}$, so a $\\pi/2$ pulse lasts $t_{\\pi/2} = \\pi/(2\\omega_1) = 5.87\\,\\mu\\text{s}$. By contrast, for free electrons $|\\gamma_e|/(2\\pi) = 28.025\\,\\text{GHz/T}$, so at just $B_0 = 0.35\\,\\text{T}$ resonance already occurs in the microwave X-band at $\\nu_e = 28.025\\times 0.35 = 9.81\\,\\text{GHz}$.",
+    "numbers": "Gyromagnetic ratios: free electron $|\\gamma_e|/(2\\pi) \\approx 28.025\\,\\text{GHz/T}$, $^1\\text{H}$ $\\approx 42.577\\,\\text{MHz/T}$, $^{13}\\text{C}$ $\\approx 10.708\\,\\text{MHz/T}$; relaxation times: liquid NMR $T_1, T_2 \\sim 0.1\\text{--}10\\,\\text{s}$, rigid-solid NMR $T_2 \\sim 10\\text{--}100\\,\\mu\\text{s}$, electron ESR $T_1, T_2 \\sim 10^{-9}\\text{--}10^{-4}\\,\\text{s}$.",
+    "history": "Isidor Rabi achieved nuclear magnetic resonance in molecular beams in 1938, and Yevgeny Zavoisky observed ESR in paramagnetic salts in 1944. Felix Bloch and Edward Purcell independently demonstrated NMR in bulk condensed matter (water and paraffin) in 1945–1946 (1952 Nobel Prize), and Erwin Hahn's 1950 discovery of spin echoes launched pulsed NMR spectroscopy and later medical MRI.",
+    "applications": "NMR and MRI underpin molecular structure determination, condensed-matter probes of superconducting gaps and spin fluctuations (via Knight shift and $1/T_1$), and noninvasive clinical imaging, while ESR characterizes point defects in semiconductors, free radicals, and spin-qubit coherence.",
+    "misconceptions": [
+     "\"Most nuclear spins in an NMR magnet are aligned parallel to $B_0$, producing a huge signal.\" — False. At $9.4\\,\\text{T}$ and $300\\,\\text{K}$, the population excess of spin-up over spin-down protons is only $32\\,\\text{ppm}$; NMR works only because macroscopic samples contain $\\sim 10^{22}$ nuclei.",
+     "\"The oscillating field $B_1$ must be stronger than the static field $B_0$ to tip the magnetization.\" — False. Even if $B_1$ is $10^4$ times smaller than $B_0$, exact frequency matching cancels $B_0$ in the rotating frame, letting $B_1$ cleanly rotate $\\mathbf{M}$ by $90^\\circ$ or $180^\\circ$.",
+     "\"$T_2$ always equals $T_1$, and rapid decay caused by magnet inhomogeneity is the intrinsic $T_2$.\" — False. Pure dephasing shortens $T_2$ without energy exchange (giving $T_2 \\le 2T_1$, often $T_2 \\ll T_1$ in solids); static field inhomogeneity produces a reversible decay time $T_2^*$ that can be refocused by a Hahn spin echo."
+    ],
+    "quiz": [
+     {
+      "q": "In a static field $B_0\\hat{\\mathbf{z}}$ with a resonant rotating transverse field $\\mathbf{B}_1$ ($\\omega = \\omega_0 = |\\gamma|B_0$), how does $\\mathbf{M}$ evolve in the frame rotating at $\\omega_0$ when relaxation is neglected?",
+      "options": [
+       "It stays pinned along $\\hat{\\mathbf{z}}$ because $B_1 \\ll B_0$",
+       "It precesses around $\\mathbf{B}_1$ at the Rabi frequency $\\omega_1 = |\\gamma|B_1$",
+       "It decays immediately to zero along $z$",
+       "It precesses around $\\hat{\\mathbf{z}}$ at twice the Larmor frequency"
+      ],
+      "answer": 1,
+      "explain": "On resonance, the longitudinal component $B_0 - \\omega/|\\gamma|$ of the effective field vanishes, leaving only $\\mathbf{B}_1$ in the rotating frame so $\\mathbf{M}$ precesses around $\\mathbf{B}_1$ at $\\omega_1 = |\\gamma|B_1$."
+     },
+     {
+      "q": "Why does free-electron ESR occur at microwave (GHz) frequencies while $^1\\text{H}$ NMR at the same magnetic field occurs at radio (MHz) frequencies?",
+      "options": [
+       "Electrons have spin $S = 1$ whereas protons have spin $I = 1/2$",
+       "Protons do not undergo Larmor precession in a uniform field",
+       "Because $m_e \\ll m_p$, the electron magnetic moment and $|\\gamma_e|$ are $\\sim 658$ times larger than the proton's",
+       "Electronic $T_1$ times are always longer than nuclear $T_1$ times"
+      ],
+      "answer": 2,
+      "explain": "Since $\\omega_0 = |\\gamma|B_0$ and $\\mu_B = e\\hbar/(2m_e) \\gg \\mu_N = e\\hbar/(2m_p)$, the ratio $|\\gamma_e|/\\gamma_p \\approx 658$ puts ESR in the GHz band and NMR in the MHz band."
+     },
+     {
+      "q": "In the unsaturated continuous-wave regime ($\\gamma^2 B_1^2 T_1 T_2 \\ll 1$), what sets the homogeneous Lorentzian linewidth (HWHM) of a magnetic resonance absorption peak?",
+      "options": [
+       "$1/T_2$, governed by transverse phase-coherence decay",
+       "Only the static field $B_0$, independent of relaxation",
+       "Only $1/T_1$, independent of spin-spin dephasing",
+       "The thermal frequency $k_B T/\\hbar$"
+      ],
+      "answer": 0,
+      "explain": "For $\\gamma^2 B_1^2 T_1 T_2 \\ll 1$, $\\chi''(\\omega) \\propto [1 + (\\omega - \\omega_0)^2 T_2^2]^{-1}$, which drops to half its peak height at $|\\omega - \\omega_0| = 1/T_2$."
+     }
+    ]
+   }
+  },
+  "gmr": {
+   "zh": {
+    "summary": "在纳米级铁磁/非磁金属多层膜中，利用外磁场将相邻铁磁层磁化由反平行切换为平行，可为多数自旋电子开辟低散射「短路通道」，使体系电阻剧降数十个百分点，这就是巨磁阻效应（GMR）。",
+    "analogy": "可以把巨磁阻想象成双向两车道高速公路上的两道偏振安检门：一车道专供「自旋向上」通行，另一车道专供「自旋向下」通行。两道门朝向一致（平行态）时，某一车道一路绿灯全速畅通，把总车流阻力拉得很低；两道门朝向相反（反平行态）时，两条车道都必定在其中一道门被堵死，总阻力大增。这一类比在高温和厚层下会失效：真实电子在晶格中并非永久锁定在同一车道，磁振子与自旋-轨道耦合会引发自旋翻转（spin-flip）让两条通道串扰，且层厚超过平均自由程或自旋扩散长度后两层不再协同。",
+    "principle": [
+     "在 Fe/Cr 或 Co/Cu 等铁磁（FM）/非磁金属（NM）纳米多层膜（单层厚约 $1\\text{--}3\\,\\text{nm}$）中，当外磁场迫使相邻铁磁层的磁化矢量由反平行（AP）转为平行（P）时，器件电阻显著下降，其幅度比普通金属的洛伦兹磁阻或单层铁磁体的各向异性磁阻（AMR，约 $1\\text{--}3\\%$）高出一个量级以上，故称巨磁阻（Giant Magnetoresistance, GMR），通常用乐观比值 $\\text{GMR} = (R_{\\text{AP}} - R_{\\text{P}})/R_{\\text{P}}$ 度量。",
+     "其微观根源在于 3d 过渡金属铁磁体中的自旋相关散射与莫特双电流模型（Mott two-current model）。交换劈裂使 $3d$ 多数自旋带与少数自旋带在费米面 $E_F$ 处的态密度迥异（例如 Co 中多数自旋 $3d$ 带几乎填满，少数自旋 $3d$ 带跨越 $E_F$）。电流主要由轻而快的 $4s$ 电子承载，而散射主要由 $s\\text{-}d$ 跃迁与 FM/NM 界面处的自旋相关势垒反射主导：与局域磁化平行的多数自旋电子散射弱（低阻 $R_-$），反平行的少数自旋电子散射强（高阻 $R_+$）。只要非磁隔层厚度远小于自旋扩散长度 $l_{\\text{sf}}$（自旋翻转极少），自旋向上与自旋向下电子即可视为两个独立的并联导电通道。",
+     "用双电流并联电阻网络即可透明地看出机制：平行态（P）下，一个自旋通道在两层铁磁体中均遇低阻（$2R_-$），充当低阻分流「短路」，另一通道遇高阻（$2R_+$），并联总电阻 $R_{\\text{P}} = 2R_+R_-/(R_+ + R_-)$；反平行态（AP）下，两个通道各在一层遇低阻、在另一层遇高阻，总阻均为 $R_+ + R_-$，并联后 $R_{\\text{AP}} = (R_+ + R_-)/2$。由均值不等式恒有 $R_{\\text{AP}} > R_{\\text{P}}$（只要 $R_+ \\neq R_-$），理想巨磁阻比 $\\text{GMR} = (R_+ - R_-)^2/(4R_+R_-) = (\\alpha - 1)^2/(4\\alpha)$，其中 $\\alpha = R_+/R_-$ 为自旋不对称比。",
+     "零场下实现反平行态有两种核心途径：一是在多层膜中利用类似 RKKY 的传导电子振荡层间交换耦合 $J(t) \\propto \\cos(2k_F t + \\phi)/t^2$，精选隔层厚度 $t$ 使相邻铁磁层天然反铁磁耦合；二是构成自旋阀（spin valve）——用反铁磁层（如 IrMn）通过交换偏置「钉扎」一层铁磁体，另一软磁「自由层」隔着稍厚的 Cu 层仅需几毫特斯拉微弱磁场即可翻转。在交互动画中拖动外磁场 $H$，可见磁化由 AP 跳变至 P 时电阻骤降形成特征低谷；增大自旋不对称比 $\\alpha$ 会加深 GMR 谷值；调节隔层厚度 $t_{\\text{NM}}$ 会看到层间耦合在铁磁与反铁磁之间振荡；升高温度 $T$ 则因热激发磁振子引起自旋翻转混道与声子散射增加，导致 GMR 显著衰减。此外需区分电流在膜面内（CIP，特征尺度为平均自由程 $\\lambda \\sim$ 数纳米）与电流垂直膜面（CPP，特征尺度为更长的自旋扩散长度 $l_{\\text{sf}}$，精确描述需用 Valet–Fert 漂移-扩散理论）；若把非磁金属换成绝缘势垒（如 MgO），则演变为量子隧穿主导的隧穿磁阻（TMR）。"
+    ],
+    "equations": [
+     {
+      "name": "巨磁阻比定义",
+      "tex": "\\text{GMR} = \\frac{R_{\\text{AP}} - R_{\\text{P}}}{R_{\\text{P}}}",
+      "meaning": "表征反平行态与平行态电阻相对变化的常用（乐观）定义；有时也以 $R_{\\text{AP}}$ 作分母定义为 $(R_{\\text{AP}} - R_{\\text{P}})/R_{\\text{AP}}$，比较文献数据时需留意归一化口径。",
+      "vars": [
+       [
+        "\\text{GMR}",
+        "巨磁阻比（常以百分数表示）",
+        "1"
+       ],
+       [
+        "R_{\\text{AP}}",
+        "相邻铁磁层反平行排列时的电阻",
+        "\\Omega"
+       ],
+       [
+        "R_{\\text{P}}",
+        "相邻铁磁层平行排列时的电阻",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "莫特双电流模型电阻",
+      "tex": "R_{\\text{P}} = \\frac{2 R_+ R_-}{R_+ + R_-}, \\qquad R_{\\text{AP}} = \\frac{R_+ + R_-}{2}",
+      "meaning": "理想 FM/NM/FM 三层结构中两独立自旋通道并联给出的总电阻。在自旋扩散长度 $l_{\\text{sf}}$ 远大于层厚（无自旋翻转）且忽略隔层与接触串联电阻时严格成立（CPP 几何）。",
+      "vars": [
+       [
+        "R_-",
+        "电子自旋与局域磁化平行时的单层电阻",
+        "\\Omega"
+       ],
+       [
+        "R_+",
+        "电子自旋与局域磁化反平行时的单层电阻",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "理想双电流 GMR 表达式",
+      "tex": "\\text{GMR} = \\frac{(R_+ - R_-)^2}{4 R_+ R_-} = \\frac{(\\alpha - 1)^2}{4\\alpha} = \\frac{\\beta^2}{1 - \\beta^2}",
+      "meaning": "将巨磁阻直接归结为自旋散射不对称比 $\\alpha = R_+/R_-$ 或不对称系数 $\\beta = (R_+ - R_-)/(R_+ + R_-)$。任何非自旋相关的并联分流或串联接触电阻都会把实测 GMR 压低于此理想上限。",
+      "vars": [
+       [
+        "\\alpha",
+        "自旋散射不对称比 R_+/R_-",
+        "1"
+       ],
+       [
+        "\\beta",
+        "体/界面自旋散射不对称系数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑由两层完全相同的铁磁薄膜和极薄非磁金属隔层构成的三明治结构（FM/NM/FM），假设温度足够低且层厚远小于自旋扩散长度 $l_{\\text{sf}}$，自旋向上（$\\uparrow$）与自旋向下（$\\downarrow$）电子互不翻转，形成两个并联导电通道。",
+     "记电子自旋与所在铁磁层磁化同向时经历单层电阻 $R_-$，反向时经历单层电阻 $R_+$（通常 $R_+ > R_-$），暂忽略薄非磁隔层本身的电阻。",
+     "在平行构型（P：两层均 $\\uparrow$）中，$\\uparrow$ 通道总电阻为 $R_{\\uparrow,\\text{P}} = R_- + R_- = 2R_-$，$\\downarrow$ 通道总电阻为 $R_{\\downarrow,\\text{P}} = R_+ + R_+ = 2R_+$。",
+     "两通道并联给出平行态总电阻：$R_{\\text{P}} = \\left(\\frac{1}{2R_-} + \\frac{1}{2R_+}\\right)^{-1} = \\frac{2 R_+ R_-}{R_+ + R_-}$。",
+     "在反平行构型（AP：第一层 $\\uparrow$、第二层 $\\downarrow$）中，两个通道都在其中一层为多数自旋、在另一层为少数自旋，故 $R_{\\uparrow,\\text{AP}} = R_{\\downarrow,\\text{AP}} = R_- + R_+$。",
+     "两相等通道并联给出反平行态总电阻：$R_{\\text{AP}} = \\left(\\frac{1}{R_+ + R_-} + \\frac{1}{R_+ + R_-}\\right)^{-1} = \\frac{R_+ + R_-}{2}$。",
+     "计算电阻差 $R_{\\text{AP}} - R_{\\text{P}} = \\frac{(R_+ + R_-)^2 - 4R_+R_-}{2(R_+ + R_-)} = \\frac{(R_+ - R_-)^2}{2(R_+ + R_-)} \\ge 0$，再除以 $R_{\\text{P}}$ 得 $\\text{GMR} = \\frac{(R_+ - R_-)^2}{4 R_+ R_-} = \\frac{(\\alpha - 1)^2}{4\\alpha}$。"
+    ],
+    "example": "考虑一个直径约 $30\\,\\text{nm}$ 的 Co/Cu/Co 垂直电流（CPP）纳米柱自旋阀，假设每层铁磁体（含界面贡献）的自旋相关电阻为 $R_- = 1.0\\,\\Omega$、$R_+ = 6.0\\,\\Omega$（即自旋不对称比 $\\alpha = 6.0$，$\\beta = 5/7 \\approx 0.714$）。第一步，算理想平行态电阻：$R_{\\text{P}} = \\frac{2\\times 6.0\\times 1.0}{6.0 + 1.0} = \\frac{12.0}{7.0} = 1.71\\,\\Omega$。第二步，算理想反平行态电阻：$R_{\\text{AP}} = \\frac{6.0 + 1.0}{2} = 3.50\\,\\Omega$，电阻变化量 $\\Delta R = R_{\\text{AP}} - R_{\\text{P}} = 1.79\\,\\Omega$。第三步，算理想巨磁阻比：$\\text{GMR} = \\frac{1.79}{1.71} = 104\\%$（与公式 $(6-1)^2/(4\\times 6) = 25/24 = 104.2\\%$ 吻合）。第四步，若计入器件引线与电极带来的非自旋相关串联电阻 $R_{\\text{lead}} = 2.0\\,\\Omega$，则总电阻变为 $R_{\\text{P,tot}} = 3.71\\,\\Omega$、$R_{\\text{AP,tot}} = 5.50\\,\\Omega$，实测 GMR 立刻降至 $1.79 / 3.71 = 48.1\\%$，直观体现了寄生电阻对实用自旋阀信噪比的稀释。",
+    "numbers": "金属多层膜（如 Co/Cu）室温 GMR 通常为 $10\\text{--}80\\%$，低温（$4.2\\,\\text{K}$）可超 $100\\%$；实用自旋阀室温 GMR 约 $5\\text{--}20\\%$、翻转场仅 $0.5\\text{--}5\\,\\text{mT}$；典型非磁隔层厚度 $t_{\\text{NM}} \\sim 1\\text{--}3\\,\\text{nm}$，Cu 中室温自旋扩散长度 $l_{\\text{sf}} \\sim 100\\text{--}300\\,\\text{nm}$。",
+    "history": "1988 年，法国奥赛的 Albert Fert 团队（在 Fe/Cr 多层膜中于 $4.2\\,\\text{K}$ 观测到约 $50\\%$ 电阻降）与德国于利希的 Peter Grünberg 团队（在 Fe/Cr/Fe 三层膜中）各自独立发现了巨磁阻效应，两人同获 2007 年诺贝尔物理学奖。随后 IBM 的 Stuart Parkin 与 Bernard Dieny 等人发展出溅射多层膜与室温自旋阀，开启了以电子自旋为信息载体的自旋电子学（spintronics）。",
+    "applications": "GMR 自旋阀于 1997 年率先商用为硬盘超高灵敏度读出磁头，推动数据存储面密度实现数量级跃升，并广泛应用于汽车转速/位置磁传感器与生物磁珠检测芯片（现代硬盘与 MRAM 已进一步演进至基于绝缘势垒的 TMR 器件）。",
+    "misconceptions": [
+     "「巨磁阻本质上是强化的普通洛伦兹磁阻，靠磁场弯曲电子轨迹增加电阻。」——错误。洛伦兹力通常导致正磁阻且与磁场平方成正比；GMR 通常是负磁阻（外场使电阻下降），物理机制完全是自旋相关散射，外场仅用于改变相邻铁磁层的相对磁化取向。",
+     "「只有电流垂直膜面（CPP）才存在 GMR，电流平行膜面（CIP）不会有 GMR。」——错误。1988 年最初发现与早期硬盘读出磁头均采用 CIP 几何；只要非磁隔层厚度小于电子平均自由程 $\\lambda$，面内运动的电子仍会频繁穿越界面采样相邻铁磁层，同样产生显著 GMR。",
+     "「巨磁阻（GMR）与隧穿磁阻（TMR）是同一物理机制，只是名字不同。」——错误。GMR 的中间层是导电非磁金属，电子通过扩散输运与自旋相关散射导电；TMR 的中间层是极薄绝缘体（如 MgO），电子通过自旋极化量子隧穿跨越势垒，室温比值可达数百个百分点。"
+    ],
+    "quiz": [
+     {
+      "q": "在莫特双电流模型中，理想 FM/NM/FM 三层膜为何总满足平行态电阻小于反平行态电阻（$R_{\\text{P}} < R_{\\text{AP}}$）？",
+      "options": [
+       "平行态中有一个自旋通道在两层均遇低阻 $R_-$，形成低阻短路；反平行态中两个自旋通道都各自在一层遭受强散射 $R_+$",
+       "平行态中洛伦兹力直接把电子推过非磁金属隔层",
+       "反平行态下中间的非磁金属隔层会相变为绝缘体",
+       "平行态中铁磁体的交换劈裂消失，使两个通道电阻都归零"
+      ],
+      "answer": 0,
+      "explain": "两个并联电阻中只要有一条支路电阻极小（$2R_-$），总电阻就由该短路通道主导；而在反平行态两条支路都被强散射拉高到 $R_+ + R_-$，由均值不等式必有 $R_{\\text{P}} < R_{\\text{AP}}$。"
+     },
+     {
+      "q": "若某 Co/Cu/Co 三层膜的理想自旋散射不对称比 $\\alpha = R_+/R_- = 4$（忽略隔层与引线寄生电阻），其理想 GMR 比值 $(R_{\\text{AP}} - R_{\\text{P}})/R_{\\text{P}}$ 为多少？",
+      "options": [
+       "$25\\%$",
+       "$56.25\\%$",
+       "$100\\%$",
+       "$300\\%$"
+      ],
+      "answer": 1,
+      "explain": "代入双电流公式 $\\text{GMR} = (\\alpha - 1)^2 / (4\\alpha) = (4 - 1)^2 / (4\\times 4) = 9/16 = 56.25\\%$。"
+     },
+     {
+      "q": "当金属多层膜温度显著升高（但仍低于居里温度 $T_C$）时，其 GMR 比值通常如何变化？",
+      "options": [
+       "单调增大，因为声子散射会增强自旋不对称性",
+       "保持严格不变，因为 $R_+/R_-$ 与温度无关",
+       "显著下降，因为热激发磁振子引起自旋翻转混道，且非自旋相关声子散射增加",
+       "由负磁阻反号变为正磁阻"
+      ],
+      "answer": 2,
+      "explain": "升温激发的磁振子会引发自旋翻转散射，使原本独立的上下自旋通道发生串扰（spin mixing），同时增多的声子散射属于非自旋相关背景电阻，二者都会压低 GMR 比值。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In nanoscale ferromagnetic/non-magnetic metallic multilayers, switching adjacent ferromagnetic layers from antiparallel to parallel alignment opens a low-scattering shortcut channel for one spin species, dropping the electrical resistance by tens of percent—the giant magnetoresistance (GMR) effect.",
+    "analogy": "Picture a two-lane highway—one lane reserved for spin-up traffic and the other for spin-down—passing through two polarized tollgates. When both gates align the same way (parallel), one lane gets green lights all the way through and carries traffic easily, keeping overall resistance low; when the gates point opposite ways (antiparallel), every driver hits a bottleneck at one of the two gates, choking total flow. The analogy breaks down at elevated temperatures or large thicknesses: real electrons do not stay locked in their lanes forever because magnons and spin-orbit coupling induce spin-flip lane changes, and layers thicker than the mean free path or spin-diffusion length cease to act cooperatively.",
+    "principle": [
+     "In magnetic multilayers such as Fe/Cr or Co/Cu (with individual layer thicknesses of $1\\text{--}3\\,\\text{nm}$), applying a magnetic field to align adjacent ferromagnetic (FM) layers from antiparallel (AP) to parallel (P) causes a dramatic drop in electrical resistance. Because this fractional change dwarfs ordinary Lorentz magnetoresistance or single-layer anisotropic magnetoresistance (AMR, $\\sim 1\\text{--}3\\%$), it is called giant magnetoresistance (GMR), commonly quantified by the optimistic ratio $\\text{GMR} = (R_{\\text{AP}} - R_{\\text{P}})/R_{\\text{P}}$.",
+     "The microscopic origin lies in spin-dependent scattering inside 3d transition-metal ferromagnets, described by Mott's two-current model. Exchange splitting shifts the majority- and minority-spin $3d$ bands relative to the Fermi level $E_F$ (for example, in Co the majority $3d$ band lies nearly below $E_F$ whereas the minority $3d$ band straddles $E_F$). Mobile $4s$ electrons carry most of the current, while resistance comes chiefly from $s\\text{-}d$ scattering and spin-dependent band-mismatch reflection at FM/NM interfaces: electrons whose spin aligns with a layer's magnetization scatter weakly (low resistance $R_-$), whereas antialigned electrons scatter strongly (high resistance $R_+$). As long as the spacer thickness stays well below the spin-diffusion length $l_{\\text{sf}}$, spin-flip events are rare and spin-up and spin-down electrons conduct in two independent parallel channels.",
+     "A two-channel resistor network makes the drop immediately transparent. In the parallel (P) state, one spin channel encounters $R_-$ in both FM layers ($2R_-$ total), acting as a low-resistance short-circuit path alongside the high-resistance ($2R_+$) channel, yielding $R_{\\text{P}} = 2R_+R_-/(R_+ + R_-)$. In the antiparallel (AP) state, both spin channels are majority in one layer and minority in the other ($R_+ + R_-$ each), so neither channel escapes strong scattering and $R_{\\text{AP}} = (R_+ + R_-)/2$. By the AM–GM inequality, $R_{\\text{AP}} > R_{\\text{P}}$ whenever $R_+ \\neq R_-$, giving the ideal ratio $\\text{GMR} = (R_+ - R_-)^2/(4R_+R_-) = (\\alpha - 1)^2/(4\\alpha)$, where $\\alpha = R_+/R_-$.",
+     "Two practical schemes establish the zero-field AP state: oscillatory RKKY-like interlayer exchange coupling $J(t) \\propto \\cos(2k_F t + \\phi)/t^2$ tuned by choosing the spacer thickness $t$, or a spin valve, where an antiferromagnet (e.g., IrMn) pins one FM layer via exchange bias while a soft free FM layer switches across a $\\sim 2\\text{--}3\\,\\text{nm}$ Cu spacer in fields of just a few millitesla. In the interactive animation, sweeping field $H$ switches the trilayer from AP to P and produces the sharp resistance dip; increasing the spin asymmetry $\\alpha$ deepens the dip; varying spacer thickness $t_{\\text{NM}}$ oscillates interlayer coupling between AF and FM; and raising temperature $T$ weakens GMR as thermally excited magnons mix the two spin channels and spin-independent phonon scattering grows. Note the geometric distinction between current-in-plane (CIP, governed by the shorter mean free path $\\lambda \\sim$ a few nm) and current-perpendicular-to-plane (CPP, governed by the longer spin-diffusion length $l_{\\text{sf}}$ via Valet–Fert drift-diffusion theory); replacing the metallic spacer with a thin insulator (such as MgO) crosses over into quantum-tunneling magnetoresistance (TMR)."
+    ],
+    "equations": [
+     {
+      "name": "GMR Ratio Definition",
+      "tex": "\\text{GMR} = \\frac{R_{\\text{AP}} - R_{\\text{P}}}{R_{\\text{P}}}",
+      "meaning": "Standard (optimistic) definition of the fractional resistance change between antiparallel and parallel magnetic alignments. Some papers normalize by $R_{\\text{AP}}$ instead, so always check the convention when comparing values.",
+      "vars": [
+       [
+        "\\text{GMR}",
+        "giant magnetoresistance ratio (often in percent)",
+        "1"
+       ],
+       [
+        "R_{\\text{AP}}",
+        "resistance in the antiparallel state",
+        "\\Omega"
+       ],
+       [
+        "R_{\\text{P}}",
+        "resistance in the parallel state",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "Mott Two-Current Resistances",
+      "tex": "R_{\\text{P}} = \\frac{2 R_+ R_-}{R_+ + R_-}, \\qquad R_{\\text{AP}} = \\frac{R_+ + R_-}{2}",
+      "meaning": "Total resistance of an ideal FM/NM/FM trilayer from two independent parallel spin channels. Strictly holds in the CPP limit when layer thicknesses are much smaller than the spin-diffusion length $l_{\\text{sf}}$ and spacer/contact resistance is negligible.",
+      "vars": [
+       [
+        "R_-",
+        "single-layer resistance for majority-aligned spin",
+        "\\Omega"
+       ],
+       [
+        "R_+",
+        "single-layer resistance for minority-antialigned spin",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "Ideal Two-Current GMR Formula",
+      "tex": "\\text{GMR} = \\frac{(R_+ - R_-)^2}{4 R_+ R_-} = \\frac{(\\alpha - 1)^2}{4\\alpha} = \\frac{\\beta^2}{1 - \\beta^2}",
+      "meaning": "Expresses ideal GMR directly in terms of the spin-asymmetry ratio $\\alpha = R_+/R_-$ or asymmetry parameter $\\beta = (R_+ - R_-)/(R_+ + R_-)$. Any spin-independent series contact resistance or parallel shunting reduces measured GMR below this ideal limit.",
+      "vars": [
+       [
+        "\\alpha",
+        "spin-scattering asymmetry ratio R_+/R_-",
+        "1"
+       ],
+       [
+        "\\beta",
+        "spin-scattering asymmetry parameter",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model an ideal FM/NM/FM trilayer with two identical ferromagnetic layers separated by an ultrathin non-magnetic metallic spacer, assuming thickness $\\ll l_{\\text{sf}}$ so spin-up ($\\uparrow$) and spin-down ($\\downarrow$) electrons conduct in two uncoupled parallel channels.",
+     "Assign resistance $R_-$ per FM layer to an electron whose spin is parallel to that layer's magnetization and $R_+$ ($> R_-$) when antiparallel, neglecting the spacer resistance first.",
+     "In the parallel (P) alignment ($\\uparrow,\\uparrow$), the $\\uparrow$ channel sees $R_{\\uparrow,\\text{P}} = R_- + R_- = 2R_-$ while the $\\downarrow$ channel sees $R_{\\downarrow,\\text{P}} = R_+ + R_+ = 2R_+$.",
+     "Combining the two parallel channels gives $R_{\\text{P}} = \\left(\\frac{1}{2R_-} + \\frac{1}{2R_+}\\right)^{-1} = \\frac{2R_+R_-}{R_+ + R_-}$.",
+     "In the antiparallel (AP) alignment ($\\uparrow,\\downarrow$), each spin channel is majority in one FM layer and minority in the other, so $R_{\\uparrow,\\text{AP}} = R_{\\downarrow,\\text{AP}} = R_- + R_+$.",
+     "Combining these two equal parallel channels gives $R_{\\text{AP}} = \\left(\\frac{1}{R_+ + R_-} + \\frac{1}{R_+ + R_-}\\right)^{-1} = \\frac{R_+ + R_-}{2}$.",
+     "Taking the difference $R_{\\text{AP}} - R_{\\text{P}} = \\frac{(R_+ + R_-)^2 - 4R_+R_-}{2(R_+ + R_-)} = \\frac{(R_+ - R_-)^2}{2(R_+ + R_-)} \\ge 0$ and dividing by $R_{\\text{P}}$ yields $\\text{GMR} = \\frac{(R_+ - R_-)^2}{4R_+R_-} = \\frac{(\\alpha - 1)^2}{4\\alpha}$."
+    ],
+    "example": "Consider a $\\sim 30\\,\\text{nm}$-diameter Co/Cu/Co CPP nanopillar spin valve with effective single-layer (bulk plus interface) spin resistances $R_- = 1.0\\,\\Omega$ and $R_+ = 6.0\\,\\Omega$ (asymmetry ratio $\\alpha = 6.0$, $\\beta = 5/7 \\approx 0.714$). First, the ideal parallel resistance is $R_{\\text{P}} = \\frac{2\\times 6.0\\times 1.0}{6.0 + 1.0} = \\frac{12.0}{7.0} = 1.71\\,\\Omega$. Second, the ideal antiparallel resistance is $R_{\\text{AP}} = \\frac{6.0 + 1.0}{2} = 3.50\\,\\Omega$, giving $\\Delta R = R_{\\text{AP}} - R_{\\text{P}} = 1.79\\,\\Omega$. Third, the ideal GMR ratio is $\\text{GMR} = 1.79 / 1.71 = 104\\%$ (matching $(6-1)^2/(4\\times 6) = 25/24 = 104.2\\%$). Fourth, adding a realistic spin-independent lead and contact resistance $R_{\\text{lead}} = 2.0\\,\\Omega$ in series raises the total resistances to $R_{\\text{P,tot}} = 3.71\\,\\Omega$ and $R_{\\text{AP,tot}} = 5.50\\,\\Omega$, cutting the measured GMR to $1.79 / 3.71 = 48.1\\%$—demonstrating why parasitic resistance must be minimized in practical devices.",
+    "numbers": "Metallic multilayers (e.g., Co/Cu): $\\text{GMR} \\sim 10\\text{--}80\\%$ at $300\\,\\text{K}$ and $>100\\%$ at $4.2\\,\\text{K}$; practical room-temperature spin valves: $\\text{GMR} \\sim 5\\text{--}20\\%$ with switching fields of $0.5\\text{--}5\\,\\text{mT}$; spacer thickness $t_{\\text{NM}} \\sim 1\\text{--}3\\,\\text{nm}$; room-temperature spin-diffusion length in Cu $l_{\\text{sf}} \\sim 100\\text{--}300\\,\\text{nm}$.",
+    "history": "Albert Fert's group in Orsay (observing a $\\sim 50\\%$ resistance drop in Fe/Cr multilayers at $4.2\\,\\text{K}$) and Peter Grünberg's group in Jülich (in Fe/Cr/Fe trilayers) independently discovered GMR in 1988, sharing the 2007 Nobel Prize in Physics. Subsequent engineering of sputtered multilayers and room-temperature spin valves by Stuart Parkin, Bernard Dieny, and collaborators launched the modern field of spintronics.",
+    "applications": "GMR spin valves debuted in hard-disk read heads in 1997, driving an order-of-magnitude surge in magnetic storage density, and remain widely used in automotive magnetic field sensors and biosensing chips (while modern HDD read heads and MRAM have largely transitioned to insulating-barrier TMR junctions).",
+    "misconceptions": [
+     "\"GMR is just an amplified ordinary Lorentz magnetoresistance caused by curved electron trajectories.\" — False. Lorentz bending generally produces positive magnetoresistance scaling as $B^2$; GMR is negative magnetoresistance driven purely by spin-dependent scattering, where the magnetic field serves only to reorient the ferromagnetic layers.",
+     "\"GMR occurs only when current flows perpendicular to the layers (CPP), not in-plane (CIP).\" — False. Both the 1988 discoveries and commercial GMR read heads used the CIP geometry; as long as the spacer thickness is smaller than the electron mean free path $\\lambda$, electrons cross between FM layers frequently enough to sample both magnetizations.",
+     "\"GMR and TMR are two names for the exact same physical effect.\" — False. GMR uses a conducting non-magnetic metal spacer with diffusive spin-dependent scattering, whereas TMR uses an ultrathin insulating barrier (such as MgO) with spin-polarized quantum tunneling, reaching hundreds of percent at room temperature."
+    ],
+    "quiz": [
+     {
+      "q": "In Mott's two-current model of an ideal FM/NM/FM trilayer with $R_+ > R_-$, why is $R_{\\text{P}}$ always smaller than $R_{\\text{AP}}$?",
+      "options": [
+       "In the parallel state one spin channel sees $R_-$ in both layers and acts as a low-resistance short circuit, whereas in the antiparallel state both channels suffer strong scattering $R_+$ in one layer",
+       "In the parallel state the Lorentz force pushes electrons directly across the spacer",
+       "In the antiparallel state the metallic spacer becomes an insulator",
+       "Exchange splitting vanishes in the parallel state, reducing both channel resistances to zero"
+      ],
+      "answer": 0,
+      "explain": "In the parallel state, the $2R_-$ channel shorts out the high-resistance $2R_+$ channel; in the antiparallel state, both parallel channels have resistance $R_+ + R_-$, guaranteeing $R_{\\text{P}} < R_{\\text{AP}}$."
+     },
+     {
+      "q": "What is the ideal GMR ratio $(R_{\\text{AP}} - R_{\\text{P}})/R_{\\text{P}}$ of a trilayer with spin-asymmetry ratio $\\alpha = R_+/R_- = 4$ (neglecting spacer and contact resistance)?",
+      "options": [
+       "$25\\%$",
+       "$56.25\\%$",
+       "$100\\%$",
+       "$300\\%$"
+      ],
+      "answer": 1,
+      "explain": "Using $\\text{GMR} = (\\alpha - 1)^2 / (4\\alpha)$ with $\\alpha = 4$ gives $3^2 / 16 = 9/16 = 56.25\\%$."
+     },
+     {
+      "q": "How does the GMR ratio of a metallic multilayer typically behave as temperature rises significantly while remaining below $T_C$?",
+      "options": [
+       "It increases monotonically because phonon scattering enhances spin asymmetry",
+       "It remains strictly constant because $R_+/R_-$ is independent of temperature",
+       "It decreases because thermally excited magnons cause spin-flip channel mixing alongside higher spin-independent phonon scattering",
+       "It reverses sign from negative to positive magnetoresistance"
+      ],
+      "answer": 2,
+      "explain": "At higher temperatures, electron-magnon scattering flips spins and mixes the two conduction channels, while increased spin-independent phonon scattering dilutes the spin asymmetry, reducing GMR."
+     }
+    ]
+   }
+  }
+ }
+}

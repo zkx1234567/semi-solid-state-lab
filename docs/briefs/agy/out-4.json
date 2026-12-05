@@ -1,0 +1,1206 @@
+{
+ "topic": {
+  "vdw_lj": {
+   "zh": {
+    "summary": "范德瓦耳斯结合源于闭壳层原子间瞬时电偶极涨落诱导出的长程吸引，与短程泡利排斥平衡后可用伦纳德–琼斯 (Lennard-Jones, LJ) 6–12 势定量刻画惰性气体晶体的结构与结合能。",
+    "analogy": "可以把两个中性惰性气体原子想象成两根并排放置的柔软弹簧振子：即使平均位移都为零，一旦左边弹簧瞬时偏离中心，就会通过微弱耦合带动右边弹簧同相晃动，使整体能量略有下降；但把它们压得太紧时，外壳像硬橡胶球一样剧烈反弹。不过这个经典类比在两处会失效：其一，真正驱动瞬时偶极的并非热运动而是绝对零度下依然存在的量子零点涨落；其二，短程排斥并非刚体碰撞，而是电子云交叠触发的泡利不相容原理。",
+    "principle": [
+     "惰性气体原子（Ne、Ar、Kr、Xe）具有满壳层电子构型，既不容易得失电子，也没有未成对电子去形成共价键，静态电荷分布完全球对称且无永久电偶极矩。然而按量子力学，电子云总在基态附近发生零点涨落，某一瞬时产生的瞬时电偶极矩 $\\mathbf{p}_1$ 会在相距 $R$ 的邻近原子上产生强度正比于 $R^{-3}$ 的电场，进而在后者上诱导出同相偶极矩 $\\mathbf{p}_2 \\propto \\alpha_e R^{-3}$。两者之间的偶极–偶极相互作用能与 $-p_1 p_2 / R^3 \\propto -R^{-6}$ 成正比，这就是伦敦色散力（又称范德瓦耳斯吸引），属于纯量子效应，在 $T=0\\,\\text{K}$ 依然存在。",
+     "当两原子距离缩短到电子云明显交叠时，泡利不相容原理迫使部分电子跃迁至更高能量的空轨道，体系总动能急剧上升，表现为极陡峭的短程排斥势。理论上交叠排斥随距离近似呈指数衰减 $A e^{-R/\\rho}$，但在 1924 年伦纳德–琼斯将其经验近似为幂律 $+B/r^{12}$，与色散吸引 $-C/r^6$ 合并写成简洁的 6–12 势 $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$。选取 $12$ 次幂主要是因为 $(r^{-6})^2$ 便于解析与数值计算，而非来自严格微扰论。",
+     "将该对势叠加到三维晶格中，可得每原子静态结合能与最近邻间距 $R$ 的关系。在密堆面心立方 (fcc) 晶格中，格点求和常数 $A_{12}\\approx 12.13$、$A_6\\approx 14.45$，平衡间距 $R_0\\approx 1.090\\,\\sigma$ 略小于孤立原子对的 $r_0=2^{1/6}\\sigma\\approx 1.122\\,\\sigma$，这是因为次近邻及更远原子的长程吸引把晶格轻微拉紧。在交互动画中拖动势阱深度 $\\varepsilon$ 或特征核半径 $\\sigma$ 时，可以看到势能曲线的最低点同步深浅升降或左右平移；拖动原子间距 $r$ 还能直观看到力 $F=-\\mathrm{d}U/\\mathrm{d}r$ 在平衡点左侧急剧陡升（抗压缩）、右侧平缓衰减的非对称性——提高温度滑块后，振子在右侧较平缓势壁停留更久，这正是晶体热膨胀的微观根源。",
+     "静态成对 LJ 模型建立在独立成对叠加、忽略三体相互作用（如 Axilrod–Teller 项）和忽略晶格零点振动等近似之上。它在现实中的典型破产有二：第一，对于最轻的氦 (He)，浅势阱（$\\varepsilon/k_B\\approx 10.2\\,\\text{K}$）挡不住巨大的量子零点动能，常压下即便降至绝对零度也保持液态；第二，静态 LJ 计算预言密排六方 (hcp) 比 fcc 能量略低约 $0.01\\%$，但实际上 Ne、Ar、Kr、Xe 全部结晶为 fcc，这表明多体色散与零点声子贡献在微小结构能差中起决定作用。"
+    ],
+    "equations": [
+     {
+      "name": "伦纳德–琼斯 6–12 对势",
+      "tex": "U(r) = 4\\varepsilon \\left[ \\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6} \\right]",
+      "meaning": "给出两个闭壳层中性原子间的有效相互作用势：在 $r=\\sigma$ 处 $U=0$，在 $r_0=2^{1/6}\\sigma\\approx 1.122\\,\\sigma$ 处取极小值 $-\\varepsilon$。适用于非极性闭壳层原子或分子的弱结合；在极短距离下 $r^{-12}$ 比真实指数排斥更硬。",
+      "vars": [
+       [
+        "U(r)",
+        "原子对相互作用势能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "r",
+        "两原子核间距",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ],
+       [
+        "\\varepsilon",
+        "势阱深度（结合能标度）",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "\\sigma",
+        "势能过零的特征核半径",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "一维双振子伦敦色散能",
+      "tex": "\\Delta U(R) = -\\frac{\\hbar\\omega_0}{2} \\left(\\frac{\\alpha_e}{4\\pi\\varepsilon_0}\\right)^2 \\frac{1}{R^6}",
+      "meaning": "由两个耦合一维谐振子的零点能差导出，揭示范德瓦耳斯吸引与 $R^{-6}$、零点能 $\\hbar\\omega_0$ 以及原子极化率平方 $\\alpha_e^2$ 成正比。仅在偶极间距远大于原子尺寸且无推迟效应（$R \\ll c/\\omega_0$）的微扰区成立。",
+      "vars": [
+       [
+        "\\Delta U(R)",
+        "伦敦色散吸引能",
+        "\\text{J}"
+       ],
+       [
+        "\\omega_0",
+        "孤立原子振子的固有角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\alpha_e",
+        "原子静态电极化率（SI 制 $\\alpha_e=e^2/C$）",
+        "\\text{C}\\cdot\\text{m}^2/\\text{V}"
+       ],
+       [
+        "R",
+        "两原子间距",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "LJ 晶体总势能与格点求和",
+      "tex": "U_{\\text{tot}}(R) = 2 N \\varepsilon \\left[ A_{12}\\left(\\frac{\\sigma}{R}\\right)^{12} - A_{6}\\left(\\frac{\\sigma}{R}\\right)^{6} \\right]",
+      "meaning": "对含 $N$ 个原子的晶体按最近邻距离 $R$ 做全晶格对势求和（系数 $1/2$ 避免重复计数），其中 $A_n = \\sum_{j}' p_{ij}^{-n}$ 仅取决于晶体几何结构（fcc 中 $A_{12}=12.13$，$A_6=14.45$）。忽略多体力与零点振动。",
+      "vars": [
+       [
+        "U_{\\text{tot}}",
+        "晶体总静态势能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "N",
+        "晶体中原子总数",
+        "1"
+       ],
+       [
+        "A_{12}, A_6",
+        "无量纲晶格求和常数",
+        "1"
+       ],
+       [
+        "R",
+        "晶体最近邻原子间距",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "平衡间距与经典结合能",
+      "tex": "R_0 = \\left(\\frac{2 A_{12}}{A_6}\\right)^{1/6}\\sigma, \\qquad u(R_0) = -\\frac{A_6^2}{2 A_{12}}\\varepsilon",
+      "meaning": "由 $\\mathrm{d}U_{\\text{tot}}/\\mathrm{d}R=0$ 解得静态平衡最近邻间距及每原子势能；对 fcc 晶体给出 $R_0\\approx 1.090\\,\\sigma$ 与 $u(R_0)\\approx -8.61\\,\\varepsilon$。实际测量值会因量子零点能而使间距略微膨胀、结合能略微减小。",
+      "vars": [
+       [
+        "R_0",
+        "晶体平衡最近邻间距",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ],
+       [
+        "u(R_0)",
+        "平衡时每原子静态结合势能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "建立一维双量子谐振子模型：两个相距 $R$ 的中性原子各有电子位移 $x_1, x_2$、质量 $m$ 与恢复系数 $C=m\\omega_0^2$，孤立哈密顿量为 $H_0 = \\frac{p_1^2+p_2^2}{2m} + \\frac{1}{2}C(x_1^2+x_2^2)$。",
+     "两瞬时电偶极 $p_1=ex_1, p_2=ex_2$ 沿连线方向的偶极–偶极相互作用为 $H_1 = -\\frac{2e^2 x_1 x_2}{4\\pi\\varepsilon_0 R^3}$。",
+     "引入对称与反对称简正坐标 $x_s = (x_1+x_2)/\\sqrt{2}$ 与 $x_a = (x_1-x_2)/\\sqrt{2}$，哈密顿量对角化为两个独立谐振子，等效劲度系数分别为 $C_\\pm = C \\mp \\frac{2e^2}{4\\pi\\varepsilon_0 R^3} = C(1\\mp\\delta)$，其中无量纲耦合 $\\delta = \\frac{2e^2}{4\\pi\\varepsilon_0 C R^3}$。",
+     "两简正模频率为 $\\omega_\\pm = \\omega_0\\sqrt{1\\mp\\delta}$。在 $R$ 较大（$\\delta \\ll 1$）时展开至二阶：$\\omega_+ + \\omega_- - 2\\omega_0 \\approx -\\frac{1}{4}\\omega_0\\delta^2$，故基态零点能变化为 $\\Delta U = \\frac{1}{2}\\hbar(\\omega_+ + \\omega_- - 2\\omega_0) \\approx -\\frac{1}{8}\\hbar\\omega_0\\delta^2 = -\\frac{\\hbar\\omega_0}{2}\\left(\\frac{\\alpha_e}{4\\pi\\varepsilon_0}\\right)^2 \\frac{1}{R^6}$，其中 $\\alpha_e = e^2/C$。",
+     "在色散吸引项上叠加泡利排斥经验项，得到 LJ 对势 $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$；对 $N$ 原子晶体求和（令 $r_{ij}=p_{ij}R$）即得 $U_{\\text{tot}}(R) = 2N\\varepsilon[A_{12}(\\sigma/R)^{12} - A_6(\\sigma/R)^6]$。",
+     "令 $\\frac{\\mathrm{d}U_{\\text{tot}}}{\\mathrm{d}R}=0$，得 $-12 A_{12}(\\sigma/R_0)^{12} + 6 A_6(\\sigma/R_0)^6 = 0$，解出 $R_0/\\sigma = (2A_{12}/A_6)^{1/6}$，代回总势能即得每原子经典结合能 $u(R_0) = -\\frac{A_6^2}{2A_{12}}\\varepsilon$。"
+    ],
+    "example": "计算固态氩 (Ar，fcc 结构) 的平衡最近邻间距与结合能。由气相散射实验得 LJ 参数 $\\varepsilon = 1.67\\times 10^{-21}\\,\\text{J} = 0.0104\\,\\text{eV}$，$\\sigma = 3.40\\,\\text{Å}$。对 fcc 晶格取 $A_{12}=12.132$、$A_6=14.454$：第一步，平衡间距 $R_0 = (2\\times 12.132 / 14.454)^{1/6}\\times 3.40\\,\\text{Å} = 1.090 \\times 3.40\\,\\text{Å} = 3.71\\,\\text{Å}$；第二步，每原子静态势能 $u(R_0) = -\\frac{14.454^2}{2\\times 12.132}\\times 0.0104\\,\\text{eV} = -8.61\\times 0.0104\\,\\text{eV} = -0.090\\,\\text{eV}$（合 $8.6\\,\\text{kJ/mol}$）。与 $4\\,\\text{K}$ 下的实验值 $R_0^{\\text{exp}}=3.76\\,\\text{Å}$、结合能 $0.080\\,\\text{eV/atom}$ 对比，差异约 $10\\%$ 正是由量子零点振动能（约 $+0.008\\,\\text{eV/atom}$）所致的零点膨胀与结合能削弱。",
+    "numbers": "惰性气体晶体结合能极弱：Ne 约 $0.020\\,\\text{eV/atom}$（熔点 $25\\,\\text{K}$），Ar 约 $0.080\\,\\text{eV/atom}$（熔点 $84\\,\\text{K}$），Xe 约 $0.16\\,\\text{eV/atom}$（熔点 $161\\,\\text{K}$）；典型平衡间距 $3.1\\text{--}4.4\\,\\text{Å}$；石墨烯层间范德瓦耳斯结合能约 $0.04\\text{--}0.05\\,\\text{eV/atom}$。",
+    "history": "1873 年范德瓦耳斯在研究真实气体状态方程时首次提出中性分子间存在微弱长程吸引；1924 年约翰·伦纳德–琼斯提出 6–n 经验势用以拟合气体输运与晶体数据；1930 年弗里茨·伦敦利用量子微扰论首次阐明该 $R^{-6}$ 吸引源于电子零点涨落诱导偶极（伦敦色散力），奠定了分子晶体与现代二维范德瓦耳斯异质结研究的理论基础。",
+    "applications": "除描述低温惰性气体晶体与有机分子晶体外，范德瓦耳斯力还是石墨烯、$\\text{MoS}_2$ 等二维层状材料能够机械剥离并自由堆叠成“转角莫尔超晶格”的物理基础，同时广泛用于分子动力学模拟力场。",
+    "misconceptions": [
+     "误区：范德瓦耳斯力只来自热激发导致的偶极涨落，绝对零度时会消失。纠正：伦敦色散力源于电子基态的量子零点涨落，在 $T=0\\,\\text{K}$ 时依然完整存在。",
+     "误区：LJ 势中的 $r^{-12}$ 项是量子力学严格推导出的排斥规律。纠正：短程泡利排斥本质上随波函数交叠呈指数衰减 $e^{-r/\\rho}$，$r^{-12}$ 只是伦纳德–琼斯为计算简便选用的经验近似。",
+     "误区：晶体中原子间距就等于两个孤立原子的平衡间距 $r_0=1.122\\,\\sigma$。纠正：晶格中次近邻及更远原子的长程吸引会进一步压缩晶格，使 fcc 平衡间距缩小至 $1.090\\,\\sigma$。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么 fcc 惰性气体晶体的平衡最近邻间距 $R_0\\approx 1.090\\,\\sigma$ 小于一对孤立原子的平衡距离 $r_0\\approx 1.122\\,\\sigma$？",
+      "options": [
+       "晶格中泡利排斥作用消失了",
+       "次近邻及更远原子的长程色散吸引把晶格额外拉紧",
+       "范德瓦耳斯吸引在晶体中变为 $r^{-2}$ 规律",
+       "晶体表面张力把原子压入更小体积"
+      ],
+      "answer": 1,
+      "explain": "对全晶格求和时，$r^{-6}$ 吸引衰减较慢，次近邻和更远邻原子贡献了可观的额外吸引（$A_6=14.45 > 12$），而 $r^{-12}$ 排斥几乎只来自 12 个最近邻（$A_{12}=12.13$），因此平衡间距略微收缩。"
+     },
+     {
+      "q": "在常压下，为何氦 (He) 即使冷却到接近绝对零度也不会凝固成晶体？",
+      "options": [
+       "氦原子之间不存在伦敦色散力",
+       "氦原子的电子壳层尚未填满",
+       "氦原子质量极轻且势阱极浅，量子零点动能超过了经典结合能",
+       "氦原子只存在 $r^{-12}$ 排斥项"
+      ],
+      "answer": 2,
+      "explain": "He 的 LJ 势阱极浅（$\\varepsilon/k_B\\approx 10.2\\,\\text{K}$）而原子质量最小，局域化所需的零点动能大于势阱深度，必须在约 $25\\,\\text{atm}$ 以上加压才能固化。"
+     },
+     {
+      "q": "在伦纳德–琼斯势 $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$ 中，两项的物理起源分别是：",
+      "options": [
+       "$-r^{-6}$ 来自静库仑吸引，$+r^{-12}$ 来自原子核间库仑排斥",
+       "$-r^{-6}$ 来自关联量子偶极涨落（伦敦色散），$+r^{-12}$ 是短程泡利排斥的经验拟合",
+       "$-r^{-6}$ 来自共价电子共享，$+r^{-12}$ 来自热运动斥力",
+       "两项均纯粹来自经典偶极子热平均"
+      ],
+      "answer": 1,
+      "explain": "伦敦色散力由量子零点偶极涨落导出，严格按 $-r^{-6}$ 衰减；短程排斥来自电子云交叠引起的泡利不相容原理，用 $+r^{-12}$ 做经验近似。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Van der Waals bonding arises from long-range attraction between fluctuating quantum dipoles on closed-shell atoms, balanced by short-range Pauli repulsion and modeled quantitatively by the Lennard-Jones (LJ) 6–12 potential.",
+    "analogy": "Picture two neutral inert-gas atoms as a pair of soft spring oscillators placed side by side: even though each has zero average displacement, a momentary fluctuation of one spring weakly nudges the other into sympathetic motion, lowering their combined energy; push them too close, however, and they bounce apart like hard rubber spheres. The analogy breaks down in two key ways: the dipole fluctuations are driven by quantum zero-point motion rather than thermal agitation, and the steep short-range wall comes from the Pauli exclusion principle when electron clouds overlap rather than mechanical rigidity.",
+    "principle": [
+     "Inert-gas atoms (Ne, Ar, Kr, Xe) possess closed electronic shells with spherical charge distributions and zero permanent dipole moment, so they form neither ionic nor covalent bonds. Yet quantum mechanics forbids an atom's electron cloud from sitting completely still: zero-point fluctuations create an instantaneous dipole $\\mathbf{p}_1$, whose electric field scales as $R^{-3}$ at a neighbor distance $R$ and induces a correlated dipole $\\mathbf{p}_2 \\propto \\alpha_e R^{-3}$. The resulting dipole–dipole interaction scales as $-p_1 p_2 / R^3 \\propto -R^{-6}$—the London dispersion force—a purely quantum attraction that persists down to $T = 0\\,\\text{K}$.",
+     "When two atoms approach closely enough for their closed-shell wavefunctions to overlap, the Pauli exclusion principle forces electrons into higher-energy unoccupied states, raising the kinetic energy sharply. Although this overlap repulsion is better approximated theoretically by an exponential $A e^{-R/\\rho}$, Lennard-Jones (1924) parameterized it empirically as $+B/r^{12}$ alongside the $-C/r^6$ dispersion term, yielding the 6–12 pair potential $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$. The exponent 12 was chosen primarily for algebraic convenience as $(r^{-6})^2$ rather than from a first-principles power law.",
+     "Summing this pair potential over all pairs in a crystal expresses the static lattice energy in terms of the nearest-neighbor distance $R$ and geometric lattice sums $A_{12}$ and $A_6$. For an fcc crystal ($A_{12} \\approx 12.13$, $A_6 \\approx 14.45$), the equilibrium spacing $R_0 \\approx 1.090\\,\\sigma$ is slightly shorter than the isolated-dimer minimum $r_0 = 2^{1/6}\\sigma \\approx 1.122\\,\\sigma$, because next-nearest and more distant neighbors pull the lattice tighter. In the interactive animation, adjusting the well depth $\\varepsilon$ or core diameter $\\sigma$ shifts the potential minimum vertically and horizontally, while sliding $r$ highlights the asymmetric force $F=-\\mathrm{d}U/\\mathrm{d}r$—steep against compression on the left, gentle on the right—so raising the temperature slider lets the vibrating atom spend more time at larger $r$, visibly illustrating thermal expansion.",
+     "The static pairwise LJ model assumes additive two-body forces and ignores both many-body interactions (such as the Axilrod–Teller triple-dipole term) and quantum zero-point lattice vibrations. Two classic failures reveal these limits: helium has such a small mass and shallow well ($\\varepsilon/k_B \\approx 10.2\\,\\text{K}$) that its zero-point kinetic energy overwhelms binding, keeping He liquid down to $0\\,\\text{K}$ at $1\\,\\text{atm}$; and static LJ sums predict hcp to be lower in energy than fcc by $\\sim 0.01\\%$, whereas Ne, Ar, Kr, and Xe all crystallize in fcc due to subtle many-body and zero-point phonon contributions."
+    ],
+    "equations": [
+     {
+      "name": "Lennard-Jones 6–12 Pair Potential",
+      "tex": "U(r) = 4\\varepsilon \\left[ \\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6} \\right]",
+      "meaning": "Effective pair potential between two closed-shell neutral atoms: $U(\\sigma)=0$, with a minimum of $-\\varepsilon$ at $r_0 = 2^{1/6}\\sigma \\approx 1.122\\,\\sigma$. Valid for weakly bound nonpolar closed-shell species; the $r^{-12}$ wall is stiffer than true exponential Pauli repulsion at very short range.",
+      "vars": [
+       [
+        "U(r)",
+        "pair potential energy",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "r",
+        "internuclear separation",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ],
+       [
+        "\\varepsilon",
+        "potential well depth",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "\\sigma",
+        "zero-crossing core diameter",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Coupled-Oscillator London Dispersion",
+      "tex": "\\Delta U(R) = -\\frac{\\hbar\\omega_0}{2} \\left(\\frac{\\alpha_e}{4\\pi\\varepsilon_0}\\right)^2 \\frac{1}{R^6}",
+      "meaning": "Zero-point energy lowering of two coupled 1D harmonic oscillators, showing why van der Waals attraction scales as $-\\hbar\\omega_0 \\alpha_e^2 / R^6$. Valid in the non-retarded perturbative regime ($R$ much larger than atomic size, $R \\ll c/\\omega_0$).",
+      "vars": [
+       [
+        "\\Delta U(R)",
+        "London dispersion energy",
+        "\\text{J}"
+       ],
+       [
+        "\\omega_0",
+        "natural angular frequency of an isolated oscillator",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\alpha_e",
+        "atomic static electric polarizability ($e^2/C$ in SI)",
+        "\\text{C}\\cdot\\text{m}^2/\\text{V}"
+       ],
+       [
+        "R",
+        "interatomic separation",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "LJ Crystal Lattice Sum",
+      "tex": "U_{\\text{tot}}(R) = 2 N \\varepsilon \\left[ A_{12}\\left(\\frac{\\sigma}{R}\\right)^{12} - A_{6}\\left(\\frac{\\sigma}{R}\\right)^{6} \\right]",
+      "meaning": "Total static potential energy of $N$ atoms summed over all pairs (factor $1/2$ avoids double counting), with dimensionless lattice sums $A_n = \\sum_{j}' p_{ij}^{-n}$ ($A_{12}=12.13$, $A_6=14.45$ for fcc). Assumes static lattices and pairwise additivity.",
+      "vars": [
+       [
+        "U_{\\text{tot}}",
+        "total static crystal potential energy",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "N",
+        "number of atoms in the crystal",
+        "1"
+       ],
+       [
+        "A_{12}, A_6",
+        "dimensionless lattice-sum constants",
+        "1"
+       ],
+       [
+        "R",
+        "nearest-neighbor spacing",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Crystal Equilibrium Spacing & Energy",
+      "tex": "R_0 = \\left(\\frac{2 A_{12}}{A_6}\\right)^{1/6}\\sigma, \\qquad u(R_0) = -\\frac{A_6^2}{2 A_{12}}\\varepsilon",
+      "meaning": "Follows from $\\mathrm{d}U_{\\text{tot}}/\\mathrm{d}R = 0$; yields $R_0 \\approx 1.090\\,\\sigma$ and $u(R_0) \\approx -8.61\\,\\varepsilon$ per atom for fcc. Zero-point lattice motion slightly expands $R_0$ and lowers the magnitude of the experimental cohesive energy.",
+      "vars": [
+       [
+        "R_0",
+        "equilibrium nearest-neighbor distance",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ],
+       [
+        "u(R_0)",
+        "classical cohesive potential energy per atom",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model two neutral atoms separated by $R$ as identical 1D quantum harmonic oscillators with displacements $x_1, x_2$, mass $m$, and spring constant $C = m\\omega_0^2$: $H_0 = \\frac{p_1^2+p_2^2}{2m} + \\frac{1}{2}C(x_1^2+x_2^2)$.",
+     "Include the head-to-tail dipole–dipole coupling between instantaneous dipoles $p_1 = e x_1$ and $p_2 = e x_2$: $H_1 = -\\frac{2e^2 x_1 x_2}{4\\pi\\varepsilon_0 R^3}$.",
+     "Transform to symmetric and antisymmetric normal coordinates $x_s = (x_1+x_2)/\\sqrt{2}$ and $x_a = (x_1-x_2)/\\sqrt{2}$. The Hamiltonian decouples into two oscillators with effective spring constants $C_\\pm = C(1 \\mp \\delta)$, where $\\delta = \\frac{2e^2}{4\\pi\\varepsilon_0 C R^3}$.",
+     "Expand the normal-mode frequencies $\\omega_\\pm = \\omega_0\\sqrt{1\\mp\\delta}$ to second order for $\\delta \\ll 1$: $\\omega_+ + \\omega_- - 2\\omega_0 \\approx -\\frac{1}{4}\\omega_0\\delta^2$. The ground-state zero-point energy shift is $\\Delta U = \\frac{1}{2}\\hbar(\\omega_+ + \\omega_- - 2\\omega_0) \\approx -\\frac{1}{8}\\hbar\\omega_0\\delta^2 = -\\frac{\\hbar\\omega_0}{2}\\left(\\frac{\\alpha_e}{4\\pi\\varepsilon_0}\\right)^2 R^{-6}$, where $\\alpha_e = e^2/C$.",
+     "Combine this $-r^{-6}$ attraction with the empirical $+r^{-12}$ Pauli repulsion to form $U(r) = 4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$, and sum over all pairs in a crystal with $r_{ij} = p_{ij} R$ to obtain $U_{\\text{tot}}(R) = 2N\\varepsilon[A_{12}(\\sigma/R)^{12} - A_6(\\sigma/R)^6]$.",
+     "Set $\\mathrm{d}U_{\\text{tot}}/\\mathrm{d}R = 0$ to find $R_0/\\sigma = (2A_{12}/A_6)^{1/6}$, and substitute back to obtain the classical energy per atom $u(R_0) = -\\frac{A_6^2}{2A_{12}}\\varepsilon$."
+    ],
+    "example": "Estimate the equilibrium nearest-neighbor distance and cohesive energy of solid argon (fcc) using gas-phase LJ parameters $\\varepsilon = 1.67\\times 10^{-21}\\,\\text{J} = 0.0104\\,\\text{eV}$ and $\\sigma = 3.40\\,\\text{Å}$. With fcc lattice sums $A_{12} = 12.132$ and $A_6 = 14.454$: first, $R_0 = (2\\times 12.132 / 14.454)^{1/6} \\times 3.40\\,\\text{Å} = 1.090 \\times 3.40\\,\\text{Å} = 3.71\\,\\text{Å}$; second, $u(R_0) = -\\frac{14.454^2}{2\\times 12.132}\\times 0.0104\\,\\text{eV} = -8.61 \\times 0.0104\\,\\text{eV} = -0.090\\,\\text{eV/atom}$ ($8.6\\,\\text{kJ/mol}$). Compared with the $4\\,\\text{K}$ experimental values $R_0^{\\text{exp}} = 3.76\\,\\text{Å}$ and $0.080\\,\\text{eV/atom}$, the $\\sim 10\\%$ reduction in cohesion and slight lattice expansion come from quantum zero-point vibrations ($\\approx +0.008\\,\\text{eV/atom}$).",
+    "numbers": "Cohesive energies of rare-gas solids are tiny: Ne $\\approx 0.020\\,\\text{eV/atom}$ ($T_m = 25\\,\\text{K}$), Ar $\\approx 0.080\\,\\text{eV/atom}$ ($T_m = 84\\,\\text{K}$), Xe $\\approx 0.16\\,\\text{eV/atom}$ ($T_m = 161\\,\\text{K}$); typical $R_0 \\approx 3.1\\text{--}4.4\\,\\text{Å}$; graphene interlayer van der Waals binding $\\approx 0.04\\text{--}0.05\\,\\text{eV/atom}$.",
+    "history": "Johannes Diderik van der Waals inferred weak long-range intermolecular attraction from real-gas equations of state in 1873, and John Lennard-Jones introduced the empirical 6–n potential in 1924 to fit gas and crystal properties. In 1930 Fritz London provided the quantum-mechanical derivation of the $R^{-6}$ dispersion force from zero-point dipole fluctuations, laying the foundation for molecular crystals and modern layered van der Waals materials.",
+    "applications": "Beyond describing noble-gas and molecular crystals, van der Waals interactions govern the mechanical exfoliation and stacking of 2D materials like graphene and $\\text{MoS}_2$ into twisted moiré heterostructures, and serve as core non-bonded terms in molecular dynamics force fields.",
+    "misconceptions": [
+     "Misconception: Van der Waals attraction comes from thermal dipole motion and vanishes at absolute zero. Correction: London dispersion arises from quantum zero-point fluctuations and remains fully active at $T = 0\\,\\text{K}$.",
+     "Misconception: The $r^{-12}$ repulsive term is derived rigorously from quantum mechanics. Correction: Short-range Pauli repulsion decays roughly exponentially with wavefunction overlap ($e^{-r/\\rho}$); $r^{-12}$ is an empirical approximation chosen for computational speed.",
+     "Misconception: Atoms in an LJ crystal sit at the isolated-pair equilibrium spacing $r_0 = 1.122\\,\\sigma$. Correction: Attractive contributions from second- and further-nearest neighbors contract the fcc lattice to $R_0 \\approx 1.090\\,\\sigma$."
+    ],
+    "quiz": [
+     {
+      "q": "Why is the equilibrium nearest-neighbor distance $R_0 \\approx 1.090\\,\\sigma$ in an fcc Lennard-Jones crystal smaller than the isolated-dimer equilibrium distance $r_0 \\approx 1.122\\,\\sigma$?",
+      "options": [
+       "Pauli repulsion turns off in a periodic lattice",
+       "Long-range attraction from second- and further-nearest neighbors pulls the lattice tighter",
+       "Dispersion attraction changes from $r^{-6}$ to $r^{-2}$ in 3D",
+       "Thermal vibrations shrink the equilibrium bond length"
+      ],
+      "answer": 1,
+      "explain": "Because $r^{-6}$ decays more slowly than $r^{-12}$, non-nearest neighbors add significant net attraction ($A_6 = 14.45 > 12$) while repulsion remains almost purely nearest-neighbor ($A_{12} = 12.13$), pulling $R_0$ slightly inward."
+     },
+     {
+      "q": "Why does helium fail to solidify at atmospheric pressure even as $T \\to 0\\,\\text{K}$?",
+      "options": [
+       "Helium atoms have no London dispersion force",
+       "Helium has an open valence shell",
+       "Its light atomic mass and very shallow well let quantum zero-point kinetic energy exceed the classical binding energy",
+       "Helium obeys only the $r^{-12}$ repulsive term"
+      ],
+      "answer": 2,
+      "explain": "He has the shallowest LJ well ($\\varepsilon/k_B \\approx 10.2\\,\\text{K}$) and smallest mass among noble gases, so localizing He atoms on lattice sites costs more zero-point kinetic energy than the van der Waals well can pay unless external pressure ($\\gtrsim 25\\,\\text{atm}$) is applied."
+     },
+     {
+      "q": "In the Lennard-Jones potential $U(r) = 4\\varepsilon[(\\sigma/r)^{12} - (\\sigma/r)^6]$, what are the physical origins of the two terms?",
+      "options": [
+       "Static Coulomb attraction ($-r^{-6}$) and nuclear Coulomb repulsion ($+r^{-12}$)",
+       "Correlated quantum dipole fluctuations ($-r^{-6}$) and an empirical fit to short-range Pauli exclusion repulsion ($+r^{-12}$)",
+       "Covalent electron sharing ($-r^{-6}$) and thermal pressure ($+r^{-12}$)",
+       "Both terms come solely from classical thermal averaging"
+      ],
+      "answer": 1,
+      "explain": "The $-r^{-6}$ term is quantum London dispersion from correlated zero-point dipoles, whereas $+r^{-12}$ empirically approximates the steep short-range repulsion caused by Pauli exclusion when electron clouds overlap."
+     }
+    ]
+   }
+  },
+  "ionic_madelung": {
+   "zh": {
+    "summary": "离子晶体由电正性金属与电负性非金属发生电子转移后靠长程库仑吸引凝聚而成，全晶格静电势能可浓缩为一个纯几何无量纲数——马德隆常数 $\\alpha$，与短程玻恩–迈耶排斥平衡后即可精确预言晶格能与体弹性模量。",
+    "analogy": "把三维离子晶体想象成一张无限延伸的立体棋盘，红棋（阳离子）周围紧贴着黑棋（阴离子），再往外一圈又是红棋：每个离子同时受到周围无数异号邻居的拉扯与同号邻居的推斥。与直觉不同的是，这种正负抵消并不像拉锯战那样随便按圆圈加起来就能收敛——如果你按半径一层层硬加，边缘多余的一圈红棋或黑棋会让总和剧烈震荡；必须按电中性小块逐层叠加才能得到唯一答案。而且真实离子并非刚性硬球，靠近时电子云交叠产生量子排斥，且实际晶体往往混有少量共价成分。",
+    "principle": [
+     "在碱金属卤化物（如 NaCl、LiF、CsCl）或二价氧化物（如 MgO）中，金属原子的价电子转移至非金属原子，双方都形成稳定的闭壳层离子（如 $\\text{Na}^+$ 与 $\\text{Cl}^-$）。一个关键事实是：孤立气相中把电子从 Na（电离能 $I=5.14\\,\\text{eV}$）移给 Cl（电子亲和能 $A=3.61\\,\\text{eV}$）实际上还要吸热 $1.53\\,\\text{eV}$！离子晶体之所以极为稳定，完全依赖于三维交替排布所释放的巨大集体静电势能。",
+     "单个参考离子与全晶格其余所有离子的库仑势能可写为 $-\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R}$，其中 $R$ 为最近邻阴阳离子间距，马德隆常数 $\\alpha = \\sum_{j}' (\\pm)_j / p_{ij}$（异号取正、同号取负，$p_{ij}=r_{ij}/R$）只由晶体结构决定。一维等距交替链可以精确求和得 $\\alpha_{\\text{1D}} = 2\\ln 2 \\approx 1.3863$；而在三维中库仑级数是条件收敛的，直接按球壳求和不收敛，必须采用埃夫琴 (Evjen) 电中性胞法或在实空间与倒空间劈分的埃瓦尔德 (Ewald) 求和法，才能算出高精度值（NaCl 型 $\\alpha=1.7476$，CsCl 型 $\\alpha=1.7627$，闪锌矿 ZnS 型 $\\alpha=1.6381$）。",
+     "单纯的静电吸引会让晶格无限坍缩，因此必须计入闭壳层电子云交叠引发的短程泡利排斥。玻恩–迈耶 (Born–Mayer) 模型将其写为仅作用于 $z$ 个最近邻的指数排斥 $z\\lambda e^{-R/\\rho}$，其中排斥作用程 $\\rho$ 约为 $0.3\\,\\text{Å}$。由平衡条件 $\\mathrm{d}U/\\mathrm{d}R=0$ 消去未知振幅 $z\\lambda$ 后，平衡晶格能化为简洁的 $-\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}(1-\\rho/R_0)$。由于 $\\rho/R_0 \\approx 0.10\\text{--}0.12$，排斥项仅抵消了约 $10\\%$ 的马德隆吸引，其余约 $90\\%$ 全部来自静电能。更妙的是，体弹性模量 $B$ 直接正比于 $(R_0/\\rho - 2)$，因此可由实验压缩率反推出 $\\rho$，无需可调参数即可预言晶格能。",
+     "在交互动画中切换 NaCl、CsCl 与闪锌矿结构时，可以观察配位数 $z$ 与马德隆常数 $\\alpha$ 的同步变化；拖动晶格间距 $R$ 或排斥程 $\\rho$ 时，长程 $-1/R$ 库仑曲线与陡峭指数排斥曲线的叠加清晰展示了深势阱和刚硬的压缩响应。不过纯离子点电荷模型忽略了离子极化率、范德瓦耳斯修正以及部分共价键成分：它对 NaCl、LiF 等典型碱卤化物精度高达 $1\\%\\text{--}2\\%$，但对 AgCl、CuCl 或 GaAs 等电负性差较小的化合物会显著失效，因为共价杂化降低了有效离子电荷并偏爱低配位四面体结构。"
+    ],
+    "equations": [
+     {
+      "name": "玻恩–迈耶晶体总势能",
+      "tex": "U_{\\text{tot}}(R) = N \\left( z\\lambda e^{-R/\\rho} - \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R} \\right)",
+      "meaning": "包含 $N$ 个正负离子对（$2N$ 个离子）的静电能与最近邻指数泡利排斥能。适用于一价纯离子晶体（二价晶体如 MgO 需将 $e^2$ 替换为 $Z^2 e^2$），忽略次近邻排斥与范德瓦耳斯项。",
+      "vars": [
+       [
+        "U_{\\text{tot}}",
+        "晶体总晶格势能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "N",
+        "阴阳离子对数目",
+        "1"
+       ],
+       [
+        "z",
+        "最近邻配位数（NaCl 为 6，CsCl 为 8）",
+        "1"
+       ],
+       [
+        "\\lambda, \\rho",
+        "玻恩–迈耶排斥强度与特征作用程",
+        "\\text{J},\\;\\text{m}"
+       ],
+       [
+        "\\alpha",
+        "马德隆常数",
+        "1"
+       ],
+       [
+        "R",
+        "最近邻阴阳离子间距",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "马德隆常数定义",
+      "tex": "\\alpha = \\sum_{j}' \\frac{(\\pm)_j}{p_{ij}}, \\qquad p_{ij} = \\frac{r_{ij}}{R}",
+      "meaning": "以最近邻距离 $R$ 归一化的全晶格静电荷求和（异号离子取 $+$，同号取 $-$，撇号表示排除参考离子自身）。三维下级数条件收敛，须用电中性胞或埃瓦尔德方法求和。",
+      "vars": [
+       [
+        "\\alpha",
+        "无量纲马德隆常数",
+        "1"
+       ],
+       [
+        "r_{ij}",
+        "第 $j$ 个离子到参考离子 $i$ 的距离",
+        "\\text{m}"
+       ],
+       [
+        "p_{ij}",
+        "归一化离子间距",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "平衡晶格能（每离子对）",
+      "tex": "u(R_0) = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0} \\left( 1 - \\frac{\\rho}{R_0} \\right)",
+      "meaning": "在平衡间距 $R_0$ 处每对正负离子的晶格能（以无限远自由离子为零点）。清晰显示马德隆静电项占主体，短程排斥只削弱约 $\\rho/R_0 \\approx 10\\%$。",
+      "vars": [
+       [
+        "u(R_0)",
+        "每离子对平衡晶格能",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "R_0",
+        "平衡最近邻间距",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ],
+       [
+        "\\rho",
+        "短程排斥特征长度",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "NaCl 结构零温体弹性模量",
+      "tex": "B = \\frac{\\alpha e^2}{72\\pi\\varepsilon_0 R_0^4} \\left( \\frac{R_0}{\\rho} - 2 \\right)",
+      "meaning": "将 $V=2NR^3$ 代入 $B=V\\frac{\\mathrm{d}^2 U}{\\mathrm{d}V^2}\\big|_{V_0}$ 得到，把宏观可测的体弹性模量 $B$ 直接与微观排斥程 $\\rho$ 联系起来（仅适用于 NaCl 构型，$V/N=2R^3$）。",
+      "vars": [
+       [
+        "B",
+        "零温等温体弹性模量",
+        "\\text{Pa} \\text{ 或 } \\text{GPa}"
+       ],
+       [
+        "R_0",
+        "平衡最近邻间距",
+        "\\text{m}"
+       ],
+       [
+        "\\rho",
+        "短程排斥特征长度",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "先求一维正负离子交替链（间距 $R$）的马德隆常数：以一负离子为原点，左右对称成对累加最近邻、次近邻……得 $\\alpha_{\\text{1D}} = 2\\left(1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\cdots\\right) = 2\\ln 2 \\approx 1.3863$。",
+     "对三维 $N$ 离子对晶体，写出玻恩–迈耶总能 $U_{\\text{tot}}(R) = N\\left(z\\lambda e^{-R/\\rho} - \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R}\\right)$，其中每对离子只计一次静电作用以避免重复计数。",
+     "在平衡间距 $R_0$ 处令一阶导数为零：$\\left.\\frac{\\mathrm{d}U_{\\text{tot}}}{\\mathrm{d}R}\\right|_{R_0} = N\\left(-\\frac{z\\lambda}{\\rho}e^{-R_0/\\rho} + \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0^2}\\right) = 0$，解得 $z\\lambda e^{-R_0/\\rho} = \\frac{\\rho}{R_0}\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}$。",
+     "将上式代回总能，消去未知参数 $z\\lambda$，立得每离子对平衡晶格能 $u(R_0) = \\frac{U_{\\text{tot}}(R_0)}{N} = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\frac{\\rho}{R_0}\\right)$。",
+     "求二阶导数：$\\left.\\frac{\\mathrm{d}^2 U_{\\text{tot}}}{\\mathrm{d}R^2}\\right|_{R_0} = N\\left(\\frac{z\\lambda}{\\rho^2}e^{-R_0/\\rho} - \\frac{2\\alpha e^2}{4\\pi\\varepsilon_0 R_0^3}\\right) = N\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0^3}\\left(\\frac{R_0}{\\rho} - 2\\right)$。",
+     "对 NaCl 结构，惯用立方晶胞边长 $a=2R$、含 $4$ 个离子对，故体积 $V = 2NR^3$，得 $\\frac{\\mathrm{d}R}{\\mathrm{d}V} = \\frac{1}{6NR^2}$。利用平衡处 $\\mathrm{d}U/\\mathrm{d}R=0$，代入 $B = V_0\\frac{\\mathrm{d}^2 U}{\\mathrm{d}V^2} = \\frac{1}{18NR_0}\\frac{\\mathrm{d}^2 U_{\\text{tot}}}{\\mathrm{d}R^2}\\big|_{R_0}$，最终得 $B = \\frac{\\alpha e^2}{72\\pi\\varepsilon_0 R_0^4}\\left(\\frac{R_0}{\\rho}-2\\right)$。"
+    ],
+    "example": "计算 NaCl 晶体的晶格能与相对中性原子的结合能。已知 $R_0 = 2.82\\,\\text{Å}$，NaCl 结构马德隆常数 $\\alpha = 1.7476$，由体弹性模量 $B = 24.0\\,\\text{GPa}$ 测得 $\\rho = 0.321\\,\\text{Å}$，且 $\\frac{e^2}{4\\pi\\varepsilon_0} = 14.40\\,\\text{eV}\\cdot\\text{Å}$。第一步，计算马德隆静电能：$u_{\\text{Mad}} = -\\frac{1.7476\\times 14.40}{2.82}\\,\\text{eV} = -8.92\\,\\text{eV}$；第二步，乘以排斥修正因子 $1 - \\rho/R_0 = 1 - 0.321/2.82 = 0.8862$，得平衡晶格能 $u(R_0) = -8.92\\times 0.8862 = -7.91\\,\\text{eV}$ 每离子对（实验值 $-7.95\\,\\text{eV}$，误差不足 $1\\%$）；第三步，由玻恩–哈伯循环扣除自由离子生成代价 $I(\\text{Na}) - A(\\text{Cl}) = 5.14 - 3.61 = 1.53\\,\\text{eV}$，得相对中性原子的结合能为 $7.91 - 1.53 = 6.38\\,\\text{eV}$ 每 NaCl 对（合 $3.19\\,\\text{eV/atom}$）。",
+    "numbers": "碱卤化物晶格能约 $6\\text{--}11\\,\\text{eV/pair}$（NaCl $7.95\\,\\text{eV}$、LiF $10.8\\,\\text{eV}$，体模量 $15\\text{--}67\\,\\text{GPa}$，熔点 $900\\text{--}1200\\,\\text{K}$）；二价离子晶体 MgO 因电荷平方因子 $Z^2=4$，晶格能高达 $\\sim 40\\,\\text{eV/pair}$、熔点达 $3125\\,\\text{K}$。",
+    "history": "1918 年埃尔温·马德隆率先算出 NaCl 晶体的无限静电级数常数；同年马克斯·玻恩与阿尔弗雷德·朗德建立离子晶体的静电–排斥平衡模型，随后玻恩与约瑟夫·迈耶在 1932 年以量子力学启发的指数排斥取代幂律排斥；1921 年保罗·埃瓦尔德提出实/倒空间劈分求和方法，使三维条件收敛晶格求和得以在凝聚态与分子模拟中精确高效计算。",
+    "applications": "离子结合解释了陶瓷、耐火氧化物（MgO、$\\text{Al}_2\\text{O}_3$）与卤化物光学窗口（LiF、$\\text{CaF}_2$）高熔点、宽带隙与高硬度的来源，也是固态电池快离子导体设计与埃瓦尔德长程静电模拟算法的核心基础。",
+    "misconceptions": [
+     "误区：NaCl 成键是因为 Na 丢电子、Cl 得电子这一步本身就会放热。纠正：自由态下 $\\text{Na}+\\text{Cl}\\to\\text{Na}^+ + \\text{Cl}^-$ 需要吸收 $1.53\\,\\text{eV}$；真正使晶体稳定的是三维点阵释放的约 $7.9\\,\\text{eV}$ 马德隆静电能。",
+     "误区：马德隆常数只要按距离由近到远把每个球壳上的正负电荷依次加起来就能收敛。纠正：三维 $1/r$ 级数条件收敛，按球壳截断会因表面净电荷振荡而不收敛，必须采用电中性胞或埃瓦尔德求和。",
+     "误区：离子晶体绝对不导电且完全没有共价成分。纠正：低温下电子被局域化确实是绝缘体，但高温或熔融态下离子可迁移形成离子电导；且除极少数碱卤化物外，多数离子化合物都混有一定比例的共价键。"
+    ],
+    "quiz": [
+     {
+      "q": "自由态下将电子从 Na（电离能 $5.14\\,\\text{eV}$）转移给 Cl（电子亲和能 $3.61\\,\\text{eV}$）需吸热 $1.53\\,\\text{eV}$，为何 NaCl 晶体仍具有很高的稳定性？",
+      "options": [
+       "范德瓦耳斯色散力释放了超过 $5\\,\\text{eV}$ 的能量",
+       "三维交替点阵的集体马德隆静电吸引释放约 $7.9\\,\\text{eV}$ 每离子对，远超电子转移代价",
+       "短程泡利排斥项提供了负的结合能",
+       "电子在晶格中完全退局域化形成金属键"
+      ],
+      "answer": 1,
+      "explain": "由玻恩–哈伯循环可见，虽然气相生成一对自由离子吸热 $1.53\\,\\text{eV}$，但凝聚成 NaCl 晶格后释放的晶格能约 $7.91\\,\\text{eV}$，净结合能高达 $6.38\\,\\text{eV}$ 每对。"
+     },
+     {
+      "q": "为什么不能直接按距原点递增的球壳顺序计算三维 NaCl 晶体的马德隆常数？",
+      "options": [
+       "因为最近邻离子不是异号电荷",
+       "因为三维库仑求和是条件收敛级数，球壳截断表面带有剧烈震荡的净电荷，级数不收敛",
+       "因为球壳法忽略了短程泡利排斥",
+       "因为库仑定律在晶体中按 $1/r^2$ 衰减"
+      ],
+      "answer": 1,
+      "explain": "在三维中，半径 $r$ 处的离子数按 $r^2$ 增长而单个势能按 $1/r$ 衰减，逐层球壳相加导致部分和发散震荡；必须按电中性单元（Evjen 法）或实/倒空间劈分（Ewald 法）求和。"
+     },
+     {
+      "q": "在碱金属卤化物的玻恩–迈耶模型中，短程泡利排斥大约抵消了平衡点马德隆静电吸引的多少比例？",
+      "options": [
+       "约 $1\\%$",
+       "约 $10\\%$（$\\rho/R_0 \\approx 0.10\\text{--}0.12$）",
+       "约 $50\\%$",
+       "约 $90\\%$"
+      ],
+      "answer": 1,
+      "explain": "由 $u(R_0) = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}(1 - \\rho/R_0)$ 及典型值 $\\rho\\approx 0.32\\,\\text{Å}$、$R_0\\approx 2.8\\,\\text{Å}$ 可知，排斥项仅占约 $10\\%$，静电项贡献了约 $90\\%$ 的晶格能。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Ionic crystals bind via electron transfer between electropositive metals and electronegative nonmetals, condensing the entire long-range Coulomb sum into a pure geometric Madelung constant $\\alpha$ balanced against short-range Born–Mayer repulsion.",
+    "analogy": "Imagine a 3D checkerboard extending to infinity where every red piece (cation) is surrounded by black pieces (anions), which in turn sit next to more red pieces: each ion is simultaneously pulled by opposite charges and pushed by like charges at all distances. Unlike a simple tug-of-war, summing shells outward by radius does not settle down because each outer shell carries a fluctuating net charge—you must group the board into electrically neutral blocks to obtain a well-defined answer. Real ions also deviate from rigid point charges: overlapping electron shells trigger quantum repulsion at short range, and many compounds mix in partial covalency.",
+    "principle": [
+     "In alkali halides (NaCl, LiF, CsCl) and divalent oxides (MgO), valence electrons transfer from the metal to the nonmetal, leaving closed-shell ions such as $\\text{Na}^+$ and $\\text{Cl}^-$. Crucially, forming an isolated ion pair in the gas phase is actually endothermic: ionizing Na costs $I = 5.14\\,\\text{eV}$ while the electron affinity of Cl returns only $A = 3.61\\,\\text{eV}$, a net penalty of $1.53\\,\\text{eV}$. The crystal is strongly bound only because packing alternating ions into a 3D lattice unlocks a massive collective electrostatic energy.",
+     "The total Coulomb potential energy of one reference ion interacting with the rest of an infinite lattice can be written as $-\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R}$, where $R$ is the nearest-neighbor distance and the dimensionless Madelung constant $\\alpha = \\sum_{j}' (\\pm)_j / p_{ij}$ ($+$ for unlike charges, $-$ for like charges, $p_{ij}=r_{ij}/R$) depends solely on crystal geometry. A 1D alternating chain sums analytically to $\\alpha_{\\text{1D}} = 2\\ln 2 \\approx 1.3863$. In 3D, however, the Coulomb series is only conditionally convergent: naive spherical-shell summation oscillates without converging, so one must sum over electrically neutral cells (Evjen's method) or split the sum between real and reciprocal space (Ewald summation), yielding $\\alpha = 1.7476$ (NaCl), $1.7627$ (CsCl), and $1.6381$ (zincblende ZnS).",
+     "Pure electrostatics would collapse the lattice to zero volume, so short-range Pauli exclusion repulsion between overlapping closed shells is essential. The Born–Mayer model writes this as an exponential repulsion $z\\lambda e^{-R/\\rho}$ acting on the $z$ nearest neighbors, with decay length $\\rho \\approx 0.3\\,\\text{Å}$. Eliminating $z\\lambda$ via the equilibrium condition $\\mathrm{d}U/\\mathrm{d}R = 0$ gives the equilibrium lattice energy per ion pair as $-\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}(1 - \\rho/R_0)$. Since $\\rho/R_0 \\approx 0.10\\text{--}0.12$, repulsion cancels only about $10\\%$ of the Madelung attraction, leaving $\\sim 90\\%$ from electrostatics. Moreover, the bulk modulus $B$ scales as $(R_0/\\rho - 2)$, letting experimental compressibility determine $\\rho$ directly with no free parameters.",
+     "In the interactive animation, switching between NaCl, CsCl, and zincblende updates the coordination number $z$ and Madelung constant $\\alpha$, while sweeping $R$ and $\\rho$ shows how the gentle $-1/R$ electrostatic curve combines with the steep exponential wall to create a deep, stiff potential well. The pure point-ion model predicts alkali-halide lattice energies within $1\\%\\text{--}2\\%$, but it neglects ionic polarizability, van der Waals corrections, and partial covalent sharing—so it breaks down for compounds with smaller electronegativity differences like AgCl, CuCl, or GaAs, where directional covalent hybridization lowers effective ionic charges and favors 4-fold tetrahedral coordination."
+    ],
+    "equations": [
+     {
+      "name": "Born–Mayer Crystal Potential Energy",
+      "tex": "U_{\\text{tot}}(R) = N \\left( z\\lambda e^{-R/\\rho} - \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R} \\right)",
+      "meaning": "Total static lattice energy of $N$ monovalent ion pairs ($2N$ ions), combining nearest-neighbor exponential Pauli repulsion with the full lattice Coulomb attraction. For divalent ions (e.g., MgO), replace $e^2$ with $Z^2 e^2$; neglects van der Waals and next-nearest-neighbor repulsion terms.",
+      "vars": [
+       [
+        "U_{\\text{tot}}",
+        "total crystal lattice energy",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "N",
+        "number of cation–anion pairs",
+        "1"
+       ],
+       [
+        "z",
+        "nearest-neighbor coordination number (6 for NaCl, 8 for CsCl)",
+        "1"
+       ],
+       [
+        "\\lambda, \\rho",
+        "Born–Mayer repulsive strength and range",
+        "\\text{J},\\;\\text{m}"
+       ],
+       [
+        "\\alpha",
+        "Madelung constant",
+        "1"
+       ],
+       [
+        "R",
+        "nearest-neighbor interionic spacing",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Madelung Constant",
+      "tex": "\\alpha = \\sum_{j}' \\frac{(\\pm)_j}{p_{ij}}, \\qquad p_{ij} = \\frac{r_{ij}}{R}",
+      "meaning": "Dimensionless lattice sum of signed inverse distances normalized by $R$ ($+$ for opposite charges, $-$ for like charges, prime omits $j=i$). Conditionally convergent in 3D; requires neutral-cell (Evjen) or Ewald summation.",
+      "vars": [
+       [
+        "\\alpha",
+        "Madelung constant",
+        "1"
+       ],
+       [
+        "r_{ij}",
+        "distance from ion $j$ to reference ion $i$",
+        "\\text{m}"
+       ],
+       [
+        "p_{ij}",
+        "normalized interionic distance",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Equilibrium Lattice Energy per Ion Pair",
+      "tex": "u(R_0) = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0} \\left( 1 - \\frac{\\rho}{R_0} \\right)",
+      "meaning": "Lattice energy per ion pair at equilibrium spacing $R_0$ relative to infinitely separated free ions. Shows that electrostatics provides $\\sim 90\\%$ of the binding and short-range repulsion subtracts only $\\rho/R_0 \\approx 10\\%$.",
+      "vars": [
+       [
+        "u(R_0)",
+        "equilibrium lattice energy per ion pair",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "R_0",
+        "equilibrium nearest-neighbor spacing",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ],
+       [
+        "\\rho",
+        "repulsive decay length",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Bulk Modulus (NaCl Structure)",
+      "tex": "B = \\frac{\\alpha e^2}{72\\pi\\varepsilon_0 R_0^4} \\left( \\frac{R_0}{\\rho} - 2 \\right)",
+      "meaning": "Derived from $B = V_0 \\frac{\\mathrm{d}^2 U}{\\mathrm{d}V^2}\\big|_{V_0}$ using $V = 2NR^3$ for the rocksalt lattice. Connects the macroscopic bulk modulus directly to the microscopic repulsive range $\\rho$ (valid at $T \\to 0$ for NaCl-type crystals).",
+      "vars": [
+       [
+        "B",
+        "zero-temperature isothermal bulk modulus",
+        "\\text{Pa} \\text{ or } \\text{GPa}"
+       ],
+       [
+        "R_0",
+        "equilibrium nearest-neighbor spacing",
+        "\\text{m}"
+       ],
+       [
+        "\\rho",
+        "repulsive decay length",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with a 1D alternating chain of $\\pm e$ ions spaced by $R$. Summing symmetric pairs outward from a reference anion gives $\\alpha_{\\text{1D}} = 2\\left(1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\cdots\\right) = 2\\ln 2 \\approx 1.3863$.",
+     "For a 3D crystal of $N$ ion pairs, write the Born–Mayer energy $U_{\\text{tot}}(R) = N\\left(z\\lambda e^{-R/\\rho} - \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R}\\right)$, counting each pair interaction once.",
+     "Impose equilibrium at $R = R_0$: $\\left.\\frac{\\mathrm{d}U_{\\text{tot}}}{\\mathrm{d}R}\\right|_{R_0} = N\\left(-\\frac{z\\lambda}{\\rho}e^{-R_0/\\rho} + \\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0^2}\\right) = 0$, which fixes $z\\lambda e^{-R_0/\\rho} = \\frac{\\rho}{R_0}\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}$.",
+     "Substitute this relation back into $U_{\\text{tot}}(R_0)$ to eliminate $z\\lambda$, yielding the lattice energy per ion pair $u(R_0) = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\frac{\\rho}{R_0}\\right)$.",
+     "Differentiate a second time at equilibrium: $\\left.\\frac{\\mathrm{d}^2 U_{\\text{tot}}}{\\mathrm{d}R^2}\\right|_{R_0} = N\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0^3}\\left(\\frac{R_0}{\\rho} - 2\\right)$.",
+     "For the NaCl structure, the conventional cube ($a = 2R$) holds 4 ion pairs, so $V = 2 N R^3$ and $\\mathrm{d}R/\\mathrm{d}V = (6 N R^2)^{-1}$. Because $\\mathrm{d}U/\\mathrm{d}R = 0$ at $R_0$, $B = V_0 \\frac{\\mathrm{d}^2 U}{\\mathrm{d}V^2} = \\frac{1}{18 N R_0}\\frac{\\mathrm{d}^2 U_{\\text{tot}}}{\\mathrm{d}R^2}\\big|_{R_0} = \\frac{\\alpha e^2}{72\\pi\\varepsilon_0 R_0^4}\\left(\\frac{R_0}{\\rho} - 2\\right)$."
+    ],
+    "example": "Calculate the lattice energy and cohesive energy of NaCl given $R_0 = 2.82\\,\\text{Å}$, $\\alpha = 1.7476$, $\\rho = 0.321\\,\\text{Å}$ (from the measured bulk modulus $B = 24.0\\,\\text{GPa}$), and $\\frac{e^2}{4\\pi\\varepsilon_0} = 14.40\\,\\text{eV}\\cdot\\text{Å}$. First, the Madelung electrostatic energy is $u_{\\text{Mad}} = -\\frac{1.7476 \\times 14.40}{2.82}\\,\\text{eV} = -8.92\\,\\text{eV}$. Second, applying the repulsive correction $1 - \\rho/R_0 = 1 - 0.321/2.82 = 0.8862$ yields $u(R_0) = -8.92 \\times 0.8862 = -7.91\\,\\text{eV}$ per ion pair (experiment: $-7.95\\,\\text{eV}$, better than $1\\%$ agreement). Third, subtracting the gas-phase electron-transfer cost $I(\\text{Na}) - A(\\text{Cl}) = 5.14 - 3.61 = 1.53\\,\\text{eV}$ via the Born–Haber cycle gives a cohesive energy relative to neutral atoms of $7.91 - 1.53 = 6.38\\,\\text{eV}$ per NaCl pair ($3.19\\,\\text{eV/atom}$).",
+    "numbers": "Alkali-halide lattice energies span $6\\text{--}11\\,\\text{eV/pair}$ (NaCl $7.95\\,\\text{eV}$, LiF $10.8\\,\\text{eV}$; $B \\approx 15\\text{--}67\\,\\text{GPa}$, $T_m \\approx 900\\text{--}1200\\,\\text{K}$); divalent oxides like MgO scale by $Z^2 = 4$, reaching $\\sim 40\\,\\text{eV/pair}$ and $T_m = 3125\\,\\text{K}$.",
+    "history": "Erwin Madelung first evaluated the infinite electrostatic sum for NaCl in 1918, the same year Max Born and Alfred Landé formulated the electrostatic–repulsive equilibrium theory of ionic solids (later refined with exponential repulsion by Born and Joseph Mayer in 1932). In 1921 Paul Ewald introduced his real- and reciprocal-space splitting technique, turning conditionally convergent 3D Coulomb sums into a cornerstone algorithm of condensed-matter physics and molecular simulation.",
+    "applications": "Ionic cohesion explains the high melting points, wide band gaps, and hardness of refractory ceramics (MgO, $\\text{Al}_2\\text{O}_3$) and UV/IR optical windows (LiF, $\\text{CaF}_2$), and underpins solid-state electrolyte design and Ewald electrostatics in computational materials science.",
+    "misconceptions": [
+     "Misconception: NaCl forms because transferring an electron from a Na atom to a Cl atom releases energy on its own. Correction: In the gas phase $\\text{Na} + \\text{Cl} \\to \\text{Na}^+ + \\text{Cl}^-$ costs $1.53\\,\\text{eV}$; stability comes entirely from the $\\sim 7.9\\,\\text{eV}$ Madelung electrostatic energy of the 3D crystal.",
+     "Misconception: Summing ions outward in spherical shells gives the Madelung constant in 3D. Correction: The 3D Coulomb sum is conditionally convergent and spherical shells oscillate with net surface charge; neutral-cell (Evjen) or Ewald summation is required.",
+     "Misconception: Ionic crystals are purely ionic and never conduct electricity. Correction: While electronic band gaps are wide, mobile ions enable ionic conduction at elevated temperatures or in superionic solids, and most real ionic crystals possess partial covalent character."
+    ],
+    "quiz": [
+     {
+      "q": "Why is solid NaCl strongly bound even though transferring an electron from free Na ($I = 5.14\\,\\text{eV}$) to free Cl ($A = 3.61\\,\\text{eV}$) costs $1.53\\,\\text{eV}$?",
+      "options": [
+       "Van der Waals dispersion releases more than $5\\,\\text{eV}$ per pair",
+       "Collective long-range Madelung electrostatic attraction in the 3D lattice releases about $7.9\\,\\text{eV}$ per ion pair, far exceeding the transfer cost",
+       "Short-range Pauli repulsion contributes a large negative energy",
+       "Valence electrons delocalize into a metallic Fermi sea"
+      ],
+      "answer": 1,
+      "explain": "In the Born–Haber cycle, the $\\sim 7.91\\,\\text{eV}$ lattice energy gained by assembling $\\text{Na}^+$ and $\\text{Cl}^-$ into a 3D crystal easily pays the $1.53\\,\\text{eV}$ electron-transfer penalty, leaving $6.38\\,\\text{eV}$ of net cohesion per pair."
+     },
+     {
+      "q": "Why does summing the 3D Coulomb energy of NaCl in concentric spherical shells of increasing radius fail to yield a well-defined Madelung constant?",
+      "options": [
+       "The nearest neighbors have the same charge",
+       "The 3D Coulomb sum is conditionally convergent, so spherical shells carry oscillating net surface charges and the partial sums do not converge",
+       "Spherical shells omit Pauli repulsion",
+       "Coulomb forces decay as $1/r^2$ inside a crystal"
+      ],
+      "answer": 1,
+      "explain": "In 3D, the number of ions per shell grows as $r^2$ while $1/r$ falls slowly, so naive spherical shells retain unbalanced surface charge and oscillate; neutral-cell (Evjen) or Ewald summation is needed."
+     },
+     {
+      "q": "In the Born–Mayer model of alkali halides, approximately what fraction of the equilibrium Madelung attraction is offset by short-range Pauli repulsion?",
+      "options": [
+       "About $1\\%$",
+       "About $10\\%$ ($\\rho/R_0 \\approx 0.10\\text{--}0.12$)",
+       "About $50\\%$",
+       "About $90\\%$"
+      ],
+      "answer": 1,
+      "explain": "Since $u(R_0) = -\\frac{\\alpha e^2}{4\\pi\\varepsilon_0 R_0}(1 - \\rho/R_0)$ with $\\rho/R_0 \\approx 0.11$ for NaCl, repulsion cancels roughly $10\\%$ while electrostatics supplies $\\sim 90\\%$ of the lattice energy."
+     }
+    ]
+   }
+  },
+  "covalent_bond": {
+   "zh": {
+    "summary": "共价键源于相邻原子价轨道交叠后通过量子隧穿与电子共享分裂出低能成键态与高能反键态，而碳、硅等四价元素通过 $sp^3$ 轨道杂化形成强方向性正四面体键，构成了金刚石与半导体晶体的骨架。",
+    "analogy": "可以把共价键想象成两个相邻房间之间打通了一扇宽敞的门：原本被各自关在狭小房间里的电子一旦能自由穿行于两个原子核之间，活动空间变大、波函数弯曲变缓（动能下降），而且它恰好常驻两核正中央的“黄金地段”同时拉住两个正电原子核。但这个类比在两处会失真：第一，电子不是经典小球而是概率波，两波同相叠加（成键态）在核间堆积电荷，反相叠加（反键态）则在核间出现节面把两核推开；第二，受泡利不相容原理限制，一条共价键最多只能容纳两个自旋相反的电子（饱和性）。",
+    "principle": [
+     "考察两个相邻原子各自提供一个原子轨道 $|\\phi_1\\rangle$ 与 $|\\phi_2\\rangle$，用原子轨道线性组合 (LCAO) 构造分子轨道 $|\\psi\\rangle = c_1|\\phi_1\\rangle + c_2|\\phi_2\\rangle$。记在位能为 $\\varepsilon_0$、轨道交叠积分为 $S=\\langle\\phi_1|\\phi_2\\rangle > 0$、跨格点跃迁（共振）积分为 $-t = \\langle\\phi_1|\\Delta V|\\phi_2\\rangle$（$t>0$），久期方程给出对称成键态 $E_b = \\varepsilon_0 - t/(1+S)$ 与反对称反键态 $E_a = \\varepsilon_0 + t/(1-S)$。成键态在两核间发生相长干涉、增加核间电子云密度并降低动能与势能；反键态在核间出现零概率节面、抬高能量。",
+     "注意交叠积分 $S>0$ 带来的关键不对称性：反键态抬升的幅度 $t/(1-S)$ 大于成键态降低的幅度 $t/(1+S)$。这就解释了为什么两个闭壳层氦原子（共 $4$ 个 $1s$ 电子，必须同时填满成键态与反键态）靠近时净能量升高而排斥；而两个氢原子（共 $2$ 个电子）恰好以自旋单态（$\\uparrow\\downarrow$）双双填入成键态，形成稳定且饱和的共价键。若两端原子不同（如 GaAs、ZnSe），在位能差 $V_3=(\\varepsilon_A-\\varepsilon_B)/2$ 与共价跃迁 $V_2=t$ 共同决定劈裂 $\\Delta E = 2\\sqrt{V_2^2+V_3^2}$，自然实现从纯共价键到极性共价键乃至离子键的连续过渡。",
+     "孤立的 C（$2s^2 2p^2$）或 Si（$3s^2 3p^2$）原子只有两个未成对 $p$ 电子，却能在晶体中形成四个完全等价、键角为 $109.47^\\circ$ 的正四面体键。这是因为原子先付出激发代价 $\\Delta E_{\\text{prom}} = \\varepsilon_p - \\varepsilon_s$ 将一个 $s$ 电子提升至 $p$ 态，再将 $1$ 个 $s$ 轨道与 $3$ 个 $p$ 轨道线性组合成四个高度定向的 $sp^3$ 杂化轨道 $|h_i\\rangle$。指向四面体顶点的 $sp^3$ 轨道瓣大幅增大了核间交叠与跃迁积分 $t$，每个原子参与构成 $4$ 条强 $\\sigma$ 键（均摊为每原子 $2$ 条键、容纳 $4$ 个价电子），获得的成键能远超 $s\\to p$ 激发成本。",
+     "在晶体中，相邻共价键之间的微弱耦合使大量简并的成键态展宽为被填满的**价带**，大量反键态展宽为空置的**导带**，二者之间的能量间隔直接孕育了半导体的带隙 $E_g$。在交互动画中拖动键长 $d$ 或跃迁耦合 $t$ 时，可以看到成键与反键能级对称（或计入 $S$ 后非对称）张开，同时电荷密度图在核间迅速聚集；切换在位能失配 $V_3$ 时，电子云向电负性更强的一侧偏移，展示极性键的形成。单电子 LCAO/紧束缚模型忽略了强电子–电子库仑关联，在键被拉长至解离极限时会错误地保留离子态权重，此时必须回到海特勒–伦敦 (Heitler–London) 多电子交换理论或更高级多体方法。"
+    ],
+    "equations": [
+     {
+      "name": "计入交叠的双轨道 LCAO 能级",
+      "tex": "E_b = \\varepsilon_0 - \\frac{t}{1+S}, \\qquad E_a = \\varepsilon_0 + \\frac{t}{1-S}",
+      "meaning": "同核双轨道体系的成键态与反键态能量，由 $\\det(H - ES)=0$ 与 $H_{12}=\\varepsilon_0 S - t$ 导出。正交紧束缚近似（$S\\to 0$）退化为 $E_{b,a}=\\varepsilon_0\\mp t$；计入 $S>0$ 可正确给出闭壳层排斥。",
+      "vars": [
+       [
+        "E_b, E_a",
+        "成键态与反键态能量",
+        "\\text{eV}"
+       ],
+       [
+        "\\varepsilon_0",
+        "孤立原子轨道在位能",
+        "\\text{eV}"
+       ],
+       [
+        "t",
+        "轨道间跃迁（共振）积分（$t>0$）",
+        "\\text{eV}"
+       ],
+       [
+        "S",
+        "轨道交叠积分 $\\langle\\phi_1|\\phi_2\\rangle$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "极性共价键能级劈裂",
+      "tex": "E_{b,a} = \\bar{\\varepsilon} \\mp \\sqrt{V_2^2 + V_3^2}, \\qquad \\alpha_p = \\frac{V_3}{\\sqrt{V_2^2 + V_3^2}}",
+      "meaning": "异核双轨道（如 GaAs）在正交近似下的成键/反键能级与哈里森极性度 $\\alpha_p$，其中 $\\bar{\\varepsilon}=(\\varepsilon_A+\\varepsilon_B)/2$、$V_3=(\\varepsilon_A-\\varepsilon_B)/2$、$V_2=t$。$V_3=0$ 时为纯共价键，$V_3\\gg V_2$ 趋近离子键。",
+      "vars": [
+       [
+        "\\bar{\\varepsilon}",
+        "两原子在位能均值",
+        "\\text{eV}"
+       ],
+       [
+        "V_2",
+        "共价跃迁能（$t$）",
+        "\\text{eV}"
+       ],
+       [
+        "V_3",
+        "极性能（半在位能差）",
+        "\\text{eV}"
+       ],
+       [
+        "\\alpha_p",
+        "化学键极性度（$0\\le\\alpha_p\\le 1$）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "$sp^3$ 正四面体杂化轨道",
+      "tex": "|h_1\\rangle = \\frac{1}{2}\\left(|s\\rangle + |p_x\\rangle + |p_y\\rangle + |p_z\\rangle\\right), \\qquad \\theta = \\arccos\\left(-\\frac{1}{3}\\right) \\approx 109.47^\\circ",
+      "meaning": "其余三条杂化轨道取符号组合 $(+--)$、$(-+-)$、$(--+)$，构成正交归一基且分别指向立方体四条体对角线 $[111]$、$[1\\bar{1}\\bar{1}]$、$[\\bar{1}1\\bar{1}]$、$[\\bar{1}\\bar{1}1]$，能量期望为 $\\varepsilon_h=(\\varepsilon_s+3\\varepsilon_p)/4$。",
+      "vars": [
+       [
+        "|h_1\\rangle",
+        "第一条 $sp^3$ 杂化轨道",
+        "1"
+       ],
+       [
+        "|s\\rangle, |p_i\\rangle",
+        "正交归一原子价轨道",
+        "1"
+       ],
+       [
+        "\\theta",
+        "任意两条 $sp^3$ 杂化键间夹角",
+        "\\text{deg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "取双原子价轨道试探波函数 $|\\psi\\rangle = c_1|\\phi_1\\rangle + c_2|\\phi_2\\rangle$，代入薛定谔方程 $H|\\psi\\rangle = E|\\psi\\rangle$ 并左乘 $\\langle\\phi_1|$ 与 $\\langle\\phi_2|$。",
+     "利用对称性记 $H_{11}=H_{22}=\\varepsilon_0$、$S=\\langle\\phi_1|\\phi_2\\rangle$ 以及 $H_{12}=H_{21}=\\varepsilon_0 S - t$（$t=-\\langle\\phi_1|\\Delta V|\\phi_2\\rangle > 0$），得到 $2\\times 2$ 久期方程 $(\\varepsilon_0 - E)c_1 + (\\varepsilon_0 S - t - E S)c_2 = 0$ 及对称第二式。",
+     "令系数行列式为零：$(\\;\\varepsilon_0 - E\\;)^2 = (\\;(\\varepsilon_0 - E)S - t\\;)^2$，开方分得对称解（$c_1=c_2$）与反对称解（$c_1=-c_2$）。",
+     "由对称解 $(\\varepsilon_0 - E_b)(1+S) = t$ 得成键态 $E_b = \\varepsilon_0 - \\frac{t}{1+S}$；由反对称解 $(\\varepsilon_0 - E_a)(1-S) = -t$ 得反键态 $E_a = \\varepsilon_0 + \\frac{t}{1-S}$。",
+     "验证两闭壳层原子排斥：若 $4$ 个电子填满 $E_b$ 与 $E_a$，总能变化为 $2E_b + 2E_a - 4\\varepsilon_0 = \\frac{4tS}{1-S^2} > 0$，净效果为排斥。",
+     "对 $sp^3$ 杂化，将 $|s\\rangle$ 与 $|p_x\\rangle,|p_y\\rangle,|p_z\\rangle$ 等权叠加成四条正交轨道 $|h_i\\rangle$，其期望能量 $\\varepsilon_h = \\langle h_i|H_{\\text{atom}}|h_i\\rangle = \\frac{1}{4}(\\varepsilon_s + 3\\varepsilon_p)$；一个四价原子由基态 $s^2p^2$ 转为四个 $h^1$ 态的激发代价恰为 $4\\varepsilon_h - (2\\varepsilon_s+2\\varepsilon_p) = \\varepsilon_p - \\varepsilon_s$。"
+    ],
+    "example": "用哈里森 (Harrison) 键轨道模型估算晶态硅 (Si) 的成键能量收支。取 Si 原子价轨道能级 $\\varepsilon_s = -13.55\\,\\text{eV}$、$\\varepsilon_p = -6.52\\,\\text{eV}$，实验键长 $d = 2.35\\,\\text{Å}$。第一步，求 $sp^3$ 杂化轨道能 $\\varepsilon_h = \\frac{-13.55 + 3(-6.52)}{4} = -8.28\\,\\text{eV}$，每原子激发代价 $\\Delta E_{\\text{prom}} = \\varepsilon_p - \\varepsilon_s = 7.03\\,\\text{eV}$。第二步，按哈里森经验标度计算 $sp^3$ 跃迁积分 $t \\approx 3.22\\frac{\\hbar^2}{m d^2} = 3.22\\times\\frac{7.62}{2.35^2} = 4.44\\,\\text{eV}$，故成键–反键劈裂为 $2t = 8.88\\,\\text{eV}$。第三步，每 Si 原子有 $4$ 个价电子进入成键态，获得电子成键收益 $4t = 17.76\\,\\text{eV}$；扣除激发代价 $7.03\\,\\text{eV}$ 得净电子收益 $10.73\\,\\text{eV/atom}$，再扣除核间交叠排斥能（约 $6.1\\,\\text{eV/atom}$），最终得结合能约 $4.6\\,\\text{eV/atom}$，与晶态硅实验结合能 $4.63\\,\\text{eV/atom}$ 高度吻合。",
+    "numbers": "典型共价晶体结合能高且配位数低（$z=4$）：金刚石 C $7.37\\,\\text{eV/atom}$（$d=1.54\\,\\text{Å}$，$E_g=5.47\\,\\text{eV}$），Si $4.63\\,\\text{eV/atom}$（$d=2.35\\,\\text{Å}$，$E_g=1.12\\,\\text{eV}$），Ge $3.85\\,\\text{eV/atom}$（$d=2.45\\,\\text{Å}$）；$\\text{H}_2$ 分子解离能 $4.48\\,\\text{eV}$（$d=0.74\\,\\text{Å}$）。",
+    "history": "1927 年瓦尔特·海特勒与弗里茨·伦敦首次用量子力学交换作用成功解释了 $\\text{H}_2$ 分子共价键的本质；随后罗伯特·马利肯与弗里德里希·洪德发展了分子轨道理论，莱纳斯·鲍林在 1931 年提出 $sp^3$ 等轨道杂化理论，圆满解释了碳与硅的正四面体构型与化学键方向性，开启了量子化学与半导体物理时代。",
+    "applications": "共价键与 $sp^3$ 杂化构成了硅集成电路、碳化硅/氮化镓功率半导体以及超硬金刚石工具的物理根基，也是理解半导体带隙工程与紧束缚能带计算的直接起点。",
+    "misconceptions": [
+     "误区：共价键之所以稳定，纯粹是因为核间电子把两个正电核静电拉近，与动能无关。纠正：电子离域到双核空间使波函数曲率变小、动能显著下降，同样是共价成键的核心驱动力（在 $\\text{H}_2^+$ 中甚至在平衡附近先由动能降低触发吸引，随后轨道收缩转为势能主导）。",
+     "误区：在 LCAO 中成键态降低的能量与反键态升高的能量严格相等。纠正：只有在忽略交叠积分（$S=0$）时两者才对称；真实 $S>0$ 时反键态抬升大于成键态降低，这正是闭壳层原子相互排斥的原因。",
+     "误区：杂化轨道是孤立原子原本就存在的本征态。纠正：孤立原子中 $s$ 与 $p$ 简并度不同且能量有差，杂化只是为了成键时最大化轨道交叠而形成的线性组合，只有在分子或晶体环境中才在能量上有利。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么两个中性氦原子（各自为 $1s^2$ 满壳层）不能形成稳定的共价 $\\text{He}_2$ 分子？",
+      "options": [
+       "氦原子没有 $1s$ 轨道交叠",
+       "四个电子同时填满成键与反键态，由于交叠 $S>0$ 使反键态能量抬升大于成键态能量降低，总能量净上升",
+       "氦原子核质量太小无法形成化学键",
+       "泡利原理禁止两个电子进入成键态"
+      ],
+      "answer": 1,
+      "explain": "两氦原子共有 $4$ 个电子，必须占据全部成键态与反键态；总能变化为 $2E_b+2E_a-4\\varepsilon_0 = \\frac{4tS}{1-S^2} > 0$，因此呈净排斥。"
+     },
+     {
+      "q": "碳或硅原子为何愿意付出高达 $7\\text{--}8\\,\\text{eV}$ 的 $s\\to p$ 激发能去形成 $sp^3$ 杂化轨道？",
+      "options": [
+       "杂化可以消除原子核间的静电排斥",
+       "定向伸展的 $sp^3$ 轨道显著增大交叠与跃迁积分 $t$，形成四条强 $\\sigma$ 键带来的成键收益远超激发成本",
+       "杂化后电子数由 $4$ 个增加到 $8$ 个",
+       "因为孤立碳原子在基态就自动处于 $sp^3$ 态"
+      ],
+      "answer": 1,
+      "explain": "虽然将基态 $s^2p^2$ 转为四个 $sp^3$ 杂化态需付出 $\\varepsilon_p-\\varepsilon_s\\approx 7\\,\\text{eV}$ 的激发代价，但每原子由此形成的 $4$ 条强定向键提供的电子成键收益超过 $17\\,\\text{eV}$，净效果大幅降低总能。"
+     },
+     {
+      "q": "在硅等共价晶体中，局域共价键的成键态与反键态如何演化成固体能带？",
+      "options": [
+       "成键态全部消失，只有反键态形成导带",
+       "相邻键间的耦合使填满的成键态展宽为价带，空置的反键态展宽为导带，中间留出带隙",
+       "成键态和反键态合并成一条半满金属带",
+       "成键态形成核芯能级，反键态形成自由电子气"
+      ],
+      "answer": 1,
+      "explain": "在键轨道（紧束缚）图像中，大量等价共价键相互耦合，使低能成键态展宽为充满电子的价带、高能反键态展宽为空的导带，两者之间的能量空隙即半导体的禁带。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Covalent bonding arises when overlapping valence orbitals hybridize via quantum tunneling into lower-energy bonding and higher-energy antibonding states, while $sp^3$ hybridization gives group-IV elements like C and Si their directional tetrahedral crystal skeletons.",
+    "analogy": "Picture covalent bonding as knocking down the wall between two small adjacent rooms: once an electron can move freely across both nuclei, its wavefunction spreads out with gentler curvature (lower kinetic energy) while spending extra time in the prime region between the two positive nuclei. The analogy breaks down in two crucial ways: electrons behave as probability waves that interfere constructively (bonding, piling charge between nuclei) or destructively (antibonding, creating a node that pushes nuclei apart), and the Pauli exclusion principle caps each bond at two opposite-spin electrons (bond saturation).",
+    "principle": [
+     "Consider two neighboring atoms contributing valence orbitals $|\\phi_1\\rangle$ and $|\\phi_2\\rangle$ in a linear combination of atomic orbitals (LCAO), $|\\psi\\rangle = c_1|\\phi_1\\rangle + c_2|\\phi_2\\rangle$. With on-site energy $\\varepsilon_0$, overlap integral $S = \\langle\\phi_1|\\phi_2\\rangle > 0$, and hopping (resonance) integral $-t = \\langle\\phi_1|\\Delta V|\\phi_2\\rangle$ ($t>0$), solving the secular equation yields a symmetric bonding level $E_b = \\varepsilon_0 - t/(1+S)$ and an antisymmetric antibonding level $E_a = \\varepsilon_0 + t/(1-S)$. Constructive interference in the bonding state builds electron density between the nuclei and lowers the energy; destructive interference in the antibonding state places a node between them and raises the energy.",
+     "The finite overlap $S>0$ creates a vital asymmetry: the antibonding state is pushed up by $t/(1-S)$, which is strictly larger than the bonding drop $t/(1+S)$. Consequently, two closed-shell He atoms—whose four $1s$ electrons must fill both bonding and antibonding orbitals—experience a net repulsion, whereas two H atoms place both electrons with antiparallel spins (a spin singlet) into the bonding state to form a strong, saturable bond. When the two atoms differ (as in GaAs or ZnSe), an on-site mismatch $V_3 = (\\varepsilon_A - \\varepsilon_B)/2$ combines with the covalent hopping $V_2 = t$ to split the levels by $2\\sqrt{V_2^2 + V_3^2}$, bridging pure covalent and ionic bonding smoothly.",
+     "An isolated C ($2s^2 2p^2$) or Si ($3s^2 3p^2$) atom has only two unpaired $p$ electrons, yet in a crystal it forms four identical tetrahedral bonds at $109.47^\\circ$. The atom invests a promotion energy $\\Delta E_{\\text{prom}} = \\varepsilon_p - \\varepsilon_s$ to excite an $s$ electron into the $p$ shell and mixes one $s$ and three $p$ orbitals into four orthonormal $sp^3$ hybrids $|h_i\\rangle$. These strongly directed lobes maximize internuclear overlap and hopping $t$, allowing each atom to participate in four strong $\\sigma$ bonds (two bonds and four valence electrons per atom) whose bonding gain easily outweighs the promotion cost.",
+     "Inside a periodic crystal, coupling between adjacent bonds broadens the filled bonding levels into the **valence band** and the empty antibonding levels into the **conduction band**, naturally opening the semiconductor band gap $E_g$. In the interactive animation, varying the bond length $d$ or hopping $t$ widens the bonding–antibonding splitting and visibly concentrates electron density between the nuclei, while dialing up the on-site asymmetry $V_3$ shifts charge toward the more electronegative atom. Because single-electron LCAO neglects strong electron–electron correlations, it fails in the dissociation limit by retaining spurious ionic configurations—requiring the multi-electron Heitler–London exchange theory or correlated methods at large separations."
+    ],
+    "equations": [
+     {
+      "name": "Two-Orbital LCAO Energies with Overlap",
+      "tex": "E_b = \\varepsilon_0 - \\frac{t}{1+S}, \\qquad E_a = \\varepsilon_0 + \\frac{t}{1-S}",
+      "meaning": "Bonding and antibonding energies of a homonuclear orbital pair from $\\det(H - ES)=0$ with $H_{12} = \\varepsilon_0 S - t$. Reduces to symmetric splitting $E_{b,a} = \\varepsilon_0 \\mp t$ in the orthogonal limit ($S \\to 0$); keeping $S>0$ captures closed-shell repulsion.",
+      "vars": [
+       [
+        "E_b, E_a",
+        "bonding and antibonding state energies",
+        "\\text{eV}"
+       ],
+       [
+        "\\varepsilon_0",
+        "atomic on-site orbital energy",
+        "\\text{eV}"
+       ],
+       [
+        "t",
+        "hopping (resonance) integral ($t>0$)",
+        "\\text{eV}"
+       ],
+       [
+        "S",
+        "orbital overlap integral $\\langle\\phi_1|\\phi_2\\rangle$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Heteropolar Bond-Orbital Splitting",
+      "tex": "E_{b,a} = \\bar{\\varepsilon} \\mp \\sqrt{V_2^2 + V_3^2}, \\qquad \\alpha_p = \\frac{V_3}{\\sqrt{V_2^2 + V_3^2}}",
+      "meaning": "Bonding/antibonding levels and Harrison polarity $\\alpha_p$ for a heteronuclear bond (e.g., GaAs) in the orthogonal approximation, where $\\bar{\\varepsilon}=(\\varepsilon_A+\\varepsilon_B)/2$, $V_3=(\\varepsilon_A-\\varepsilon_B)/2$, and $V_2=t$. Interpolates from purely covalent ($V_3=0$) to ionic ($V_3 \\gg V_2$).",
+      "vars": [
+       [
+        "\\bar{\\varepsilon}",
+        "mean on-site energy",
+        "\\text{eV}"
+       ],
+       [
+        "V_2",
+        "covalent coupling energy ($t$)",
+        "\\text{eV}"
+       ],
+       [
+        "V_3",
+        "polar energy (half on-site difference)",
+        "\\text{eV}"
+       ],
+       [
+        "\\alpha_p",
+        "bond polarity ($0 \\le \\alpha_p \\le 1$)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "$sp^3$ Tetrahedral Hybrid Orbitals",
+      "tex": "|h_1\\rangle = \\frac{1}{2}\\left(|s\\rangle + |p_x\\rangle + |p_y\\rangle + |p_z\\rangle\\right), \\qquad \\theta = \\arccos\\left(-\\frac{1}{3}\\right) \\approx 109.47^\\circ",
+      "meaning": "Together with sign patterns $(+--)$, $(-+-)$, and $(--+)$, the four hybrids form an orthonormal set pointing along the cube body diagonals $[111]$, $[1\\bar{1}\\bar{1}]$, $[\\bar{1}1\\bar{1}]$, and $[\\bar{1}\\bar{1}1]$, each with expectation energy $\\varepsilon_h = (\\varepsilon_s + 3\\varepsilon_p)/4$.",
+      "vars": [
+       [
+        "|h_1\\rangle",
+        "first $sp^3$ hybrid orbital",
+        "1"
+       ],
+       [
+        "|s\\rangle, |p_i\\rangle",
+        "orthonormal atomic valence orbitals",
+        "1"
+       ],
+       [
+        "\\theta",
+        "tetrahedral bond angle",
+        "\\text{deg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Take the LCAO trial state $|\\psi\\rangle = c_1|\\phi_1\\rangle + c_2|\\phi_2\\rangle$, substitute into $H|\\psi\\rangle = E|\\psi\\rangle$, and project onto $\\langle\\phi_1|$ and $\\langle\\phi_2|$.",
+     "By symmetry write $H_{11}=H_{22}=\\varepsilon_0$, $S=\\langle\\phi_1|\\phi_2\\rangle$, and $H_{12}=H_{21}=\\varepsilon_0 S - t$ (with $t = -\\langle\\phi_1|\\Delta V|\\phi_2\\rangle > 0$), giving the $2\\times 2$ secular system $(\\varepsilon_0 - E)c_1 + (\\varepsilon_0 S - t - E S)c_2 = 0$ and its partner equation.",
+     "Set the secular determinant to zero: $(\\varepsilon_0 - E)^2 = ((\\varepsilon_0 - E)S - t)^2$, separating into symmetric ($c_1 = c_2$) and antisymmetric ($c_1 = -c_2$) roots.",
+     "Solving $(\\varepsilon_0 - E_b)(1+S) = t$ yields the bonding level $E_b = \\varepsilon_0 - \\frac{t}{1+S}$, while $(\\varepsilon_0 - E_a)(1-S) = -t$ yields the antibonding level $E_a = \\varepsilon_0 + \\frac{t}{1-S}$.",
+     "Check closed-shell repulsion: filling both levels with 4 electrons changes the total energy by $2E_b + 2E_a - 4\\varepsilon_0 = \\frac{4 t S}{1 - S^2} > 0$, confirming net repulsion.",
+     "For $sp^3$ hybrids, the expectation energy of each hybrid is $\\varepsilon_h = \\frac{1}{4}(\\varepsilon_s + 3\\varepsilon_p)$, so promoting an atom from $s^2p^2$ to four singly occupied hybrids $h^1$ costs $4\\varepsilon_h - (2\\varepsilon_s + 2\\varepsilon_p) = \\varepsilon_p - \\varepsilon_s$."
+    ],
+    "example": "Estimate the cohesive energy budget of crystalline silicon using Harrison's bond-orbital model. Take atomic energies $\\varepsilon_s = -13.55\\,\\text{eV}$, $\\varepsilon_p = -6.52\\,\\text{eV}$, and bond length $d = 2.35\\,\\text{Å}$. First, the $sp^3$ hybrid energy is $\\varepsilon_h = \\frac{-13.55 + 3(-6.52)}{4} = -8.28\\,\\text{eV}$, giving a promotion cost per atom of $\\Delta E_{\\text{prom}} = \\varepsilon_p - \\varepsilon_s = 7.03\\,\\text{eV}$. Second, Harrison's universal scaling gives the $sp^3$ hopping $t \\approx 3.22\\frac{\\hbar^2}{m d^2} = 3.22 \\times \\frac{7.62}{2.35^2} = 4.44\\,\\text{eV}$ (bonding–antibonding splitting $2t = 8.88\\,\\text{eV}$). Third, placing 4 valence electrons per Si atom into bonding states yields an electronic bonding gain of $4t = 17.76\\,\\text{eV/atom}$; subtracting the $7.03\\,\\text{eV}$ promotion cost leaves $10.73\\,\\text{eV/atom}$, and subtracting short-range overlap repulsion ($\\approx 6.1\\,\\text{eV/atom}$) produces $E_{\\text{coh}} \\approx 4.6\\,\\text{eV/atom}$, closely matching the experimental value of $4.63\\,\\text{eV/atom}$.",
+    "numbers": "Tetrahedral covalent solids ($z = 4$) have high cohesive energies: diamond C $7.37\\,\\text{eV/atom}$ ($d = 1.54\\,\\text{Å}$, $E_g = 5.47\\,\\text{eV}$), Si $4.63\\,\\text{eV/atom}$ ($d = 2.35\\,\\text{Å}$, $E_g = 1.12\\,\\text{eV}$), Ge $3.85\\,\\text{eV/atom}$ ($d = 2.45\\,\\text{Å}$); $\\text{H}_2$ dissociation energy $4.48\\,\\text{eV}$ ($d = 0.74\\,\\text{Å}$).",
+    "history": "In 1927 Walter Heitler and Fritz London gave the first quantum-mechanical explanation of the covalent bond in $\\text{H}_2$ via electron exchange. Shortly thereafter Robert Mulliken and Friedrich Hund developed molecular-orbital theory, and in 1931 Linus Pauling introduced $sp^3$ orbital hybridization to explain tetrahedral bonding in carbon and silicon—laying the groundwork for quantum chemistry and semiconductor physics.",
+    "applications": "Covalent $sp^3$ bonding underlies silicon microelectronics, wide-bandgap power semiconductors (SiC, GaN), and superhard diamond coatings, and serves as the direct conceptual bridge to tight-binding band structure calculations.",
+    "misconceptions": [
+     "Misconception: Covalent binding is purely classical electrostatic attraction from charge sitting between the nuclei, unrelated to kinetic energy. Correction: Electron delocalization across both nuclei flattens the wavefunction and lowers kinetic energy—an essential driver of covalent bond formation alongside nuclear attraction.",
+     "Misconception: Bonding states always drop by the exact same amount that antibonding states rise. Correction: Symmetric splitting holds only when orbital overlap $S$ is neglected; for real $S>0$, antibonding destabilization exceeds bonding stabilization, explaining why closed-shell atoms repel.",
+     "Misconception: Hybrid orbitals are native eigenstates of an isolated atom. Correction: Isolated atoms have distinct $s$ and $p$ eigenstates; hybrids are linear combinations formed only because directional overlap in a molecule or crystal more than repays the promotion cost."
+    ],
+    "quiz": [
+     {
+      "q": "Why do two neutral helium atoms ($1s^2$) repel instead of forming a stable covalent $\\text{He}_2$ molecule?",
+      "options": [
+       "Helium $1s$ orbitals cannot overlap",
+       "All four electrons fill both bonding and antibonding levels, and finite overlap $S>0$ raises the antibonding energy more than it lowers the bonding energy",
+       "Helium nuclei are too light to form covalent bonds",
+       "Pauli exclusion forbids putting two electrons in the bonding orbital"
+      ],
+      "answer": 1,
+      "explain": "Filling both bonding and antibonding levels with 4 electrons yields a net energy change of $2E_b + 2E_a - 4\\varepsilon_0 = \\frac{4tS}{1-S^2} > 0$, producing net repulsion."
+     },
+     {
+      "q": "Why do carbon and silicon pay a $7\\text{--}8\\,\\text{eV}$ $s \\to p$ promotion energy to form $sp^3$ hybrids?",
+      "options": [
+       "Hybridization eliminates nuclear–nuclear repulsion",
+       "Strongly directional $sp^3$ lobes maximize overlap and hopping $t$, so forming four strong $\\sigma$ bonds releases far more energy than the promotion cost",
+       "Hybridization doubles the number of valence electrons from 4 to 8",
+       "Isolated carbon atoms already sit in $sp^3$ eigenstates"
+      ],
+      "answer": 1,
+      "explain": "Although promoting $s^2p^2$ to four $sp^3$ hybrids costs $\\varepsilon_p - \\varepsilon_s \\approx 7\\,\\text{eV}$ in Si, the resulting four directional bonds deliver over $17\\,\\text{eV/atom}$ of electronic bonding gain."
+     },
+     {
+      "q": "How do the localized bonding and antibonding orbitals of a covalent crystal like Si evolve into solid-state bands?",
+      "options": [
+       "Bonding orbitals vanish and only antibonding states remain",
+       "Inter-bond coupling broadens the occupied bonding states into the valence band and the empty antibonding states into the conduction band, separated by the band gap",
+       "Bonding and antibonding orbitals merge into a single half-filled metallic band",
+       "Bonding orbitals become inner core shells while antibonding states become free electrons"
+      ],
+      "answer": 1,
+      "explain": "In the bond-orbital picture, coupling between neighboring bonds spreads the filled bonding states into the valence band and the empty antibonding states into the conduction band, creating the semiconductor band gap."
+     }
+    ]
+   }
+  },
+  "metallic_bond": {
+   "zh": {
+    "summary": "金属键源于价电子在整块晶体中彻底离域形成公有电子海，维格纳–赛茨 (Wigner–Seitz) 与电子气模型表明金属结合能由离域降动能、静电/交换关联吸引与费米简并压力、离子实排斥的精细平衡决定。",
+    "analogy": "可以把金属晶体想象成沉浸在一片公共电子“海水”中的正电离子岛屿阵：每个原子都不再紧攥自己的价电子，而是把它捐进整块晶体的公共池，正电离子靠泡在这片负电海洋里紧紧聚在一起。由于“海水”没有固定的方向性，原子层在受力时可以像在润滑油上一样错位滑移而不断裂——这就是金属良好延展性的来源。但这个经典“电子胶水”类比掩盖了最核心的量子机制：金属之所以结合，不仅因为正负相吸，更因为电子离域后波函数边界变平坦大幅降低了基态动能，同时泡利不相容原理产生的费米简并压力撑住了晶体不至坍缩。",
+    "principle": [
+     "在碱金属（Li、Na、K）等简单金属中，最外层价电子脱离母体原子而在全晶体中自由运动，留下的正电离子实浸没在均匀传导电子海中。与高方向性、低配位（$z=4$）的共价键不同，金属键没有方向选择性，因此金属强烈倾向于空间利用率最高的高配位密排结构（fcc 与 hcp 配位数 $z=12$，bcc 配位数 $z=8$），并在位错滑移时保持键合不断裂，赋予金属优异的延展性、高电导与高热导。",
+     "金属为何能稳定结合？维格纳与赛茨在 1933 年给出了直观的量子图景：在孤立 Na 原子中，$3s$ 电子波函数在远离原子核处必须指数衰减至零，较大的波函数曲率对应较高的动能；而在金属晶体中，将晶格划为以每个离子为中心的维格纳–赛茨球（半径 $R_{\\text{WS}}=r_s a_0$），周期性对称要求最低 $k=0$ 态波函数在球边界上满足法向导数为零（$\\partial\\psi/\\partial r|_{R_{\\text{WS}}}=0$）。波函数在球外围展平，大幅降低了能带底能量 $E_0$（Na 中降至约 $-8.2\\,\\text{eV}$，远低于孤立原子电离能 $-5.14\\,\\text{eV}$）。随后其余价电子受泡利原理驱使逐级填入至费米面，付出平均费米动能 $\\frac{3}{5}E_F\\approx +1.9\\,\\text{eV}$，净差值恰好留下约 $1.1\\,\\text{eV/atom}$ 的结合能。",
+     "用电子气无量纲间距参数 $r_s = a_0^{-1}(3/4\\pi n)^{1/3}$（以玻尔半径 $a_0=0.529\\,\\text{Å}$ 为单位）可将简单金属每价电子总能（以里德伯 $\\text{Ry}=13.606\\,\\text{eV}$ 为单位）分解为五项竞争：推开晶格的费米动能 $+2.21/r_s^2$ 与离子实正交排斥（阿什克罗夫特空核赝势 $+3(R_c/a_0)^2/r_s^3$）；以及拉紧晶格的静电马德隆吸引 $-1.792/r_s$、哈特里–福克交换能 $-0.916/r_s$ 和电子关联能 $-0.88/(r_s+7.8)$。在交互动画中拖动电子密度参数 $r_s$ 或空核半径 $R_c$ 时，可以看到高密度区（小 $r_s$）被 $r_s^{-2}$ 费米压力与 $r_s^{-3}$ 离子实排斥猛烈顶起，低密度区则被 $r_s^{-1}$ 静电与交换吸引缓慢拉回，两者在 $r_s\\approx 2\\text{--}6$ 处自然锁定平衡点；调大 $R_c$ 会把平衡 $r_s$ 向右推并削弱结合能。",
+     "上述自由电子气/空核赝势模型假定 $T\\ll T_F$ 且价电子近似自由，对碱金属（Na、K、Rb、Cs）相当成功，但在过渡金属（Fe、Nb、Mo、W）面前明显低估结合能（例如 W 高达 $8.9\\,\\text{eV/atom}$，远高于 Na 的 $1.1\\,\\text{eV/atom}$）。原因是过渡金属中未填满且较局域的 $d$ 电子带形成了类似共价键的强 $d\\text{--}d$ 杂化结合——按弗里德尔 (Friedel) 矩形 $d$ 带模型，结合能随 $d$ 电子数 $n_d$ 呈 $n_d(10-n_d)$ 抛物线分布，在半满（Cr、Mo、W）附近达到峰值。"
+    ],
+    "equations": [
+     {
+      "name": "维格纳–赛茨电子间距参数",
+      "tex": "r_s = \\frac{1}{a_0}\\left(\\frac{3}{4\\pi n}\\right)^{1/3}, \\qquad a_0 = \\frac{4\\pi\\varepsilon_0\\hbar^2}{m e^2} \\approx 0.529\\,\\text{Å}",
+      "meaning": "以玻尔半径 $a_0$ 归一化的平均单电子所占球体半径，完整表征金属传导电子的稠密程度。实际金属的 $r_s$ 落在 $2\\text{--}6$ 之间，$r_s$ 越小说明电子气越稠密、动能项越占优。",
+      "vars": [
+       [
+        "r_s",
+        "无量纲电子间距参数",
+        "1"
+       ],
+       [
+        "n",
+        "传导电子数密度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "a_0",
+        "玻尔半径",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "简单金属每电子总能量（空核模型）",
+      "tex": "E_{\\text{tot}}(r_s) = \\left[ \\frac{2.21}{r_s^2} - \\frac{1.792}{r_s} - \\frac{0.916}{r_s} - \\frac{0.88}{r_s + 7.8} + \\frac{3(R_c/a_0)^2}{r_s^3} \\right]\\,\\text{Ry}",
+      "meaning": "一价 bcc 简单金属在 $T\\ll T_F$ 下的每电子能量（相对分离离子与自由电子），依次为费米动能、点离子马德隆静电能、交换能、维格纳关联能及阿什克罗夫特空核赝势排斥能（$1\\,\\text{Ry}=13.606\\,\\text{eV}$）。忽略二阶能带结构修正与 $d$ 带贡献。",
+      "vars": [
+       [
+        "E_{\\text{tot}}",
+        "每价电子总能",
+        "\\text{Ry} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "r_s",
+        "无量纲电子间距参数",
+        "1"
+       ],
+       [
+        "R_c",
+        "阿什克罗夫特空核赝势半径",
+        "\\text{m} \\text{ 或 } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "金属结合能（相对中性原子）",
+      "tex": "E_{\\text{coh}} = -E_{\\text{tot}}(r_s) - I_1",
+      "meaning": "将一价金属晶体的每电子总能与自由原子第一电离能 $I_1$ 作差，得到把晶体拆散为孤立中性原子所需的结合能。仅当 $-E_{\\text{tot}} > I_1$ 时金属态相对自由原子气稳定。",
+      "vars": [
+       [
+        "E_{\\text{coh}}",
+        "每原子金属结合能",
+        "\\text{eV}"
+       ],
+       [
+        "I_1",
+        "自由金属原子的第一电离能",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "由传导电子密度 $n = \\frac{3}{4\\pi(r_s a_0)^3}$ 求费米波矢 $k_F = (3\\pi^2 n)^{1/3} = \\left(\\frac{9\\pi}{4}\\right)^{1/3}\\frac{1}{r_s a_0}$。",
+     "计算零温自由电子气的平均动能：$\\frac{3}{5}E_F = \\frac{3}{5}\\frac{\\hbar^2 k_F^2}{2m} = \\frac{3}{5}\\left(\\frac{9\\pi}{4}\\right)^{2/3}\\frac{\\hbar^2}{2 m a_0^2}\\frac{1}{r_s^2} = \\frac{2.21}{r_s^2}\\,\\text{Ry}$（其中 $\\frac{\\hbar^2}{2ma_0^2}=1\\,\\text{Ry}$）。",
+     "在球形维格纳–赛茨近似中，半径 $R=r_s a_0$ 的均匀负电球对中心 $+e$ 离子吸引为 $-\\frac{3}{2}\\frac{e^2}{4\\pi\\varepsilon_0 R}$，球内电荷自排斥为 $+\\frac{3}{5}\\frac{e^2}{4\\pi\\varepsilon_0 R}$，净静电能为 $-\\frac{9}{10}\\frac{e^2}{4\\pi\\varepsilon_0 R} = -\\frac{1.80}{r_s}\\,\\text{Ry}$（严格 bcc 点阵值为 $-1.792/r_s\\,\\text{Ry}$）。",
+     "计入电子间多体效应：泡利不相容原理在同自旋电子周围挖出“交换空穴”，哈特里–福克计算给出交换能 $E_{\\text{ex}} = -\\frac{3 e^2 k_F}{16\\pi^2\\varepsilon_0} = -\\frac{0.916}{r_s}\\,\\text{Ry}$；反自旋库仑避让给出维格纳关联插值 $E_{\\text{corr}} \\approx -\\frac{0.88}{r_s+7.8}\\,\\text{Ry}$。",
+     "计入价电子波函数须与内壳层正交导致的短程排斥：在阿什克罗夫特空核赝势中，令 $r<R_c$ 内势能由 $-\\frac{e^2}{4\\pi\\varepsilon_0 r}$ 置零，一阶微扰抬升每电子能量 $\\Delta E_{\\text{core}} = \\int_0^{R_c}\\frac{e^2}{4\\pi\\varepsilon_0 r} n \\cdot 4\\pi r^2\\,\\mathrm{d}r = \\frac{3(R_c/a_0)^2}{r_s^3}\\,\\text{Ry}$。",
+     "将五项相加并对 $r_s$ 求极小即确定平衡密度 $r_s$，再扣除自由原子电离能 $I_1$ 即得结合能 $E_{\\text{coh}} = -E_{\\text{tot}}(r_s) - I_1$。"
+    ],
+    "example": "用空核自由电子模型估算钠（Na，bcc 结构）的结合能。已知平衡密度参数 $r_s = 3.93$，空核半径 $R_c = 1.70\\,a_0$（$0.90\\,\\text{Å}$，恰使 $\\mathrm{d}E_{\\text{tot}}/\\mathrm{d}r_s=0$ 落在 $r_s=3.93$），Na 第一电离能 $I_1 = 5.14\\,\\text{eV}$。逐项计算（$1\\,\\text{Ry}=13.606\\,\\text{eV}$）：费米动能 $E_{\\text{kin}} = +2.21/3.93^2 = +0.143\\,\\text{Ry} = +1.95\\,\\text{eV}$；静电能 $E_{\\text{es}} = -1.792/3.93 = -0.456\\,\\text{Ry} = -6.20\\,\\text{eV}$；交换能 $E_{\\text{ex}} = -0.916/3.93 = -0.233\\,\\text{Ry} = -3.17\\,\\text{eV}$；关联能 $E_{\\text{corr}} = -0.88/(3.93+7.8) = -0.075\\,\\text{Ry} = -1.02\\,\\text{eV}$；空核排斥能 $E_{\\text{core}} = +3(1.70)^2/3.93^3 = +0.143\\,\\text{Ry} = +1.94\\,\\text{eV}$。合计 $E_{\\text{tot}} = -0.478\\,\\text{Ry} = -6.50\\,\\text{eV}$。扣除电离能得 $E_{\\text{coh}} = 6.50 - 5.14 = 1.36\\,\\text{eV/atom}$，与实验值 $1.11\\,\\text{eV/atom}$ 处于同一量级（差值来自二阶赝势能带修正）。",
+    "numbers": "碱金属结合能较温和：Li $1.63\\,\\text{eV/atom}$、Na $1.11\\,\\text{eV/atom}$（$r_s=3.93$）、K $0.93\\,\\text{eV/atom}$（$r_s=4.86$）；多价与贵金属：Al $3.39\\,\\text{eV/atom}$（$r_s=2.07$）、Cu $3.49\\,\\text{eV/atom}$；过渡金属因 $d$ 带成键显著增强：Fe $4.28\\,\\text{eV/atom}$、Nb $7.57\\,\\text{eV/atom}$、W 高达 $8.90\\,\\text{eV/atom}$。",
+    "history": "1933 年尤金·维格纳与弗雷德里克·赛茨首次用胞腔法定量算出了钠金属的晶格常数与结合能，实现了量子力学对真实固体结合性质的第一次第一性原理成功预测；1934 年维格纳进一步提出电子关联能估算，1960 年代尼尔·阿什克罗夫特等人结合赝势理论将简单金属内聚理论化为简洁解析形式，而雅克·弗里德尔发展了过渡金属 $d$ 带结合模型。",
+    "applications": "金属结合理论指导了高强高韧合金（钢、钛合金、高熵合金）的相稳定性与弹性模量调控，也是现代密度泛函理论 (DFT) 计算金属表面能、空位形成能与催化活性的理论源头。",
+    "misconceptions": [
+     "误区：金属键都是很弱的键，所以金属熔点都很低。纠正：虽然碱金属结合能仅约 $1\\,\\text{eV/atom}$（Na 熔点 $371\\,\\text{K}$），但含半满 $d$ 带的过渡金属结合极强，例如钨 (W) 结合能达 $8.9\\,\\text{eV/atom}$、熔点高达 $3695\\,\\text{K}$，甚至超过许多离子与共价晶体。",
+     "误区：只要把自由电子放进正电背景里，靠库仑引力金属就会自然缩得很小，无需考虑电子间交换关联。纠正：在金属典型密度 $r_s\\approx 2\\text{--}6$ 下，交换关联能（Na 中达 $-4.2\\,\\text{eV}$）与静电能处于同等重要地位，没有交换关联能简单金属甚至难以稳定成键。",
+     "误区：金属中的自由电子气压强主要是电子间静电排斥造成的。纠正：电子间库仑作用在中性体系中净表现为吸引（静电+交换关联均为负），真正防止金属坍缩的主要是泡利不相容原理导致的费米简并动能压力（$\\propto r_s^{-2}$）和离子实正交排斥（$\\propto r_s^{-3}$）。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么金属通常结晶为高配位密排结构（fcc/hcp $z=12$，bcc $z=8$）且具有良好的延展性，而硅等共价晶体脆性明显？",
+      "options": [
+       "金属中完全没有原子间排斥力",
+       "传导电子高度离域使金属键无方向性，原子面沿滑移面错位时仍保持电子海键合而不会像定向共价键那样骤然断裂",
+       "金属原子的半径远小于硅原子",
+       "金属中只有范德瓦耳斯力起作用"
+      ],
+      "answer": 1,
+      "explain": "无方向性的金属键允许位错在密排面上以较低能量势垒滑移并不断重新键合，而定向饱和的 $sp^3$ 共价键在剪切畸变时代价极高，容易脆断。"
+     },
+     {
+      "q": "在维格纳–赛茨对钠金属的量子图像中，将 $3s$ 价电子离域到晶体里使最低态能量显著低于孤立原子的核心原因是什么？",
+      "options": [
+       "电子不再受到离子实吸引",
+       "维格纳–赛茨胞边界上的零斜率周期边界条件使波函数在胞外围展平，大幅降低了波函数曲率与动能",
+       "电子质量在金属中变为零",
+       "钠离子实转变为中性原子"
+      ],
+      "answer": 1,
+      "explain": "孤立原子波函数在远处必须衰减至零而具有较大曲率，而晶体 $k=0$ 态在维格纳–赛茨球面上斜率为零、波函数平坦，显著压低了能带底能量 $E_0$。"
+     },
+     {
+      "q": "为什么简单的自由电子气/空核赝势模型会严重低估钨（W，$8.9\\,\\text{eV/atom}$）和铁（Fe，$4.3\\,\\text{eV/atom}$）等过渡金属的结合能？",
+      "options": [
+       "过渡金属没有自由 $s$ 电子",
+       "该模型忽略了未填满且较局域的 $d$ 电子带之间强烈的类共价 $d\\text{--}d$ 杂化结合",
+       "过渡金属是离子晶体",
+       "过渡金属的玻尔半径与碱金属不同"
+      ],
+      "answer": 1,
+      "explain": "过渡金属结合能的绝大部分来自部分填充的 $d$ 带杂化展宽，在 $d$ 带半满（Cr、Mo、W）附近达到峰值，这超出了近自由电子气模型的适用范围。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Metallic bonding arises from valence electrons delocalizing into a shared conduction sea, where Wigner–Seitz and electron-gas theory show cohesion is set by the balance of delocalization, electrostatic and exchange–correlation attraction against Fermi degeneracy pressure and ion-core repulsion.",
+    "analogy": "Picture a metal as an array of positively charged islands submerged in a common sea of valence electrons: instead of clinging to its parent atom, each atom contributes its outer electrons to a shared pool that holds the ion cores together. Because this sea has no preferred bond angles, atomic planes can slide past one another via dislocations without snapping rigid bonds—giving metals their ductility. Yet the classical \"electron glue\" image misses the decisive quantum physics: delocalization lowers kinetic energy by flattening the ground-state wavefunction between cells, while Pauli degeneracy pressure prevents the crystal from collapsing.",
+    "principle": [
+     "In simple metals such as the alkalis (Li, Na, K), valence electrons leave their parent atoms to roam across the entire crystal, immersing the closed-shell ion cores in a nearly uniform conduction electron sea. Unlike directional, low-coordination ($z=4$) covalent bonds, metallic bonding is non-directional, favoring dense, high-coordination close-packed lattices (fcc and hcp with $z=12$, bcc with $z=8$) and permitting facile plastic slip alongside high electrical and thermal conductivity.",
+     "Why does a metal bind at all? Wigner and Seitz (1933) revealed the quantum mechanism in Na: in an isolated atom, the $3s$ wavefunction must decay exponentially at large $r$, imposing high curvature and kinetic energy. Inside the crystal, dividing space into Wigner–Seitz spheres of radius $R_{\\text{WS}} = r_s a_0$, periodicity requires the $k=0$ bottom-of-band state to have zero normal derivative ($\\partial\\psi/\\partial r|_{R_{\\text{WS}}} = 0$) at the cell boundary. Flattening the wavefunction across the outer cell dramatically lowers the band-bottom energy $E_0$ (to $\\approx -8.2\\,\\text{eV}$ in Na, well below the $-5.14\\,\\text{eV}$ atomic level); filling the remaining states up to the Fermi surface adds $\\frac{3}{5}E_F \\approx +1.9\\,\\text{eV}$, leaving a net cohesive binding of $\\sim 1.1\\,\\text{eV/atom}$.",
+     "In terms of the dimensionless electron-spacing parameter $r_s = a_0^{-1}(3/4\\pi n)^{1/3}$ (in Bohr radii $a_0 = 0.529\\,\\text{Å}$), the energy per valence electron of a simple monovalent metal (in Rydbergs, $1\\,\\text{Ry} = 13.606\\,\\text{eV}$) splits into five competing terms: repulsive Fermi kinetic energy $+2.21/r_s^2$ and ion-core orthogonality repulsion (Ashcroft empty-core pseudopotential $+3(R_c/a_0)^2/r_s^3$) versus attractive point-ion Madelung electrostatics $-1.792/r_s$, Hartree–Fock exchange $-0.916/r_s$, and electron correlation $-0.88/(r_s+7.8)$. In the interactive animation, sweeping $r_s$ or the core radius $R_c$ shows the $r_s^{-2}$ Fermi pressure and $r_s^{-3}$ core wall pushing back sharply at high density while the $r_s^{-1}$ electrostatic and exchange terms pull inward at low density, locking equilibrium into $r_s \\approx 2\\text{--}6$; increasing $R_c$ expands the equilibrium lattice and weakens cohesion.",
+     "The free-electron / empty-core model assumes $T \\ll T_F$ and nearly free valence electrons. While it captures alkali metals remarkably well, it drastically underestimates transition metals such as Fe ($4.28\\,\\text{eV/atom}$) and W ($8.90\\,\\text{eV/atom}$). In transition metals, partially filled, relatively narrow $d$-bands form strong covalent-like $d\\text{--}d$ bonds; in Friedel's rectangular $d$-band model, cohesive energy follows a parabolic $n_d(10 - n_d)$ trend across each transition series, peaking near half-filling (Cr, Mo, W)."
+    ],
+    "equations": [
+     {
+      "name": "Wigner–Seitz Electron-Spacing Parameter",
+      "tex": "r_s = \\frac{1}{a_0}\\left(\\frac{3}{4\\pi n}\\right)^{1/3}, \\qquad a_0 = \\frac{4\\pi\\varepsilon_0\\hbar^2}{m e^2} \\approx 0.529\\,\\text{Å}",
+      "meaning": "Radius of a sphere holding one conduction electron on average, measured in Bohr radii. Real metals lie in $r_s \\approx 2\\text{--}6$; smaller $r_s$ means higher density and stronger kinetic-energy dominance.",
+      "vars": [
+       [
+        "r_s",
+        "dimensionless electron-spacing parameter",
+        "1"
+       ],
+       [
+        "n",
+        "conduction-electron number density",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "a_0",
+        "Bohr radius",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Simple-Metal Energy per Electron (Empty-Core Model)",
+      "tex": "E_{\\text{tot}}(r_s) = \\left[ \\frac{2.21}{r_s^2} - \\frac{1.792}{r_s} - \\frac{0.916}{r_s} - \\frac{0.88}{r_s + 7.8} + \\frac{3(R_c/a_0)^2}{r_s^3} \\right]\\,\\text{Ry}",
+      "meaning": "Energy per valence electron of a monovalent bcc metal at $T \\ll T_F$ relative to separated ions and free electrons: Fermi kinetic, Madelung electrostatic, Hartree–Fock exchange, Wigner correlation, and Ashcroft empty-core repulsion ($1\\,\\text{Ry} = 13.606\\,\\text{eV}$). Omits second-order band-structure and $d$-band effects.",
+      "vars": [
+       [
+        "E_{\\text{tot}}",
+        "total energy per valence electron",
+        "\\text{Ry} \\text{ or } \\text{eV}"
+       ],
+       [
+        "r_s",
+        "dimensionless electron-spacing parameter",
+        "1"
+       ],
+       [
+        "R_c",
+        "Ashcroft empty-core pseudopotential radius",
+        "\\text{m} \\text{ or } \\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Metallic Cohesive Energy",
+      "tex": "E_{\\text{coh}} = -E_{\\text{tot}}(r_s) - I_1",
+      "meaning": "Binding energy per atom of a monovalent metal relative to isolated neutral atoms, obtained by subtracting the first ionization energy $I_1$ from the magnitude of $E_{\\text{tot}}$. Binding requires $-E_{\\text{tot}} > I_1$.",
+      "vars": [
+       [
+        "E_{\\text{coh}}",
+        "cohesive energy per atom",
+        "\\text{eV}"
+       ],
+       [
+        "I_1",
+        "first ionization energy of the free atom",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "From the conduction-electron density $n = \\frac{3}{4\\pi(r_s a_0)^3}$, express the Fermi wavevector as $k_F = (3\\pi^2 n)^{1/3} = \\left(\\frac{9\\pi}{4}\\right)^{1/3} (r_s a_0)^{-1}$.",
+     "Evaluate the average zero-temperature free-electron kinetic energy: $\\frac{3}{5}E_F = \\frac{3}{5}\\frac{\\hbar^2 k_F^2}{2m} = \\frac{3}{5}\\left(\\frac{9\\pi}{4}\\right)^{2/3}\\frac{\\hbar^2}{2 m a_0^2 r_s^2} = \\frac{2.21}{r_s^2}\\,\\text{Ry}$ (using $\\frac{\\hbar^2}{2ma_0^2} = 1\\,\\text{Ry}$).",
+     "In a spherical Wigner–Seitz cell of radius $R = r_s a_0$, attraction of the uniform negative sphere to the central $+e$ ion ($-\\frac{3}{2}\\frac{e^2}{4\\pi\\varepsilon_0 R}$) plus self-repulsion of the sphere ($+\\frac{3}{5}\\frac{e^2}{4\\pi\\varepsilon_0 R}$) gives $E_{\\text{es}} = -\\frac{9}{10}\\frac{e^2}{4\\pi\\varepsilon_0 R} = -\\frac{1.80}{r_s}\\,\\text{Ry}$ (exact bcc lattice value: $-1.792/r_s\\,\\text{Ry}$).",
+     "Add many-body electron interactions: Pauli exclusion carves an exchange hole around parallel-spin electrons, giving the Hartree–Fock exchange energy $E_{\\text{ex}} = -\\frac{3 e^2 k_F}{16\\pi^2\\varepsilon_0} = -\\frac{0.916}{r_s}\\,\\text{Ry}$, while antiparallel Coulomb avoidance contributes Wigner's correlation interpolation $E_{\\text{corr}} \\approx -\\frac{0.88}{r_s + 7.8}\\,\\text{Ry}$.",
+     "Account for orthogonality of valence states to inner core shells via Ashcroft's empty-core pseudopotential ($V=0$ for $r < R_c$ instead of $-e^2/(4\\pi\\varepsilon_0 r)$): first-order perturbation raises the energy per electron by $\\Delta E_{\\text{core}} = \\int_0^{R_c}\\frac{e^2}{4\\pi\\varepsilon_0 r} n \\cdot 4\\pi r^2\\,\\mathrm{d}r = \\frac{3(R_c/a_0)^2}{r_s^3}\\,\\text{Ry}$.",
+     "Sum all five contributions, minimize $E_{\\text{tot}}(r_s)$ with respect to $r_s$ to find the equilibrium density, and subtract the atomic ionization energy $I_1$ to obtain $E_{\\text{coh}} = -E_{\\text{tot}}(r_s) - I_1$."
+    ],
+    "example": "Estimate the cohesive energy of sodium (bcc) using the empty-core electron-gas model with $r_s = 3.93$, empty-core radius $R_c = 1.70\\,a_0$ ($0.90\\,\\text{Å}$, which places the minimum $\\mathrm{d}E_{\\text{tot}}/\\mathrm{d}r_s = 0$ at $r_s = 3.93$), and $I_1(\\text{Na}) = 5.14\\,\\text{eV}$. Evaluating each term ($1\\,\\text{Ry} = 13.606\\,\\text{eV}$): $E_{\\text{kin}} = +2.21/3.93^2 = +0.143\\,\\text{Ry} = +1.95\\,\\text{eV}$; $E_{\\text{es}} = -1.792/3.93 = -0.456\\,\\text{Ry} = -6.20\\,\\text{eV}$; $E_{\\text{ex}} = -0.916/3.93 = -0.233\\,\\text{Ry} = -3.17\\,\\text{eV}$; $E_{\\text{corr}} = -0.88/(3.93 + 7.8) = -0.075\\,\\text{Ry} = -1.02\\,\\text{eV}$; $E_{\\text{core}} = +3(1.70)^2/3.93^3 = +0.143\\,\\text{Ry} = +1.94\\,\\text{eV}$. Summing gives $E_{\\text{tot}} = -0.478\\,\\text{Ry} = -6.50\\,\\text{eV}$. Subtracting $I_1$ yields $E_{\\text{coh}} = 6.50 - 5.14 = 1.36\\,\\text{eV/atom}$, close to the experimental $1.11\\,\\text{eV/atom}$ (with the residual difference due to second-order band-structure corrections).",
+    "numbers": "Alkali metals are softly bound: Li $1.63\\,\\text{eV/atom}$, Na $1.11\\,\\text{eV/atom}$ ($r_s = 3.93$), K $0.93\\,\\text{eV/atom}$ ($r_s = 4.86$); polyvalent and noble metals: Al $3.39\\,\\text{eV/atom}$ ($r_s = 2.07$), Cu $3.49\\,\\text{eV/atom}$; transition metals with $d$-band cohesion: Fe $4.28\\,\\text{eV/atom}$, Nb $7.57\\,\\text{eV/atom}$, W $8.90\\,\\text{eV/atom}$.",
+    "history": "In 1933 Eugene Wigner and Frederick Seitz achieved the first quantitative quantum-mechanical calculation of the lattice constant and cohesive energy of a real solid (sodium) using the cellular method, followed by Wigner's 1934 correlation theory. In the 1960s Neil Ashcroft and colleagues simplified simple-metal cohesion with empty-core pseudopotentials, while Jacques Friedel formulated the $d$-band model explaining transition-metal cohesion trends.",
+    "applications": "Metallic cohesion theory guides alloy phase stability and mechanical design in steels, titanium alloys, and high-entropy alloys, and underpins modern density functional theory (DFT) calculations of surface energies, vacancies, and catalysis.",
+    "misconceptions": [
+     "Misconception: Metallic bonds are always weak, giving metals low melting points. Correction: While alkali metals have modest cohesion ($\\sim 1\\,\\text{eV/atom}$, Na $T_m = 371\\,\\text{K}$), half-filled $d$-band transition metals like tungsten reach $8.9\\,\\text{eV/atom}$ and $T_m = 3695\\,\\text{K}$, exceeding many ionic and covalent solids.",
+     "Misconception: Simple electrostatic attraction alone binds a metal, and electron exchange–correlation is a tiny correction. Correction: At metallic densities ($r_s \\approx 2\\text{--}6$), exchange and correlation ($-4.2\\,\\text{eV}$ in Na) are comparable to the Madelung electrostatic energy and essential for binding.",
+     "Misconception: Metals resist compression mainly because conduction electrons repel each other electrostatically. Correction: Net electrostatic plus exchange–correlation interactions in a neutral metal are attractive; resistance to compression comes primarily from Pauli Fermi degeneracy pressure ($\\propto r_s^{-2}$) and core orthogonality repulsion ($\\propto r_s^{-3}$)."
+    ],
+    "quiz": [
+     {
+      "q": "Why do metals typically adopt close-packed high-coordination lattices (fcc/hcp $z=12$, bcc $z=8$) and exhibit high ductility compared with covalent crystals like Si ($z=4$)?",
+      "options": [
+       "There is no interatomic repulsion in metals",
+       "Delocalized conduction electrons form non-directional bonds, letting atomic planes slip past one another via dislocations without snapping rigid directional bonds",
+       "Metal atoms are much smaller than silicon atoms",
+       "Metals are bound solely by van der Waals forces"
+      ],
+      "answer": 1,
+      "explain": "Non-directional metallic bonding lets dislocations glide across close-packed planes with a low energy barrier while maintaining cohesion, whereas shearing directional $sp^3$ bonds in Si breaks bonds and causes brittle fracture."
+     },
+     {
+      "q": "In the Wigner–Seitz quantum picture of sodium, what is the primary reason delocalizing the $3s$ valence electron lowers the bottom-of-band energy below the isolated atomic level?",
+      "options": [
+       "The electron no longer feels the positive ion core",
+       "The zero-slope periodic boundary condition at the Wigner–Seitz cell surface flattens the wavefunction over the outer cell, sharply reducing its kinetic-energy curvature",
+       "The electron mass drops to zero in a crystal",
+       "Sodium ion cores become electrically neutral"
+      ],
+      "answer": 1,
+      "explain": "Replacing the exponentially decaying atomic boundary condition with $\\partial\\psi/\\partial r = 0$ on the Wigner–Seitz sphere flattens the $k=0$ wavefunction and dramatically lowers its kinetic energy."
+     },
+     {
+      "q": "Why does the free-electron / empty-core model severely underestimate the cohesive energies of transition metals such as W ($8.9\\,\\text{eV/atom}$) and Fe ($4.3\\,\\text{eV/atom}$)?",
+      "options": [
+       "Transition metals have no conduction $s$ electrons",
+       "It neglects strong covalent-like $d\\text{--}d$ hybridization from partially filled, relatively narrow $d$-bands",
+       "Transition metals are actually ionic crystals",
+       "Transition metals have a different Bohr radius"
+      ],
+      "answer": 1,
+      "explain": "Most of the cohesion in transition metals comes from bonding states in partially filled $d$-bands, which peak near half-filling (Cr, Mo, W) and lie outside the nearly-free-electron model."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "bonding": {
+   "zh": "本专题剖析中性原子或离子如何凭借静电吸引与量子力学效应（零点涨落、轨道交叠、泡利排斥与电子离域）凝聚成四类典型晶体：范德瓦耳斯晶体、离子晶体、共价晶体与金属晶体。你将看到平衡点附近的相互作用势能曲线不仅决定晶体结构与结合能，其曲率与非对称性更直接支配了胡克弹性模量、声速以及热膨胀等宏观力学与热学性质。",
+   "en": "This section explains how electrostatic attraction and quantum mechanics—zero-point fluctuations, orbital hybridization, Pauli exclusion, and electron delocalization—bind atoms into the four canonical crystal classes: van der Waals, ionic, covalent, and metallic solids. Beyond predicting equilibrium structures and cohesive energies, the curvature and asymmetry of the interatomic potential near equilibrium directly govern elastic moduli, sound speeds, and thermal expansion."
+  }
+ }
+}

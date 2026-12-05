@@ -1,0 +1,944 @@
+{
+ "topic": {
+  "phonon_quanta": {
+   "zh": {
+    "summary": "声子是晶格简谐振动的量子化元激发（准粒子），每个简正模等价于一个频率为 $\\omega_s(\\mathbf{q})$ 的独立量子谐振子，能量以 $\\hbar\\omega_s(\\mathbf{q})$ 为量子单位增减。",
+    "analogy": "把晶体想象成一张由无数根不同音高的琴弦组成的竖琴：经典图像下每根弦的振幅可以连续任意调节，而量子化规定每根弦的振动能量只能按一格一格的“音符包”叠加，每多一个“声子”就对应音量跃升一级，且即使在绝对零度琴弦也仍有微弱的“底噪”嗡鸣。这个类比在两点上会失效：第一，声子并非局域在某个原子上的实心小球，而是遍布整块晶体的集体波状激发；第二，声子携带的是准动量 $\\hbar\\mathbf{q}$ 而非真实机械动量，且声子总数并不守恒。",
+    "principle": [
+     "在简谐近似下，晶体中 $N$ 个原胞（每个原胞含 $p$ 个原子）的 $3pN$ 个耦合原子位移可以通过傅里叶变换分解为 $3pN$ 个彼此独立的简正模，每个模式由波矢 $\\mathbf{q}$（限制在第一布里渊区内）和支指标 $s$ 唯一标记。对正则坐标 $\\hat{Q}_{\\mathbf{q},s}$ 与共轭动量 $\\hat{P}_{\\mathbf{q},s}$ 施加正则对易关系后，整个晶格的哈密顿量严格化为 $3pN$ 个互不耦合的一维量子谐振子之和，每个振子的本征能量为 $E_{\\mathbf{q},s} = (n_{\\mathbf{q},s} + \\frac{1}{2})\\hbar\\omega_s(\\mathbf{q})$。",
+     "整数 $n_{\\mathbf{q},s} = 0, 1, 2, \\dots$ 称为该模式中的声子占据数，相应的激发量子称为声子（phonon）。声子是无自旋的玻色子，同一个模式 $(\\mathbf{q}, s)$ 可以容纳任意多个声子；由于声子可以通过非简谐碰撞或样品边界自由产生和湮灭，其总数不守恒，因此热平衡下声子的化学势严格为零（$\\mu = 0$），平均占据数服从玻色-爱因斯坦分布。即使在 $T = 0\\,\\text{K}$（所有 $n_{\\mathbf{q},s} = 0$），晶格仍保留不可消除的零点能 $\\sum_{\\mathbf{q},s}\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ 与零点振动，这正是液氦在常压下直至绝对零度仍不凝固、以及 X 射线衍射存在零温德拜-瓦勒衰减的根源。",
+     "声子的另一个关键性质是准动量（晶格动量）$\\hbar\\mathbf{q}$。除 $\\mathbf{q}=\\mathbf{0}$ 的整体刚性平动外，任何单一声子模中所有原子的总真实机械动量 $\\sum_n \\mathbf{p}_n$ 严格为零；$\\hbar\\mathbf{q}$ 源于晶格的离散平移对称性，在与光子、中子、电子或其他声子发生散射时，守恒律允许相差任意倒格矢 $\\hbar\\mathbf{G}$（$\\mathbf{G} = \\mathbf{0}$ 为正规过程 N 过程，$\\mathbf{G} \\neq \\mathbf{0}$ 为倒逆过程 U 过程）。在交互动画中，拖动温度 $T$ 滑块时，你会看到低频声学模率先被热激发（进入 $k_B T \\gg \\hbar\\omega$ 的经典能量均分区），而高频光学模在低温下几乎“冻结”（$\\langle n \\rangle \\ll 1$）；拨动量子数 $n$ 时，原子的集体波振幅按 $\\sqrt{n+1/2}$ 离散跳变，即使调到 $n=0$ 原子也仍在平衡位置附近颤动；改变波矢 $q$ 则会同步改变色散频率 $\\omega(q)$ 与能级间距 $\\hbar\\omega(q)$。",
+     "必须明确声子图像的适用边界：独立无相互作用的声子建立在简谐近似（原子位移远小于晶格常数 $|u| \\ll a$）之上。若晶格严格简谐，声子寿命无限长，晶体将没有热膨胀，也不存在声子-声子散射导致的热阻。真实晶体势能中的三次、四次非简谐项使声子获得有限寿命（谱线展宽），并驱动热膨胀、高温热阻（U 过程）乃至铁电体中的软模相变。"
+    ],
+    "equations": [
+     {
+      "name": "量子化晶格哈密顿量",
+      "tex": "\\hat{H} = \\sum_{\\mathbf{q}, s} \\hbar\\omega_s(\\mathbf{q}) \\left( \\hat{a}_{\\mathbf{q}, s}^{\\dagger} \\hat{a}_{\\mathbf{q}, s} + \\frac{1}{2} \\right)",
+      "meaning": "在简谐近似与周期性边界条件下，晶格振动总能量等于所有简正模量子谐振子能量之和，包含每模 $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ 的零点能。位移过大或接近熔点时非简谐项不可忽略。",
+      "vars": [
+       [
+        "\\hat{H}",
+        "晶格振动哈密顿量",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "\\omega_s(\\mathbf{q})",
+        "第 s 支波矢为 \\mathbf{q} 的角频率",
+        "\\text{rad}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\hat{a}_{\\mathbf{q}, s}^{\\dagger}, \\hat{a}_{\\mathbf{q}, s}",
+        "声子产生与湮灭算符",
+        "\\text{无量纲}"
+       ]
+      ]
+     },
+     {
+      "name": "玻色子对易关系",
+      "tex": "\\left[ \\hat{a}_{\\mathbf{q}, s}, \\hat{a}_{\\mathbf{q}', s'}^{\\dagger} \\right] = \\delta_{\\mathbf{q}, \\mathbf{q}'} \\delta_{s, s'}",
+      "meaning": "表明不同模式的声子彼此独立，且同一模式可被无限多次激发，确立了声子的玻色子统计属性。",
+      "vars": [
+       [
+        "\\hat{a}_{\\mathbf{q}, s}",
+        "湮灭一个 (\\mathbf{q}, s) 声子的算符",
+        "\\text{无量纲}"
+       ],
+       [
+        "\\hat{a}_{\\mathbf{q}', s'}^{\\dagger}",
+        "产生一个 (\\mathbf{q}', s') 声子的算符",
+        "\\text{无量纲}"
+       ],
+       [
+        "\\delta_{\\mathbf{q}, \\mathbf{q}'}",
+        "克罗内克函数",
+        "\\text{无量纲}"
+       ]
+      ]
+     },
+     {
+      "name": "原子位移的二次量子化展开",
+      "tex": "\\hat{u}_n = \\sum_{q} \\sqrt{\\frac{\\hbar}{2 N M \\omega_q}} \\left( \\hat{a}_q e^{i q n a} + \\hat{a}_q^{\\dagger} e^{-i q n a} \\right)",
+      "meaning": "一维单原子链中第 $n$ 个原子的位移算符是所有声子产生与湮灭算符的线性叠加；可见单个声子是遍布全晶体的非局域平面波激发。",
+      "vars": [
+       [
+        "\\hat{u}_n",
+        "第 n 个原子的位移算符",
+        "\\text{m}"
+       ],
+       [
+        "N",
+        "原胞总数",
+        "\\text{无量纲}"
+       ],
+       [
+        "M",
+        "原子质量",
+        "\\text{kg}"
+       ],
+       [
+        "a",
+        "晶格常数",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "声子平均占据数（玻色-爱因斯坦分布）",
+      "tex": "\\langle n_{\\mathbf{q}, s} \\rangle = \\frac{1}{\\exp\\!\\left(\\dfrac{\\hbar\\omega_s(\\mathbf{q})}{k_B T}\\right) - 1}",
+      "meaning": "热平衡下化学势 $\\mu=0$ 的玻色分布。高温极限 $k_B T \\gg \\hbar\\omega$ 时 $\\langle n \\rangle \\approx k_B T / (\\hbar\\omega)$ 回到经典均分定理；低温极限 $k_B T \\ll \\hbar\\omega$ 时指数冻结。",
+      "vars": [
+       [
+        "\\langle n_{\\mathbf{q}, s} \\rangle",
+        "模式 (\\mathbf{q}, s) 的热平均声子数",
+        "\\text{无量纲}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从一维单原子简谐链的哈密顿量出发（周期性边界条件，$N$ 个质量为 $M$ 的原子，力常数 $C$）：$\\hat{H} = \\sum_n \\frac{\\hat{p}_n^2}{2M} + \\frac{1}{2} C \\sum_n (\\hat{u}_{n+1} - \\hat{u}_n)^2$，其中 $[\\hat{u}_n, \\hat{p}_m] = i\\hbar\\delta_{nm}$。",
+     "引入复简正坐标与共轭动量：$\\hat{Q}_q = \\sqrt{\\frac{M}{N}} \\sum_n \\hat{u}_n e^{-iqna}$ 与 $\\hat{P}_q = \\frac{1}{\\sqrt{NM}} \\sum_n \\hat{p}_n e^{iqna}$。由于 $\\hat{u}_n, \\hat{p}_n$ 为厄米算符，有 $\\hat{Q}_q^\\dagger = \\hat{Q}_{-q}$、$\\hat{P}_q^\\dagger = \\hat{P}_{-q}$，且满足正则对易关系 $[\\hat{Q}_q, \\hat{P}_{q'}] = \\frac{i\\hbar}{N}\\sum_n e^{i(q'-q)na} = i\\hbar\\delta_{qq'}$。",
+     "利用正交关系 $\\frac{1}{N}\\sum_n e^{i(q+q')na} = \\delta_{q,-q'}$ 将动能与势能改写到波矢空间：动能项化为 $\\frac{1}{2}\\sum_q \\hat{P}_q^\\dagger \\hat{P}_q$，势能项化为 $\\frac{C}{2M}\\sum_q |e^{iqa}-1|^2 \\hat{Q}_q^\\dagger \\hat{Q}_q = \\frac{1}{2}\\sum_q \\omega_q^2 \\hat{Q}_q^\\dagger \\hat{Q}_q$，其中 $\\omega_q = 2\\sqrt{C/M}|\\sin(qa/2)|$ 正是经典色散关系。",
+     "构造声子湮灭与产生算符：$\\hat{a}_q = \\sqrt{\\frac{\\omega_q}{2\\hbar}} \\hat{Q}_q + \\frac{i}{\\sqrt{2\\hbar\\omega_q}} \\hat{P}_{-q}$ 及 $\\hat{a}_q^\\dagger = \\sqrt{\\frac{\\omega_q}{2\\hbar}} \\hat{Q}_{-q} - \\frac{i}{\\sqrt{2\\hbar\\omega_q}} \\hat{P}_q$。直接验证对易子得 $[\\hat{a}_q, \\hat{a}_{q'}^\\dagger] = \\frac{1}{2\\hbar}(-i[\\hat{Q}_q, \\hat{P}_{q'}] + i[\\hat{P}_{-q}, \\hat{Q}_{-q'}]) = \\delta_{qq'}$。",
+     "展开 $\\sum_q \\hbar\\omega_q \\hat{a}_q^\\dagger \\hat{a}_q$ 并利用 $\\omega_{-q} = \\omega_q$ 与 $[\\hat{Q}_q, \\hat{P}_q] = i\\hbar$，得到对角化的哈密顿量 $\\hat{H} = \\sum_q \\hbar\\omega_q (\\hat{a}_q^\\dagger \\hat{a}_q + \\frac{1}{2})$。粒子数算符 $\\hat{n}_q = \\hat{a}_q^\\dagger \\hat{a}_q$ 的本征值为非负整数 $n_q = 0, 1, 2, \\dots$。",
+     "在温度 $T$ 的正则系综中，单模配分函数为 $Z_q = \\sum_{n=0}^{\\infty} e^{-(n+1/2)\\beta\\hbar\\omega_q} = \\frac{e^{-\\beta\\hbar\\omega_q/2}}{1 - e^{-\\beta\\hbar\\omega_q}}$（$\\beta = 1/(k_B T)$）。由此得平均能量 $\\langle E_q \\rangle = -\\frac{\\partial \\ln Z_q}{\\partial \\beta} = \\hbar\\omega_q \\left(\\frac{1}{e^{\\beta\\hbar\\omega_q}-1} + \\frac{1}{2}\\right)$，立即可读出声子热平均占据数 $\\langle n_q \\rangle = (e^{\\hbar\\omega_q / k_B T} - 1)^{-1}$。"
+    ],
+    "example": "计算硅（Si）布里渊区中心光学声子（拉曼频移 $\\tilde{\\nu} = 520\\,\\text{cm}^{-1}$）的单个声子能量，以及在室温 $T = 300\\,\\text{K}$ 与液氮温度 $T = 77\\,\\text{K}$ 下的热平均占据数和单模平均能量。步骤 1：换算频率与声子能量，$\\nu = c\\tilde{\\nu} = 2.998 \\times 10^{10}\\,\\text{cm/s} \\times 520\\,\\text{cm}^{-1} = 1.559 \\times 10^{13}\\,\\text{Hz} \\approx 15.6\\,\\text{THz}$；$\\hbar\\omega = h\\nu = 4.136 \\times 10^{-15}\\,\\text{eV}\\cdot\\text{s} \\times 1.559 \\times 10^{13}\\,\\text{s}^{-1} = 64.5\\,\\text{meV}$（等效特征温度 $\\hbar\\omega/k_B = 748\\,\\text{K}$）。步骤 2：在 $T = 300\\,\\text{K}$ 时，$k_B T = 25.85\\,\\text{meV}$，比值 $x = \\hbar\\omega/(k_B T) = 64.47 / 25.85 = 2.494$，$e^{2.494} = 12.11$，故 $\\langle n \\rangle_{300\\,\\text{K}} = 1/(12.11 - 1) = 0.090$；单模总平均能量 $\\langle E \\rangle = (0.090 + 0.5) \\times 64.5\\,\\text{meV} = 38.1\\,\\text{meV}$，其中热激发增量仅为 $5.8\\,\\text{meV}$，远低于经典能量均分值 $k_B T = 25.9\\,\\text{meV}$。步骤 3：降温至 $T = 77\\,\\text{K}$ 时，$k_B T = 6.635\\,\\text{meV}$，$x = 9.717$，$e^{9.717} \\approx 1.66 \\times 10^4$，于是 $\\langle n \\rangle_{77\\,\\text{K}} \\approx 6.0 \\times 10^{-5}$，说明硅的光学声子在液氮温度下几乎完全量子冻结。",
+    "numbers": "典型声子能量 $\\hbar\\omega \\sim 1\\text{--}100\\,\\text{meV}$（频率 $0.2\\text{--}25\\,\\text{THz}$）；常见固体德拜温度 $\\Theta_D$：Pb $\\approx 105\\,\\text{K}$、Cu $\\approx 343\\,\\text{K}$、Si $\\approx 645\\,\\text{K}$、金刚石 $\\approx 2230\\,\\text{K}$；室温下原子热振动均方根位移约 $0.05\\text{--}0.15\\,\\text{Å}$（晶格常数的 $1\\text{--}5\\%$）。",
+    "history": "爱因斯坦（1907）与德拜（1912）率先将晶格振动量子化，成功解释了低温比热趋近于零的经典反常；1930 年塔姆（Igor Tamm）首次提出固体弹性波量子概念，1932 年弗伦克尔（Yakov Frenkel）在《波动力学》中类比光子（photon）正式命名“声子（phonon）”。声子成为凝聚态物理中第一个被确立的“准粒子”，奠定了用元激发描述多体系统的现代范式。",
+    "applications": "声子量子化直接解释了固体比热、热导率与电声子散射电阻（如金属低温 $T^5$ 律与高温线性电阻），同时也是传统 BCS 超导中电子通过交换虚声子形成库珀对的核心媒介。",
+    "misconceptions": [
+     "误区：“一个声子对应晶体中某一个原子在剧烈振动。” 纠正：简正模是遍布整块晶体的扩展平面波，单个声子的能量 $\\hbar\\omega_s(\\mathbf{q})$ 均匀分担在所有 $N$ 个原子上，每个原子只获得 $O(1/\\sqrt{N})$ 的微小振幅增量。",
+     "误区：“声子像台球一样携带真实动量 $\\hbar\\mathbf{q}$。” 纠正：除 $\\mathbf{q}=\\mathbf{0}$ 的整体平移外，任何声子态中晶格质心保持静止、总机械动量为零；$\\hbar\\mathbf{q}$ 是离散平移对称性决定的准动量，散射时仅在模 $\\hbar\\mathbf{G}$ 意义下守恒。",
+     "误区：“到了绝对零度 $T = 0\\,\\text{K}$，晶体中的原子就完全静止不动了。” 纠正：由于位置与动量的海森堡不确定性关系，每个声子模在基态都保留 $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ 的零点能，原子在 $0\\,\\text{K}$ 仍存在不可消除的零点振动。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么热平衡下声子的玻色-爱因斯坦分布中化学势 $\\mu = 0$？",
+      "options": [
+       "因为声子没有静止质量，所有无质量粒子化学势必为零",
+       "因为晶格中的声子总数不守恒，系统通过自由产生和湮灭声子使自由能最小化",
+       "因为声子是费米子，在低温下费米面收缩到零",
+       "因为简谐近似假设原子间相互作用势为零"
+      ],
+      "answer": 1,
+      "explain": "声子数不是守恒量，在热平衡条件 $(\\partial F / \\partial N_{\\text{ph}})_{T,V} = \\mu = 0$ 下，声子化学势恒为零，这与黑体辐射中的光子完全类似。"
+     },
+     {
+      "q": "在包含 $N$ 个原子的晶体中激发一个波矢 $q \\neq 0$ 的声子时，所有原子的总真实机械动量 $\\sum_n p_n$ 等于多少？",
+      "options": [
+       "严格为零，$\\hbar q$ 只是准动量（晶格动量）",
+       "等于 $\\hbar q$",
+       "等于 $N \\hbar q$",
+       "等于倒格矢 $\\hbar G$"
+      ],
+      "answer": 0,
+      "explain": "对于任何 $q \\neq 0$ 的周期性驻波或行波，各原子动量相位因子 $\\sum_n e^{iqna} = 0$，因此晶格质心不动，总真实动量为零；$\\hbar q$ 仅在周期晶格的平移算符本征值意义下扮演准动量。"
+     },
+     {
+      "q": "绝对零度 $T = 0\\,\\text{K}$ 时，简谐晶体的能量与原子状态是什么？",
+      "options": [
+       "总能量为零，所有原子严格停在格点上",
+       "只有声学模保留能量，光学模能量为零",
+       "每个简正模都保留 $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ 的零点能，原子仍存在零点振动",
+       "所有声子凝聚到 $\\mathbf{q}=\\mathbf{0}$ 模式，形成玻色-爱因斯坦凝聚"
+      ],
+      "answer": 2,
+      "explain": "每个量子谐振子的基态能量为 $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q}) > 0$，因此 $T=0\\,\\text{K}$ 时既没有声子激发（$n=0$），原子也不会完全静止。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A phonon is the quantised elementary excitation (quasiparticle) of harmonic lattice vibrations, where each normal mode behaves as an independent quantum harmonic oscillator whose energy changes in discrete quanta of $\\hbar\\omega_s(\\mathbf{q})$.",
+    "analogy": "Picture a crystal as a giant harp made of countless strings tuned to different pitches: classically each string can vibrate with any continuous amplitude, whereas quantisation restricts each string's energy to discrete rungs—adding one phonon steps the mode up by one rung, and even at absolute zero every string keeps a quiet quantum hum. The analogy breaks down in two crucial ways: a phonon is not a localised particle sitting on one atom, but a collective wave spread across the entire crystal; and it carries crystal momentum (quasi-momentum) $\\hbar\\mathbf{q}$ rather than true mechanical momentum, with no conservation of phonon number.",
+    "principle": [
+     "Within the harmonic approximation, the $3pN$ coupled atomic displacements of a crystal ($N$ primitive cells, $p$ atoms per basis) decouple via Fourier transformation into $3pN$ independent normal modes labelled by wavevector $\\mathbf{q}$ in the first Brillouin zone and branch index $s$. Imposing canonical commutation relations on the normal coordinates $\\hat{Q}_{\\mathbf{q},s}$ and conjugate momenta $\\hat{P}_{\\mathbf{q},s}$ reduces the lattice Hamiltonian strictly to $3pN$ uncoupled 1D quantum harmonic oscillators, each with eigenvalues $E_{\\mathbf{q},s} = (n_{\\mathbf{q},s} + \\frac{1}{2})\\hbar\\omega_s(\\mathbf{q})$.",
+     "The non-negative integer $n_{\\mathbf{q},s} = 0, 1, 2, \\dots$ is the occupation number of phonons in mode $(\\mathbf{q}, s)$. Phonons are spinless bosons, so any number can occupy the same mode; because anharmonic interactions and crystal boundaries freely create or destroy phonons, total phonon number is not conserved and the chemical potential vanishes ($\\mu = 0$), yielding the Bose-Einstein occupation factor. Even at $T = 0\\,\\text{K}$ ($n_{\\mathbf{q},s} = 0$), the crystal retains irreducible zero-point energy $\\sum_{\\mathbf{q},s}\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ and zero-point atomic motion—explaining why $^4\\text{He}$ stays liquid at ambient pressure down to $0\\,\\text{K}$ and why X-ray Bragg peaks suffer zero-temperature Debye-Waller attenuation.",
+     "Equally important is the distinction between true momentum and crystal momentum $\\hbar\\mathbf{q}$. For every internal mode ($\\mathbf{q} \\neq \\mathbf{0}$), the total mechanical momentum of all nuclei $\\sum_n \\mathbf{p}_n$ is identically zero; $\\hbar\\mathbf{q}$ arises solely from discrete lattice periodicity and is conserved in scattering events only up to a reciprocal lattice vector $\\hbar\\mathbf{G}$ (Normal processes for $\\mathbf{G} = \\mathbf{0}$, Umklapp processes for $\\mathbf{G} \\neq \\mathbf{0}$). In the interactive animation, sweeping temperature $T$ shows low-frequency acoustic modes entering the classical equipartition regime ($k_B T \\gg \\hbar\\omega$) first while high-frequency optical modes remain frozen out ($\\langle n \\rangle \\ll 1$) at low $T$; stepping the quantum number $n$ changes the collective wave amplitude in discrete $\\sqrt{n+1/2}$ increments without ever reaching zero at $n = 0$; varying $q$ shifts both $\\omega(q)$ and the level spacing $\\hbar\\omega(q)$.",
+     "The independent-phonon picture rests on the harmonic approximation ($|u| \\ll a$). A strictly harmonic crystal would have infinite phonon lifetimes, zero thermal expansion, and infinite thermal conductivity. Cubic and quartic anharmonic terms in real interatomic potentials couple modes together, causing finite phonon linewidths, thermal expansion, finite lattice thermal conductivity via Umklapp scattering, and soft-mode structural phase transitions."
+    ],
+    "equations": [
+     {
+      "name": "Quantised Lattice Hamiltonian",
+      "tex": "\\hat{H} = \\sum_{\\mathbf{q}, s} \\hbar\\omega_s(\\mathbf{q}) \\left( \\hat{a}_{\\mathbf{q}, s}^{\\dagger} \\hat{a}_{\\mathbf{q}, s} + \\frac{1}{2} \\right)",
+      "meaning": "Under the harmonic approximation and periodic boundary conditions, the total vibrational energy is a sum of independent quantum oscillators, including $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ zero-point energy per mode. Fails when displacements become large enough for anharmonic terms to matter.",
+      "vars": [
+       [
+        "\\hat{H}",
+        "Lattice vibrational Hamiltonian",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "\\omega_s(\\mathbf{q})",
+        "Angular frequency of mode (\\mathbf{q}, s)",
+        "\\text{rad}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\hat{a}_{\\mathbf{q}, s}^{\\dagger}, \\hat{a}_{\\mathbf{q}, s}",
+        "Phonon creation and annihilation operators",
+        "\\text{dimensionless}"
+       ]
+      ]
+     },
+     {
+      "name": "Bosonic Commutation Relation",
+      "tex": "\\left[ \\hat{a}_{\\mathbf{q}, s}, \\hat{a}_{\\mathbf{q}', s'}^{\\dagger} \\right] = \\delta_{\\mathbf{q}, \\mathbf{q}'} \\delta_{s, s'}",
+      "meaning": "Establishes that distinct normal modes are independent and that each mode obeys bosonic statistics with unbounded occupation number.",
+      "vars": [
+       [
+        "\\hat{a}_{\\mathbf{q}, s}",
+        "Annihilation operator for mode (\\mathbf{q}, s)",
+        "\\text{dimensionless}"
+       ],
+       [
+        "\\hat{a}_{\\mathbf{q}', s'}^{\\dagger}",
+        "Creation operator for mode (\\mathbf{q}', s')",
+        "\\text{dimensionless}"
+       ],
+       [
+        "\\delta_{\\mathbf{q}, \\mathbf{q}'}",
+        "Kronecker delta",
+        "\\text{dimensionless}"
+       ]
+      ]
+     },
+     {
+      "name": "Displacement Operator Expansion",
+      "tex": "\\hat{u}_n = \\sum_{q} \\sqrt{\\frac{\\hbar}{2 N M \\omega_q}} \\left( \\hat{a}_q e^{i q n a} + \\hat{a}_q^{\\dagger} e^{-i q n a} \\right)",
+      "meaning": "Expresses the displacement of atom $n$ in a 1D monatomic chain as a sum over all phonon modes, demonstrating that a single phonon is a delocalised plane-wave excitation.",
+      "vars": [
+       [
+        "\\hat{u}_n",
+        "Displacement operator of atom n",
+        "\\text{m}"
+       ],
+       [
+        "N",
+        "Number of primitive cells",
+        "\\text{dimensionless}"
+       ],
+       [
+        "M",
+        "Atomic mass",
+        "\\text{kg}"
+       ],
+       [
+        "a",
+        "Lattice spacing",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermal Occupation (Bose-Einstein)",
+      "tex": "\\langle n_{\\mathbf{q}, s} \\rangle = \\frac{1}{\\exp\\!\\left(\\dfrac{\\hbar\\omega_s(\\mathbf{q})}{k_B T}\\right) - 1}",
+      "meaning": "Equilibrium mean phonon number with $\\mu = 0$. Recovers classical equipartition $\\langle n \\rangle \\approx k_B T / (\\hbar\\omega)$ for $k_B T \\gg \\hbar\\omega$ and freezes out exponentially for $k_B T \\ll \\hbar\\omega$.",
+      "vars": [
+       [
+        "\\langle n_{\\mathbf{q}, s} \\rangle",
+        "Mean thermal phonon occupancy",
+        "\\text{dimensionless}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the harmonic Hamiltonian of a 1D monatomic chain ($N$ atoms of mass $M$, spring constant $C$, periodic boundary conditions): $\\hat{H} = \\sum_n \\frac{\\hat{p}_n^2}{2M} + \\frac{1}{2} C \\sum_n (\\hat{u}_{n+1} - \\hat{u}_n)^2$, with canonical commutators $[\\hat{u}_n, \\hat{p}_m] = i\\hbar\\delta_{nm}$.",
+     "Define complex normal coordinates $\\hat{Q}_q = \\sqrt{\\frac{M}{N}} \\sum_n \\hat{u}_n e^{-iqna}$ and conjugate momenta $\\hat{P}_q = \\frac{1}{\\sqrt{NM}} \\sum_n \\hat{p}_n e^{iqna}$. Hermiticity of $\\hat{u}_n, \\hat{p}_n$ gives $\\hat{Q}_q^\\dagger = \\hat{Q}_{-q}$ and $\\hat{P}_q^\\dagger = \\hat{P}_{-q}$, and the commutator evaluates to $[\\hat{Q}_q, \\hat{P}_{q'}] = \\frac{i\\hbar}{N}\\sum_n e^{i(q'-q)na} = i\\hbar\\delta_{qq'}$.",
+     "Using the lattice orthogonality sum $\\frac{1}{N}\\sum_n e^{i(q+q')na} = \\delta_{q,-q'}$, the kinetic energy becomes $\\frac{1}{2}\\sum_q \\hat{P}_q^\\dagger \\hat{P}_q$ and the potential energy becomes $\\frac{C}{2M}\\sum_q |e^{iqa}-1|^2 \\hat{Q}_q^\\dagger \\hat{Q}_q = \\frac{1}{2}\\sum_q \\omega_q^2 \\hat{Q}_q^\\dagger \\hat{Q}_q$, where $\\omega_q = 2\\sqrt{C/M}|\\sin(qa/2)|$ is the classical dispersion relation.",
+     "Introduce ladder operators $\\hat{a}_q = \\sqrt{\\frac{\\omega_q}{2\\hbar}} \\hat{Q}_q + \\frac{i}{\\sqrt{2\\hbar\\omega_q}} \\hat{P}_{-q}$ and $\\hat{a}_q^\\dagger = \\sqrt{\\frac{\\omega_q}{2\\hbar}} \\hat{Q}_{-q} - \\frac{i}{\\sqrt{2\\hbar\\omega_q}} \\hat{P}_q$. Direct evaluation gives $[\\hat{a}_q, \\hat{a}_{q'}^\\dagger] = \\frac{1}{2\\hbar}(-i[\\hat{Q}_q, \\hat{P}_{q'}] + i[\\hat{P}_{-q}, \\hat{Q}_{-q'}]) = \\delta_{qq'}$.",
+     "Form $\\sum_q \\hbar\\omega_q \\hat{a}_q^\\dagger \\hat{a}_q$, use $\\omega_{-q} = \\omega_q$ and $[\\hat{Q}_q, \\hat{P}_q] = i\\hbar$, and rearrange to obtain $\\hat{H} = \\sum_q \\hbar\\omega_q (\\hat{a}_q^\\dagger \\hat{a}_q + \\frac{1}{2})$. The number operator $\\hat{n}_q = \\hat{a}_q^\\dagger \\hat{a}_q$ has integer eigenvalues $n_q = 0, 1, 2, \\dots$",
+     "In thermal equilibrium at temperature $T$ ($\\beta = 1/k_B T$), the single-mode partition function is $Z_q = \\sum_{n=0}^{\\infty} e^{-(n+1/2)\\beta\\hbar\\omega_q} = \\frac{e^{-\\beta\\hbar\\omega_q/2}}{1 - e^{-\\beta\\hbar\\omega_q}}$. Differentiating $-\\ln Z_q$ with respect to $\\beta$ gives $\\langle E_q \\rangle = \\hbar\\omega_q \\left[(e^{\\beta\\hbar\\omega_q} - 1)^{-1} + \\frac{1}{2}\\right]$, yielding the Bose-Einstein occupancy $\\langle n_q \\rangle = (e^{\\hbar\\omega_q / k_B T} - 1)^{-1}$."
+    ],
+    "example": "Find the quantum energy, mean occupation number, and average mode energy of the zone-centre optical phonon in silicon ($\\tilde{\\nu} = 520\\,\\text{cm}^{-1}$) at $T = 300\\,\\text{K}$ and $T = 77\\,\\text{K}$. Step 1: Convert wavenumber to frequency and energy: $\\nu = c\\tilde{\\nu} = 2.998 \\times 10^{10}\\,\\text{cm/s} \\times 520\\,\\text{cm}^{-1} = 1.559 \\times 10^{13}\\,\\text{Hz} \\approx 15.6\\,\\text{THz}$, giving $\\hbar\\omega = h\\nu = 4.136 \\times 10^{-15}\\,\\text{eV}\\cdot\\text{s} \\times 1.559 \\times 10^{13}\\,\\text{s}^{-1} = 64.5\\,\\text{meV}$ (characteristic temperature $\\hbar\\omega / k_B = 748\\,\\text{K}$). Step 2: At $T = 300\\,\\text{K}$, $k_B T = 25.85\\,\\text{meV}$, so $x = \\hbar\\omega/(k_B T) = 64.47 / 25.85 = 2.494$ and $e^{2.494} = 12.11$. Thus $\\langle n \\rangle_{300\\,\\text{K}} = 1/(12.11 - 1) = 0.090$. The mean mode energy is $\\langle E \\rangle = (0.090 + 0.5) \\times 64.5\\,\\text{meV} = 38.1\\,\\text{meV}$, of which only $5.8\\,\\text{meV}$ is thermal excitation—well below the classical equipartition value $k_B T = 25.9\\,\\text{meV}$. Step 3: At liquid-nitrogen temperature $T = 77\\,\\text{K}$, $k_B T = 6.635\\,\\text{meV}$, $x = 9.717$, and $e^{9.717} \\approx 1.66 \\times 10^4$, giving $\\langle n \\rangle_{77\\,\\text{K}} \\approx 6.0 \\times 10^{-5}$: the optical mode is almost completely frozen out.",
+    "numbers": "Typical phonon energies $\\hbar\\omega \\sim 1\\text{--}100\\,\\text{meV}$ ($0.2\\text{--}25\\,\\text{THz}$); Debye temperatures $\\Theta_D \\approx 105\\,\\text{K}$ (Pb), $343\\,\\text{K}$ (Cu), $645\\,\\text{K}$ (Si), $2230\\,\\text{K}$ (diamond); room-temperature RMS atomic displacements $\\sim 0.05\\text{--}0.15\\,\\text{Å}$ ($1\\text{--}5\\%$ of lattice spacing).",
+    "history": "Einstein (1907) and Debye (1912) first quantised lattice vibrations to resolve the classical specific-heat anomaly at low temperature. Igor Tamm introduced the concept of elastic quanta in solids in 1930, and Yakov Frenkel coined the word 'phonon' by analogy with 'photon' in his 1932 textbook Wave Mechanics, inaugurating the quasiparticle concept that underpins modern condensed-matter physics.",
+    "applications": "Quantised phonons govern heat capacity, lattice thermal conductivity, and electron-phonon electrical resistivity in metals and semiconductors, and provide the pairing glue behind conventional BCS superconductivity.",
+    "misconceptions": [
+     "Misconception: 'A single phonon means one specific atom is vibrating strongly.' Correction: A normal mode is a plane wave spanning the entire crystal; one quantum $\\hbar\\omega_s(\\mathbf{q})$ is shared coherently across all $N$ atoms, giving each atom an amplitude contribution scaling as $1/\\sqrt{N}$.",
+     "Misconception: 'A phonon carries true mechanical momentum $\\hbar\\mathbf{q}$ like a billiard ball.' Correction: For every mode with $\\mathbf{q} \\neq \\mathbf{0}$, the crystal centre of mass does not move and total mechanical momentum is zero; $\\hbar\\mathbf{q}$ is quasi-momentum conserved only modulo $\\hbar\\mathbf{G}$.",
+     "Misconception: 'At $T = 0\\,\\text{K}$, all atoms freeze completely still on their lattice sites.' Correction: Because of Heisenberg's uncertainty principle, every normal mode retains zero-point energy $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$, so atoms continue to vibrate even at absolute zero."
+    ],
+    "quiz": [
+     {
+      "q": "Why is the chemical potential $\\mu = 0$ in the Bose-Einstein distribution for phonons?",
+      "options": [
+       "Because phonons are massless, and all massless particles must have $\\mu = 0$",
+       "Because total phonon number is not conserved, so minimising free energy sets $\\mu = (\\partial F / \\partial N_{\\text{ph}})_{T,V} = 0$",
+       "Because phonons are fermions whose Fermi surface shrinks to zero at low temperature",
+       "Because the harmonic approximation assumes zero interaction between atoms"
+      ],
+      "answer": 1,
+      "explain": "Phonons can be freely created or annihilated by anharmonic collisions and boundaries, so $N_{\\text{ph}}$ adjusts to minimise free energy, giving $\\mu = 0$ just like blackbody photons."
+     },
+     {
+      "q": "What is the total true mechanical momentum $\\sum_n p_n$ of a crystal excited with a single phonon of wavevector $q \\neq 0$?",
+      "options": [
+       "Zero; $\\hbar q$ is crystal momentum (quasi-momentum), not true mechanical momentum",
+       "Equal to $\\hbar q$",
+       "Equal to $N \\hbar q$",
+       "Equal to a reciprocal lattice vector $\\hbar G$"
+      ],
+      "answer": 0,
+      "explain": "For any finite wavevector $q \\neq 0$, summing the phase factor $e^{iqna}$ over all lattice sites yields zero, so the centre of mass stays stationary; $\\hbar q$ reflects discrete translational symmetry."
+     },
+     {
+      "q": "Which statement correctly describes a harmonic crystal at $T = 0\\,\\text{K}$?",
+      "options": [
+       "Its total energy is zero and every atom sits motionless at its equilibrium site",
+       "Only acoustic modes retain energy while optical modes have zero energy",
+       "Every normal mode retains $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$ of zero-point energy, so atoms still undergo zero-point motion",
+       "All phonons condense into the $\\mathbf{q} = \\mathbf{0}$ state"
+      ],
+      "answer": 2,
+      "explain": "Each quantised harmonic oscillator has ground-state energy $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q}) > 0$, producing irreducible zero-point vibrations even when all occupation numbers $n_{\\mathbf{q},s} = 0$."
+     }
+    ]
+   }
+  },
+  "inelastic_neutron": {
+   "zh": {
+    "summary": "非弹性中子散射利用热中子的波长与晶格间距相当、能量与声子能量相当的双重匹配特性，通过测量中子散射前后的动量与能量变化直接绘出整个第一布里渊区的声子色散曲线 $\\omega_s(\\mathbf{q})$。",
+    "analogy": "想探测一座昏暗大殿里所有乐器的音高与排布，你抛出的探测球既要尺寸跟乐器间距差不多（才能看清空间波纹），动能又要跟拨弦耗能差不多（才能从回弹速度明显读出失能或得能）：X 射线光子像子弹（能量太大，拨弦后速度几乎不变），可见光像大沙滩球（波长太长，分不清乐器间距），唯独热中子恰好是“刚刚好的乒乓球”。这一类比的局限在于：中子与原子核的作用并非经典台球碰撞，而是量子波在周期性核势中的相干衍射与单声子激发，且受极化点积 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$ 与零点振动衰减控制。",
+    "principle": [
+     "要完整测定固体在整个第一布里渊区内的声子色散 $\\omega_s(\\mathbf{q})$，探针必须同时满足两个苛刻条件：波矢大小与布里渊区尺度相当（$k \\sim \\pi/a \\sim 1\\text{--}3\\,\\text{Å}^{-1}$），能量又与典型声子能量处于同一量级（$E \\sim 5\\text{--}100\\,\\text{meV}$）。室温热中子（$E \\approx 25\\,\\text{meV}$）恰巧具有德布罗意波长 $\\lambda \\approx 1.8\\,\\text{Å}$（$k \\approx 3.5\\,\\text{Å}^{-1}$），完美实现双重匹配；相比之下，同波长的 X 射线能量高达 $\\sim 7\\,\\text{keV}$（需要极高分辨率的同步辐射非弹性 X 射线散射 IXS 才能分辨 meV 级能移），而可见光波矢小了三个量级，只能触及布里渊区中心。此外，中子不带电、直接与原子核发生短程强相互作用，能穿透厘米级块体单晶。",
+     "当入射波矢为 $\\mathbf{k}_i$ 的中子与晶体发生相干单声子非弹性散射，出射波矢变为 $\\mathbf{k}_f$ 时，必须同时满足能量守恒与准动量守恒：中子损失能量 $+\\hbar\\omega_s(\\mathbf{q})$ 对应在晶体中产生一个声子（斯托克斯过程），中子获得能量 $+\\hbar\\omega_s(\\mathbf{q})$ 对应吸收一个已有的热声子（反斯托克斯过程）；动量传递 $\\mathbf{Q} = \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{G} \\pm \\mathbf{q}$ 允许相差任意倒格矢 $\\mathbf{G}$。这一倒格矢自由度极为有用，它让实验者可以在高阶布里渊区中自由选择散射几何。",
+     "布罗克豪斯发明的三轴谱仪（TAS）由单色器晶体、样品台和分析器晶体三根转轴组成：单色器用布拉格衍射选定 $\\mathbf{k}_i$，分析器选定 $\\mathbf{k}_f$。实验中最核心的技巧是“恒 $\\mathbf{Q}$ 扫描”：一边改变 $E_i$（或 $E_f$），一边联动旋转样品角与散射角 $2\\theta$，使 $\\mathbf{Q} = \\mathbf{G} + \\mathbf{q}$ 始终锁死在倒空间的目标点上，于是探测器的计数峰直接给出该 $\\mathbf{q}$ 处的声子能量 $\\hbar\\omega_s(\\mathbf{q})$。单声子微分散射截面正比于极化选择因子 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$：若取 $\\mathbf{Q} \\parallel \\mathbf{q}$，仅纵向支（LA/LO）有信号；若选 $\\mathbf{G} \\perp \\mathbf{q}$ 使 $\\mathbf{Q}$ 沿横向偏振方向有分量，就能干净地分离出横向支（TA/TO）。",
+     "在交互动画中，转动样品取向与散射角 $2\\theta$ 时，你会看到由 $\\mathbf{k}_i, \\mathbf{k}_f, \\mathbf{Q}$ 组成的散射三角形在倒空间（厄瓦尔德图景）中如何联动以保持 $\\mathbf{Q}$ 固定；切换 $\\mathbf{Q} \\parallel \\mathbf{q}$ 与 $\\mathbf{G} \\perp \\mathbf{q}$ 几何时，纵向模与横向模的散射峰会依据 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}|^2$ 交替亮起或熄灭；调节样品温度 $T$ 时，中子得能峰与失能峰的强度比严格遵循细致平衡因子 $e^{-\\hbar\\omega/(k_B T)}$，低温下得能峰迅速消失，而失能峰因零点涨落（$\\langle n \\rangle + 1 \\to 1$）依然保持有限。",
+     "单声子简谐散射理论预言无限尖锐的 $\\delta$ 函数峰，但在真实实验中存在重要限制与偏离：非简谐声子-声子散射会使能谱峰展宽（半高宽反比于声子寿命 $\\tau$）并随温度漂移；高温大 $Q$ 时德拜-瓦勒因子 $e^{-2W(\\mathbf{Q})}$ 压低单声子信号，多声子散射抬高平滑本底；由于反应堆或散裂源的中子通量远低于同步辐射，实验通常需要厘米级大块单晶，且含强吸收核（如 $^{10}\\text{B}$、$\\text{Cd}$、$\\text{Gd}$）或强非相干散射核（如 $^{1}\\text{H}$）的样品往往需要同位素替代（如氘代）。"
+    ],
+    "equations": [
+     {
+      "name": "中子动能-波矢色散关系",
+      "tex": "E = \\frac{\\hbar^2 k^2}{2 m_n} \\approx 2.072\\, k^2 \\quad (E\\text{ 取 }\\text{meV},\\; k\\text{ 取 }\\text{Å}^{-1})",
+      "meaning": "非相对论自由中子的能量与波矢关系，决定了热中子（$E \\sim 25\\,\\text{meV}$）恰好同时匹配晶格倒空间尺度与声子能标。",
+      "vars": [
+       [
+        "E",
+        "中子动能",
+        "\\text{meV}"
+       ],
+       [
+        "k",
+        "中子波矢大小",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "m_n",
+        "中子质量（1.675\\times 10^{-27}）",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "单声子散射能量与准动量守恒",
+      "tex": "\\frac{\\hbar^2 k_i^2}{2 m_n} - \\frac{\\hbar^2 k_f^2}{2 m_n} = \\pm \\hbar\\omega_s(\\mathbf{q}), \\qquad \\mathbf{Q} = \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{G} \\pm \\mathbf{q}",
+      "meaning": "上号（$+$）对应产生一个声子（中子失能），下号（$-$）对应湮灭一个声子（中子得能）；$\\mathbf{G}$ 为任意倒格矢。严格适用于单声子相干过程。",
+      "vars": [
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "入射与散射中子波矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{Q}",
+        "散射波矢（动量传递/\\hbar）",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "倒格矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{q}, \\omega_s(\\mathbf{q})",
+        "声子波矢与角频率",
+        "\\text{Å}^{-1},\\;\\text{rad}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "单声子相干微分散射截面（单原子基元）",
+      "tex": "\\frac{\\mathrm{d}^2\\sigma}{\\mathrm{d}\\Omega\\,\\mathrm{d}E_f} \\propto \\frac{k_f}{k_i} \\sum_s \\frac{|\\mathbf{Q} \\cdot \\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2}{\\omega_s(\\mathbf{q})} e^{-2W(\\mathbf{Q})} \\left[ (\\langle n_{\\mathbf{q}, s} \\rangle + 1)\\delta(\\omega - \\omega_s) + \\langle n_{\\mathbf{q}, s} \\rangle \\delta(\\omega + \\omega_s) \\right]",
+      "meaning": "在玻恩近似、费米赝势与简谐近似下给出的单声子谱强度；$|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s|^2$ 控制纵横模选择定则，$e^{-2W(\\mathbf{Q})}$ 为德拜-瓦勒衰减因子，$\\hbar\\omega = E_i - E_f$。",
+      "vars": [
+       [
+        "\\boldsymbol{\\epsilon}_s(\\mathbf{q})",
+        "声子单位极化矢量",
+        "\\text{无量纲}"
+       ],
+       [
+        "e^{-2W(\\mathbf{Q})}",
+        "德拜-瓦勒因子",
+        "\\text{无量纲}"
+       ],
+       [
+        "\\langle n_{\\mathbf{q}, s} \\rangle",
+        "声子玻色占据数",
+        "\\text{无量纲}"
+       ]
+      ]
+     },
+     {
+      "name": "细致平衡关系",
+      "tex": "\\frac{S(\\mathbf{Q}, +\\omega)}{S(\\mathbf{Q}, -\\omega)} = \\frac{\\langle n_{\\mathbf{q}, s} \\rangle + 1}{\\langle n_{\\mathbf{q}, s} \\rangle} = \\exp\\!\\left( \\frac{\\hbar\\omega}{k_B T} \\right)",
+      "meaning": "热平衡下中子失能（产生声子）与得能（吸收声子）动力学结构因子之比仅取决于 $\\hbar\\omega/(k_B T)$，不依赖具体相互作用模型。",
+      "vars": [
+       [
+        "S(\\mathbf{Q}, \\omega)",
+        "动力学结构因子",
+        "\\text{s}"
+       ],
+       [
+        "\\hbar\\omega",
+        "中子能量损失 E_i - E_f",
+        "\\text{meV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "中子与晶格原子核的短程核力可用费米赝势描述：$V(\\mathbf{r}) = \\frac{2\\pi\\hbar^2}{m_n} \\sum_l b_l \\delta(\\mathbf{r} - \\mathbf{R}_l - \\hat{\\mathbf{u}}_l)$，其中 $b_l$ 为核散射长度，$\\mathbf{R}_l$ 为平衡格点位置，$\\hat{\\mathbf{u}}_l$ 为原子位移算符。",
+     "在一级玻恩近似下由费米黄金定则计算初态 $|\\mathbf{k}_i, \\lambda_i\\rangle$ 到末态 $|\\mathbf{k}_f, \\lambda_f\\rangle$ 的跃迁率，对初态热平均并对末态求和（范霍夫表述），得到相干微分散射截面 $\\frac{\\mathrm{d}^2\\sigma}{\\mathrm{d}\\Omega\\,\\mathrm{d}E_f} = \\frac{k_f}{k_i} \\frac{\\bar{b}^2}{2\\pi\\hbar} \\int_{-\\infty}^{\\infty} \\mathrm{d}t\\, e^{-i\\omega t} \\sum_{l,l'} e^{i\\mathbf{Q}\\cdot(\\mathbf{R}_l - \\mathbf{R}_{l'})} \\langle e^{-i\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0)} e^{i\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)} \\rangle$。",
+     "在简谐近似下，位移算符是声子算符的线性组合，应用布洛赫恒等式（高斯累积量展开）将热平均化简为 $e^{-2W(\\mathbf{Q})} \\exp\\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0))(\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)) \\rangle$，其中 $2W(\\mathbf{Q}) = \\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}})^2 \\rangle$ 给出德拜-瓦勒因子。",
+     "将指数按声子阶数泰勒展开：$1 + \\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0))(\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)) \\rangle + \\cdots$。零阶项给出弹性布拉格衍射（$\\omega = 0, \\mathbf{Q} = \\mathbf{G}$）；一阶项正是相干单声子非弹性散射（高阶项对应多声子本底）。",
+     "把海森堡绘景中的声子位移展开式 $\\hat{\\mathbf{u}}_l(t) \\propto \\sum_{\\mathbf{q},s} \\frac{\\boldsymbol{\\epsilon}_s(\\mathbf{q})}{\\sqrt{\\omega_s(\\mathbf{q})}} (\\hat{a}_{\\mathbf{q},s} e^{i(\\mathbf{q}\\cdot\\mathbf{R}_l - \\omega_s t)} + \\hat{a}_{\\mathbf{q},s}^\\dagger e^{-i(\\mathbf{q}\\cdot\\mathbf{R}_l - \\omega_s t)})$ 代入一阶项，利用 $\\langle \\hat{a}^\\dagger \\hat{a} \\rangle = \\langle n \\rangle$ 与 $\\langle \\hat{a} \\hat{a}^\\dagger \\rangle = \\langle n \\rangle + 1$。",
+     "对格点求和产生倒格矢选律 $\\sum_l e^{i(\\mathbf{Q} \\mp \\mathbf{q})\\cdot\\mathbf{R}_l} = N\\delta_{\\mathbf{Q} \\mp \\mathbf{q}, \\mathbf{G}}$，对时间积分产生能量守恒 $\\delta(\\omega \\mp \\omega_s(\\mathbf{q}))$，并自然给出极化因子 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$ 与细致平衡比值 $(\\langle n \\rangle + 1)/\\langle n \\rangle = e^{\\hbar\\omega_s/(k_B T)}$。"
+    ],
+    "example": "用三轴中子谱仪在室温（$300\\,\\text{K}$）下测定面心立方铝（Al，晶格常数 $a = 4.05\\,\\text{Å}$）沿 $[100]$ 方向布里渊区中点（$q = 0.5 \\times \\frac{2\\pi}{a}$）的声子。实验固定出射中子能量 $E_f = 14.7\\,\\text{meV}$，并在倒空间固定 $\\mathbf{Q} = \\mathbf{G}_{200} + \\mathbf{q} = (2.5, 0, 0)\\frac{2\\pi}{a}$ 进行恒 $\\mathbf{Q}$ 扫描，在入射能量 $E_i = 42.7\\,\\text{meV}$ 处观测到尖锐的中子失能峰。步骤 1：声子能量 $\\hbar\\omega = E_i - E_f = 42.7 - 14.7 = 28.0\\,\\text{meV}$，对应频率 $\\nu = 28.0 / 4.136 = 6.77\\,\\text{THz}$。步骤 2：由 $k = \\sqrt{E / 2.072}$ 计算波矢大小，$k_i = \\sqrt{42.7 / 2.072} = 4.54\\,\\text{Å}^{-1}$，$k_f = \\sqrt{14.7 / 2.072} = 2.66\\,\\text{Å}^{-1}$；目标散射波矢 $Q = 2.5 \\times \\frac{2\\pi}{4.05} = 3.88\\,\\text{Å}^{-1}$。步骤 3：由余弦定理 $Q^2 = k_i^2 + k_f^2 - 2 k_i k_f \\cos(2\\theta)$ 得 $\\cos(2\\theta) = \\frac{20.61 + 7.09 - 15.04}{2 \\times 4.54 \\times 2.66} = \\frac{12.66}{24.18} = 0.5235$，故散射角 $2\\theta = 58.4^\\circ$。步骤 4：由于 $\\mathbf{Q} \\parallel [100] \\parallel \\mathbf{q}$，仅纵向极化 $\\boldsymbol{\\epsilon} \\parallel [100]$ 满足 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}|^2 \\neq 0$，因此该峰唯一确定为铝在 $(0.5,0,0)$ 处的纵向声学支（LA）声子；且 $300\\,\\text{K}$ 下失能峰与得能峰强度比为 $e^{28.0 / 25.85} \\approx 2.95$。",
+    "numbers": "热中子典型能量 $5\\text{--}100\\,\\text{meV}$（波长 $0.9\\text{--}4.0\\,\\text{Å}$）；三轴谱仪能量分辨率 $\\Delta E \\sim 0.1\\text{--}1\\,\\text{meV}$，波矢分辨率 $\\Delta Q \\sim 0.01\\text{--}0.05\\,\\text{Å}^{-1}$；典型单晶样品体积 $\\sim 0.1\\text{--}5\\,\\text{cm}^3$。",
+    "history": "1955 年起，加拿大乔克河实验室的伯特伦·布罗克豪斯（Bertram Brockhouse）首创三轴中子谱仪并发明恒 $\\mathbf{Q}$ 扫描技术，相继直接测出铝、锗、硅、铅和钠的完整声子色散曲线，首次在全布里渊区尺度上实验证实了声子量子化理论。布罗克豪斯因“发展中子谱学”与克利福德·沙尔分享了 1994 年诺贝尔物理学奖。",
+    "applications": "除绘制各类金属、半导体、热电与超导材料的声子谱外，非弹性中子散射还能捕捉电声子耦合引起的科恩反常（Kohn anomaly）、相变前的软模坍塌，并利用中子自旋磁矩直接测量磁性材料中的磁振子（magnon）色散。",
+    "misconceptions": [
+     "误区：“中子像 X 射线一样主要被原子外层电子散射，因此重原子散射一定更强。” 纠正：核散射中子与原子核通过短程强力作用，散射长度 $b$ 随核素（甚至同位素）不规则变化，轻元素（如氘、碳、氧）也能产生极强散射，这反而使中子特别擅长探测轻原子振动。",
+     "误区：“在第一布里渊区里随便选一个 $\\mathbf{Q} = \\mathbf{q}$ 就能同时测出纵向和横向所有声子支。” 纠正：当 $\\mathbf{G} = \\mathbf{0}$ 时 $\\mathbf{Q} = \\mathbf{q}$ 恒与横向极化 $\\boldsymbol{\\epsilon}_T$ 垂直，$|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_T|^2 = 0$，横向声子完全不可见；必须借用非零倒格矢 $\\mathbf{G}$（高阶布里渊区）使 $\\mathbf{Q} = \\mathbf{G} + \\mathbf{q}$ 具有横向分量才能测到 TA/TO 支。",
+     "误区：“低温下中子既不能得能也不能失能，非弹性散射信号会全部消失。” 纠正：低温下热声子数 $\\langle n \\rangle \\to 0$ 仅使中子得能（吸收声子）峰指数消失；中子失能（产生声子）峰正比于 $\\langle n \\rangle + 1 \\to 1$，在绝对零度依然清晰可测。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么热中子（$E \\approx 25\\,\\text{meV}$）特别适合测量全布里渊区的声子色散曲线？",
+      "options": [
+       "因为中子带正电，能与晶格中的离子实产生强烈的库仑共振",
+       "因为热中子的德布罗意波长（$\\sim 1.8\\,\\text{Å}$）与晶格间距相当，同时动能与声子能量（$10\\text{--}100\\,\\text{meV}$）处于同一量级",
+       "因为中子速度接近光速，可以忽略晶体的热运动",
+       "因为中子只能激发光学支声子，避免了声学支干扰"
+      ],
+      "answer": 1,
+      "explain": "由 $E = \\hbar^2 k^2 / (2m_n)$ 可知，质量较大的热中子在 $25\\,\\text{meV}$ 时就拥有 $k \\approx 3.5\\,\\text{Å}^{-1}$ 的大波矢，同时满足动量与能量双重匹配。"
+     },
+     {
+      "q": "在相干单声子中子散射中，若想专门测量波矢 $\\mathbf{q}$ 沿 $[100]$ 方向的横向声学支（TA），应如何选择散射波矢 $\\mathbf{Q} = \\mathbf{G} + \\mathbf{q}$？",
+      "options": [
+       "令 $\\mathbf{G} = \\mathbf{0}$，使 $\\mathbf{Q} = \\mathbf{q}$ 沿 $[100]$ 方向",
+       "选择 $\\mathbf{G} = (2,0,0)\\frac{2\\pi}{a}$ 使 $\\mathbf{Q}$ 严格平行于 $\\mathbf{q}$",
+       "选择不平行于 $\\mathbf{q}$ 的倒格矢（如 $\\mathbf{G} = (0,2,0)\\frac{2\\pi}{a}$），使 $\\mathbf{Q}$ 在横向极化矢量 $\\boldsymbol{\\epsilon}_T$ 方向有大分量",
+       "将样品加热到熔点以上以消除极化限制"
+      ],
+      "answer": 2,
+      "explain": "散射强度正比于 $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$；对 TA 模 $\\boldsymbol{\\epsilon}_T \\perp \\mathbf{q}$，必须引入垂直（或不平行）于 $\\mathbf{q}$ 的倒格矢 $\\mathbf{G}$ 才能使点积非零。"
+     },
+     {
+      "q": "保持恒 $\\mathbf{Q}$ 扫描条件，将样品温度逐步降至接近 $0\\,\\text{K}$ 时，中子得能峰（吸收声子）与失能峰（产生声子）会如何变化？",
+      "options": [
+       "得能峰按 $e^{-\\hbar\\omega/(k_B T)}$ 指数趋近于零，而失能峰趋向有限常数",
+       "失能峰指数趋近于零，而得能峰不断增强",
+       "两峰同时指数趋近于零",
+       "两峰强度保持相等，仅峰宽变窄"
+      ],
+      "answer": 0,
+      "explain": "吸收声子要求晶体中预先存在热声子（正比于 $\\langle n \\rangle$），低温下趋零；产生声子正比于 $\\langle n \\rangle + 1$，即使 $T \\to 0$ 仍有自发激发。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Inelastic neutron scattering exploits thermal neutrons—whose wavelengths match interatomic spacings and whose energies match phonon energies simultaneously—to map the complete phonon dispersion curves $\\omega_s(\\mathbf{q})$ across the entire first Brillouin zone.",
+    "analogy": "Imagine trying to map both the layout and pitch of every instrument in a dark concert hall by tossing balls into it: an X-ray photon is like a rifle bullet (far too energetic to notice the tiny energy cost of plucking a string), visible light is like a beach ball (far too large to resolve spacing between instruments), whereas a thermal neutron is a perfectly sized ping-pong ball whose rebound angle and speed reveal both wavelength and pitch. The analogy fails because neutron scattering is a coherent quantum-wave diffraction process from nuclear potentials governed by the polarisation selection factor $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$ and zero-point Debye-Waller attenuation, not classical billiard collisions.",
+    "principle": [
+     "Mapping a full phonon dispersion relation $\\omega_s(\\mathbf{q})$ across the Brillouin zone requires a probe that matches crystal wavevectors ($k \\sim \\pi/a \\sim 1\\text{--}3\\,\\text{Å}^{-1}$) and phonon energies ($\\hbar\\omega \\sim 5\\text{--}100\\,\\text{meV}$) at the same time. Thermal neutrons ($E \\approx 25\\,\\text{meV}$) have de Broglie wavelength $\\lambda \\approx 1.8\\,\\text{Å}$ ($k \\approx 3.5\\,\\text{Å}^{-1}$), hitting both scales simultaneously. By contrast, $1.8\\,\\text{Å}$ X-rays carry $\\sim 7\\,\\text{keV}$ (making meV shifts a $10^{-6}$ relative change that requires specialised synchrotron IXS monochromators), while visible photons have wavevectors three orders of magnitude too small to leave the zone centre. Being electrically neutral, neutrons interact directly with nuclei via the short-range strong force and penetrate centimetres into bulk crystals.",
+     "In coherent one-phonon scattering from incident wavevector $\\mathbf{k}_i$ to final wavevector $\\mathbf{k}_f$, energy and crystal momentum are conserved simultaneously: neutron energy loss ($E_i - E_f = +\\hbar\\omega_s(\\mathbf{q})$) creates a phonon (Stokes), while energy gain ($E_i - E_f = -\\hbar\\omega_s(\\mathbf{q})$) annihilates an existing thermal phonon (anti-Stokes). Momentum transfer $\\mathbf{Q} = \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{G} \\pm \\mathbf{q}$ is conserved up to any reciprocal lattice vector $\\mathbf{G}$, giving the experimenter freedom to measure the same reduced wavevector $\\mathbf{q}$ in higher Brillouin zones.",
+     "Bertram Brockhouse's triple-axis spectrometer (TAS) uses three rotational axes—a monochromator crystal selecting $\\mathbf{k}_i$, the oriented sample, and an analyser crystal selecting $\\mathbf{k}_f$—to perform constant-$\\mathbf{Q}$ scans. By coordinating sample rotation and scattering angle $2\\theta$ while sweeping $E_i$ (or $E_f$), $\\mathbf{Q}$ stays locked on one reciprocal-space point and intensity peaks read off $\\hbar\\omega_s(\\mathbf{q})$ directly. Because the one-phonon cross-section contains the polarisation factor $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$, aligning $\\mathbf{Q} \\parallel \\mathbf{q}$ selects purely longitudinal (LA/LO) branches, whereas choosing $\\mathbf{G} \\perp \\mathbf{q}$ projects $\\mathbf{Q}$ onto the transverse polarisation vector to isolate TA/TO branches cleanly.",
+     "In the interactive animation, adjusting the sample orientation and scattering angle $2\\theta$ illustrates how the $(\\mathbf{k}_i, \\mathbf{k}_f, \\mathbf{Q})$ scattering triangle pivots across the reciprocal lattice to hold $\\mathbf{Q}$ fixed; toggling between $\\mathbf{Q} \\parallel \\mathbf{q}$ and $\\mathbf{G} \\perp \\mathbf{q}$ geometries lights up longitudinal or transverse peaks selectively via $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}|^2$; sweeping temperature $T$ shows the anti-Stokes (energy-gain) peak shrinking exponentially relative to the Stokes (energy-loss) peak according to detailed balance $e^{-\\hbar\\omega/(k_B T)}$, while the Stokes peak persists down to $T = 0\\,\\text{K}$.",
+     "The harmonic one-phonon formula predicts infinitely sharp $\\delta$-function peaks, whereas real anharmonic interactions broaden the peaks (linewidth $\\Gamma \\propto 1/\\tau$ measures phonon lifetime) and shift energies with temperature. At high $T$ and large $Q$, the Debye-Waller factor $e^{-2W(\\mathbf{Q})}$ suppresses one-phonon intensity while multi-phonon scattering builds a smooth background. Because reactor and spallation neutron beams have much lower flux than synchrotrons, measurements typically require centimetre-scale single crystals, and strong neutron absorbers ($^{10}\\text{B}$, $\\text{Cd}$, $\\text{Gd}$) or incoherent scatterers ($^{1}\\text{H}$) often demand isotopic substitution such as deuteration."
+    ],
+    "equations": [
+     {
+      "name": "Neutron Energy-Wavevector Relation",
+      "tex": "E = \\frac{\\hbar^2 k^2}{2 m_n} \\approx 2.072\\, k^2 \\quad (E\\text{ in meV},\\; k\\text{ in Å}^{-1})",
+      "meaning": "Non-relativistic free-neutron dispersion showing why thermal neutrons ($E \\sim 25\\,\\text{meV}$) match both Brillouin-zone wavevectors and phonon energies.",
+      "vars": [
+       [
+        "E",
+        "Neutron kinetic energy",
+        "\\text{meV}"
+       ],
+       [
+        "k",
+        "Neutron wavevector magnitude",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "m_n",
+        "Neutron mass (1.675\\times 10^{-27})",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "One-Phonon Conservation Laws",
+      "tex": "\\frac{\\hbar^2 k_i^2}{2 m_n} - \\frac{\\hbar^2 k_f^2}{2 m_n} = \\pm \\hbar\\omega_s(\\mathbf{q}), \\qquad \\mathbf{Q} = \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{G} \\pm \\mathbf{q}",
+      "meaning": "Upper sign ($+$) denotes phonon creation (neutron energy loss) and lower sign ($-$) denotes phonon annihilation (energy gain); $\\mathbf{G}$ is any reciprocal lattice vector. Valid for coherent one-phonon events.",
+      "vars": [
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "Incident and scattered neutron wavevectors",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{Q}",
+        "Scattering vector (momentum transfer/\\hbar)",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "Reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{q}, \\omega_s(\\mathbf{q})",
+        "Phonon wavevector and angular frequency",
+        "\\text{Å}^{-1},\\;\\text{rad}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Coherent One-Phonon Cross-Section (Bravais Lattice)",
+      "tex": "\\frac{\\mathrm{d}^2\\sigma}{\\mathrm{d}\\Omega\\,\\mathrm{d}E_f} \\propto \\frac{k_f}{k_i} \\sum_s \\frac{|\\mathbf{Q} \\cdot \\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2}{\\omega_s(\\mathbf{q})} e^{-2W(\\mathbf{Q})} \\left[ (\\langle n_{\\mathbf{q}, s} \\rangle + 1)\\delta(\\omega - \\omega_s) + \\langle n_{\\mathbf{q}, s} \\rangle \\delta(\\omega + \\omega_s) \\right]",
+      "meaning": "Obtained in the first Born approximation with Fermi pseudopotentials and harmonic phonons; $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s|^2$ gives the longitudinal/transverse selection rule, $e^{-2W(\\mathbf{Q})}$ is the Debye-Waller factor, and $\\hbar\\omega = E_i - E_f$.",
+      "vars": [
+       [
+        "\\boldsymbol{\\epsilon}_s(\\mathbf{q})",
+        "Unit phonon polarisation vector",
+        "\\text{dimensionless}"
+       ],
+       [
+        "e^{-2W(\\mathbf{Q})}",
+        "Debye-Waller attenuation factor",
+        "\\text{dimensionless}"
+       ],
+       [
+        "\\langle n_{\\mathbf{q}, s} \\rangle",
+        "Bose-Einstein phonon occupancy",
+        "\\text{dimensionless}"
+       ]
+      ]
+     },
+     {
+      "name": "Detailed Balance",
+      "tex": "\\frac{S(\\mathbf{Q}, +\\omega)}{S(\\mathbf{Q}, -\\omega)} = \\frac{\\langle n_{\\mathbf{q}, s} \\rangle + 1}{\\langle n_{\\mathbf{q}, s} \\rangle} = \\exp\\!\\left( \\frac{\\hbar\\omega}{k_B T} \\right)",
+      "meaning": "Model-independent thermal-equilibrium ratio of neutron energy-loss (creation) to energy-gain (annihilation) dynamic structure factor.",
+      "vars": [
+       [
+        "S(\\mathbf{Q}, \\omega)",
+        "Dynamic structure factor",
+        "\\text{s}"
+       ],
+       [
+        "\\hbar\\omega",
+        "Neutron energy loss E_i - E_f",
+        "\\text{meV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model the short-range neutron-nucleus interaction with the Fermi pseudopotential $V(\\mathbf{r}) = \\frac{2\\pi\\hbar^2}{m_n} \\sum_l b_l \\delta(\\mathbf{r} - \\mathbf{R}_l - \\hat{\\mathbf{u}}_l)$, where $b_l$ is the nuclear scattering length, $\\mathbf{R}_l$ the equilibrium lattice site, and $\\hat{\\mathbf{u}}_l$ the atomic displacement operator.",
+     "Apply Fermi's golden rule in the first Born approximation, average over initial thermal states, and sum over final crystal states (Van Hove formalism) to write the coherent cross-section as $\\frac{\\mathrm{d}^2\\sigma}{\\mathrm{d}\\Omega\\,\\mathrm{d}E_f} = \\frac{k_f}{k_i} \\frac{\\bar{b}^2}{2\\pi\\hbar} \\int_{-\\infty}^{\\infty} \\mathrm{d}t\\, e^{-i\\omega t} \\sum_{l,l'} e^{i\\mathbf{Q}\\cdot(\\mathbf{R}_l - \\mathbf{R}_{l'})} \\langle e^{-i\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0)} e^{i\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)} \\rangle$.",
+     "For harmonic vibrations, $\\hat{\\mathbf{u}}_l$ is linear in phonon ladder operators; applying Bloch's identity reduces the thermal expectation value to $e^{-2W(\\mathbf{Q})} \\exp\\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0))(\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)) \\rangle$, where $2W(\\mathbf{Q}) = \\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}})^2 \\rangle$ defines the Debye-Waller exponent.",
+     "Expand the exponential in powers of the displacement correlator: $1 + \\langle (\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_{l'}(0))(\\mathbf{Q}\\cdot\\hat{\\mathbf{u}}_l(t)) \\rangle + \\cdots$. The zeroth-order term gives elastic Bragg diffraction ($\\omega = 0, \\mathbf{Q} = \\mathbf{G}$), while the first-order term gives coherent one-phonon scattering (higher terms give multi-phonon background).",
+     "Substitute the Heisenberg-picture phonon expansion $\\hat{\\mathbf{u}}_l(t) \\propto \\sum_{\\mathbf{q},s} \\frac{\\boldsymbol{\\epsilon}_s(\\mathbf{q})}{\\sqrt{\\omega_s(\\mathbf{q})}} (\\hat{a}_{\\mathbf{q},s} e^{i(\\mathbf{q}\\cdot\\mathbf{R}_l - \\omega_s t)} + \\hat{a}_{\\mathbf{q},s}^\\dagger e^{-i(\\mathbf{q}\\cdot\\mathbf{R}_l - \\omega_s t)})$ into the first-order term and evaluate $\\langle \\hat{a}^\\dagger \\hat{a} \\rangle = \\langle n \\rangle$ and $\\langle \\hat{a} \\hat{a}^\\dagger \\rangle = \\langle n \\rangle + 1$.",
+     "Summing over lattice sites enforces crystal-momentum conservation $\\sum_l e^{i(\\mathbf{Q} \\mp \\mathbf{q})\\cdot\\mathbf{R}_l} = N\\delta_{\\mathbf{Q} \\mp \\mathbf{q}, \\mathbf{G}}$, and integrating over time enforces energy conservation $\\delta(\\omega \\mp \\omega_s(\\mathbf{q}))$, yielding the polarisation weight $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$ and the detailed-balance ratio $(\\langle n \\rangle + 1)/\\langle n \\rangle = e^{\\hbar\\omega_s/(k_B T)}$."
+    ],
+    "example": "In a room-temperature ($300\\,\\text{K}$) triple-axis scan on fcc aluminium ($a = 4.05\\,\\text{Å}$), the analyser is fixed at $E_f = 14.7\\,\\text{meV}$ and a constant-$\\mathbf{Q}$ scan is performed at $\\mathbf{Q} = \\mathbf{G}_{200} + \\mathbf{q} = (2.5, 0, 0)\\frac{2\\pi}{a}$ (halfway from $\\Gamma$ to $X$ along $[100]$). A sharp neutron energy-loss peak appears at $E_i = 42.7\\,\\text{meV}$. Step 1: The phonon energy is $\\hbar\\omega = E_i - E_f = 42.7 - 14.7 = 28.0\\,\\text{meV}$, corresponding to $\\nu = 28.0 / 4.136 = 6.77\\,\\text{THz}$. Step 2: Using $k = \\sqrt{E / 2.072}$, we get $k_i = \\sqrt{42.7 / 2.072} = 4.54\\,\\text{Å}^{-1}$ and $k_f = \\sqrt{14.7 / 2.072} = 2.66\\,\\text{Å}^{-1}$, while $Q = 2.5 \\times \\frac{2\\pi}{4.05} = 3.88\\,\\text{Å}^{-1}$. Step 3: The law of cosines $Q^2 = k_i^2 + k_f^2 - 2 k_i k_f \\cos(2\\theta)$ gives $\\cos(2\\theta) = \\frac{20.61 + 7.09 - 15.04}{2 \\times 4.54 \\times 2.66} = \\frac{12.66}{24.18} = 0.5235$, so the scattering angle is $2\\theta = 58.4^\\circ$. Step 4: Since $\\mathbf{Q} \\parallel [100] \\parallel \\mathbf{q}$, only longitudinal polarisation $\\boldsymbol{\\epsilon} \\parallel [100]$ has $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}|^2 \\neq 0$, uniquely identifying the peak as the LA mode at $(0.5, 0, 0)$; at $300\\,\\text{K}$, the energy-loss to energy-gain intensity ratio is $e^{28.0/25.85} \\approx 2.95$.",
+    "numbers": "Thermal neutron energies $5\\text{--}100\\,\\text{meV}$ ($\\lambda \\approx 0.9\\text{--}4.0\\,\\text{Å}$); triple-axis resolution $\\Delta E \\sim 0.1\\text{--}1\\,\\text{meV}$, $\\Delta Q \\sim 0.01\\text{--}0.05\\,\\text{Å}^{-1}$; typical single-crystal volume $\\sim 0.1\\text{--}5\\,\\text{cm}^3$.",
+    "history": "Starting around 1955 at Chalk River Nuclear Laboratories in Canada, Bertram Brockhouse invented the triple-axis spectrometer and the constant-$\\mathbf{Q}$ scan, measuring the first full phonon dispersion curves in Al, Ge, Si, Pb, and Na and directly confirming quantised lattice dynamics. Brockhouse shared the 1994 Nobel Prize in Physics with Clifford Shull for developing neutron spectroscopy.",
+    "applications": "Beyond mapping phonon dispersions in metals, semiconductors, thermoelectrics, and superconductors, inelastic neutron scattering detects Kohn anomalies from electron-phonon coupling, tracks soft-mode collapses at structural phase transitions, and—via the neutron magnetic moment—measures magnon spectra in magnetic solids.",
+    "misconceptions": [
+     "Misconception: 'Like X-rays, neutrons scatter mainly from atomic electrons, so heavy elements always scatter most strongly.' Correction: Nuclear scattering proceeds via the short-range strong force, whose scattering length $b$ varies irregularly across nuclei and isotopes—allowing light atoms such as D, C, and O to scatter strongly.",
+     "Misconception: 'Scanning inside the first Brillouin zone with $\\mathbf{Q} = \\mathbf{q}$ reveals both longitudinal and transverse phonon branches.' Correction: For $\\mathbf{G} = \\mathbf{0}$, $\\mathbf{Q} = \\mathbf{q}$ is strictly perpendicular to every transverse polarisation $\\boldsymbol{\\epsilon}_T$, so $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_T|^2 = 0$; one must use a non-zero $\\mathbf{G}$ in a higher zone to see TA/TO modes.",
+     "Misconception: 'Near $T = 0\\,\\text{K}$, all inelastic neutron peaks disappear because thermal vibrations freeze out.' Correction: Only the energy-gain (phonon annihilation) peak vanishes as $\\langle n \\rangle \\to 0$; the energy-loss (phonon creation) peak scales as $\\langle n \\rangle + 1 \\to 1$ and remains strong even at absolute zero."
+    ],
+    "quiz": [
+     {
+      "q": "Why are thermal neutrons ($E \\approx 25\\,\\text{meV}$) uniquely suited to measuring phonon dispersion across the full Brillouin zone?",
+      "options": [
+       "Because neutrons are positively charged and resonate with ion cores",
+       "Because their de Broglie wavelength ($\\sim 1.8\\,\\text{Å}$) matches crystal lattice spacings while their kinetic energy matches phonon energies ($10\\text{--}100\\,\\text{meV}$)",
+       "Because they travel near the speed of light and freeze out lattice motion",
+       "Because they couple exclusively to optical phonons without acoustic interference"
+      ],
+      "answer": 1,
+      "explain": "Because of the neutron's large mass, $E = \\hbar^2 k^2 / (2m_n)$ gives $k \\approx 3.5\\,\\text{Å}^{-1}$ at $E = 25\\,\\text{meV}$, matching both momentum and energy scales of lattice vibrations."
+     },
+     {
+      "q": "To isolate a transverse acoustic (TA) phonon with $\\mathbf{q}$ along $[100]$ in coherent one-phonon neutron scattering, how should you choose $\\mathbf{Q} = \\mathbf{G} + \\mathbf{q}$?",
+      "options": [
+       "Set $\\mathbf{G} = \\mathbf{0}$ so that $\\mathbf{Q} = \\mathbf{q}$ lies along $[100]$",
+       "Choose $\\mathbf{G} = (2,0,0)\\frac{2\\pi}{a}$ so $\\mathbf{Q}$ is strictly parallel to $\\mathbf{q}$",
+       "Choose a reciprocal lattice vector not parallel to $\\mathbf{q}$ (such as $\\mathbf{G} = (0,2,0)\\frac{2\\pi}{a}$) so $\\mathbf{Q}$ has a large projection along $\\boldsymbol{\\epsilon}_T$",
+       "Heat the crystal above its melting point to lift the polarisation selection rule"
+      ],
+      "answer": 2,
+      "explain": "The one-phonon intensity scales as $|\\mathbf{Q}\\cdot\\boldsymbol{\\epsilon}_s(\\mathbf{q})|^2$; because $\\boldsymbol{\\epsilon}_T \\perp \\mathbf{q}$, a non-collinear $\\mathbf{G}$ is required for a non-zero dot product."
+     },
+     {
+      "q": "During a constant-$\\mathbf{Q}$ neutron scan, what happens to the energy-gain (phonon annihilation) and energy-loss (phonon creation) peaks as $T \\to 0\\,\\text{K}$?",
+      "options": [
+       "The energy-gain peak vanishes exponentially as $e^{-\\hbar\\omega/(k_B T)}$ while the energy-loss peak stays finite",
+       "The energy-loss peak vanishes while the energy-gain peak grows",
+       "Both peaks vanish exponentially together",
+       "Both peaks remain equal in height and simply narrow"
+      ],
+      "answer": 0,
+      "explain": "Annihilating a phonon requires a pre-existing thermal phonon ($\\propto \\langle n \\rangle \\to 0$), whereas creating a phonon scales as $\\langle n \\rangle + 1 \\to 1$ and persists at $T = 0\\,\\text{K}$."
+     }
+    ]
+   }
+  },
+  "raman": {
+   "zh": {
+    "summary": "拉曼散射与布里渊散射分别是可见光与晶体布里渊区中心（$\\mathbf{q} \\approx \\mathbf{0}$）光学支声子和声学支声子发生的非弹性光散射，通过散射光频移直接测量光学模频率、声速与晶体对称性。",
+    "analogy": "把入射激光想象成一束高频无线电载波，照射在不停振动的晶体上：晶格振动会周期性地改变介质的“光学弹性”（电极化率），就像给载波叠加上了低频音频调制，从而在原载波频率（瑞利弹性散射）两侧生出上下两个“边带”——下边带（斯托克斯）相当于把能量交给声子，上边带（反斯托克斯）相当于从声子借走能量。这一经典调幅类比在两点上失效：第一，经典调幅预言上下边带强度完全相等，但量子力学指出低温下缺少热声子，反斯托克斯线会比斯托克斯线弱得多直至消失；第二，能否出现拉曼边带还严格受晶体群论对称性选择定则约束。",
+    "principle": [
+     "当频率为 $\\omega_i$、波矢为 $\\mathbf{k}_i$ 的单色光进入折射率为 $n$ 的晶体时，光电场 $\\mathbf{E}_i$ 极化原子周围电子云并感生振荡偶极矩 $\\mathbf{P} = \\varepsilon_0 \\boldsymbol{\\chi}\\mathbf{E}_i$。若某简正振动模 $Q(t)$ 能够调制电极化率张量（即 $\\partial\\boldsymbol{\\chi}/\\partial Q \\neq 0$），极化强度就会在基频 $\\omega_i$（弹性瑞利散射）之外产生差频 $\\omega_s = \\omega_i - \\omega_p$（斯托克斯散射，产生一个声子）与和频 $\\omega_s = \\omega_i + \\omega_p$（反斯托克斯散射，湮灭一个声子）。",
+     "能量守恒与动量守恒 $\\mathbf{k}_i = \\mathbf{k}_s \\pm \\mathbf{q}$ 共同决定了光学散射的独特视野：可见光波长 $\\lambda_0 \\sim 500\\,\\text{nm}$，即使在背散射几何（散射角 $\\theta = 180^\\circ$）下，最大动量传递 $q_{\\max} = 2k_i = 4\\pi n / \\lambda_0 \\sim 10^{-3}\\text{--}10^{-2}\\,\\text{Å}^{-1}$，仅占布里渊区边界 $\\pi/a \\sim 1\\,\\text{Å}^{-1}$ 的千分之几。因此，一级拉曼与布里渊散射都只能探测布里渊区中心 $\\Gamma$ 点（$\\mathbf{q} \\approx \\mathbf{0}$）附近的声子。",
+     "二者的根本区别在于耦合的声子支不同。拉曼散射探测**光学支声子**，它们在 $\\mathbf{q} \\to \\mathbf{0}$ 处频率有限且色散平坦（典型频移 $100\\text{--}1600\\,\\text{cm}^{-1}$，约 $3\\text{--}50\\,\\text{THz}$），因此拉曼频移几乎不随散射角 $\\theta$ 变化，用光栅光谱仪即可分辨。布里渊散射则通过光弹效应探测**声学支声子**（声波），其色散满足 $\\omega_p = v_s q = 2 n v_s (\\omega_i/c)\\sin(\\theta/2)$，频移正比于 $\\sin(\\theta/2)$ 且很小（$1\\text{--}100\\,\\text{GHz}$，$0.03\\text{--}3\\,\\text{cm}^{-1}$），通常需借助法布里-珀罗干涉仪分辨，由此可直接换算各晶向声速与弹性常数 $C_{ij}$。",
+     "量子电动力学给出反斯托克斯与斯托克斯强度比正比于 $e^{-\\hbar\\omega_p/(k_B T)}$，这使拉曼光谱兼具非接触局域测温功能。此外，对称性决定了**互斥定则**：在具有反演中心的晶体中，极化率是偶宇称张量而电偶极矩是奇宇称矢量，故同一简正模不可能既具拉曼活性又具红外活性——例如硅和金刚石的区中心光学模为拉曼活性、红外禁戒，而 NaCl 的一级光学模为红外活性、拉曼禁戒；无反演中心的闪锌矿 GaAs 则同时具有拉曼和红外活性。在交互动画中，拖动温度 $T$ 滑块，反斯托克斯峰相对斯托克斯峰呈指数消长；改变散射角 $\\theta$ 时，布里渊双峰按 $\\sin(\\theta/2)$ 开合，而拉曼峰位几乎静止；切换入射激光波长 $\\lambda_0$ 时，拉曼绝对波长随之移动，但拉曼频移（$\\text{cm}^{-1}$）保持不变。",
+     "需要注意一级非共振普拉切克（Placzek）极化率近似的局限：当激光能量接近半导体带隙或激子能级时，会发生**共振拉曼散射**，截面剧增 $10^3\\text{--}10^6$ 倍，且弗勒利希（Fröhlich）电声耦合会激活原本禁戒的 LO 模；**二级（双声子）拉曼散射**同时激发一对满足 $\\mathbf{q}_1 + \\mathbf{q}_2 \\approx \\mathbf{0}$ 的声子，从而突破 $\\mathbf{q} \\approx \\mathbf{0}$ 限制（如石墨烯位于 $2700\\,\\text{cm}^{-1}$ 的著名 $2D$ 峰）；在良导体金属中，光的趋肤深度仅约 $10\\text{--}30\\,\\text{nm}$，体相拉曼信号极弱。"
+    ],
+    "equations": [
+     {
+      "name": "拉曼与布里渊散射守恒律",
+      "tex": "\\omega_s = \\omega_i \\mp \\omega_p(\\mathbf{q}), \\qquad \\mathbf{k}_s = \\mathbf{k}_i \\mp \\mathbf{q}",
+      "meaning": "上号（$-$）为斯托克斯过程（产生声子），下号（$+$）为反斯托克斯过程（吸收声子）。由于 $k_i = 2\\pi n/\\lambda_0 \\ll \\pi/a$，一级过程仅探测 $\\mathbf{q} \\approx \\mathbf{0}$。",
+      "vars": [
+       [
+        "\\omega_i, \\omega_s",
+        "入射光与散射光角频率",
+        "\\text{rad}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_s",
+        "介质中入射光与散射光波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{q}, \\omega_p",
+        "声子波矢与角频率",
+        "\\text{m}^{-1},\\;\\text{rad}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "布里渊频移公式",
+      "tex": "\\Delta\\nu_B = \\frac{2 n v_s}{\\lambda_0} \\sin\\!\\left(\\frac{\\theta}{2}\\right)",
+      "meaning": "折射率为 $n$ 的各向同性介质中，声速为 $v_s$ 的声学波在散射角 $\\theta$ 下引起的布里渊频移；推导利用了 $v_s \\ll c/n$（故 $|\\mathbf{k}_s| \\approx |\\mathbf{k}_i|$）。",
+      "vars": [
+       [
+        "\\Delta\\nu_B",
+        "布里渊频移",
+        "\\text{Hz}"
+       ],
+       [
+        "n",
+        "介质折射率",
+        "\\text{无量纲}"
+       ],
+       [
+        "v_s",
+        "对应模式声速（纵波或横波）",
+        "\\text{m}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\lambda_0, \\theta",
+        "真空激光波长与散射角",
+        "\\text{m},\\;\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "拉曼极化率调制与选择定则",
+      "tex": "\\mathbf{P}_{\\text{inelastic}} = \\varepsilon_0 \\left(\\frac{\\partial \\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q \\mathbf{E}_i, \\qquad I \\propto \\left| \\hat{\\mathbf{e}}_s \\cdot \\left(\\frac{\\partial \\boldsymbol{\\chi}}{\\partial Q}\\right)_0 \\cdot \\hat{\\mathbf{e}}_i \\right|^2",
+      "meaning": "仅当简正模 $Q$ 使电极化率张量一阶导数非零（拉曼张量 $\\mathcal{R}$ 非零）时模式才具一级拉曼活性；利用偏振方向 $\\hat{\\mathbf{e}}_i, \\hat{\\mathbf{e}}_s$ 可判定声子对称性。非共振绝热近似下有效。",
+      "vars": [
+       [
+        "\\boldsymbol{\\chi}",
+        "电极化率张量",
+        "\\text{无量纲}"
+       ],
+       [
+        "Q",
+        "声子简正坐标",
+        "\\text{m}"
+       ],
+       [
+        "\\hat{\\mathbf{e}}_i, \\hat{\\mathbf{e}}_s",
+        "入射与散射光单位偏振矢量",
+        "\\text{无量纲}"
+       ]
+      ]
+     },
+     {
+      "name": "反斯托克斯/斯托克斯强度比",
+      "tex": "\\frac{I_{\\text{AS}}}{I_{\\text{S}}} = \\left(\\frac{\\omega_i + \\omega_p}{\\omega_i - \\omega_p}\\right)^4 \\frac{\\langle n_p \\rangle}{\\langle n_p \\rangle + 1} = \\left(\\frac{\\omega_i + \\omega_p}{\\omega_i - \\omega_p}\\right)^4 \\exp\\!\\left(-\\frac{\\hbar\\omega_p}{k_B T}\\right)",
+      "meaning": "热平衡下能量通量（电偶极辐射 $\\propto \\omega^4$）测得的反斯托克斯与斯托克斯强度比（若按光子计数探测器则为三次方）；非共振条件下直接给出局域晶格温度 $T$。",
+      "vars": [
+       [
+        "I_{\\text{AS}}, I_{\\text{S}}",
+        "反斯托克斯与斯托克斯散射光强",
+        "\\text{W}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "\\hbar\\omega_p",
+        "参与散射的声子能量",
+        "\\text{J} \\text{ 或 } \\text{meV}"
+       ],
+       [
+        "T",
+        "晶格温度",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设介质中入射光电场为 $\\mathbf{E}_i(\\mathbf{r}, t) = \\mathbf{E}_0 \\cos(\\mathbf{k}_i\\cdot\\mathbf{r} - \\omega_i t)$，某声子简正模坐标为 $Q(\\mathbf{r}, t) = Q_0 \\cos(\\mathbf{q}\\cdot\\mathbf{r} - \\omega_p t)$。",
+     "在绝热近似（电子响应远快于核振动）下，将电极化率张量按简正坐标泰勒展开至一阶：$\\boldsymbol{\\chi}(Q) \\approx \\boldsymbol{\\chi}_0 + \\left(\\frac{\\partial\\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q(\\mathbf{r}, t)$。",
+     "代入感生极化强度 $\\mathbf{P} = \\varepsilon_0 \\boldsymbol{\\chi}(Q)\\mathbf{E}_i$，利用积化和差公式得到三项辐射源：$\\varepsilon_0 \\boldsymbol{\\chi}_0 \\mathbf{E}_0 \\cos(\\mathbf{k}_i\\cdot\\mathbf{r} - \\omega_i t)$（瑞利散射），以及 $\\frac{1}{2}\\varepsilon_0 \\left(\\frac{\\partial\\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q_0 \\mathbf{E}_0 \\left[ \\cos((\\mathbf{k}_i - \\mathbf{q})\\cdot\\mathbf{r} - (\\omega_i - \\omega_p)t) + \\cos((\\mathbf{k}_i + \\mathbf{q})\\cdot\\mathbf{r} - (\\omega_i + \\omega_p)t) \\right]$（斯托克斯与反斯托克斯辐射）。",
+     "对于声学波（布里渊散射），$\\omega_p = v_s q \\ll \\omega_i$，故 $|\\mathbf{k}_s| \\approx |\\mathbf{k}_i| = 2\\pi n / \\lambda_0$。由等腰波矢三角形 $|\\mathbf{q}| = |\\mathbf{k}_i - \\mathbf{k}_s| = 2 k_i \\sin(\\theta/2)$，立刻得布里渊频移 $\\Delta\\nu_B = \\frac{\\omega_p}{2\\pi} = \\frac{v_s q}{2\\pi} = \\frac{2 n v_s}{\\lambda_0}\\sin(\\theta/2)$。",
+     "将简正坐标量子化为 $\\hat{Q} \\propto \\hat{a} + \\hat{a}^\\dagger$：产生一个声子的矩阵元平方 $|\\langle n+1|\\hat{a}^\\dagger|n\\rangle|^2 = n+1$（斯托克斯），湮灭一个声子的矩阵元平方 $|\\langle n-1|\\hat{a}|n\\rangle|^2 = n$（反斯托克斯）。对热平衡系综取平均并乘以电偶极辐射频率因子 $\\omega_s^4$，即得 $I_{\\text{AS}} / I_{\\text{S}} = [(\\omega_i+\\omega_p)/(\\omega_i-\\omega_p)]^4 e^{-\\hbar\\omega_p/(k_B T)}$。"
+    ],
+    "example": "用波长 $\\lambda_0 = 532\\,\\text{nm}$ 的绿光激光在室温（$300\\,\\text{K}$）下分别进行背散射（$\\theta = 180^\\circ$）拉曼与布里渊测量。（1）硅（Si）的拉曼散射：入射波数 $\\tilde{\\nu}_i = 1/(532\\times 10^{-7}\\,\\text{cm}) = 18797\\,\\text{cm}^{-1}$，硅光学声子频移 $\\Delta\\tilde{\\nu} = 520\\,\\text{cm}^{-1}$（$\\hbar\\omega_p = 64.5\\,\\text{meV}$）。斯托克斯线位于 $\\tilde{\\nu}_S = 18797 - 520 = 18277\\,\\text{cm}^{-1}$（$\\lambda_S = 547.1\\,\\text{nm}$），反斯托克斯线位于 $\\tilde{\\nu}_{AS} = 18797 + 520 = 19317\\,\\text{cm}^{-1}$（$\\lambda_{AS} = 517.7\\,\\text{nm}$）。在 $300\\,\\text{K}$（$k_B T = 25.85\\,\\text{meV}$）下，强度比 $I_{AS}/I_S = (19317/18277)^4 \\times e^{-64.47/25.85} = 1.248 \\times 0.0826 = 0.103$（约 $1:10$）。（2）熔融石英（$\\text{SiO}_2$，$n = 1.46$，纵波声速 $v_L = 5970\\,\\text{m/s}$）的布里渊背散射：$\\sin(90^\\circ) = 1$，频移 $\\Delta\\nu_B = \\frac{2 \\times 1.46 \\times 5970}{532 \\times 10^{-9}} = 32.8\\,\\text{GHz}$（仅 $1.09\\,\\text{cm}^{-1}$，比硅拉曼频移小近 500 倍），探测到的声子波矢 $q = \\frac{4\\pi n}{\\lambda_0} = 3.45 \\times 10^{-3}\\,\\text{Å}^{-1}$，仅为典型布里渊区边界的 $\\sim 0.3\\%$。",
+    "numbers": "拉曼频移典型范围 $50\\text{--}3000\\,\\text{cm}^{-1}$（硅 $520\\,\\text{cm}^{-1}$、金刚石 $1332\\,\\text{cm}^{-1}$、石墨烯 G 峰 $1580\\,\\text{cm}^{-1}$）；布里渊频移 $1\\text{--}100\\,\\text{GHz}$（$0.03\\text{--}3\\,\\text{cm}^{-1}$）；自发拉曼散射极微弱，每 $10^6\\text{--}10^8$ 个入射光子中约仅产生 $1$ 个拉曼光子。",
+    "history": "莱昂·布里渊（1922）与列昂尼德·曼德尔施塔姆（1926）先后在理论上预言了声波引起的非弹性光散射；1928 年 2 月，C. V. 拉曼与 K. S. 克里希南在液体中首次实验发现分子/光学振动非弹性光散射（拉曼获 1930 年诺贝尔物理学奖），几乎同时兰茨贝格与曼德尔施塔姆在石英晶体中独立观测到同一效应；1930 年格罗斯首次在实验中证实布里渊散射。1960 年激光器问世后，二者成为固体物理最常用的无损光学表征工具。",
+    "applications": "拉曼光谱广泛用于鉴定晶相与同素异形体、测定石墨烯与二维材料层数、表征半导体晶圆局域应力与温度分布；布里渊散射则在高压金刚石对顶砧中测定矿物与薄膜的弹性张量，并用于分布式光纤应变/温度传感与表面自旋波探测。",
+    "misconceptions": [
+     "误区：“更换激光波长会改变材料的拉曼频移（$\\text{cm}^{-1}$）。” 纠正：拉曼散射光的绝对波长会随激发波长改变，但频移 $\\Delta\\tilde{\\nu} = |\\tilde{\\nu}_i - \\tilde{\\nu}_s|$ 直接等于晶体固有的光学声子能量，与激光波长无关（布里渊频移则确实反比于 $\\lambda_0$）。",
+     "误区：“拉曼散射是先吸收一个光子跃迁到真实电子能级，再发射低能量光子的荧光过程。” 纠正：非共振拉曼散射是皮秒以下的瞬时相干双光子散射过程（经由虚态），不需要存在真实中间电子能级，散射光频率随激光频率同步移动，而荧光波长固定在带隙或发光中心能级处。",
+     "误区：“所有晶体的光学声子都可以用一级拉曼光谱直接测到。” 纠正：一级拉曼活性要求振动调制极化率（$\\partial\\boldsymbol{\\chi}/\\partial Q \\neq 0$）；在具有反演中心的岩盐结构（如 NaCl、MgO）中，区中心光学模呈奇宇称，仅具红外活性而一级拉曼严格禁戒。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么一级拉曼散射和布里渊散射只能探测布里渊区中心（$\\mathbf{q} \\approx \\mathbf{0}$）附近的声子？",
+      "options": [
+       "因为声子只能在布里渊区中心存在",
+       "因为可见光子的波矢（$\\sim 10^{-3}\\,\\text{Å}^{-1}$）比布里渊区边界（$\\pi/a \\sim 1\\,\\text{Å}^{-1}$）小约三个量级，受动量守恒限制只能传递极小波矢",
+       "因为可见光能量远低于声子能量，无法激发大波矢声子",
+       "因为折射率会使所有大波矢散射光发生全反射"
+      ],
+      "answer": 1,
+      "explain": "一级过程最大动量传递发生在背散射 $q_{\\max} = 4\\pi n/\\lambda_0 \\sim 10^{-3}\\text{--}10^{-2}\\,\\text{Å}^{-1} \\ll \\pi/a$，故只能访问 $\\Gamma$ 点极小邻域。"
+     },
+     {
+      "q": "在固体中改变散射角 $\\theta$ 时，布里渊频移与拉曼频移如何变化？",
+      "options": [
+       "两者都与 $\\sin(\\theta/2)$ 成正比",
+       "两者都与散射角 $\\theta$ 无关",
+       "拉曼频移正比于 $\\sin(\\theta/2)$，布里渊频移几乎不变",
+       "布里渊频移正比于 $\\sin(\\theta/2)$（因声学支 $\\omega = v_s q$），而拉曼频移几乎不随 $\\theta$ 变化（因光学支在 $\\Gamma$ 点附近近乎平坦）"
+      ],
+      "answer": 3,
+      "explain": "声学声子频率正比于 $q = 2k_i\\sin(\\theta/2)$，而光学声子在 $q \\to 0$ 时趋向非零常数 $\\omega_{\\text{opt}}(0)$。"
+     },
+     {
+      "q": "为什么 NaCl（岩盐结构）的区中心光学声子是红外活性而一级拉曼禁戒，而硅（金刚石结构）恰恰相反？",
+      "options": [
+       "因为 NaCl 是金属会屏蔽光场，而硅是半导体",
+       "因为 NaCl 没有光学支声子，硅有光学支声子",
+       "因为两者都具反演对称性、遵守互斥定则：NaCl 光学模产生奇宇称振荡电偶极矩（红外活性），而硅光学模偶宇称调制键极化率且净偶极矩为零（拉曼活性）",
+       "因为硅原子比钠和氯原子更轻"
+      ],
+      "answer": 2,
+      "explain": "在反演对称晶体中，偶极矩算符（红外）为奇宇称，极化率张量（拉曼）为偶宇称，同一声子模不能同时具备两种活性。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Raman and Brillouin light scattering are inelastic optical processes in which visible photons exchange energy and momentum with Brillouin-zone-centre ($\\mathbf{q} \\approx \\mathbf{0}$) optical and acoustic phonons respectively, directly probing optical frequencies, sound velocities, and crystal symmetry.",
+    "analogy": "Picture an incident laser beam as a high-frequency radio carrier wave illuminating a vibrating crystal: lattice vibrations periodically modulate the crystal's optical polarisability like an audio signal modulating a carrier, creating two frequency sidebands around the elastic Rayleigh line—a lower-frequency Stokes sideband (energy given to a phonon) and a higher-frequency anti-Stokes sideband (energy taken from a phonon). The classical radio analogy breaks down in two key ways: classically both sidebands should have equal intensity, whereas quantum mechanics suppresses the anti-Stokes peak exponentially at low temperature because thermal phonons freeze out; and crystal symmetry selection rules strictly forbid many modes from modulating polarisability at all.",
+    "principle": [
+     "When monochromatic light of frequency $\\omega_i$ and wavevector $\\mathbf{k}_i$ propagates through a crystal of refractive index $n$, its electric field $\\mathbf{E}_i$ drives an oscillating electronic polarisation $\\mathbf{P} = \\varepsilon_0 \\boldsymbol{\\chi}\\mathbf{E}_i$. If a normal vibrational coordinate $Q(t)$ modulates the electric susceptibility tensor ($\\partial\\boldsymbol{\\chi}/\\partial Q \\neq 0$), the induced dipoles radiate not only at $\\omega_i$ (elastic Rayleigh scattering) but also at the shifted frequencies $\\omega_s = \\omega_i - \\omega_p$ (Stokes scattering, creating one phonon) and $\\omega_s = \\omega_i + \\omega_p$ (anti-Stokes scattering, annihilating one phonon).",
+     "Energy and momentum conservation ($\\mathbf{k}_i = \\mathbf{k}_s \\pm \\mathbf{q}$) tightly restrict the wavevector range accessible to light. Because visible wavelengths are $\\lambda_0 \\sim 500\\,\\text{nm}$, even in backscattering ($\\theta = 180^\\circ$) the maximum momentum transfer is $q_{\\max} = 2k_i = 4\\pi n / \\lambda_0 \\sim 10^{-3}\\text{--}10^{-2}\\,\\text{Å}^{-1}$—less than $1\\%$ of the Brillouin-zone boundary $\\pi/a \\sim 1\\,\\text{Å}^{-1}$. Consequently, first-order Raman and Brillouin scattering probe only phonons right next to the zone centre ($\\Gamma$ point, $\\mathbf{q} \\approx \\mathbf{0}$).",
+     "The two techniques differ in the phonon branch they couple to. **Raman scattering** involves **optical phonons**, whose dispersion is nearly flat and finite near $\\Gamma$ (typical shifts $100\\text{--}1600\\,\\text{cm}^{-1}$, or $3\\text{--}50\\,\\text{THz}$); thus Raman shifts are nearly independent of scattering angle $\\theta$ and are resolved with grating spectrometers. **Brillouin scattering** involves **acoustic phonons** (sound waves modulating density and refractive index via the photoelastic effect), where $\\omega_p = v_s q = 2 n v_s (\\omega_i/c)\\sin(\\theta/2)$ yields much smaller angle-dependent shifts ($1\\text{--}100\\,\\text{GHz}$, or $0.03\\text{--}3\\,\\text{cm}^{-1}$) requiring Fabry-Pérot interferometers and directly yielding directional sound velocities and elastic constants $C_{ij}$.",
+     "Quantum mechanics predicts that the anti-Stokes to Stokes intensity ratio scales with $e^{-\\hbar\\omega_p/(k_B T)}$, turning Raman spectroscopy into a non-contact local thermometer. Symmetry imposes the **rule of mutual exclusion** in centrosymmetric crystals: susceptibility $\\boldsymbol{\\chi}$ has even parity under inversion whereas electric dipole moment has odd parity, so a mode cannot be both Raman- and infrared-active. Thus the zone-centre optical phonon of Si or diamond is Raman-active and IR-inactive, whereas that of rocksalt NaCl is IR-active and first-order Raman-inactive; in non-centrosymmetric zincblende GaAs, optical modes are active in both. In the interactive animation, varying temperature $T$ causes the anti-Stokes peak to grow or vanish asymmetrically relative to the Stokes peak; sweeping scattering angle $\\theta$ opens and closes the Brillouin doublet as $\\sin(\\theta/2)$ while the Raman peak stays fixed; changing laser wavelength $\\lambda_0$ shifts absolute scattered wavelengths while keeping the Raman shift in $\\text{cm}^{-1}$ invariant.",
+     "The simple off-resonance Placzek polarisability picture has clear boundaries. Tuning the laser near an electronic bandgap or exciton triggers **resonant Raman scattering**, boosting cross-sections by $10^3\\text{--}10^6$ and activating forbidden LO modes via Fröhlich coupling. **Second-order (two-phonon) Raman scattering** creates pairs with $\\mathbf{q}_1 + \\mathbf{q}_2 \\approx \\mathbf{0}$, lifting the $\\mathbf{q} \\approx \\mathbf{0}$ restriction across the entire Brillouin zone (for example, graphene's $2D$ band near $2700\\,\\text{cm}^{-1}$). In good metals, the tiny optical skin depth ($10\\text{--}30\\,\\text{nm}$) makes bulk Raman signals very weak."
+    ],
+    "equations": [
+     {
+      "name": "Raman and Brillouin Conservation Laws",
+      "tex": "\\omega_s = \\omega_i \\mp \\omega_p(\\mathbf{q}), \\qquad \\mathbf{k}_s = \\mathbf{k}_i \\mp \\mathbf{q}",
+      "meaning": "Upper sign ($-$) gives Stokes scattering (phonon creation) and lower sign ($+$) gives anti-Stokes scattering (phonon annihilation). Since $k_i = 2\\pi n/\\lambda_0 \\ll \\pi/a$, first-order processes sample only $\\mathbf{q} \\approx \\mathbf{0}$.",
+      "vars": [
+       [
+        "\\omega_i, \\omega_s",
+        "Incident and scattered angular frequencies",
+        "\\text{rad}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_s",
+        "Incident and scattered photon wavevectors in the medium",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{q}, \\omega_p",
+        "Phonon wavevector and angular frequency",
+        "\\text{m}^{-1},\\;\\text{rad}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Brillouin Frequency Shift",
+      "tex": "\\Delta\\nu_B = \\frac{2 n v_s}{\\lambda_0} \\sin\\!\\left(\\frac{\\theta}{2}\\right)",
+      "meaning": "Frequency shift produced by an acoustic wave of velocity $v_s$ at scattering angle $\\theta$ in an isotropic medium of refractive index $n$; valid for $v_s \\ll c/n$ so $|\\mathbf{k}_s| \\approx |\\mathbf{k}_i|$.",
+      "vars": [
+       [
+        "\\Delta\\nu_B",
+        "Brillouin frequency shift",
+        "\\text{Hz}"
+       ],
+       [
+        "n",
+        "Refractive index",
+        "\\text{dimensionless}"
+       ],
+       [
+        "v_s",
+        "Acoustic wave velocity (LA or TA)",
+        "\\text{m}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "\\lambda_0, \\theta",
+        "Vacuum laser wavelength and scattering angle",
+        "\\text{m},\\;\\text{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "Susceptibility Modulation and Selection Rule",
+      "tex": "\\mathbf{P}_{\\text{inelastic}} = \\varepsilon_0 \\left(\\frac{\\partial \\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q \\mathbf{E}_i, \\qquad I \\propto \\left| \\hat{\\mathbf{e}}_s \\cdot \\left(\\frac{\\partial \\boldsymbol{\\chi}}{\\partial Q}\\right)_0 \\cdot \\hat{\\mathbf{e}}_i \\right|^2",
+      "meaning": "A mode is first-order Raman active only if the Raman tensor $\\partial\\boldsymbol{\\chi}/\\partial Q$ is non-zero; polarised measurements with $\\hat{\\mathbf{e}}_i, \\hat{\\mathbf{e}}_s$ identify mode symmetry. Valid in the off-resonance adiabatic approximation.",
+      "vars": [
+       [
+        "\\boldsymbol{\\chi}",
+        "Electric susceptibility tensor",
+        "\\text{dimensionless}"
+       ],
+       [
+        "Q",
+        "Normal-mode coordinate",
+        "\\text{m}"
+       ],
+       [
+        "\\hat{\\mathbf{e}}_i, \\hat{\\mathbf{e}}_s",
+        "Incident and scattered unit polarisation vectors",
+        "\\text{dimensionless}"
+       ]
+      ]
+     },
+     {
+      "name": "Anti-Stokes / Stokes Intensity Ratio",
+      "tex": "\\frac{I_{\\text{AS}}}{I_{\\text{S}}} = \\left(\\frac{\\omega_i + \\omega_p}{\\omega_i - \\omega_p}\\right)^4 \\frac{\\langle n_p \\rangle}{\\langle n_p \\rangle + 1} = \\left(\\frac{\\omega_i + \\omega_p}{\\omega_i - \\omega_p}\\right)^4 \\exp\\!\\left(-\\frac{\\hbar\\omega_p}{k_B T}\\right)",
+      "meaning": "Thermal-equilibrium ratio of scattered energy fluxes (dipole radiation $\\propto \\omega^4$; photon-counting detectors carry a cube instead of fourth power), enabling direct optical thermometry off resonance.",
+      "vars": [
+       [
+        "I_{\\text{AS}}, I_{\\text{S}}",
+        "Anti-Stokes and Stokes scattered intensities",
+        "\\text{W}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "\\hbar\\omega_p",
+        "Phonon quantum energy",
+        "\\text{J} \\text{ or } \\text{meV}"
+       ],
+       [
+        "T",
+        "Lattice temperature",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the incident optical field inside the crystal as $\\mathbf{E}_i(\\mathbf{r}, t) = \\mathbf{E}_0 \\cos(\\mathbf{k}_i\\cdot\\mathbf{r} - \\omega_i t)$ and a normal lattice mode as $Q(\\mathbf{r}, t) = Q_0 \\cos(\\mathbf{q}\\cdot\\mathbf{r} - \\omega_p t)$.",
+     "In the adiabatic approximation (electrons respond much faster than nuclear motion), expand the electric susceptibility tensor to first order in $Q$: $\\boldsymbol{\\chi}(Q) \\approx \\boldsymbol{\\chi}_0 + \\left(\\frac{\\partial\\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q(\\mathbf{r}, t)$.",
+     "Substitute into $\\mathbf{P} = \\varepsilon_0 \\boldsymbol{\\chi}(Q)\\mathbf{E}_i$ and apply product-to-sum identities to obtain three oscillating dipole sources: $\\varepsilon_0 \\boldsymbol{\\chi}_0 \\mathbf{E}_0 \\cos(\\mathbf{k}_i\\cdot\\mathbf{r} - \\omega_i t)$ (elastic Rayleigh) plus $\\frac{1}{2}\\varepsilon_0 \\left(\\frac{\\partial\\boldsymbol{\\chi}}{\\partial Q}\\right)_0 Q_0 \\mathbf{E}_0 \\left[ \\cos((\\mathbf{k}_i - \\mathbf{q})\\cdot\\mathbf{r} - (\\omega_i - \\omega_p)t) + \\cos((\\mathbf{k}_i + \\mathbf{q})\\cdot\\mathbf{r} - (\\omega_i + \\omega_p)t) \\right]$ (Stokes and anti-Stokes).",
+     "For acoustic waves (Brillouin scattering), $\\omega_p = v_s q \\ll \\omega_i$ implies $|\\mathbf{k}_s| \\approx |\\mathbf{k}_i| = 2\\pi n / \\lambda_0$. From the isosceles wavevector triangle, $q = |\\mathbf{k}_i - \\mathbf{k}_s| = 2k_i \\sin(\\theta/2)$, giving $\\Delta\\nu_B = \\frac{\\omega_p}{2\\pi} = \\frac{v_s q}{2\\pi} = \\frac{2 n v_s}{\\lambda_0} \\sin(\\theta/2)$.",
+     "Quantising the mode coordinate via $\\hat{Q} \\propto \\hat{a} + \\hat{a}^\\dagger$ yields squared transition matrix elements $|\\langle n+1|\\hat{a}^\\dagger|n\\rangle|^2 = n+1$ for Stokes creation and $|\\langle n-1|\\hat{a}|n\\rangle|^2 = n$ for anti-Stokes annihilation. Taking the Bose-Einstein thermal average and multiplying by the $\\omega_s^4$ dipole radiation factor gives $I_{\\text{AS}}/I_{\\text{S}} = [(\\omega_i+\\omega_p)/(\\omega_i-\\omega_p)]^4 e^{-\\hbar\\omega_p/(k_B T)}$."
+    ],
+    "example": "Consider backscattering ($\\theta = 180^\\circ$) of a $\\lambda_0 = 532\\,\\text{nm}$ green laser at $T = 300\\,\\text{K}$. (1) Raman in silicon: the incident wavenumber is $\\tilde{\\nu}_i = 1/(532 \\times 10^{-7}\\,\\text{cm}) = 18797\\,\\text{cm}^{-1}$ and the Si optical phonon lies at $\\Delta\\tilde{\\nu} = 520\\,\\text{cm}^{-1}$ ($\\hbar\\omega_p = 64.5\\,\\text{meV}$). The Stokes line appears at $\\tilde{\\nu}_S = 18797 - 520 = 18277\\,\\text{cm}^{-1}$ ($\\lambda_S = 547.1\\,\\text{nm}$) and the anti-Stokes line at $\\tilde{\\nu}_{AS} = 18797 + 520 = 19317\\,\\text{cm}^{-1}$ ($\\lambda_{AS} = 517.7\\,\\text{nm}$). At $300\\,\\text{K}$ ($k_B T = 25.85\\,\\text{meV}$), $I_{AS}/I_S = (19317/18277)^4 e^{-64.47/25.85} = 1.248 \\times 0.0826 = 0.103$ (roughly $1:10$). (2) Brillouin in fused silica ($\\text{SiO}_2$, $n = 1.46$, longitudinal sound speed $v_L = 5970\\,\\text{m/s}$): with $\\sin(90^\\circ) = 1$, $\\Delta\\nu_B = \\frac{2 \\times 1.46 \\times 5970}{532 \\times 10^{-9}} = 32.8\\,\\text{GHz}$ ($1.09\\,\\text{cm}^{-1}$, nearly $500\\times$ smaller than the Si Raman shift). The probed phonon wavevector is $q = \\frac{4\\pi n}{\\lambda_0} = 3.45 \\times 10^{-3}\\,\\text{Å}^{-1}$, only $\\sim 0.3\\%$ of a typical Brillouin-zone boundary.",
+    "numbers": "Typical Raman shifts $50\\text{--}3000\\,\\text{cm}^{-1}$ (Si $520\\,\\text{cm}^{-1}$, diamond $1332\\,\\text{cm}^{-1}$, graphene G band $1580\\,\\text{cm}^{-1}$); Brillouin shifts $1\\text{--}100\\,\\text{GHz}$ ($0.03\\text{--}3\\,\\text{cm}^{-1}$); spontaneous Raman efficiency is tiny—roughly $1$ scattered photon per $10^6\\text{--}10^8$ incident photons.",
+    "history": "Léon Brillouin (1922) and Leonid Mandelstam (1926) independently predicted inelastic light scattering from acoustic waves. In February 1928, C. V. Raman and K. S. Krishnan observed inelastic scattering from vibrational modes in liquids (earning Raman the 1930 Nobel Prize in Physics), while Grigory Landsberg and Leonid Mandelstam independently discovered the effect in quartz crystals weeks later; Evgeny Gross first observed Brillouin scattering experimentally in 1930. The advent of the laser in 1960 turned both phenomena into staple non-destructive probes of solids.",
+    "applications": "Raman spectroscopy routinely identifies crystal polymorphs, counts layers in graphene and 2D materials, and maps local strain and temperature in semiconductor wafers; Brillouin scattering measures elastic tensors of minerals in diamond-anvil cells, probes surface spin waves, and powers distributed optical-fibre sensing.",
+    "misconceptions": [
+     "Misconception: 'Changing the excitation laser wavelength changes a material's Raman shift in $\\text{cm}^{-1}$.' Correction: The absolute wavelength of the scattered light shifts with the laser, but the Raman shift $\\Delta\\tilde{\\nu} = |\\tilde{\\nu}_i - \\tilde{\\nu}_s|$ equals the intrinsic optical phonon frequency and is independent of $\\lambda_0$ (whereas the Brillouin shift scales as $1/\\lambda_0$).",
+     "Misconception: 'Raman scattering is a two-step fluorescence process where the crystal absorbs a photon into a real excited state and later re-emits a lower-energy photon.' Correction: Off-resonance Raman scattering is an instantaneous coherent scattering event via a virtual intermediate state; the scattered line tracks the laser wavelength, unlike fluorescence pinned to real electronic transitions.",
+     "Misconception: 'Every optical phonon branch can be observed in a first-order Raman spectrum.' Correction: First-order Raman activity requires $\\partial\\boldsymbol{\\chi}/\\partial Q \\neq 0$; in centrosymmetric rocksalt crystals such as NaCl or MgO, the zone-centre optical phonon has odd parity and is strictly IR-active and first-order Raman-forbidden."
+    ],
+    "quiz": [
+     {
+      "q": "Why are first-order Raman and Brillouin light scattering restricted to phonons very close to the Brillouin zone centre ($\\mathbf{q} \\approx \\mathbf{0}$)?",
+      "options": [
+       "Because phonons only exist near the zone centre",
+       "Because visible photon wavevectors ($\\sim 10^{-3}\\,\\text{Å}^{-1}$) are roughly three orders of magnitude smaller than the zone boundary ($\\pi/a \\sim 1\\,\\text{Å}^{-1}$), limiting momentum transfer",
+       "Because visible photons have less energy than phonons",
+       "Because total internal reflection blocks all large-$q$ scattered rays"
+      ],
+      "answer": 1,
+      "explain": "Even in backscattering, momentum conservation caps the phonon wavevector at $q_{\\max} = 4\\pi n / \\lambda_0 \\sim 10^{-3}\\text{--}10^{-2}\\,\\text{Å}^{-1} \\ll \\pi/a$."
+     },
+     {
+      "q": "How do Brillouin and Raman frequency shifts respond as the scattering angle $\\theta$ is varied in a solid?",
+      "options": [
+       "Both scale proportionally to $\\sin(\\theta/2)$",
+       "Both are completely independent of $\\theta$",
+       "The Raman shift scales as $\\sin(\\theta/2)$ while the Brillouin shift stays constant",
+       "The Brillouin shift scales as $\\sin(\\theta/2)$ because acoustic phonons obey $\\omega = v_s q$, whereas the Raman shift of optical phonons near $\\Gamma$ is nearly independent of $\\theta$"
+      ],
+      "answer": 3,
+      "explain": "Acoustic frequency grows linearly with $q = 2k_i\\sin(\\theta/2)$, whereas optical branches approach a nearly flat non-zero frequency $\\omega_{\\text{opt}}(0)$ at $\\Gamma$."
+     },
+     {
+      "q": "Why is the zone-centre optical phonon of rocksalt NaCl infrared-active but first-order Raman-inactive, whereas that of silicon is Raman-active and IR-inactive?",
+      "options": [
+       "Because NaCl is a metal that screens light while silicon is a semiconductor",
+       "Because NaCl lacks optical phonons while silicon has them",
+       "Because both structures are centrosymmetric and obey the rule of mutual exclusion: NaCl's optical mode produces an odd-parity oscillating dipole (IR-active), while Si's mode produces an even-parity polarisability modulation with zero net dipole (Raman-active)",
+       "Because silicon atoms are lighter than sodium and chlorine ions"
+      ],
+      "answer": 2,
+      "explain": "In any centrosymmetric crystal, electric dipole moment (IR) transforms with odd parity and susceptibility (Raman) with even parity, making first-order IR and Raman activity mutually exclusive."
+     }
+    ]
+   }
+  }
+ }
+}

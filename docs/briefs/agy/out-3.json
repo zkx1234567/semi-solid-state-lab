@@ -1,0 +1,1038 @@
+{
+ "topic": {
+  "debye_waller": {
+   "zh": {
+    "summary": "晶格原子围绕平衡位置的热振动与量子零点振动不会展宽布拉格衍射峰，而是使弹性衍射强度按德拜–沃勒因子 $e^{-2W}$ 随温度与散射矢量平方 $G^2$ 指数衰减，损失的强度转移到峰间的热漫散射背景中。",
+    "analogy": "把晶体想象成一排排等距站立的合唱团员，每个人都按固定站位（格点）排列，但随着现场升温（温度升高），大家开始在各自脚印附近小幅晃动。由于每个人的平均位置仍然严格等距，齐唱时主声部的音准（布拉格峰的位置与尖锐度）并不会跑偏或变糊，只是同相叠加的音量（衍射强度）变小，而杂乱的呼吸与摩擦声（热漫散射）背景升高。不过这一类比在细节上会失效：真实晶体中相邻原子的振动并非完全独立，而是通过声子彼此耦合，而且即便降到绝对零度，量子力学不确定性原理仍迫使原子保持零点振动，合唱团永远不会彻底静止。",
+    "principle": [
+     "在理想静止晶格的运动学衍射图像中，所有原子固定在周期格点 $\\mathbf{R}_j$ 上，当散射矢量满足劳厄条件 $\\Delta\\mathbf{k}=\\mathbf{G}$ 时，各原子散射波严格同相，形成尖锐的布拉格峰。真实晶体中的原子则存在随时间变化的位移 $\\mathbf{u}_j(t)$，瞬时位置为 $\\mathbf{r}_j(t)=\\mathbf{R}_j+\\mathbf{u}_j(t)$。由于 X 射线或中子探测的是时间平均（系综平均）强度，位移在相位因子 $e^{-i\\mathbf{G}\\cdot\\mathbf{u}_j}$ 中引入随机相位差，导致相干弹性散射振幅下降。",
+     "在简谐近似下，单个原子的位移分布呈高斯型，应用布洛赫恒等式（累积量展开在二阶截断精确成立）可得振幅衰减因子 $\\langle e^{-i\\mathbf{G}\\cdot\\mathbf{u}}\\rangle = e^{-W}$，因而布拉格峰的积分强度变为静止晶格强度的 $e^{-2W}$ 倍，其中 $2W=\\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle$。对于各向同性或立方晶体，三个方向的均方位移相等，故 $2W=\\frac{1}{3}G^2\\langle u^2\\rangle=G^2\\langle u_x^2\\rangle$。特别关键的是：晶体的平均位置 $\\langle\\mathbf{r}_j\\rangle=\\mathbf{R}_j$ 仍然具有严格的长程周期性，因此布拉格峰的宽度保持尖锐不变；按照总散射强度守恒律，弹性峰损失的 $(1-e^{-2W})$ 份额并非消失，而是转化为非弹性的单声子与多声子过程，铺展成平滑的热漫散射（thermal diffuse scattering, TDS）背景。",
+     "利用德拜声子模型可以显式写出 $\\langle u^2\\rangle$ 随温度 $T$、原子质量 $M$ 与德拜温度 $\\Theta_D$ 的依赖关系。拖动交互动画中的温度滑块升高 $T$ 时，你会看到原子热抖动幅度增大，所有布拉格峰的位置和尖锐度不变，但峰高迅速回落，且大角度（大 $G$）高阶峰比低阶峰衰减得剧烈得多，同时峰间漫散射底噪抬升；把 $T$ 降向 $0\\,\\text{K}$ 时，峰强回升但始终低于理想刚性晶格的 $100\\%$，这正是量子零点振动的直接证据。增大原子质量 $M$ 或提高键刚度（增大 $\\Theta_D$），高阶衍射峰在高温下会更“抗衰减”。",
+     "该公式建立在简谐近似、各向同性立方晶格与运动学（一级玻恩）近似之上。当温度接近熔点（如超过 $0.7\\,T_m$）时，非简谐势使 $2W$ 比线性增长更快，并伴随热膨胀引起的峰位移动；对于层状、链状或非立方晶体，热振动呈各向异性，必须用对称张量 $U_{ij}$ 取代标量 $\\langle u^2\\rangle$；在晶体学精修中，静态无序（如点缺陷、固溶体占位起伏）也会贡献类似 $e^{-2W}$ 的衰减，实验上通常通过变温测量将静态与动态贡献区分开。"
+    ],
+    "equations": [
+     {
+      "name": "德拜–沃勒强度衰减",
+      "tex": "I(\\mathbf{G}) = I_0(\\mathbf{G})\\,e^{-2W}, \\qquad 2W = \\langle (\\mathbf{G}\\cdot\\mathbf{u})^2 \\rangle = \\frac{1}{3}G^2\\langle u^2 \\rangle",
+      "meaning": "在简谐近似下，弹性布拉格峰强度按 $e^{-2W}$ 衰减；最后一个等号适用于立方或各向同性晶格。",
+      "vars": [
+       [
+        "I(\\mathbf{G})",
+        "热振动存在时的弹性衍射强度",
+        "相对单位"
+       ],
+       [
+        "I_0(\\mathbf{G})",
+        "理想静止晶格的衍射强度",
+        "相对单位"
+       ],
+       [
+        "2W",
+        "德拜–沃勒指数",
+        "无量纲"
+       ],
+       [
+        "\\mathbf{G}",
+        "倒格矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\langle u^2 \\rangle",
+        "原子三维均方位移",
+        "\\text{Å}^2"
+       ]
+      ]
+     },
+     {
+      "name": "晶体学各向同性温度因子 B",
+      "tex": "2W = 2B\\left(\\frac{\\sin\\theta}{\\lambda}\\right)^2, \\qquad B = 8\\pi^2\\langle u_x^2\\rangle = \\frac{8\\pi^2}{3}\\langle u^2\\rangle",
+      "meaning": "将 $G=4\\pi\\sin\\theta/\\lambda$ 代入后得到 X 射线晶体学常用的 $B$ 因子形式，直接表明高布拉格角 $\\theta$ 峰衰减更强；适用于各向同性简谐振动。",
+      "vars": [
+       [
+        "B",
+        "各向同性温度因子（$B$-factor）",
+        "\\text{Å}^2"
+       ],
+       [
+        "\\theta",
+        "布拉格角",
+        "rad"
+       ],
+       [
+        "\\lambda",
+        "入射波波长",
+        "\\text{Å}"
+       ],
+       [
+        "\\langle u_x^2\\rangle",
+        "沿单一坐标轴的均方位移",
+        "\\text{Å}^2"
+       ]
+      ]
+     },
+     {
+      "name": "德拜模型中的全温区指数",
+      "tex": "2W(T) = \\frac{3\\hbar^2 G^2}{M k_B \\Theta_D}\\left[\\frac{1}{4} + \\left(\\frac{T}{\\Theta_D}\\right)^2 \\int_0^{\\Theta_D/T}\\frac{x\\,dx}{e^x - 1}\\right]",
+      "meaning": "三维单原子立方晶体在德拜声子谱与简谐近似下的完整表达式，方括号中的 $1/4$ 对应量子零点振动。",
+      "vars": [
+       [
+        "M",
+        "单个原子的质量",
+        "kg"
+       ],
+       [
+        "\\Theta_D",
+        "德拜温度",
+        "K"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "J·s"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J·K⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "高温经典极限与零温量子极限",
+      "tex": "2W \\approx \\begin{cases} \\dfrac{3\\hbar^2 G^2 T}{M k_B \\Theta_D^2}, & T \\gg \\Theta_D \\\\[8pt] \\dfrac{3\\hbar^2 G^2}{4 M k_B \\Theta_D}, & T \\to 0 \\end{cases}",
+      "meaning": "高温下 $\\langle u^2\\rangle \\propto T$（经典能量均分），$2W$ 与 $T$ 成正比；零温下仍保留有限的零点振动衰减，轻元素和低 $\\Theta_D$ 晶体尤为显著。",
+      "vars": [
+       [
+        "2W",
+        "德拜–沃勒指数",
+        "无量纲"
+       ],
+       [
+        "G",
+        "倒格矢大小",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "\\Theta_D",
+        "德拜温度",
+        "K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在运动学近似下，弹性散射振幅正比于系综平均结构因子 $S_{\\text{el}}(\\mathbf{G}) = \\sum_j f_j \\langle e^{-i\\mathbf{G}\\cdot(\\mathbf{R}_j+\\mathbf{u}_j)}\\rangle$。对于单原子布拉菲晶格，$e^{-i\\mathbf{G}\\cdot\\mathbf{R}_j}=1$ 且各格点等价，于是 $S_{\\text{el}}(\\mathbf{G}) = N f \\langle e^{-i\\mathbf{G}\\cdot\\mathbf{u}}\\rangle$。",
+     "利用简谐振子的布洛赫恒等式（对任意简谐简正坐标的线性组合 $X=\\mathbf{G}\\cdot\\mathbf{u}$，其概率分布为均值零的高斯分布），有 $\\langle e^{-iX}\\rangle = \\exp\\left(-\\frac{1}{2}\\langle X^2\\rangle\\right)$。这一步在简谐近似下严格成立，无需小位移截断。",
+     "定义 $W = \\frac{1}{2}\\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle$，则弹性散射强度 $I(\\mathbf{G}) = |S_{\\text{el}}(\\mathbf{G})|^2 = I_0(\\mathbf{G})e^{-2W}$。在立方对称或各向同性晶体中，$\\mathbf{u}$ 在三个正交方向方差相同，因此 $\\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle = \\frac{1}{3}G^2\\langle u^2\\rangle$。",
+     "把原子位移按晶格简正模（声子）展开，由简谐振子维里定理，每个模式 $(\\mathbf{q},s)$ 的平均势能等于总能量的一半：$\\frac{1}{2}NM\\omega_{\\mathbf{q}s}^2 \\langle |u_{\\mathbf{q}s}|^2\\rangle = \\frac{1}{2}\\hbar\\omega_{\\mathbf{q}s}\\left(n_{\\mathbf{q}s}+\\frac{1}{2}\\right)$，其中玻色–爱因斯坦占据数 $n_{\\mathbf{q}s}=(e^{\\hbar\\omega_{\\mathbf{q}s}/k_B T}-1)^{-1}$。",
+     "对所有 $3N$ 个模式求和并用三维德拜态密度 $g(\\omega)=9N\\omega^2/\\omega_D^3$（$0\\le\\omega\\le\\omega_D$，且 $\\hbar\\omega_D=k_B\\Theta_D$）替换求和，得到 $\\langle u^2\\rangle = \\frac{9\\hbar}{M\\omega_D^3}\\int_0^{\\omega_D}\\omega\\left(\\frac{1}{e^{\\hbar\\omega/k_B T}-1}+\\frac{1}{2}\\right)d\\omega$。",
+     "令无量纲变量 $x=\\hbar\\omega/(k_B T)$，整理即得全温区表达式 $2W(T)=\\frac{3\\hbar^2 G^2}{M k_B \\Theta_D}\\left[\\frac{1}{4}+\\left(\\frac{T}{\\Theta_D}\\right)^2\\int_0^{\\Theta_D/T}\\frac{x\\,dx}{e^x-1}\\right]$。当 $T\\gg\\Theta_D$ 时被积函数近似为 $1-x/2$，积分后的 $-1/4$ 项恰好与零点项 $+1/4$ 抵消，给出经典线性规律 $2W\\approx \\frac{3\\hbar^2 G^2 T}{M k_B \\Theta_D^2}$。"
+    ],
+    "example": "计算室温 $T=300\\,\\text{K}$ 下铅（Pb，面心立方，晶格常数 $a=4.95\\,\\text{Å}$，原子质量 $M=207.2\\,\\text{u}=3.441\\times 10^{-25}\\,\\text{kg}$，德拜温度 $\\Theta_D=105\\,\\text{K}$）的 $(111)$ 与 $(422)$ 布拉格峰强度衰减。因 $T/\\Theta_D = 2.86 \\gg 1$，高温极限精度优于 $0.4\\%$：先求三维均方位移 $\\langle u^2\\rangle = \\frac{9\\hbar^2 T}{M k_B \\Theta_D^2} = \\frac{9(1.0546\\times 10^{-34})^2\\times 300}{(3.441\\times 10^{-25})(1.3806\\times 10^{-23})(105)^2} = 5.73\\times 10^{-22}\\,\\text{m}^2 = 0.0573\\,\\text{Å}^2$，对应均方根振幅 $u_{\\text{rms}}=0.239\\,\\text{Å}$。对于 fcc 晶格，$G_{hkl}^2 = \\frac{4\\pi^2}{a^2}(h^2+k^2+l^2) = 1.611(h^2+k^2+l^2)\\,\\text{Å}^{-2}$。对低阶 $(111)$ 峰（$h^2+k^2+l^2=3$），$G_{111}^2 = 4.834\\,\\text{Å}^{-2}$，$2W_{111} = \\frac{1}{3}(4.834)(0.0573)=0.0924$，衰减因子 $e^{-2W_{111}}=0.912$（仅减弱约 $8.8\\%$）；而对高阶 $(422)$ 峰（$h^2+k^2+l^2=24$，在 Cu $K_\\alpha$ 射线 $2\\theta=99.3^\\circ$ 处可观测），$G_{422}^2 = 38.67\\,\\text{Å}^{-2}$，$2W_{422}=0.739$，$e^{-2W_{422}}=0.478$，强度已跌去一半以上。即便降至 $T=0\\,\\text{K}$，$(422)$ 峰仍因零点振动保留 $2W(0)=0.065$、$e^{-2W(0)}=0.937$。",
+    "numbers": "室温典型金属均方根位移 $u_{\\text{rms}} \\sim 0.05\\text{–}0.25\\,\\text{Å}$（约占最近邻间距的 $2\\%\\text{–}8\\%$）；温度因子 $B$：金刚石 $\\approx 0.15\\,\\text{Å}^2$，Si $\\approx 0.46\\,\\text{Å}^2$，Cu $\\approx 0.55\\,\\text{Å}^2$，Pb $\\approx 1.5\\text{–}2.0\\,\\text{Å}^2$。",
+    "history": "1912 年劳厄发现 X 射线衍射后不久，彼得·德拜（Peter Debye，1913–1914）首先用晶格振动模型论证了热运动不会使衍射斑点模糊而是指数削弱其强度。1923–1925 年，伊瓦尔·沃勒（Ivar Waller）在博士论文中修正了德拜指数中缺失的因子 $2$，并建立了包含量子零点振动与热漫散射的完整理论；这一因子后来也直接决定了无反冲核共振吸收（穆斯堡尔效应，1958）的发生概率。",
+    "applications": "在单晶与粉末 X 射线/中子衍射精修（如 Rietveld 精修与蛋白质晶体学）中，德拜–沃勒因子（$B$ 因子）用于定量刻画各原子的热振动幅度和结构柔性；结合变温测量还可提取德拜温度、监测相变软模，并决定穆斯堡尔谱的无反冲分数。",
+    "misconceptions": [
+     "误区：“温度升高会让布拉格衍射峰变宽、变糊。”——纠正：只要晶格保持长程平均周期性，热振动并不展宽布拉格峰，它只降低峰的积分强度 $e^{-2W}$；衍射峰展宽通常源于微晶尺寸有限或非均匀微应变。",
+     "误区：“热振动衰减掉的衍射能量被晶体吸收变成了热。”——纠正：弹性峰减少的 $(1-e^{-2W})$ 份额遵循散射总强度守恒，以非弹性声子散射的形式出现在布拉格峰周围及峰间的热漫散射背景中，而非光电吸收。",
+     "误区：“冷却到 $T=0\\,\\text{K}$ 时原子彻底静止，$e^{-2W}$ 严格等于 $1$。”——纠正：量子零点能使 $\\langle u^2\\rangle_0 = \\frac{9\\hbar^2}{4Mk_B\\Theta_D}>0$，对于轻原子（如固态 He、H 或 Li）以及大倒格矢高阶反射，零温衰减依然可观。"
+    ],
+    "quiz": [
+     {
+      "q": "当晶体温度升高（仍远低于熔点且未发生相变）时，X 射线布拉格衍射峰会发生什么变化？",
+      "options": [
+       "峰位不变，峰宽显著展宽，积分强度保持守恒",
+       "峰宽基本保持尖锐，积分强度按 $e^{-2W}$ 下降，损失的强度进入热漫散射背景",
+       "低阶峰比高阶峰衰减得更快，总散射强度随之减小",
+       "衍射峰完全消失并瞬间转变为非晶漫散射环"
+      ],
+      "answer": 1,
+      "explain": "热振动不破坏晶格平均位置的长程周期性，因此布拉格峰不展宽，但积分强度按 $e^{-2W}$ 减小；根据总散射守恒，减少的部分转移到平滑的热漫散射背景中。"
+     },
+     {
+      "q": "在室温下的同一块面心立方（fcc）单晶中，比较 $(111)$ 与 $(422)$ 两个布拉格峰的德拜–沃勒指数 $2W$，二者的比值 $2W_{422}/2W_{111}$ 约为多少？",
+      "options": [
+       "$2$",
+       "$4$",
+       "$8$",
+       "$16$"
+      ],
+      "answer": 2,
+      "explain": "立方晶格中 $2W = \\frac{1}{3}G^2\\langle u^2\\rangle \\propto h^2+k^2+l^2$。由于 $(422)$ 的 $h^2+k^2+l^2=24$ 而 $(111)$ 为 $3$，故 $2W_{422}/2W_{111} = 24/3 = 8$，高阶大角峰受热振动削弱远更显著。"
+     },
+     {
+      "q": "在绝对零度 $T\\to 0\\,\\text{K}$ 时，为什么德拜–沃勒因子 $e^{-2W}$ 仍然严格小于 $1$？",
+      "options": [
+       "量子零点晶格振动使原子均方位移 $\\langle u^2\\rangle_0 > 0$",
+       "热胀冷缩导致晶格常数变为零",
+       "所有布拉格峰在零温下都发生多重散射",
+       "低温下德拜温度 $\\Theta_D$ 趋于零"
+      ],
+      "answer": 0,
+      "explain": "即使在 $T=0\\,\\text{K}$，每个声子模式仍具有 $\\frac{1}{2}\\hbar\\omega$ 的零点能，导致有限的零点均方位移 $\\langle u^2\\rangle_0 = 9\\hbar^2/(4Mk_B\\Theta_D)$，从而使 $2W(0)>0$、$e^{-2W(0)}<1$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Thermal and zero-point vibrations of atoms around their equilibrium lattice sites do not broaden Bragg diffraction peaks; instead, they exponentially attenuate elastic peak intensities by the Debye–Waller factor $e^{-2W}$ (scaling with temperature and $G^2$) while redistributing the lost intensity into thermal diffuse scattering.",
+    "analogy": "Picture a choir standing on evenly spaced chalk marks: as the hall heats up (temperature rises), every singer fidgets around their own mark. Because each person's average position stays strictly periodic, the choir's pitch and sharpness (the Bragg peak position and width) stay razor-sharp, while the coherent volume drops and the incoherent rustling noise between beats (thermal diffuse scattering) grows. The analogy breaks down in two key ways: real lattice vibrations are coupled through collective phonon modes rather than independent fidgeting, and quantum zero-point motion prevents the atoms from ever standing completely still even at $T = 0\\,\\text{K}$.",
+    "principle": [
+     "In the kinematic diffraction picture of a static crystal, atoms sit at fixed Bravais lattice sites $\\mathbf{R}_j$ and scatter strictly in phase whenever $\\Delta\\mathbf{k}=\\mathbf{G}$. In a real solid, each atom executes time-dependent displacements $\\mathbf{u}_j(t)$ so that $\\mathbf{r}_j(t)=\\mathbf{R}_j+\\mathbf{u}_j(t)$. Because an X-ray or neutron detector averages over time (or equivalently an equilibrium ensemble), the fluctuating phase factor $e^{-i\\mathbf{G}\\cdot\\mathbf{u}_j}$ reduces the coherent elastic scattering amplitude.",
+     "Within the harmonic approximation, the displacement projection $\\mathbf{G}\\cdot\\mathbf{u}$ follows a zero-mean Gaussian distribution. Applying Bloch's identity (exact for harmonic oscillators) gives $\\langle e^{-i\\mathbf{G}\\cdot\\mathbf{u}}\\rangle = e^{-W}$, so the elastic Bragg intensity falls to $I(\\mathbf{G}) = I_0(\\mathbf{G})e^{-2W}$ with $2W = \\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle$. For cubic or isotropic crystals, $\\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle = \\frac{1}{3}G^2\\langle u^2\\rangle = G^2\\langle u_x^2\\rangle$. Crucially, because the mean atomic positions $\\langle\\mathbf{r}_j\\rangle = \\mathbf{R}_j$ preserve perfect long-range periodicity, the Bragg peaks stay delta-function sharp; by a scattering sum rule, the missing fraction $(1 - e^{-2W})$ reappears as broad, inelastic one- and multi-phonon thermal diffuse scattering (TDS) between the peaks.",
+     "Evaluating $\\langle u^2\\rangle$ in the 3D Debye model reveals how the attenuation depends on temperature $T$, atomic mass $M$, and Debye temperature $\\Theta_D$. When you drag the temperature slider upward in the interactive animation, watch the atomic jitter grow while every Bragg peak stays fixed in width: peak heights drop exponentially, with high-angle (large-$G$) peaks collapsing far faster than low-angle ones, and the smooth TDS background rises underneath. Cooling toward $T = 0\\,\\text{K}$ restores intensity, yet the peaks plateau below $100\\%$ of the rigid-lattice value because of quantum zero-point motion; increasing $M$ or bond stiffness ($\\Theta_D$) makes the high-order peaks much more resilient to heat.",
+     "These formulas rely on the harmonic, isotropic, and kinematic (first Born) approximations. Near the melting point ($T \\gtrsim 0.7\\,T_m$), anharmonicity causes $2W$ to grow faster than linearly in $T$ alongside thermal-expansion peak shifts. In anisotropic crystals (layered or low-symmetry structures), a scalar $\\langle u^2\\rangle$ must be replaced by a symmetric displacement tensor $U_{ij}$; moreover, static chemical or defect disorder produces a similar $e^{-2W}$-like decay that is separated from thermal vibrations via temperature-dependent measurements."
+    ],
+    "equations": [
+     {
+      "name": "Debye–Waller Intensity Attenuation",
+      "tex": "I(\\mathbf{G}) = I_0(\\mathbf{G})\\,e^{-2W}, \\qquad 2W = \\langle (\\mathbf{G}\\cdot\\mathbf{u})^2 \\rangle = \\frac{1}{3}G^2\\langle u^2 \\rangle",
+      "meaning": "Elastic Bragg peak intensity is reduced by $e^{-2W}$ in the harmonic approximation; the final equality holds for cubic or isotropic crystals.",
+      "vars": [
+       [
+        "I(\\mathbf{G})",
+        "elastic Bragg intensity with lattice vibrations",
+        "arb. units"
+       ],
+       [
+        "I_0(\\mathbf{G})",
+        "Bragg intensity of a static rigid lattice",
+        "arb. units"
+       ],
+       [
+        "2W",
+        "Debye–Waller exponent",
+        "dimensionless"
+       ],
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\langle u^2 \\rangle",
+        "mean-square 3D atomic displacement",
+        "\\text{Å}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Crystallographic Isotropic B-Factor",
+      "tex": "2W = 2B\\left(\\frac{\\sin\\theta}{\\lambda}\\right)^2, \\qquad B = 8\\pi^2\\langle u_x^2\\rangle = \\frac{8\\pi^2}{3}\\langle u^2\\rangle",
+      "meaning": "Standard X-ray crystallography form obtained via $G = 4\\pi\\sin\\theta/\\lambda$, highlighting the steep $\\sin^2\\theta$ suppression of high-angle peaks; valid for isotropic harmonic motion.",
+      "vars": [
+       [
+        "B",
+        "isotropic temperature factor ($B$-factor)",
+        "\\text{Å}^2"
+       ],
+       [
+        "\\theta",
+        "Bragg angle",
+        "rad"
+       ],
+       [
+        "\\lambda",
+        "incident wavelength",
+        "\\text{Å}"
+       ],
+       [
+        "\\langle u_x^2\\rangle",
+        "mean-square displacement along one axis",
+        "\\text{Å}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Full Debye-Model Exponent",
+      "tex": "2W(T) = \\frac{3\\hbar^2 G^2}{M k_B \\Theta_D}\\left[\\frac{1}{4} + \\left(\\frac{T}{\\Theta_D}\\right)^2 \\int_0^{\\Theta_D/T}\\frac{x\\,dx}{e^x - 1}\\right]",
+      "meaning": "Exact harmonic Debye-model expression for a monatomic 3D cubic crystal; the $1/4$ term captures quantum zero-point vibrations.",
+      "vars": [
+       [
+        "M",
+        "atomic mass",
+        "kg"
+       ],
+       [
+        "\\Theta_D",
+        "Debye temperature",
+        "K"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ],
+       [
+        "\\hbar",
+        "reduced Planck constant",
+        "J·s"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J·K⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "High-T Classical and T→0 Quantum Limits",
+      "tex": "2W \\approx \\begin{cases} \\dfrac{3\\hbar^2 G^2 T}{M k_B \\Theta_D^2}, & T \\gg \\Theta_D \\\\[8pt] \\dfrac{3\\hbar^2 G^2}{4 M k_B \\Theta_D}, & T \\to 0 \\end{cases}",
+      "meaning": "At high $T$, classical equipartition yields $2W \\propto T$; as $T\\to 0$, zero-point motion leaves a finite attenuation that is largest for light atoms and soft lattices.",
+      "vars": [
+       [
+        "2W",
+        "Debye–Waller exponent",
+        "dimensionless"
+       ],
+       [
+        "G",
+        "magnitude of reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ],
+       [
+        "\\Theta_D",
+        "Debye temperature",
+        "K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the kinematic approximation, the elastic scattering amplitude is proportional to the ensemble-averaged structure factor $S_{\\text{el}}(\\mathbf{G}) = \\sum_j f_j \\langle e^{-i\\mathbf{G}\\cdot(\\mathbf{R}_j+\\mathbf{u}_j)}\\rangle$. For a monatomic Bravais lattice, $e^{-i\\mathbf{G}\\cdot\\mathbf{R}_j}=1$ and all sites are equivalent, leaving $S_{\\text{el}}(\\mathbf{G}) = N f \\langle e^{-i\\mathbf{G}\\cdot\\mathbf{u}}\\rangle$.",
+     "Because $X = \\mathbf{G}\\cdot\\mathbf{u}$ is a linear combination of harmonic normal-mode coordinates, its equilibrium probability distribution is Gaussian with zero mean. Bloch's identity therefore gives $\\langle e^{-iX}\\rangle = \\exp\\left(-\\frac{1}{2}\\langle X^2\\rangle\\right)$ exactly within the harmonic approximation.",
+     "Defining $W = \\frac{1}{2}\\langle(\\mathbf{G}\\cdot\\mathbf{u})^2\\rangle$, the scattered elastic intensity is $I(\\mathbf{G}) = |S_{\\text{el}}(\\mathbf{G})|^2 = I_0(\\mathbf{G})e^{-2W}$. For an isotropic or cubic crystal, $\\langle u_x^2\\rangle = \\langle u_y^2\\rangle = \\langle u_z^2\\rangle = \\frac{1}{3}\\langle u^2\\rangle$, so $2W = \\frac{1}{3}G^2\\langle u^2\\rangle$.",
+     "Expanding $\\mathbf{u}$ in phonon normal modes $(\\mathbf{q},s)$ and applying the harmonic virial theorem (half of each mode's energy is potential energy) gives $\\frac{1}{2}NM\\omega_{\\mathbf{q}s}^2\\langle |u_{\\mathbf{q}s}|^2\\rangle = \\frac{1}{2}\\hbar\\omega_{\\mathbf{q}s}\\left(n_{\\mathbf{q}s}+\\frac{1}{2}\\right)$, with Bose–Einstein occupation $n_{\\mathbf{q}s} = (e^{\\hbar\\omega_{\\mathbf{q}s}/k_B T}-1)^{-1}$.",
+     "Summing over all $3N$ modes and replacing the sum with the 3D Debye density of states $g(\\omega)=9N\\omega^2/\\omega_D^3$ ($0\\le\\omega\\le\\omega_D$, $\\hbar\\omega_D=k_B\\Theta_D$) yields $\\langle u^2\\rangle = \\frac{9\\hbar}{M\\omega_D^3}\\int_0^{\\omega_D}\\omega\\left(\\frac{1}{e^{\\hbar\\omega/k_B T}-1}+\\frac{1}{2}\\right)d\\omega$.",
+     "Substituting $x = \\hbar\\omega/(k_B T)$ produces the all-temperature formula $2W(T) = \\frac{3\\hbar^2 G^2}{M k_B \\Theta_D}\\left[\\frac{1}{4}+\\left(\\frac{T}{\\Theta_D}\\right)^2\\int_0^{\\Theta_D/T}\\frac{x\\,dx}{e^x-1}\\right]$. For $T\\gg\\Theta_D$, expanding $x/(e^x-1)\\approx 1-x/2$ cancels the $1/4$ zero-point term cleanly and recovers the classical limit $2W \\approx \\frac{3\\hbar^2 G^2 T}{M k_B \\Theta_D^2}$."
+    ],
+    "example": "Evaluate the Debye–Waller attenuation of the $(111)$ and $(422)$ reflections of fcc lead (Pb: $a = 4.95\\,\\text{Å}$, $M = 207.2\\,\\text{u} = 3.441\\times 10^{-25}\\,\\text{kg}$, $\\Theta_D = 105\\,\\text{K}$) at $T = 300\\,\\text{K}$. Since $T/\\Theta_D = 2.86 \\gg 1$, the high-$T$ formula is accurate to better than $0.4\\%$: $\\langle u^2\\rangle = \\frac{9\\hbar^2 T}{M k_B \\Theta_D^2} = \\frac{9(1.0546\\times 10^{-34})^2(300)}{(3.441\\times 10^{-25})(1.3806\\times 10^{-23})(105)^2} = 5.73\\times 10^{-22}\\,\\text{m}^2 = 0.0573\\,\\text{Å}^2$, so $u_{\\text{rms}} = 0.239\\,\\text{Å}$. For fcc Pb, $G_{hkl}^2 = \\frac{4\\pi^2}{a^2}(h^2+k^2+l^2) = 1.611(h^2+k^2+l^2)\\,\\text{Å}^{-2}$. For $(111)$ ($h^2+k^2+l^2=3$), $G_{111}^2 = 4.834\\,\\text{Å}^{-2}$, $2W_{111} = \\frac{1}{3}(4.834)(0.0573) = 0.0924$, and $e^{-2W_{111}} = 0.912$ (only an $8.8\\%$ drop). For $(422)$ ($h^2+k^2+l^2=24$, accessible with Cu $K_\\alpha$ at $2\\theta = 99.3^\\circ$), $G_{422}^2 = 38.67\\,\\text{Å}^{-2}$, $2W_{422} = 0.739$, and $e^{-2W_{422}} = 0.478$—more than half the peak intensity is lost. Even at $T = 0\\,\\text{K}$, zero-point motion still leaves $2W_{422}(0) = 0.065$ ($e^{-2W} = 0.937$).",
+    "numbers": "Typical room-temperature rms displacements $u_{\\text{rms}} \\sim 0.05\\text{–}0.25\\,\\text{Å}$ ($2\\%\\text{–}8\\%$ of nearest-neighbor spacing); $B$-factors: diamond $\\approx 0.15\\,\\text{Å}^2$, Si $\\approx 0.46\\,\\text{Å}^2$, Cu $\\approx 0.55\\,\\text{Å}^2$, Pb $\\approx 1.5\\text{–}2.0\\,\\text{Å}^2$.",
+    "history": "Shortly after Laue's 1912 discovery of X-ray diffraction, Peter Debye (1913–1914) showed that thermal atomic motion dims Bragg peaks exponentially rather than blurring them. Ivar Waller (1923–1925) corrected a missing factor of $2$ in Debye's exponent and developed the full lattice-dynamical derivation including zero-point motion and thermal diffuse scattering; the same factor later governed the recoilless fraction in the Mössbauer effect (1958).",
+    "applications": "Refining $B$-factors in X-ray and neutron crystallography (including protein structures) maps atomic mobility and structural flexibility, while temperature-dependent Debye–Waller measurements extract $\\Theta_D$, reveal soft phonon modes near phase transitions, and set the Mössbauer recoilless fraction.",
+    "misconceptions": [
+     "Misconception: 'Heating a crystal broadens and blurs its Bragg peaks.' — Correction: Because the average lattice remains strictly periodic, thermal vibrations leave Bragg peak widths sharp and only reduce their integrated intensity by $e^{-2W}$; peak broadening instead comes from finite crystallite size or inhomogeneous microstrain.",
+     "Misconception: 'The missing Bragg intensity is absorbed as heat.' — Correction: Total scattered intensity is conserved; the missing $(1-e^{-2W})$ fraction reappears as inelastic phonon scattering forming a smooth thermal diffuse background.",
+     "Misconception: 'At $T = 0\\,\\text{K}$ atoms stop moving so $e^{-2W} = 1$.' — Correction: Quantum zero-point vibrations give $\\langle u^2\\rangle_0 = 9\\hbar^2/(4Mk_B\\Theta_D) > 0$, producing a measurable attenuation even at absolute zero, especially for light atoms and large $G$."
+    ],
+    "quiz": [
+     {
+      "q": "As a crystal is heated (well below melting, with no phase transition), what happens to its X-ray Bragg peaks?",
+      "options": [
+       "Their widths broaden strongly while their integrated intensities stay constant",
+       "Their widths stay sharp while their integrated intensities drop as $e^{-2W}$, and the lost intensity moves into thermal diffuse scattering",
+       "Low-angle peaks dim faster than high-angle peaks, reducing total scattered power",
+       "The peaks vanish abruptly and turn into amorphous halos"
+      ],
+      "answer": 1,
+      "explain": "Thermal motion preserves long-range periodicity of mean lattice sites, so peak widths remain sharp; intensities drop by $e^{-2W}$ and total scattering conservation shifts the lost intensity into thermal diffuse scattering."
+     },
+     {
+      "q": "For the same fcc crystal at 300 K, how does the Debye–Waller exponent $2W$ of the $(422)$ peak compare with that of the $(111)$ peak?",
+      "options": [
+       "$2\\times$ larger",
+       "$4\\times$ larger",
+       "$8\\times$ larger",
+       "$16\\times$ larger"
+      ],
+      "answer": 2,
+      "explain": "For a cubic lattice, $2W = \\frac{1}{3}G^2\\langle u^2\\rangle \\propto h^2+k^2+l^2$. Comparing $4^2+2^2+2^2 = 24$ to $1^2+1^2+1^2 = 3$ gives a ratio of $8$, so high-angle peaks dim far more severely."
+     },
+     {
+      "q": "Why does the Debye–Waller factor $e^{-2W}$ remain strictly less than $1$ even as $T\\to 0\\,\\text{K}$?",
+      "options": [
+       "Quantum zero-point lattice vibrations produce a nonzero $\\langle u^2\\rangle_0$",
+       "Thermal contraction drives the lattice constant to zero",
+       "Multiple scattering suppresses all peaks at zero temperature",
+       "The Debye temperature $\\Theta_D$ vanishes at $T=0$"
+      ],
+      "answer": 0,
+      "explain": "Each harmonic phonon mode retains $\\frac{1}{2}\\hbar\\omega$ of zero-point energy at $T=0$, giving $\\langle u^2\\rangle_0 = 9\\hbar^2/(4Mk_B\\Theta_D) > 0$ and thus $e^{-2W(0)} < 1$."
+     }
+    ]
+   }
+  },
+  "electron_neutron": {
+   "zh": {
+    "summary": "当电子与热中子的德布罗意波长被调节到埃（$\\text{Å}$）量级时，强库仑作用的低能电子专攻晶体最外几层的表面重构，而电中性、带磁矩的热中子则能穿透块体，直接揭示氢等轻元素位置与反铁磁等磁有序结构。",
+    "analogy": "X 射线、电子和中子就像给晶体拍片的三种不同“探针”：X 射线像强光穿透半透明玻璃，主要看见电子云最稠密的重原子；低能电子像沾了胶水的乒乓球，刚撞到表面前几层就弹回或丢掉能量，因此只画得出表面的精细花纹；中子则像几乎不受墙壁阻挡的微型指南针，能径直穿过厚重的金属壳，一边数清藏在缝隙里的轻原子，一边感受每个原子核外电子自旋的磁场方向。这一日常类比的局限在于：电子与中子本质上是德布罗意物质波，必须满足相干干涉与埃瓦尔德球几何条件，而且低能电子在表面会发生强烈的多次散射，不能简单当成单次反弹的弹球。",
+    "principle": [
+     "要发生晶体衍射，探测粒子的德布罗意波长 $\\lambda = h/p$ 必须与晶格常数（$\\sim 1\\text{–}5\\,\\text{Å}$）相当。电子质量 $m_e$ 很小，仅需 $20\\text{–}300\\,\\text{eV}$ 的低能电子（低能电子衍射，LEED）就能获得 $2.7\\text{–}0.7\\,\\text{Å}$ 的波长；高能电子（如 $10\\text{–}30\\,\\text{keV}$ 的反射式高能电子衍射 RHEED，或 $100\\text{–}300\\,\\text{keV}$ 的透射电镜 TEM）波长短至 $0.02\\text{–}0.1\\,\\text{Å}$。由于电子带电，与晶体价电子和原子核的库仑相互作用比 X 射线散射强约 $10^4$ 倍，LEED 电子的非弹性平均自由程仅约 $5\\text{–}10\\,\\text{Å}$（处于“通用曲线”谷底），因而几乎全部信息都来自最表面 $2\\text{–}5$ 个原子层。",
+     "在二维表面周期性下，第三维劳厄条件放宽，三维倒格点拉长成垂直于表面的“倒格杆（reciprocal lattice rods）”。在交互动画中切换至电子衍射并调节加速电压 $V$ 时，你会看到埃瓦尔德球半径 $k=2\\pi/\\lambda\\propto\\sqrt{V}$ 随电压增大而扩张，倒格杆与球面的交点不断向中心镜面反射斑 $(0,0)$ 收拢，且一旦表面发生重构（如 $\\text{Si}(111)\\text{-}(7\\times 7)$），主斑之间便会冒出分数阶超结构衍射斑。必须注意，因电子散射极强，简单运动学（单次散射）近似只能确定衍射斑位置，若要从 LEED 强度–电压曲线 $I(V)$ 定量反演原子坐标，必须使用完整的多重（动力学）散射理论。",
+     "中子质量约为电子的 $1836$ 倍，因而波长 $\\sim 1.8\\,\\text{Å}$ 的热中子动能只有 $E\\sim k_B T \\approx 25\\,\\text{meV}$。中子不带电，通过短程核力与原子核散射，其相干散射长度 $b_j$ 并不随原子序数 $Z$ 单调增长，而是在元素乃至同位素之间剧烈起伏：例如 $^1\\text{H}$（$b=-3.74\\,\\text{fm}$）和 $^2\\text{H}$（$b=+6.67\\,\\text{fm}$）的散射本领与重金属相当，且相邻元素如 Mn（$-3.73\\,\\text{fm}$）与 Fe（$+9.45\\,\\text{fm}$）反差巨大。同时中子穿透深度可达厘米级，能轻易穿透低温杜瓦和高压腔探测真实块体结构；更宝贵的是，热中子 $25\\,\\text{meV}$ 的能量恰好与声子、磁振子能量匹配，使非弹性中子散射成为测量色散关系 $\\omega(\\mathbf{q})$ 的黄金手段。",
+     "除了核散射，自旋 $1/2$ 的中子还带有磁偶极矩 $\\mu_n = -1.913\\,\\mu_N$，能够与固体中未配对电子的自旋和轨道磁矩发生磁偶极相互作用。磁散射只对垂直于散射矢量 $\\mathbf{Q}$ 的磁化分量 $\\mathbf{M}_\\perp(\\mathbf{Q})$ 敏感，而且与化学结构一样满足布拉格条件。在动画中将样品降温穿过奈耳温度 $T_N$（如反铁磁体 $\\text{MnO}$，$T_N=118\\,\\text{K}$）时，X 射线图样几乎不变，而中子衍射图样中会在半整数指标位置突然长出新的磁超晶格峰（如 $(\\tfrac{1}{2}\\tfrac{1}{2}\\tfrac{1}{2})$），因为反铁磁自旋交替排列使磁单胞沿 $[111]$ 方向加倍，其峰强正比于子晶格磁化强度的平方。"
+    ],
+    "equations": [
+     {
+      "name": "非相对论电子德布罗意波长",
+      "tex": "\\lambda_e = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{12.26}{\\sqrt{V\\text{ (V)}}}\\,\\text{Å}",
+      "meaning": "适用于低能电子衍射（LEED，$V\\lesssim 10\\,\\text{kV}$）；对于 $100\\text{–}300\\,\\text{keV}$ 的 TEM 电子需加入相对论修正 $1+eV/(2m_e c^2)$。",
+      "vars": [
+       [
+        "\\lambda_e",
+        "电子德布罗意波长",
+        "\\text{Å}"
+       ],
+       [
+        "V",
+        "电子加速电压",
+        "V"
+       ],
+       [
+        "m_e",
+        "电子静止质量",
+        "kg"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "J·s"
+       ]
+      ]
+     },
+     {
+      "name": "二维表面衍射条件（LEED）",
+      "tex": "\\mathbf{k}'_\\parallel - \\mathbf{k}_\\parallel = \\mathbf{G}_{hk}, \\qquad a_s \\sin\\theta = n\\lambda_e",
+      "meaning": "仅要求平行于表面的波矢分量守恒（即埃瓦尔德球与表面倒格杆相交）；右侧为正入射下简单方格表面的特例，仅给出衍射角（运动学几何），不含多重散射强度。",
+      "vars": [
+       [
+        "\\mathbf{k}_\\parallel, \\mathbf{k}'_\\parallel",
+        "入射与出射波矢的表面平行分量",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}_{hk}",
+        "二维表面倒格矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "a_s",
+        "表面晶格周期",
+        "\\text{Å}"
+       ],
+       [
+        "\\theta",
+        "衍射出射角（相对表面法线）",
+        "rad"
+       ]
+      ]
+     },
+     {
+      "name": "热中子德布罗意波长",
+      "tex": "\\lambda_n = \\frac{h}{\\sqrt{2 m_n E}} \\approx \\frac{9.045}{\\sqrt{E\\text{ (meV)}}}\\,\\text{Å}",
+      "meaning": "非相对论公式对冷中子、热中子与超热中子均高度精确；室温 $25\\,\\text{meV}$ 中子的波长约为 $1.8\\,\\text{Å}$，同时满足晶格尺度和声子能量尺度。",
+      "vars": [
+       [
+        "\\lambda_n",
+        "中子德布罗意波长",
+        "\\text{Å}"
+       ],
+       [
+        "E",
+        "中子动能",
+        "meV"
+       ],
+       [
+        "m_n",
+        "中子质量",
+        "kg"
+       ]
+      ]
+     },
+     {
+      "name": "中子核散射与磁散射截面",
+      "tex": "\\left(\\frac{d\\sigma}{d\\Omega}\\right)_{\\text{coh}} \\propto \\left|\\sum_j b_j e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}\\right|^2 + \\left|\\sum_j p_j \\mathbf{M}_{j,\\perp}(\\mathbf{Q}) e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}\\right|^2",
+      "meaning": "非偏振中子的弹性相干散射由核散射项与磁散射项非相干叠加而成（一级玻恩近似）；$\\mathbf{M}_\\perp = \\mathbf{M}-(\\hat{\\mathbf{Q}}\\cdot\\mathbf{M})\\hat{\\mathbf{Q}}$ 表明磁散射仅探测垂直于 $\\mathbf{Q}$ 的磁矩分量。",
+      "vars": [
+       [
+        "b_j",
+        "原子核相干散射长度",
+        "fm"
+       ],
+       [
+        "p_j",
+        "磁散射长度因子（含磁形状因子）",
+        "fm"
+       ],
+       [
+        "\\mathbf{M}_{j,\\perp}",
+        "垂直于散射矢量 $\\mathbf{Q}$ 的原子磁矩分量",
+        "\\mu_B"
+       ],
+       [
+        "\\mathbf{Q}",
+        "散射矢量 $\\mathbf{k}'-\\mathbf{k}$",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从德布罗意关系 $\\lambda = h/p$ 与非相对论动能 $E = p^2/(2m)$ 出发，立即得 $\\lambda = h/\\sqrt{2mE}$。由于 $m_n/m_e \\approx 1836$，在相同波长 $\\lambda\\approx 1.8\\,\\text{Å}$ 下，电子动能约为中子的 $1836$ 倍（$46\\,\\text{eV}$ 对 $25\\,\\text{meV}$）。",
+     "对于表面二维晶体，令原子位于 $\\mathbf{R}_{m,n} = m\\mathbf{a}_1 + n\\mathbf{a}_2$（无 $z$ 方向周期性），散射振幅对平面格点求和仅约束表面平行分量 $\\Delta\\mathbf{k}_\\parallel = \\mathbf{G}_{hk}$，而 $\\Delta k_z$ 任意。在倒空间中这对应一组垂直于表面的倒格杆；因此只要 $|\\mathbf{G}_{hk}| < k = 2\\pi/\\lambda_e$，埃瓦尔德球必然与倒格杆相交并产生衍射斑。",
+     "对于热中子核散射，因核力程（$\\sim 10^{-15}\\,\\text{m}$）远小于波长（$\\sim 10^{-10}\\,\\text{m}$），只能发生各向同性 $s$ 波散射，可用费米赝势 $V_{\\text{nuc}}(\\mathbf{r}) = \\frac{2\\pi\\hbar^2}{m_n}\\sum_j b_j \\delta(\\mathbf{r}-\\mathbf{R}_j)$ 描述；代入一级玻恩近似即得核相干散射振幅 $\\sum_j b_j e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}$，且散射长度 $b_j$ 不随 $Q$ 衰减。",
+     "中子磁矩 $\\boldsymbol{\\mu}_n$ 与晶体中电子磁矩产生的偶极磁场 $\\mathbf{B}(\\mathbf{r})$ 相互作用，哈密顿量为 $V_{\\text{mag}} = -\\boldsymbol{\\mu}_n\\cdot\\mathbf{B}(\\mathbf{r})$。利用静磁学傅里叶关系 $\\mathbf{B}(\\mathbf{Q}) = \\mu_0[\\mathbf{M}(\\mathbf{Q})-(\\hat{\\mathbf{Q}}\\cdot\\mathbf{M}(\\mathbf{Q}))\\hat{\\mathbf{Q}}] = \\mu_0\\mathbf{M}_\\perp(\\mathbf{Q})$，得出只有垂直于 $\\mathbf{Q}$ 的磁化分量参与磁衍射。",
+     "当 $\\text{MnO}$ 在 $T<T_N$ 形成反铁磁序时，相邻 $(111)$ 面上的 $\\text{Mn}^{2+}$ 自旋反向排列，磁矩调制波矢为 $\\mathbf{q}_m = (\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})\\frac{2\\pi}{a}$。将其代入磁结构因子 $\\sum_j \\mathbf{M}_j e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}$ 后，相长干涉条件从 $\\mathbf{Q}=\\mathbf{G}$ 变为 $\\mathbf{Q}=\\mathbf{G}\\pm\\mathbf{q}_m$，于是在化学晶胞的半整数指标 $(\\frac{1}{2}\\frac{1}{2}\\frac{1}{2})$ 处出现纯磁衍射峰。"
+    ],
+    "example": "对比 LEED 电子与热中子在同一波长尺度下的衍射角。（1）LEED：用 $V=60\\,\\text{V}$ 加速电子正入射到 $\\text{Ni}(100)$ 表面（体相 fcc 晶格常数 $a=3.524\\,\\text{Å}$，表面方格周期 $a_s = a/\\sqrt{2}=2.492\\,\\text{Å}$）。电子波长 $\\lambda_e = 12.264/\\sqrt{60} = 1.583\\,\\text{Å}$；由一级表面衍射条件 $a_s\\sin\\theta = \\lambda_e$ 得 $\\sin\\theta = 1.583/2.492 = 0.635$，故 $(1,0)$ 衍射斑出现在 $\\theta = 39.4^\\circ$。（2）中子衍射：选用动能 $E=25.0\\,\\text{meV}$ 的热中子，波长 $\\lambda_n = 9.045/\\sqrt{25.0} = 1.809\\,\\text{Å}$，入射到岩盐结构 $\\text{MnO}$（化学晶格常数 $a=4.44\\,\\text{Å}$）。化学 $(111)$ 面间距 $d_{111}=4.44/\\sqrt{3}=2.563\\,\\text{Å}$，对应布拉格角 $\\sin\\theta_{111}=1.809/(2\\times 2.563)=0.3528$，即 $2\\theta_{111}=41.3^\\circ$。降温至 $T_N=118\\,\\text{K}$ 以下后，反铁磁有序使沿 $[111]$ 的磁周期翻倍为 $d_{\\frac{1}{2}\\frac{1}{2}\\frac{1}{2}}=2d_{111}=5.127\\,\\text{Å}$，由此在 $\\sin\\theta_{\\text{mag}}=1.809/(2\\times 5.127)=0.1764$、即 $2\\theta_{\\text{mag}}=20.3^\\circ$ 处出现全新的纯磁超晶格峰。",
+    "numbers": "LEED：$20\\text{–}300\\,\\text{eV}$，$\\lambda\\approx 0.7\\text{–}2.7\\,\\text{Å}$，探测深度 $5\\text{–}10\\,\\text{Å}$；TEM：$100\\text{–}300\\,\\text{keV}$，$\\lambda\\approx 0.02\\text{–}0.04\\,\\text{Å}$；热中子：$E\\approx 25\\,\\text{meV}$，$\\lambda\\approx 1.8\\,\\text{Å}$，穿透深度 $\\sim\\text{cm}$，典型核散射长度 $|b|\\sim 2\\text{–}10\\,\\text{fm}$。",
+    "history": "1927 年，戴维森与革末（Clinton Davisson & Lester Germer）在镍单晶表面观测到低能电子衍射峰，同年 G. P. 汤姆孙用高能电子穿透金属薄膜得到衍射环，直接证实了德布罗意物质波假说（共获 1937 年诺贝尔物理学奖）。1946–1949 年，沃兰（Ernest Wollan）与沙尔（Clifford Shull）在橡树岭发展出中子衍射技术，并于 1949 年与斯马特（J. Samuel Smart）在 $\\text{MnO}$ 中首次观测到反铁磁超晶格峰，为奈耳反铁磁理论提供了决定性证据（沙尔与布罗克豪斯共享 1994 年诺贝尔物理学奖）。",
+    "applications": "LEED 与 RHEED 是分子束外延（MBE）实时监控单原子层生长和解析表面重构的核心手段；中子衍射广泛用于定位锂电池正极材料与含氢储氢/超导材料中的 Li、H、O 轻原子，以及解析复杂反铁磁、螺旋磁与多铁材料的磁结构。",
+    "misconceptions": [
+     "误区：“中子不带电，所以不可能感受到磁场或磁性。”——纠正：中子虽电中性，却由带电夸克构成并拥有自旋 $1/2$ 与磁偶极矩 $\\mu_n=-1.913\\,\\mu_N$，因此与晶体中电子磁矩的磁散射强度可与核散射比肩。",
+     "误区：“高原子序数 $Z$ 的重元素对中子的散射一定比轻元素强得多。”——纠正：这是 X 射线的规律（$f\\propto Z$）；中子核散射长度 $b$ 由核势共振决定，与 $Z$ 无单调关系，因此氢/氘和锂等轻元素在中子衍射中清晰可见，甚至不同同位素 $b$ 的符号都可相反。",
+     "误区：“LEED 斑点强度可以直接像 X 射线一样用结构因子平方 $|S(\\mathbf{G})|^2$ 精确拟合。”——纠正：电子散射截面极大，一次入射电子在逸出前常经历多次弹性散射，单次运动学近似只适用于判断表面对称性与斑点位置，精修原子坐标必须采用动力学多重散射计算。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么能量为 $20\\text{–}300\\,\\text{eV}$ 的低能电子衍射（LEED）只对晶体最表层的几个原子层敏感？",
+      "options": [
+       "该能量段电子的德布罗意波长大于 $100\\,\\text{Å}$，无法进入晶格",
+       "电子不带磁矩，只能被表面电场反射",
+       "电子与固体电子云之间存在强库仑作用，非弹性平均自由程仅约 $5\\text{–}10\\,\\text{Å}$",
+       "真空室磁场将电子限制在表面平面内"
+      ],
+      "answer": 2,
+      "explain": "在 $20\\text{–}300\\,\\text{eV}$ 能量区间，电子激发等离激元与电子–空穴对的截面极大，处于非弹性平均自由程“通用曲线”的极小值（$5\\text{–}10\\,\\text{Å}$），因此只有最表层几层散射的电子能无能量损失地出射形成衍射斑。"
+     },
+     {
+      "q": "当 $\\text{MnO}$ 冷却到奈耳温度 $T_N=118\\,\\text{K}$ 以下时，中子衍射出现新的 $(\\tfrac{1}{2}\\tfrac{1}{2}\\tfrac{1}{2})$ 峰而常规 X 射线衍射没有，根本原因是？",
+      "options": [
+       "低温下中子波长自动减半",
+       "中子磁矩与反铁磁有序的 $\\text{Mn}^{2+}$ 自旋相互作用，而自旋交替排列使磁单胞沿 $[111]$ 方向加倍",
+       "氧气在低温下发生了化学挥发，改变了晶胞体积",
+       "X 射线无法被氧原子散射"
+      ],
+      "answer": 1,
+      "explain": "$\\text{MnO}$ 的反铁磁序使相邻 $(111)$ 面的 $\\text{Mn}^{2+}$ 自旋方向相反，磁周期变为化学周期的两倍；中子凭磁偶极矩直接探测到这一加倍周期，产生半整数指标的磁超晶格峰。"
+     },
+     {
+      "q": "要获得波长约 $1.8\\,\\text{Å}$ 的热中子，所需动能大约是多少？这带来了什么独特优势？",
+      "options": [
+       "约 $46\\,\\text{eV}$，非常适合表征最表层单原子膜",
+       "约 $6.9\\,\\text{keV}$，与铜靶 X 射线能量相同",
+       "约 $100\\,\\text{keV}$，可在透射电镜中直接成像",
+       "约 $25\\,\\text{meV}$，恰好与晶体声子和磁振子能量相当，便于开展非弹性色散测量"
+      ],
+      "answer": 3,
+      "explain": "由 $\\lambda_n \\approx 9.045/\\sqrt{E\\text{ (meV)}}\\,\\text{Å}$ 知 $\\lambda\\approx 1.8\\,\\text{Å}$ 对应 $E\\approx 25\\,\\text{meV}$；这一能量与固体声子、磁振子特征能量（$1\\text{–}100\\,\\text{meV}$）处于同一数量级，因此微小的能量交换即可被高精度分辨。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Tuning the de Broglie wavelength of electrons and thermal neutrons to the angstrom scale unlocks complementary views of solids: strongly interacting low-energy electrons isolate the top few atomic layers and surface reconstructions, whereas neutral, spin-carrying neutrons penetrate the bulk to locate light nuclei and reveal magnetic order such as antiferromagnetism.",
+    "analogy": "Think of X-rays, electrons, and neutrons as three complementary probes of a solid. X-rays pass through like bright light through frosted glass, highlighting the electron-rich heavy atoms; low-energy electrons behave like sticky ping-pong balls that bounce back or lose energy within the top few layers, mapping only the surface relief; neutrons act like tiny ghost-like compasses that glide straight through thick metal walls, counting light atoms hidden in the gaps while sensing the direction of every atomic magnetic moment. The analogy breaks down because electrons and neutrons propagate as coherent de Broglie matter waves governed by Ewald-sphere interference, and low-energy electrons scatter multiple times inside the surface rather than making a single bounce.",
+    "principle": [
+     "For diffraction from atomic planes spaced by $1\\text{–}5\\,\\text{Å}$, a probe's de Broglie wavelength $\\lambda = h/p$ must lie in the angstrom range. Because electrons are light, accelerating them through just $20\\text{–}300\\,\\text{V}$ (low-energy electron diffraction, LEED) yields $\\lambda \\approx 2.7\\text{–}0.7\\,\\text{Å}$, while high-energy electrons ($10\\text{–}30\\,\\text{keV}$ in RHEED; $100\\text{–}300\\,\\text{keV}$ in TEM) reach $0.02\\text{–}0.1\\,\\text{Å}$. Strong Coulomb interactions with atomic electrons and nuclei make electron scattering roughly $10^4$ times stronger than X-ray scattering, pushing the inelastic mean free path of LEED electrons down to only $5\\text{–}10\\,\\text{Å}$ (the minimum of the universal curve) and confining the signal to the top $2\\text{–}5$ atomic layers.",
+     "With periodicity restricted to the 2D surface plane, the third Laue condition relaxes and reciprocal lattice points stretch into continuous reciprocal lattice rods normal to the surface. In the interactive animation, when you switch to electron diffraction and raise the accelerating voltage $V$, the Ewald sphere radius $k = 2\\pi/\\lambda \\propto \\sqrt{V}$ expands so its intersections with the rods move inward toward the central $(0,0)$ specular spot; toggling a surface reconstruction such as $\\text{Si}(111)\\text{-}(7\\times 7)$ immediately populates fractional-order superlattice spots between the main reflections. Because electron scattering is so strong, simple kinematic (single-scattering) theory predicts spot positions accurately, whereas quantitative atomic coordinates from LEED $I(V)$ curves require full dynamical (multiple-scattering) calculations.",
+     "A neutron is roughly $1836$ times heavier than an electron, so a thermal neutron with $\\lambda \\approx 1.8\\,\\text{Å}$ carries only $E \\sim k_B T \\approx 25\\,\\text{meV}$ of kinetic energy. Being electrically neutral, neutrons penetrate centimeters into bulk samples (and through cryostats or pressure cells) and scatter from nuclei via the short-range strong force. Crucially, the coherent nuclear scattering length $b_j$ does not grow monotonically with atomic number $Z$: light nuclei like $^1\\text{H}$ ($b = -3.74\\,\\text{fm}$) and $^2\\text{H}$ ($b = +6.67\\,\\text{fm}$) scatter as strongly as heavy metals, and neighboring elements such as Mn ($-3.73\\,\\text{fm}$) and Fe ($+9.45\\,\\text{fm}$) display stark contrast. Moreover, because $25\\,\\text{meV}$ matches typical phonon and magnon energies, inelastic neutron scattering directly maps dispersion curves $\\omega(\\mathbf{q})$.",
+     "Although electrically neutral, the spin-$1/2$ neutron possesses a magnetic dipole moment $\\mu_n = -1.913\\,\\mu_N$ that couples to unpaired electron spins and orbital moments in a solid. Magnetic neutron diffraction probes only the magnetization component $\\mathbf{M}_\\perp(\\mathbf{Q})$ perpendicular to the scattering vector $\\mathbf{Q}$. In the animation, cooling an antiferromagnet such as $\\text{MnO}$ below its Néel temperature ($T_N = 118\\,\\text{K}$) leaves the X-ray pattern virtually unchanged, yet triggers brand-new half-integer magnetic Bragg peaks such as $(\\tfrac{1}{2}\\tfrac{1}{2}\\tfrac{1}{2})$ in neutron diffraction—because alternating spin orientations across adjacent $(111)$ planes double the magnetic unit cell along $[111]$, with peak intensity growing as the square of the sublattice magnetization."
+    ],
+    "equations": [
+     {
+      "name": "Non-Relativistic Electron Wavelength",
+      "tex": "\\lambda_e = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{12.26}{\\sqrt{V\\text{ (V)}}}\\,\\text{Å}",
+      "meaning": "Valid for low-energy electron diffraction (LEED, $V \\lesssim 10\\,\\text{kV}$); at TEM voltages ($100\\text{–}300\\,\\text{kV}$) a relativistic correction $1 + eV/(2m_e c^2)$ is required.",
+      "vars": [
+       [
+        "\\lambda_e",
+        "electron de Broglie wavelength",
+        "\\text{Å}"
+       ],
+       [
+        "V",
+        "accelerating voltage",
+        "V"
+       ],
+       [
+        "m_e",
+        "electron rest mass",
+        "kg"
+       ],
+       [
+        "h",
+        "Planck constant",
+        "J·s"
+       ]
+      ]
+     },
+     {
+      "name": "2D Surface Diffraction Condition (LEED)",
+      "tex": "\\mathbf{k}'_\\parallel - \\mathbf{k}_\\parallel = \\mathbf{G}_{hk}, \\qquad a_s \\sin\\theta = n\\lambda_e",
+      "meaning": "Only the wavevector component parallel to the surface is conserved (Ewald sphere intersecting reciprocal lattice rods); the right-hand formula applies to normal incidence on a square surface lattice and gives kinematic angles only.",
+      "vars": [
+       [
+        "\\mathbf{k}_\\parallel, \\mathbf{k}'_\\parallel",
+        "in-plane incident and scattered wavevectors",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}_{hk}",
+        "2D surface reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "a_s",
+        "surface lattice spacing",
+        "\\text{Å}"
+       ],
+       [
+        "\\theta",
+        "diffraction angle from surface normal",
+        "rad"
+       ]
+      ]
+     },
+     {
+      "name": "Thermal Neutron Wavelength",
+      "tex": "\\lambda_n = \\frac{h}{\\sqrt{2 m_n E}} \\approx \\frac{9.045}{\\sqrt{E\\text{ (meV)}}}\\,\\text{Å}",
+      "meaning": "Exact non-relativistic relation for cold, thermal, and epithermal neutrons; a $25\\,\\text{meV}$ thermal neutron simultaneously matches interatomic distances ($\\sim 1.8\\,\\text{Å}$) and phonon energies.",
+      "vars": [
+       [
+        "\\lambda_n",
+        "neutron de Broglie wavelength",
+        "\\text{Å}"
+       ],
+       [
+        "E",
+        "neutron kinetic energy",
+        "meV"
+       ],
+       [
+        "m_n",
+        "neutron mass",
+        "kg"
+       ]
+      ]
+     },
+     {
+      "name": "Nuclear and Magnetic Neutron Cross-Section",
+      "tex": "\\left(\\frac{d\\sigma}{d\\Omega}\\right)_{\\text{coh}} \\propto \\left|\\sum_j b_j e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}\\right|^2 + \\left|\\sum_j p_j \\mathbf{M}_{j,\\perp}(\\mathbf{Q}) e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}\\right|^2",
+      "meaning": "For unpolarized neutrons in the first Born approximation, coherent elastic scattering is an incoherent sum of nuclear and magnetic terms; $\\mathbf{M}_\\perp = \\mathbf{M} - (\\hat{\\mathbf{Q}}\\cdot\\mathbf{M})\\hat{\\mathbf{Q}}$ reflects the transverse dipole selection rule.",
+      "vars": [
+       [
+        "b_j",
+        "coherent nuclear scattering length",
+        "fm"
+       ],
+       [
+        "p_j",
+        "magnetic scattering length factor (with form factor)",
+        "fm"
+       ],
+       [
+        "\\mathbf{M}_{j,\\perp}",
+        "atomic moment component perpendicular to $\\mathbf{Q}$",
+        "\\mu_B"
+       ],
+       [
+        "\\mathbf{Q}",
+        "scattering vector $\\mathbf{k}'-\\mathbf{k}$",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Combining de Broglie's relation $\\lambda = h/p$ with non-relativistic kinetic energy $E = p^2/(2m)$ gives $\\lambda = h/\\sqrt{2mE}$. Because $m_n/m_e \\approx 1836$, matching the same wavelength ($\\lambda \\approx 1.8\\,\\text{Å}$) requires $1836\\times$ more kinetic energy for an electron ($\\sim 46\\,\\text{eV}$) than for a neutron ($\\sim 25\\,\\text{meV}$).",
+     "For a 2D surface mesh with sites $\\mathbf{R}_{m,n} = m\\mathbf{a}_1 + n\\mathbf{a}_2$ and no periodicity along $z$, summing the scattered waves restricts only the in-plane momentum transfer to $\\Delta\\mathbf{k}_\\parallel = \\mathbf{G}_{hk}$ while leaving $\\Delta k_z$ unconstrained. In reciprocal space this forms vertical rods, ensuring Bragg spots appear whenever $|\\mathbf{G}_{hk}| < k = 2\\pi/\\lambda_e$.",
+     "Because the nuclear force range ($\\sim 10^{-15}\\,\\text{m}$) is tiny compared with $\\lambda_n \\sim 10^{-10}\\,\\text{m}$, nuclear scattering is isotropic $s$-wave and modeled by the Fermi pseudopotential $V_{\\text{nuc}}(\\mathbf{r}) = \\frac{2\\pi\\hbar^2}{m_n}\\sum_j b_j \\delta(\\mathbf{r}-\\mathbf{R}_j)$. The first Born approximation immediately gives a $Q$-independent nuclear scattering amplitude $\\sum_j b_j e^{i\\mathbf{Q}\\cdot\\mathbf{R}_j}$.",
+     "The neutron's magnetic moment $\\boldsymbol{\\mu}_n$ couples to the internal dipole magnetic field $\\mathbf{B}(\\mathbf{r})$ of unpaired electrons via $V_{\\text{mag}} = -\\boldsymbol{\\mu}_n\\cdot\\mathbf{B}(\\mathbf{r})$. Taking the Fourier transform using magnetostatics gives $\\mathbf{B}(\\mathbf{Q}) = \\mu_0[\\mathbf{M}(\\mathbf{Q})-(\\hat{\\mathbf{Q}}\\cdot\\mathbf{M}(\\mathbf{Q}))\\hat{\\mathbf{Q}}] = \\mu_0\\mathbf{M}_\\perp(\\mathbf{Q})$, isolating the component of magnetization perpendicular to $\\mathbf{Q}$.",
+     "Below $T_N$ in $\\text{MnO}$, $\\text{Mn}^{2+}$ spins alternate sign between consecutive $(111)$ planes, described by a propagation vector $\\mathbf{q}_m = (\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})\\frac{2\\pi}{a}$. Inserting $\\mathbf{M}_j = \\mathbf{M}_0 e^{i\\mathbf{q}_m\\cdot\\mathbf{R}_j}$ into the magnetic structure factor shifts constructive interference to $\\mathbf{Q} = \\mathbf{G} \\pm \\mathbf{q}_m$, creating purely magnetic peaks at half-integer indices such as $(\\frac{1}{2}\\frac{1}{2}\\frac{1}{2})$."
+    ],
+    "example": "Compare LEED and neutron diffraction at comparable angstrom wavelengths. (1) LEED: electrons accelerated by $V = 60\\,\\text{V}$ strike a $\\text{Ni}(100)$ surface at normal incidence (bulk fcc $a = 3.524\\,\\text{Å}$, square surface mesh $a_s = a/\\sqrt{2} = 2.492\\,\\text{Å}$). Their wavelength is $\\lambda_e = 12.264/\\sqrt{60} = 1.583\\,\\text{Å}$, so the first-order $(1,0)$ beam emerges at $\\sin\\theta = \\lambda_e/a_s = 1.583/2.492 = 0.635$, giving $\\theta = 39.4^\\circ$. (2) Neutron diffraction: thermal neutrons with $E = 25.0\\,\\text{meV}$ have $\\lambda_n = 9.045/\\sqrt{25.0} = 1.809\\,\\text{Å}$. In rock-salt $\\text{MnO}$ (chemical $a = 4.44\\,\\text{Å}$), the chemical $(111)$ spacing is $d_{111} = 4.44/\\sqrt{3} = 2.563\\,\\text{Å}$, yielding a nuclear peak at $\\sin\\theta_{111} = 1.809/(2\\times 2.563) = 0.3528$ ($2\\theta_{111} = 41.3^\\circ$). Below $T_N = 118\\,\\text{K}$, antiferromagnetic ordering doubles the repeat distance along $[111]$ to $d_{\\frac{1}{2}\\frac{1}{2}\\frac{1}{2}} = 5.127\\,\\text{Å}$, producing a new magnetic superlattice peak at $\\sin\\theta_{\\text{mag}} = 1.809/(2\\times 5.127) = 0.1764$, i.e. $2\\theta_{\\text{mag}} = 20.3^\\circ$.",
+    "numbers": "LEED: $20\\text{–}300\\,\\text{eV}$, $\\lambda \\approx 0.7\\text{–}2.7\\,\\text{Å}$, probing depth $5\\text{–}10\\,\\text{Å}$; TEM: $100\\text{–}300\\,\\text{keV}$, $\\lambda \\approx 0.02\\text{–}0.04\\,\\text{Å}$; thermal neutrons: $E \\approx 25\\,\\text{meV}$, $\\lambda \\approx 1.8\\,\\text{Å}$, penetration $\\sim\\text{cm}$, typical $|b| \\sim 2\\text{–}10\\,\\text{fm}$.",
+    "history": "In 1927, Clinton Davisson and Lester Germer diffracted low-energy electrons from a nickel single crystal while G. P. Thomson diffracted fast electrons through thin metal foils, confirming de Broglie's matter-wave hypothesis (1937 Nobel Prize). From 1946 to 1949, Ernest Wollan and Clifford Shull established neutron diffraction at Oak Ridge, and Shull and J. Samuel Smart's 1949 observation of the $(\\tfrac{1}{2}\\tfrac{1}{2}\\tfrac{1}{2})$ magnetic peak in $\\text{MnO}$ provided the first direct proof of antiferromagnetism (Shull shared the 1994 Nobel Prize with Bertram Brockhouse).",
+    "applications": "LEED and RHEED monitor surface reconstructions and monolayer-by-monolayer epitaxy in MBE growth, while neutron diffraction pinpoints light atoms (H, Li, O) in battery cathodes and hydrides and solves complex antiferromagnetic, helimagnetic, and multiferroic spin structures.",
+    "misconceptions": [
+     "Misconception: 'Because neutrons are electrically neutral, they cannot sense magnetism.' — Correction: Neutrons are composite spin-$1/2$ particles carrying a magnetic dipole moment ($\\mu_n = -1.913\\,\\mu_N$), so their magnetic scattering from unpaired electrons is comparable in strength to nuclear scattering.",
+     "Misconception: 'Heavy, high-$Z$ elements always scatter neutrons much more strongly than light elements.' — Correction: That scaling ($f \\propto Z$) belongs to X-rays; nuclear scattering lengths $b$ vary irregularly with nuclear structure and isotope, making H, D, and Li readily visible alongside heavy metals.",
+     "Misconception: 'LEED spot intensities can be fitted directly with kinematic $|S(\\mathbf{G})|^2$ just like X-rays.' — Correction: Because electrons scatter $\\sim 10^4\\times$ more strongly than X-rays, multiple elastic scattering dominates LEED intensities; kinematic theory yields spot geometry, while structural refinement demands full dynamical scattering theory."
+    ],
+    "quiz": [
+     {
+      "q": "Why is low-energy electron diffraction (LEED, $20\\text{–}300\\,\\text{eV}$) sensitive only to the top few atomic layers of a crystal?",
+      "options": [
+       "Its de Broglie wavelength exceeds $100\\,\\text{Å}$, preventing penetration",
+       "Electrons lack a magnetic moment and reflect solely off surface dipoles",
+       "Strong Coulomb interactions limit the electron inelastic mean free path to roughly $5\\text{–}10\\,\\text{Å}$",
+       "Magnetic lenses confine the electrons strictly to the surface plane"
+      ],
+      "answer": 2,
+      "explain": "At $20\\text{–}300\\,\\text{eV}$, strong Coulomb excitation of plasmons and electron-hole pairs places electrons at the minimum of the universal inelastic mean free path curve ($5\\text{–}10\\,\\text{Å}$), so only the outermost layers contribute elastically."
+     },
+     {
+      "q": "Why does neutron diffraction of $\\text{MnO}$ display a new $(\\tfrac{1}{2}\\tfrac{1}{2}\\tfrac{1}{2})$ peak below $T_N = 118\\,\\text{K}$ whereas conventional X-ray diffraction does not?",
+      "options": [
+       "The neutron wavelength halves at low temperatures",
+       "The neutron magnetic moment scatters from antiferromagnetically ordered $\\text{Mn}^{2+}$ spins whose period along $[111]$ is twice the chemical spacing",
+       "Oxygen atoms desorb below $118\\,\\text{K}$, expanding the lattice",
+       "X-rays are completely transparent to $\\text{Mn}^{2+}$ ions"
+      ],
+      "answer": 1,
+      "explain": "Antiferromagnetic ordering reverses $\\text{Mn}^{2+}$ spins on alternating $(111)$ planes, doubling the magnetic repeat period along $[111]$; neutrons detect this via magnetic dipole scattering, generating half-integer magnetic superlattice peaks."
+     },
+     {
+      "q": "What kinetic energy corresponds to a thermal neutron of wavelength $\\lambda \\approx 1.8\\,\\text{Å}$, and why is this energy scale uniquely advantageous?",
+      "options": [
+       "$\\sim 46\\,\\text{eV}$, ideal for probing single surface monolayers",
+       "$\\sim 6.9\\,\\text{keV}$, matching Cu $K_\\alpha$ X-ray photons",
+       "$\\sim 100\\,\\text{keV}$, allowing direct atomic-resolution TEM imaging",
+       "$\\sim 25\\,\\text{meV}$, matching typical phonon and magnon energies for inelastic spectroscopy"
+      ],
+      "answer": 3,
+      "explain": "From $\\lambda_n \\approx 9.045/\\sqrt{E\\text{ (meV)}}\\,\\text{Å}$, $\\lambda \\approx 1.8\\,\\text{Å}$ corresponds to $E \\approx 25\\,\\text{meV}$—right in the $1\\text{–}100\\,\\text{meV}$ range of phonons and magnons, allowing energy transfers to be resolved with high precision."
+     }
+    ]
+   }
+  },
+  "amorphous_rdf": {
+   "zh": {
+    "summary": "非晶固体与液体失去了长程周期性，但化学键与硬核排斥仍维系着显著的短程有序；其结构通过实空间的径向分布函数 $g(r)$ 及其与倒空间静态结构因子 $S(Q)$ 之间的傅里叶正弦变换定量表征。",
+    "analogy": "把晶体想象成整齐列队的军阵，只要知道第一排的位置，就能精准预测一百米外站着谁；而液体或玻璃更像熙攘的音乐节人群——你无法预测五十米外某个具体坐标上有没有人（失去长程有序），但任何两个人之间都不会重叠，且彼此总会自然留出约一臂的舒适社交距离（保留短程有序）。不过这个类比只抓住了硬球排斥：真实的共价玻璃（如非晶硅 $\\text{a-Si}$ 或石英玻璃 $\\text{a-SiO}_2$）不仅有固定键长，还受共价键角严格约束，形成连续随机网络，比单纯“挤在一起的人群”更有规则。",
+    "principle": [
+     "当材料从晶体熔化为液体或急冷成玻璃（非晶固体）时，长程平移周期性消失，尖锐的布拉格峰随之瓦解。然而，它们的 X 射线或中子衍射图样绝不是均匀平坦的背景，而是呈现出一组宽化的同心漫散射晕环（diffuse halos）。原因在于原子的泡利硬核排斥阻止彼此重叠，化学键又锁定了最近邻键长 $r_1$ 和配位数 $Z_1$，从而在几埃到十几埃尺度上保留了清晰的短程有序（short-range order, SRO）乃至中程有序（medium-range order, MRO）。",
+     "为了定量描述各向同性的无序体系，我们以任意一个原子为原点，定义平均原子数密度 $\\rho_0=N/V$ 与无量纲的对分布函数（pair distribution function）$g(r)$，使距离原点 $r$ 处的局部平均密度为 $\\rho(r)=\\rho_0 g(r)$。在半径 $r$ 到 $r+dr$ 的球壳内找到原子的平均数目由径向分布函数 $\\text{RDF}(r)=J(r)=4\\pi r^2\\rho_0 g(r)$ 给出：对 $r<r_{\\text{core}}$，硬核排斥令 $g(r)=0$；在最近邻距离 $r_1$ 处出现尖锐的第一峰，将其下的 $J(r)$ 曲线积分即可直接读出第一配位数 $Z_1$；随着 $r$ 增大，次近邻及更远壳层的峰迅速展宽并衰减，最终 $g(r)\\to 1$，标志着长程关联彻底丧失。",
+     "实验上直接测得的是倒空间中随散射矢量大小 $Q=4\\pi\\sin\\theta/\\lambda$ 变化的静态结构因子 $S(Q)$。对单原子各向同性体系，通过德拜散射方程对所有取向求平均，可以证明 $Q[S(Q)-1]$ 与约化对分布函数 $G(r)=4\\pi r\\rho_0[g(r)-1]$ 互为傅里叶正弦变换对。当你在交互动画中增大结构无序度（或升高温度使晶体变为玻璃、液体）时，倒空间里尖锐的布拉格针状峰会逐渐展宽、融合成平滑的漫散射晕（第一主峰位置 $Q_1$ 反映特征间距，对密堆液体近似满足 $Q_1 r_1\\approx 7.7$），而实空间 $g(r)$ 中远距离的周期尖峰迅速抹平并趋近于 $1$，唯有第一近邻峰依然屹立。",
+     "此外，$S(Q)$ 在 $Q\\to 0$ 的长波极限与宏观热力学紧密相连，满足压缩率求和规则 $S(0)=\\rho_0 k_B T \\kappa_T$（其中 $\\kappa_T$ 为等温压缩率）：致密液体极难压缩，故 $S(0)\\ll 1$，而在气液临界点附近 $\\kappa_T\\to\\infty$，引发强烈的临界乳光。运用这一框架也必须认清其局限：第一，实验只能测到有限截断波矢 $Q_{\\max}\\le 4\\pi/\\lambda$，傅里叶反演会把实空间分辨率限制在 $\\Delta r\\approx \\pi/Q_{\\max}$ 并在 $g(r)$ 中引入虚假的截断振荡纹波；第二，$g(r)$ 是三维结构经球平均后的一维投影，无法唯一反推出键角和环拓扑等三体关联；第三，对于多元素玻璃（如 $\\text{a-SiO}_2$、金属玻璃），单次衍射只能得到各偏对分布函数 $g_{\\alpha\\beta}(r)$ 的加权和，通常需要联合 X 射线、中子与同位素替代才能分离。"
+    ],
+    "equations": [
+     {
+      "name": "径向分布函数与配位数",
+      "tex": "J(r) = 4\\pi r^2 \\rho_0 g(r), \\qquad Z_1 = \\int_{r_{\\min,0}}^{r_{\\min,1}} 4\\pi r^2 \\rho_0 g(r)\\,dr",
+      "meaning": "$J(r)\\,dr$ 是距参考原子 $r$ 到 $r+dr$ 球壳内的平均原子数；对第一峰（从零到首个极小值 $r_{\\min,1}$）积分给出第一配位数 $Z_1$。适用于各向同性单原子体系。",
+      "vars": [
+       [
+        "J(r)",
+        "径向分布函数（RDF）",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "g(r)",
+        "对分布函数（长程极限为 $1$）",
+        "无量纲"
+       ],
+       [
+        "\\rho_0",
+        "平均原子数密度 $N/V$",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "Z_1",
+        "第一壳层配位数",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "德拜散射方程与静态结构因子",
+      "tex": "S(Q) = \\frac{I_{\\text{coh}}(Q)}{N f^2(Q)} = 1 + 4\\pi\\rho_0 \\int_0^\\infty r^2 [g(r)-1]\\frac{\\sin(Qr)}{Qr}\\,dr",
+      "meaning": "描述各向同性无序单原子体系在运动学近似与静态近似下的相干散射强度，已扣除 $Q=0$ 处的均匀密度前向散射奇点。",
+      "vars": [
+       [
+        "S(Q)",
+        "静态结构因子",
+        "无量纲"
+       ],
+       [
+        "Q",
+        "散射矢量大小 $4\\pi\\sin\\theta/\\lambda$",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "f(Q)",
+        "原子散射因子",
+        "无量纲"
+       ],
+       [
+        "r",
+        "原子间距离",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "约化对分布函数傅里叶反演",
+      "tex": "G(r) \\equiv 4\\pi r \\rho_0 [g(r)-1] = \\frac{2}{\\pi} \\int_0^\\infty Q [S(Q)-1] \\sin(Qr)\\,dQ",
+      "meaning": "全散射 PDF 分析的核心反演公式：把实验测得的 $S(Q)$ 转换为实空间 $G(r)$。实际积分在 $Q_{\\max}$ 处截断，实空间分辨率受限于 $\\Delta r \\approx \\pi/Q_{\\max}$。",
+      "vars": [
+       [
+        "G(r)",
+        "约化对分布函数（reduced PDF）",
+        "\\text{Å}^{-2}"
+       ],
+       [
+        "Q",
+        "散射矢量大小",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "S(Q)",
+        "静态结构因子",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "长波压缩率求和规则",
+      "tex": "\\lim_{Q\\to 0} S(Q) = \\rho_0 k_B T \\kappa_T",
+      "meaning": "将倒空间小角散射强度与宏观等温压缩率 $\\kappa_T = -\\frac{1}{V}(\\partial V/\\partial P)_T$ 严格联系；适用于热平衡单组分流体（非平衡玻璃需替换或修正冻结密度起伏项）。",
+      "vars": [
+       [
+        "\\kappa_T",
+        "等温压缩率",
+        "Pa⁻¹"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J·K⁻¹"
+       ],
+       [
+        "\\rho_0",
+        "平均原子数密度",
+        "m⁻³"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从单原子体系的运动学相干散射强度出发：$I(\\mathbf{Q}) = f^2(Q)\\sum_{j,k} e^{i\\mathbf{Q}\\cdot\\mathbf{r}_{jk}} = N f^2(Q)\\left[1 + \\frac{1}{N}\\sum_{j\\neq k} e^{i\\mathbf{Q}\\cdot\\mathbf{r}_{jk}}\\right]$，其中 $\\mathbf{r}_{jk}=\\mathbf{r}_j-\\mathbf{r}_k$。",
+     "因为非晶与液体在宏观上各向同性，将相位因子对 $\\mathbf{r}_{jk}$ 与 $\\mathbf{Q}$ 之间所有立体角取平均：$\\langle e^{i\\mathbf{Q}\\cdot\\mathbf{r}}\\rangle_\\Omega = \\frac{1}{2}\\int_0^\\pi e^{iQr\\cos\\alpha}\\sin\\alpha\\,d\\alpha = \\frac{\\sin(Qr)}{Qr}$，从而得到德拜散射公式 $S(Q)=1+\\frac{1}{N}\\sum_{j\\neq k}\\frac{\\sin(Qr_{jk})}{Qr_{jk}}$。",
+     "以每个原子为参考中心，用连续对分布函数 $g(r)$ 替换离散求和：$\\frac{1}{N}\\sum_{j\\neq k}(\\cdots) \\to \\int_0^\\infty 4\\pi r^2 \\rho_0 g(r)\\frac{\\sin(Qr)}{Qr}\\,dr$。",
+     "为消除均匀介质在 $Q=0$ 处产生的宏观前向散射发散项 $\\int 4\\pi r^2 \\rho_0 \\frac{\\sin(Qr)}{Qr}\\,dr = (2\\pi)^3\\rho_0\\delta(\\mathbf{Q})$，在 $Q>0$ 时把 $g(r)$ 替换为 $g(r)-1$，得到收敛表达式 $Q[S(Q)-1] = \\int_0^\\infty 4\\pi r\\rho_0[g(r)-1]\\sin(Qr)\\,dr$。",
+     "识别出右侧正好是 $G(r)=4\\pi r\\rho_0[g(r)-1]$ 的傅里叶正弦变换，应用正弦变换反演定理 $\\frac{2}{\\pi}\\int_0^\\infty \\sin(Qr)\\sin(Qr')\\,dQ = \\delta(r-r')$（$r,r'>0$），即得 $G(r) = \\frac{2}{\\pi}\\int_0^\\infty Q[S(Q)-1]\\sin(Qr)\\,dQ$ 以及 $g(r) = 1 + \\frac{1}{2\\pi^2 r\\rho_0}\\int_0^\\infty Q[S(Q)-1]\\sin(Qr)\\,dQ$。"
+    ],
+    "example": "用实验对分布函数分析非晶硅（$\\text{a-Si}$）的局域配位结构。$\\text{a-Si}$ 质量密度 $\\rho_m = 2.28\\,\\text{g/cm}^3$（摩尔质量 $28.085\\,\\text{g/mol}$），故平均数密度 $\\rho_0 = \\frac{2.28}{28.085}\\times 6.022\\times 10^{23}\\,\\text{cm}^{-3} = 0.0489\\,\\text{Å}^{-3}$。全散射实验测得 $g(r)$ 第一峰位于 $r_1 = 2.35\\,\\text{Å}$（与晶体 Si 键长几乎一致），峰值 $g(r_1)=5.80$，对应 $J(r)$ 高斯峰标准差 $\\sigma_1 = 0.080\\,\\text{Å}$。在 $r_1$ 处球壳几何因子 $4\\pi r_1^2\\rho_0 = 4\\pi(2.35)^2(0.0489) = 3.39\\,\\text{Å}^{-1}$，于是峰高 $J(r_1) = 3.39\\times 5.80 = 19.7\\,\\text{Å}^{-1}$。积分得第一配位数 $Z_1 \\approx \\sqrt{2\\pi}\\,\\sigma_1 J(r_1) = 2.507\\times 0.080\\times 19.7 = 3.95 \\approx 4$，证实 $\\text{a-Si}$ 保持四面体共价配位。进一步看第二近邻峰位于 $r_2 \\approx \\sqrt{8/3}\\,r_1 = 3.84\\,\\text{Å}$（对应理想四面体键角 $109.5^\\circ$），其宽度 $\\sigma_2\\approx 0.25\\,\\text{Å}$ 直接反映约 $10^\\circ$ 的均方根键角畸变；为分辨半高宽仅 $0.19\\,\\text{Å}$ 的第一峰，常规 Cu $K_\\alpha$ 射线（$Q_{\\max}\\le 8.16\\,\\text{Å}^{-1}$，分辨率 $\\Delta r\\approx 0.39\\,\\text{Å}$）远远不够，需要同步辐射高能 X 射线或散裂中子源（$Q_{\\max}\\sim 25\\text{–}30\\,\\text{Å}^{-1}$，$\\Delta r\\approx 0.10\\text{–}0.13\\,\\text{Å}$）。",
+    "numbers": "第一配位数：共价四面体非晶（$\\text{a-Si},\\text{a-Ge}$）$Z_1\\approx 4$，石英玻璃（Si–O）$Z_1=4$，液态惰性气体与金属玻璃 $Z_1\\approx 10\\text{–}12$；致密液体小角极限 $S(0)\\sim 0.02\\text{–}0.06$；高分辨全散射通常需 $Q_{\\max}\\ge 20\\text{–}30\\,\\text{Å}^{-1}$。",
+    "history": "1915 年德拜导出无序体系取向平均散射方程；1927 年泽尼克（Frits Zernike）与普林斯（Jan Prins）引入径向分布函数 $g(r)$ 及其与 $S(Q)$ 的傅里叶反演关系以研究液体结构。1930 年代，沃伦（B. E. Warren）团队将其系统应用于石英玻璃 $\\text{a-SiO}_2$，证实了扎哈里阿森（W. H. Zachariasen，1932）的连续随机网络模型而非微晶假说；1959–1960 年贝尔纳（J. D. Bernal）则借此确立了简单液体与金属玻璃的硬球无规密堆模型。",
+    "applications": "现代同步辐射 X 射线与散裂中子全散射（PDF 技术）广泛用于解析非晶硅、锂电固态电解质、金属玻璃、纳米催化剂颗粒以及功能氧化物中的局域极化子与短程有序畸变。",
+    "misconceptions": [
+     "误区：“非晶固体和液体完全杂乱无章，衍射图样应该是一条平直线。”——纠正：它们只是缺少长程周期性，短程硬核排斥和化学键仍产生清晰的漫散射主晕与次级振荡，绝非平坦噪声。",
+     "误区：“只要测出精确的 $g(r)$，就能唯一重建非晶体的三维原子构型。”——纠正：$g(r)$ 是两体距离的球平均一维分布，丢失了键角和二面角等高阶关联，不同三维模型可以拥有几乎相同的 $g(r)$，通常需配合反向蒙特卡罗（RMC）或分子动力学约束。",
+     "误区：“在 $g(r)$ 的小 $r$ 区域（小于最短键长处）看到的波纹代表存在靠得很近的原子对。”——纠正：小于硬核排斥半径处真实 $g(r)=0$，这些周期为 $\\sim 2\\pi/Q_{\\max}$ 的小 $r$ 振荡通常是有限 $Q_{\\max}$ 傅里叶截断或本底扣除误差引起的伪影。"
+    ],
+    "quiz": [
+     {
+      "q": "在非晶固体的对分布函数 $g(r)$ 中，极小距离处的 $g(r)=0$ 与大距离处的 $g(r)\\to 1$ 分别体现了什么物理机制？",
+      "options": [
+       "原子间硬核排斥阻止重叠；长程位置关联丧失使局部密度回归平均密度 $\\rho_0$",
+       "量子零点振动消失；布拉格衍射峰重新出现",
+       "只存在吸引势；体系变成理想气体",
+       "样本尺寸过小；实验 $Q_{\\max}$ 截断过低"
+      ],
+      "answer": 0,
+      "explain": "泡利不相容原理导致的硬核排斥使原子中心无法靠近到 $r<r_{\\text{core}}$，故 $g(r)=0$；而在大距离上缺乏长程周期性，参考原子对远处原子分布不再产生偏好，局部密度 $\\rho(r)\\to\\rho_0$，即 $g(r)\\to 1$。"
+     },
+     {
+      "q": "如何从实验反演得到的对分布函数 $g(r)$ 提取非晶材料的最近邻配位数 $Z_1$？",
+      "options": [
+       "直接读取 $g(r)$ 第一峰的峰值高度",
+       "对 $g(r)$ 在第一峰范围内直接积分 $\\int g(r)\\,dr$",
+       "对径向分布函数 $J(r)=4\\pi r^2\\rho_0 g(r)$ 在第一峰范围内积分",
+       "取 $S(Q)$ 第一主峰高度除以 $2\\pi$"
+      ],
+      "answer": 2,
+      "explain": "半径 $r$ 到 $r+dr$ 球壳内的体积为 $4\\pi r^2 dr$，因此该球壳内的原子数是 $4\\pi r^2\\rho_0 g(r)\\,dr$；将其在第一峰区间积分才得到第一壳层配位数 $Z_1$。"
+     },
+     {
+      "q": "现代全散射（PDF）实验之所以常选用高能同步辐射 X 射线或散裂中子源把 $Q_{\\max}$ 推高到 $25\\text{–}30\\,\\text{Å}^{-1}$，主要目的是什么？",
+      "options": [
+       "使非晶样品发生晶化从而产生布拉格峰",
+       "提高实空间分辨率（$\\Delta r\\approx\\pi/Q_{\\max}$）并显著抑制 $g(r)$ 中的傅里叶截断伪影纹波",
+       "让 $S(Q)$ 在高 $Q$ 处趋于零",
+       "消除所有非弹性散射与热振动"
+      ],
+      "answer": 1,
+      "explain": "对 $Q[S(Q)-1]$ 做有限上限 $Q_{\\max}$ 的傅里叶正弦变换，相当于用宽度约 $\\pi/Q_{\\max}$ 的 sinc 函数卷积真实 $G(r)$；提高 $Q_{\\max}$ 既能分辨相近键长，又能大幅压低截断纹波。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Amorphous solids and liquids lack long-range periodic order yet retain strong short-range order enforced by chemical bonding and hard-core repulsion; their structure is quantified in real space by the pair and radial distribution functions $g(r)$ and $J(r)$, linked to the measured static structure factor $S(Q)$ by a Fourier sine transform.",
+    "analogy": "Compare a crystal to a marching band on a grid—knowing the first row predicts exactly where a player stands a hundred meters away—whereas a liquid or glass resembles a packed concert crowd: you cannot predict whether someone occupies a specific spot fifty meters away (no long-range order), yet nobody can stand on top of anyone else and neighbors naturally maintain roughly an arm's length of personal space (short-range order). The analogy breaks down for covalent network glasses like $\\text{a-Si}$ or $\\text{a-SiO}_2$, where directional covalent bonds fix both bond lengths and tetrahedral bond angles, imposing much tighter local geometry than hard-sphere crowding alone.",
+    "principle": [
+     "When a crystal melts into a liquid or quenches into a glass (amorphous solid), long-range translational periodicity vanishes and sharp Bragg spikes disappear. Yet its X-ray or neutron diffraction pattern is far from flat: it shows broad concentric diffuse halos. Pauli hard-core repulsion forbids atomic overlap while chemical bonding locks in a well-defined nearest-neighbor distance $r_1$ and coordination number $Z_1$, preserving short-range order (SRO) and often medium-range order (MRO, $\\sim 5\\text{–}15\\,\\text{Å}$) despite global disorder.",
+     "To quantify an isotropic disordered material with average number density $\\rho_0 = N/V$, we pick an arbitrary atom as the origin and define the dimensionless pair distribution function $g(r)$ so that the mean local density at distance $r$ is $\\rho(r) = \\rho_0 g(r)$. The radial distribution function $\\text{RDF}(r) = J(r) = 4\\pi r^2 \\rho_0 g(r)$ gives the average number of atoms in the spherical shell $[r, r+dr]$. Hard-core exclusion forces $g(r) = 0$ for $r < r_{\\text{core}}$; a sharp first peak appears at $r_1$ whose integral under $J(r)$ yields the first-shell coordination number $Z_1$; higher-shell peaks damp out rapidly with $r$, and $g(r) \\to 1$ as $r \\to \\infty$ once positional correlations fade away.",
+     "Diffraction experiments directly measure the static structure factor $S(Q)$ as a function of scattering vector magnitude $Q = 4\\pi\\sin\\theta/\\lambda$. For a monatomic isotropic system, orientational averaging of the Debye scattering equation shows that $Q[S(Q)-1]$ and the reduced pair distribution function $G(r) = 4\\pi r\\rho_0[g(r)-1]$ form an exact Fourier sine transform pair. As you dial up structural disorder (or raise temperature from crystal through glass to liquid) in the interactive animation, watch the sharp crystalline Bragg spikes smear and merge into smooth diffuse halos in $S(Q)$ (for dense random packing, the principal peak sits near $Q_1 r_1 \\approx 7.7$), while distant peaks in $g(r)$ wash out into damped oscillations approaching $1$—leaving the nearest-neighbor peak intact.",
+     "At the $Q \\to 0$ thermodynamic limit, $S(Q)$ obeys the compressibility sum rule $S(0) = \\rho_0 k_B T \\kappa_T$: dense liquids are nearly incompressible ($S(0) \\ll 1$), whereas near a liquid–gas critical point $\\kappa_T \\to \\infty$ produces strong small-angle scattering (critical opalescence). The simple formalism also has important limits: measuring only up to a finite cutoff $Q_{\\max} \\le 4\\pi/\\lambda$ broadens $G(r)$ to real-space resolution $\\Delta r \\approx \\pi/Q_{\\max}$ and creates spurious termination ripples; $g(r)$ is a 1D spherical projection of two-body distances that cannot uniquely determine 3D bond angles or ring topology; and in multi-element glasses (such as $\\text{a-SiO}_2$ or metallic glasses), one diffraction scan gives only a weighted sum of partial pair functions $g_{\\alpha\\beta}(r)$, requiring X-ray/neutron combinations or isotope substitution to disentangle."
+    ],
+    "equations": [
+     {
+      "name": "Radial Distribution Function & Coordination Number",
+      "tex": "J(r) = 4\\pi r^2 \\rho_0 g(r), \\qquad Z_1 = \\int_{r_{\\min,0}}^{r_{\\min,1}} 4\\pi r^2 \\rho_0 g(r)\\,dr",
+      "meaning": "$J(r)\\,dr$ counts the average number of atoms in a spherical shell of radius $r$ and thickness $dr$; integrating over the first peak yields the first-shell coordination number $Z_1$ (monatomic isotropic system).",
+      "vars": [
+       [
+        "J(r)",
+        "radial distribution function (RDF)",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "g(r)",
+        "pair distribution function ($g\\to 1$ as $r\\to\\infty$)",
+        "dimensionless"
+       ],
+       [
+        "\\rho_0",
+        "average atomic number density $N/V$",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "Z_1",
+        "first-shell coordination number",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Debye Equation & Static Structure Factor",
+      "tex": "S(Q) = \\frac{I_{\\text{coh}}(Q)}{N f^2(Q)} = 1 + 4\\pi\\rho_0 \\int_0^\\infty r^2 [g(r)-1]\\frac{\\sin(Qr)}{Qr}\\,dr",
+      "meaning": "Coherent scattering from an isotropic monatomic disordered system in the kinematic and static approximations, with the uniform-density $Q=0$ forward-scattering singularity subtracted.",
+      "vars": [
+       [
+        "S(Q)",
+        "static structure factor",
+        "dimensionless"
+       ],
+       [
+        "Q",
+        "scattering vector magnitude $4\\pi\\sin\\theta/\\lambda$",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "f(Q)",
+        "atomic form factor",
+        "dimensionless"
+       ],
+       [
+        "r",
+        "interatomic separation",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Fourier Sine Inversion to Reduced PDF",
+      "tex": "G(r) \\equiv 4\\pi r \\rho_0 [g(r)-1] = \\frac{2}{\\pi} \\int_0^\\infty Q [S(Q)-1] \\sin(Qr)\\,dQ",
+      "meaning": "Core inversion relation of total-scattering PDF analysis converting measured $S(Q)$ into real-space $G(r)$. Practical truncation at $Q_{\\max}$ sets real-space resolution $\\Delta r \\approx \\pi/Q_{\\max}$.",
+      "vars": [
+       [
+        "G(r)",
+        "reduced pair distribution function",
+        "\\text{Å}^{-2}"
+       ],
+       [
+        "Q",
+        "scattering vector magnitude",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "S(Q)",
+        "static structure factor",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Compressibility Sum Rule",
+      "tex": "\\lim_{Q\\to 0} S(Q) = \\rho_0 k_B T \\kappa_T",
+      "meaning": "Connects long-wavelength scattering intensity to the macroscopic isothermal compressibility $\\kappa_T = -\\frac{1}{V}(\\partial V/\\partial P)_T$; exact for equilibrium monatomic fluids (glasses include frozen-in density fluctuations).",
+      "vars": [
+       [
+        "\\kappa_T",
+        "isothermal compressibility",
+        "Pa⁻¹"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J·K⁻¹"
+       ],
+       [
+        "\\rho_0",
+        "average atomic number density",
+        "m⁻³"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from kinematic coherent scattering of a monatomic sample: $I(\\mathbf{Q}) = f^2(Q)\\sum_{j,k} e^{i\\mathbf{Q}\\cdot\\mathbf{r}_{jk}} = N f^2(Q)\\left[1 + \\frac{1}{N}\\sum_{j\\neq k} e^{i\\mathbf{Q}\\cdot\\mathbf{r}_{jk}}\\right]$, where $\\mathbf{r}_{jk} = \\mathbf{r}_j - \\mathbf{r}_k$.",
+     "Because an amorphous solid or liquid is macroscopically isotropic, average the phase factor over all orientations of $\\mathbf{r}_{jk}$ relative to $\\mathbf{Q}$: $\\langle e^{i\\mathbf{Q}\\cdot\\mathbf{r}}\\rangle_\\Omega = \\frac{1}{2}\\int_0^\\pi e^{iQr\\cos\\alpha}\\sin\\alpha\\,d\\alpha = \\frac{\\sin(Qr)}{Qr}$, yielding the Debye scattering equation $S(Q) = 1 + \\frac{1}{N}\\sum_{j\\neq k}\\frac{\\sin(Qr_{jk})}{Qr_{jk}}$.",
+     "Replace the discrete neighbor sum around an average central atom by the continuous pair distribution function: $\\frac{1}{N}\\sum_{j\\neq k}(\\cdots) \\to \\int_0^\\infty 4\\pi r^2\\rho_0 g(r)\\frac{\\sin(Qr)}{Qr}\\,dr$.",
+     "Subtract the unobservable forward-scattering delta function $\\int 4\\pi r^2\\rho_0\\frac{\\sin(Qr)}{Qr}\\,dr = (2\\pi)^3\\rho_0\\delta(\\mathbf{Q})$ (which vanishes for all $Q > 0$) to obtain the convergent integral $Q[S(Q)-1] = \\int_0^\\infty 4\\pi r\\rho_0[g(r)-1]\\sin(Qr)\\,dr$.",
+     "Recognize the right-hand side as the Fourier sine transform of $G(r) = 4\\pi r\\rho_0[g(r)-1]$. Applying the Fourier sine inversion theorem $\\frac{2}{\\pi}\\int_0^\\infty \\sin(Qr)\\sin(Qr')\\,dQ = \\delta(r-r')$ ($r,r'>0$) yields $G(r) = \\frac{2}{\\pi}\\int_0^\\infty Q[S(Q)-1]\\sin(Qr)\\,dQ$, or $g(r) = 1 + \\frac{1}{2\\pi^2 r\\rho_0}\\int_0^\\infty Q[S(Q)-1]\\sin(Qr)\\,dQ$."
+    ],
+    "example": "Analyze the local coordination of amorphous silicon ($\\text{a-Si}$) from its pair distribution function. With mass density $\\rho_m = 2.28\\,\\text{g/cm}^3$ and molar mass $28.085\\,\\text{g/mol}$, the number density is $\\rho_0 = \\frac{2.28}{28.085}\\times 6.022\\times 10^{23}\\,\\text{cm}^{-3} = 0.0489\\,\\text{Å}^{-3}$. Total-scattering data show a sharp first peak at $r_1 = 2.35\\,\\text{Å}$ (matching the crystalline Si bond length) with peak height $g(r_1) = 5.80$ and Gaussian standard deviation $\\sigma_1 = 0.080\\,\\text{Å}$ in $J(r)$. At $r_1$, the shell factor is $4\\pi r_1^2\\rho_0 = 4\\pi(2.35)^2(0.0489) = 3.39\\,\\text{Å}^{-1}$, giving $J(r_1) = 3.39\\times 5.80 = 19.7\\,\\text{Å}^{-1}$. Integrating the Gaussian peak gives the first coordination number $Z_1 \\approx \\sqrt{2\\pi}\\,\\sigma_1 J(r_1) = 2.507\\times 0.080\\times 19.7 = 3.95 \\approx 4$, confirming tetrahedral covalent bonding. The second-neighbor peak sits near $r_2 \\approx \\sqrt{8/3}\\,r_1 = 3.84\\,\\text{Å}$ (ideal tetrahedral angle $109.5^\\circ$) with width $\\sigma_2 \\approx 0.25\\,\\text{Å}$, implying an rms bond-angle spread of $\\sim 10^\\circ$. Resolving the $0.19\\,\\text{Å}$ FWHM of the first peak is beyond Cu $K_\\alpha$ radiation ($Q_{\\max}\\le 8.16\\,\\text{Å}^{-1}$, $\\Delta r \\approx 0.39\\,\\text{Å}$) and requires high-energy synchrotron X-rays or spallation neutrons ($Q_{\\max} \\sim 25\\text{–}30\\,\\text{Å}^{-1}$, $\\Delta r \\approx 0.10\\text{–}0.13\\,\\text{Å}$).",
+    "numbers": "Coordination numbers: tetrahedral covalent glasses ($\\text{a-Si},\\text{a-Ge}$) $Z_1 \\approx 4$, Si–O in vitreous silica $Z_1 = 4$, simple liquids and metallic glasses $Z_1 \\approx 10\\text{–}12$; dense liquids have $S(0) \\sim 0.02\\text{–}0.06$; high-resolution PDF needs $Q_{\\max} \\ge 20\\text{–}30\\,\\text{Å}^{-1}$.",
+    "history": "Peter Debye (1915) derived the orientationally averaged scattering formula for disordered matter, and Frits Zernike and Jan Prins (1927) introduced $g(r)$ and its Fourier inversion from $S(Q)$ for liquids. In the 1930s, B. E. Warren and coworkers applied RDF analysis to vitreous silica ($\\text{a-SiO}_2$), validating W. H. Zachariasen's (1932) continuous random network model over microcrystallite models, while J. D. Bernal (1959–1960) later used dense random packing of hard spheres to describe simple liquids and metallic glasses.",
+    "applications": "High-energy synchrotron X-ray and spallation-neutron PDF analysis is widely used to determine local structure in amorphous silicon, solid-state battery electrolytes, metallic glasses, nanocatalysts, and locally distorted functional oxides.",
+    "misconceptions": [
+     "Misconception: 'Amorphous solids and liquids are completely random, so their diffraction pattern is flat.' — Correction: Although they lack long-range periodicity, hard-core exclusion and chemical bonding enforce strong short-range order that produces distinct diffuse halos and oscillations in $S(Q)$.",
+     "Misconception: 'An exact $g(r)$ uniquely determines the 3D atomic structure of a glass.' — Correction: Because $g(r)$ is a spherically averaged 1D two-body distribution, distinct 3D networks with different bond-angle or ring statistics can share nearly identical $g(r)$; 3D modeling requires extra constraints such as Reverse Monte Carlo or molecular dynamics.",
+     "Misconception: 'Small ripples in $g(r)$ below the shortest bond length represent closely spaced atom pairs.' — Correction: True $g(r) = 0$ inside the hard-core radius; low-$r$ oscillations of period $\\sim 2\\pi/Q_{\\max}$ are almost always Fourier truncation ripples or background-subtraction artifacts."
+    ],
+    "quiz": [
+     {
+      "q": "In the pair distribution function $g(r)$ of an amorphous solid, what do $g(r) = 0$ at very small $r$ and $g(r) \\to 1$ at large $r$ signify respectively?",
+      "options": [
+       "Hard-core atomic repulsion preventing overlap; loss of long-range positional correlation",
+       "Vanishing zero-point motion; restoration of Bragg peaks",
+       "Purely attractive interatomic forces; ideal-gas behavior",
+       "Finite sample volume; low-$Q_{\\max}$ experimental truncation"
+      ],
+      "answer": 0,
+      "explain": "Pauli hard-core repulsion forbids atomic centers from overlapping ($r < r_{\\text{core}} \\implies g(r) = 0$), while at large $r$ the absence of long-range periodicity causes the local density to relax to the average density $\\rho_0$ ($g(r) \\to 1$)."
+     },
+     {
+      "q": "How is the first-shell coordination number $Z_1$ obtained from an experimental pair distribution function $g(r)$?",
+      "options": [
+       "By reading the peak height $g(r_1)$ directly",
+       "By integrating $g(r)$ alone across the first peak",
+       "By integrating the radial distribution function $4\\pi r^2\\rho_0 g(r)$ across the first peak",
+       "By dividing the first maximum of $S(Q)$ by $2\\pi$"
+      ],
+      "answer": 2,
+      "explain": "A spherical shell of radius $r$ and thickness $dr$ has volume $4\\pi r^2 dr$, so the average number of atoms in the shell is $4\\pi r^2\\rho_0 g(r)\\,dr$; integrating this quantity over the first peak yields $Z_1$."
+     },
+     {
+      "q": "Why do modern total-scattering (PDF) experiments use high-energy synchrotron X-rays or spallation neutrons to reach $Q_{\\max} \\sim 25\\text{–}30\\,\\text{Å}^{-1}$?",
+      "options": [
+       "To crystallize the glass into Bragg peaks during measurement",
+       "To achieve finer real-space resolution ($\\Delta r \\approx \\pi/Q_{\\max}$) and suppress Fourier truncation ripples in $g(r)$",
+       "To force $S(Q)$ to approach zero at high $Q$",
+       "To eliminate thermal vibrations completely"
+      ],
+      "answer": 1,
+      "explain": "Truncating the Fourier sine transform of $Q[S(Q)-1]$ at $Q_{\\max}$ convolves the true $G(r)$ with a sinc kernel of width $\\sim \\pi/Q_{\\max}$; pushing $Q_{\\max}$ higher sharpens real-space peaks and minimizes termination ripples."
+     }
+    ]
+   }
+  }
+ }
+}

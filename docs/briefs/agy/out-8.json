@@ -1,0 +1,1232 @@
+{
+ "topic": {
+  "einstein_debye": {
+   "zh": {
+    "summary": "量子化的晶格振动解释了为什么固体热容在高温下趋近经典的杜隆–珀蒂极限 $3R$，而在低温下因声子模式冻结按德拜 $T^3$ 定律趋于零。",
+    "analogy": "可以把晶体的所有振动模式想象成一座音乐厅里不同票价的座位，而温度 $k_{\\mathrm{B}}T$ 是观众手里的预算：高温时大家预算充裕，每个座位都能坐满（对应经典的能量均分 $k_{\\mathrm{B}}T$）；低温时预算缩水，高价票（高频光学模和短波声学模）无人问津，只有最便宜的低频长波声学模还能被激发。但这个类比在深层上会失效——晶格振动的能量激发服从玻色–爱因斯坦统计，同一声子模式可以被占据任意整数次，而非像座位一样只能坐一个人；且真实的色散关系在短波处不再是线性的。",
+    "principle": [
+     "在经典统计力学中，由 $N$ 个原子组成的三维谐振晶体拥有 $3N$ 个独立的简正振动模式。根据能量均分定理，每个谐振子模式平均拥有 $\\frac{1}{2}k_{\\mathrm{B}}T$ 动能与 $\\frac{1}{2}k_{\\mathrm{B}}T$ 势能，因此总内能 $U = 3Nk_{\\mathrm{B}}T$，定容热容为与温度无关的常数 $C_V = 3Nk_{\\mathrm{B}}$（每摩尔单原子固体为 $3R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$），即杜隆–珀蒂定律。该定律在高温（$T \\gg \\Theta_{\\mathrm{D}}$）下与多数单原子晶体符合良好，但在低温下彻底失效：实验表明所有固体的热容都在 $T \\to 0$ 时趋近于零，例如金刚石在室温（$300\\,\\mathrm{K}$）下的热容还不到 $3R$ 的四分之一。",
+     "1907 年爱因斯坦首次将普朗克量子化引入固体：假设 $3N$ 个简正模式具有相同的固有频率 $\\omega_{\\mathrm{E}}$，每个模式的平均热激发能量不再是 $k_{\\mathrm{B}}T$，而是 $\\hbar\\omega_{\\mathrm{E}}/(e^{\\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}T}-1)$。定义爱因斯坦温度 $\\Theta_{\\mathrm{E}} = \\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}$，当 $T \\ll \\Theta_{\\mathrm{E}}$ 时热能不足以激发单个量子 $\\hbar\\omega_{\\mathrm{E}}$，模式发生量子冻结。爱因斯坦模型成功解释了低温热容下降和高温回到 $3R$ 的趋势，并且对频率较集中的光学声子支近似良好；然而在极低温下它预言 $C_V \\propto e^{-\\Theta_{\\mathrm{E}}/T}$ 呈指数衰减，比实验观测的 $T^3$ 律下降得过快，原因是它忽略了频率可任意趋近于零的长波声学模。",
+     "1912 年德拜将晶体近似为各向同性的连续弹性介质，采用线性色散 $\\omega = v_{\\mathrm{s}}k$（含 1 支纵波与 2 支横波），并引入截断波矢 $k_{\\mathrm{D}}$ 与德拜频率 $\\omega_{\\mathrm{D}}$ 以保证总模式数严格等于 $3N$。定义德拜温度 $\\Theta_{\\mathrm{D}} = \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}$，它衡量晶格的刚度与原子轻重：键强且原子轻的晶体（如金刚石、硅）$\\Theta_{\\mathrm{D}}$ 很高，软而重的晶体（如铅）$\\Theta_{\\mathrm{D}}$ 很低。在低温极限 $T \\ll \\Theta_{\\mathrm{D}}$ 下，只有 $\\hbar\\omega \\lesssim k_{\\mathrm{B}}T$ 的长波声学模被激发，其占据的倒空间体积正比于 $(T/\\Theta_{\\mathrm{D}})^3$，每模热能约为 $k_{\\mathrm{B}}T$，于是内能 $U \\propto T^4$，热容自然给出与实验高度吻合的德拜 $T^3$ 定律。",
+     "在交互动画中拖动温度 $T$ 与德拜温度 $\\Theta_{\\mathrm{D}}$ 滑块时，你会看到：当 $T/\\Theta_{\\mathrm{D}} > 1$ 时，杜隆–珀蒂水平线、爱因斯坦曲线与德拜曲线迅速汇合到 $3R$；将 $T$ 调低至远小于 $\\Theta_{\\mathrm{D}}$ 时，爱因斯坦曲线过早贴近零轴，而德拜曲线保持平滑的 $T^3$ 抬升；增大 $\\Theta_{\\mathrm{D}}$（模拟更硬的化学键或更轻的原子）会把整个热容曲线向右拉伸，使得室温也落入量子冻结区。需要留意模型的适用边界：上述理论均建立在谐近似基础上，忽略了高温非谐修正（使实测 $C_P$ 略高于 $3R$），对真实金属还需叠加极低温下占主导的自由电子线性热容 $C_{\\mathrm{el}} = \\gamma T$，且德拜模型在中间温区（$T \\sim 0.1\\Theta_{\\mathrm{D}}$）因色散偏离线性而出现有效 $\\Theta_{\\mathrm{D}}(T)$ 随温度轻微变化。"
+    ],
+    "equations": [
+     {
+      "name": "杜隆–珀蒂经典极限",
+      "tex": "C_V = 3 N k_{\\mathrm{B}} = 3 R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}",
+      "meaning": "单原子晶体在高温谐近似下的摩尔定容热容常数（若每个化学式含 $p$ 个原子则为 $3pR$）；仅在 $T \\gg \\Theta_{\\mathrm{D}}$ 且忽略非谐性与电子贡献时成立。",
+      "vars": [
+       [
+        "C_V",
+        "定容热容",
+        "\\mathrm{J\\,K^{-1}} \\text{ 或 } \\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+       ],
+       [
+        "N",
+        "原子总数",
+        "1"
+       ],
+       [
+        "k_{\\mathrm{B}}",
+        "玻尔兹曼常数",
+        "1.381\\times 10^{-23}\\,\\mathrm{J\\,K^{-1}}"
+       ],
+       [
+        "R",
+        "摩尔气体常数",
+        "8.314\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "爱因斯坦热容公式",
+      "tex": "C_V^{\\mathrm{E}}(T) = 3 N k_{\\mathrm{B}} \\left(\\frac{\\Theta_{\\mathrm{E}}}{T}\\right)^2 \\frac{e^{\\Theta_{\\mathrm{E}}/T}}{\\left(e^{\\Theta_{\\mathrm{E}}/T} - 1\\right)^2}",
+      "meaning": "将所有 $3N$ 个模式视为单一频率 $\\omega_{\\mathrm{E}}$ 的量子谐振子所得的热容；能较好描述光学支与高温极限，但在 $T \\ll \\Theta_{\\mathrm{E}}$ 时呈指数衰减，低估了声学声子贡献。",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{E}}",
+        "爱因斯坦温度 \\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}",
+        "\\mathrm{K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\omega_{\\mathrm{E}}",
+        "爱因斯坦特征角频率",
+        "\\mathrm{rad\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "德拜热容公式",
+      "tex": "C_V^{\\mathrm{D}}(T) = 9 N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3 \\int_0^{\\Theta_{\\mathrm{D}}/T} \\frac{x^4 e^x}{(e^x - 1)^2}\\,\\mathrm{d}x",
+      "meaning": "基于各向同性线性色散与德拜截断频率的晶格热容普适函数，$C_V^{\\mathrm{D}}$ 仅取决于无量纲比值 $T/\\Theta_{\\mathrm{D}}$（对应态定律）；在极低温与高温极限严格正确，中温区因真实声子谱偏离线性而有小偏差。",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{D}}",
+        "德拜温度 \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}",
+        "\\mathrm{K}"
+       ],
+       [
+        "x",
+        "无量纲频率变量 \\hbar\\omega/(k_{\\mathrm{B}}T)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "德拜低温 $T^3$ 定律",
+      "tex": "C_V(T) \\approx \\frac{12\\pi^4}{5} N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3 \\approx 233.8\\,N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3",
+      "meaning": "德拜模型在 $T \\ll \\Theta_{\\mathrm{D}}$（通常 $T < \\Theta_{\\mathrm{D}}/15$）下的渐近形式，与三维晶体长波声学声子主导的低温热容实验高度一致。",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{D}}",
+        "德拜温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从三维谐振晶体的正则量子化出发，晶格总内能为所有 $3N$ 个简正模式的玻色–爱因斯坦热平均能量与零点能之和：$U(T) = \\sum_{\\mathbf{q},s} \\hbar\\omega_s(\\mathbf{q})\\left[\\left(e^{\\hbar\\omega_s(\\mathbf{q})/k_{\\mathrm{B}}T}-1\\right)^{-1} + \\frac{1}{2}\\right]$。",
+     "对温度求偏导即得通用谐振热容：$C_V = (\\partial U/\\partial T)_V = \\sum_{\\mathbf{q},s} k_{\\mathrm{B}} \\left(\\frac{\\hbar\\omega_s}{k_{\\mathrm{B}}T}\\right)^2 \\frac{e^{\\hbar\\omega_s/k_{\\mathrm{B}}T}}{(e^{\\hbar\\omega_s/k_{\\mathrm{B}}T}-1)^2}$。若令所有 $\\omega_s = \\omega_{\\mathrm{E}}$，直接得到爱因斯坦公式。",
+     "进入德拜近似：设 3 支声学模共用有效声速 $v_{\\mathrm{s}}$（满足 $3/v_{\\mathrm{s}}^3 = 1/v_{\\mathrm{L}}^3 + 2/v_{\\mathrm{T}}^3$）且 $\\omega = v_{\\mathrm{s}}k$。在周期性边界条件下，倒空间中每个模式占体积 $(2\\pi)^3/V$，故三维声子态密度为 $g(\\omega) = 3 \\cdot \\frac{V}{(2\\pi)^3} \\cdot \\frac{4\\pi k^2}{\\mathrm{d}\\omega/\\mathrm{d}k} = \\frac{3V\\omega^2}{2\\pi^2 v_{\\mathrm{s}}^3}$。",
+     "要求总模式数守恒 $\\int_0^{\\omega_{\\mathrm{D}}} g(\\omega)\\,\\mathrm{d}\\omega = 3N$，解出德拜截断频率 $\\omega_{\\mathrm{D}} = v_{\\mathrm{s}}(6\\pi^2 N/V)^{1/3}$，并定义德拜温度 $\\Theta_{\\mathrm{D}} = \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}$，此时 $g(\\omega) = 9N\\omega^2/\\omega_{\\mathrm{D}}^3$。",
+     "将 $g(\\omega)$ 代入热容积分并作变量代换 $x = \\hbar\\omega/(k_{\\mathrm{B}}T)$，积分上限变为 $x_{\\mathrm{D}} = \\Theta_{\\mathrm{D}}/T$，即得德拜热容公式 $C_V^{\\mathrm{D}}(T) = 9Nk_{\\mathrm{B}}(T/\\Theta_{\\mathrm{D}})^3 \\int_0^{\\Theta_{\\mathrm{D}}/T} \\frac{x^4 e^x}{(e^x-1)^2}\\,\\mathrm{d}x$。",
+     "取两个极限检验：当 $T \\gg \\Theta_{\\mathrm{D}}$ 时 $x \\ll 1$，被积函数约为 $x^2$，积分得 $\\frac{1}{3}(\\Theta_{\\mathrm{D}}/T)^3$，还原 $C_V = 3Nk_{\\mathrm{B}}$；当 $T \\ll \\Theta_{\\mathrm{D}}$ 时上限趋于 $+\\infty$，利用定积分 $\\int_0^{\\infty} \\frac{x^4 e^x}{(e^x-1)^2}\\,\\mathrm{d}x = \\frac{4\\pi^4}{15}$，立得 $C_V = \\frac{12\\pi^4}{5}Nk_{\\mathrm{B}}(T/\\Theta_{\\mathrm{D}})^3$。"
+    ],
+    "example": "计算铜（$\\mathrm{Cu}$，$\\Theta_{\\mathrm{D}} = 343\\,\\mathrm{K}$）在 $T = 20\\,\\mathrm{K}$ 时的摩尔晶格热容，并与 $\\Theta_{\\mathrm{E}} = 250\\,\\mathrm{K}$ 的爱因斯坦模型比较。\\n1. 德拜低温极限：比值 $T/\\Theta_{\\mathrm{D}} = 20/343 = 0.05831$，满足 $T \\ll \\Theta_{\\mathrm{D}}$。代入 $(T/\\Theta_{\\mathrm{D}})^3 = 1.982\\times 10^{-4}$ 与 $\\frac{12\\pi^4}{5}R = 233.78 \\times 8.3145 = 1943.8\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，得 $C_V^{\\mathrm{D}}(20\\,\\mathrm{K}) = 1943.8 \\times 1.982\\times 10^{-4} \\approx 0.385\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，仅为室温杜隆–珀蒂值（$24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$）的 $1.5\\%$。\\n2. 爱因斯坦模型：$\\Theta_{\\mathrm{E}}/T = 250/20 = 12.5$，$e^{12.5} \\approx 2.683\\times 10^5$，于是 $C_V^{\\mathrm{E}}(20\\,\\mathrm{K}) \\approx 3R \\cdot (12.5)^2 / e^{12.5} = 24.94 \\times 156.25 / (2.683\\times 10^5) \\approx 0.0145\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，比德拜值低了约 26 倍，直观显示了忽略低频声学声子导致的严重低估。",
+    "numbers": "典型德拜温度 $\\Theta_{\\mathrm{D}}$：$\\mathrm{Pb}\\,105\\,\\mathrm{K}$、$\\mathrm{Na}\\,158\\,\\mathrm{K}$、$\\mathrm{NaCl}\\,321\\,\\mathrm{K}$、$\\mathrm{Cu}\\,343\\,\\mathrm{K}$、$\\mathrm{Al}\\,428\\,\\mathrm{K}$、$\\mathrm{Si}\\,645\\,\\mathrm{K}$、金刚石 $2230\\,\\mathrm{K}$；单原子固体高温定容摩尔热容 $3R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$。",
+    "history": "1819 年杜隆与珀蒂总结出高温固体摩尔热容约为 $3R$ 的经验定律，但金刚石与低温实验的反常长期无法用经典物理说明。1907 年爱因斯坦将普朗克的能量量子化从黑体辐射推广到固体原子振动，首次用量子理论解释了低温热容趋零。1912 年德拜提出声学波连续介质模型并导出 $T^3$ 定律，同年玻恩与冯·卡门完成了离散晶格动力学的严格理论，奠定了现代声子物理的基础。",
+    "applications": "低温比热测量中常用 $C_V/T$ 对 $T^2$ 作图（线性截距给电子比热系数 $\\gamma$，斜率给德拜温度 $\\Theta_{\\mathrm{D}}$），从而分离金属的电子与晶格贡献；德拜温度也是评估热电材料晶格刚度、超导电子–声子耦合能标与低温制冷热负荷的关键参数。",
+    "misconceptions": [
+     "误区：“只要达到室温，所有固体的摩尔热容都等于 $3R$。”纠正：$3R$ 仅在 $T \\gg \\Theta_{\\mathrm{D}}$ 时成立；金刚石的 $\\Theta_{\\mathrm{D}} \\approx 2230\\,\\mathrm{K}$，室温下绝大多数声子模式仍处于冻结状态，摩尔热容仅约 $6.1\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$。",
+     "误区：“爱因斯坦模型完全过时，毫无用处。”纠正：对于含多个原子的复式晶格或笼状热电材料（如方钴矿中的‘摇晃’客体原子），频率色散很平缓的光学声子支用爱因斯坦振子描述反而比单一德拜模型更准确。",
+     "误区：“金属在极低温下的总热容也满足 $C_V \\propto T^3$。”纠正：金属中传导电子的低温热容为 $C_{\\mathrm{el}} = \\gamma T$，当温度足够低（对铜约 $T < 4\\,\\mathrm{K}$）时线性项必然压过晶格的 $T^3$ 项，总热容写作 $C_V = \\gamma T + AT^3$。"
+    ],
+    "quiz": [
+     {
+      "q": "在极低温极限（$T \\ll \\Theta_{\\mathrm{D}}$）下，三维绝缘体晶格热容呈 $C_V \\propto T^3$ 标度，其最根本的物理原因是？",
+      "options": [
+       "每个声子模式的能量随 $T^3$ 增长",
+       "所有光学声子同时发生简并",
+       "仅有频率 $\\hbar\\omega \\lesssim k_{\\mathrm{B}}T$ 的低频声学模被激发，其模式数正比于 $T^3$，每模贡献约 $k_{\\mathrm{B}}T$ 的热能",
+       "非谐相互作用在低温下增强"
+      ],
+      "answer": 2,
+      "explain": "在三维线性色散下，波矢小于 $k_T \\sim k_{\\mathrm{B}}T/(\\hbar v_{\\mathrm{s}})$ 的球内模式数正比于 $k_T^3 \\propto T^3$，每个已激发模式平均热能约为 $k_{\\mathrm{B}}T$，故内能 $U \\propto T^4$，求导得 $C_V \\propto T^3$。"
+     },
+     {
+      "q": "若两种单原子晶体结构相同，但晶体 B 的原子质量是晶体 A 的 $4$ 倍、力常数相同，则其德拜温度之比 $\\Theta_{\\mathrm{D},B}/\\Theta_{\\mathrm{D},A}$ 约为？",
+      "options": [
+       "$1/4$",
+       "$1/2$",
+       "$2$",
+       "$4$"
+      ],
+      "answer": 1,
+      "explain": "声速 $v_{\\mathrm{s}} \\propto \\sqrt{C/M}$，原子质量增大为 $4$ 倍且力常数与晶格常数不变时，声速与德拜频率 $\\omega_{\\mathrm{D}}$ 均减半，因此 $\\Theta_{\\mathrm{D}}$ 变为原来的 $1/2$。"
+     },
+     {
+      "q": "对铜这类常规金属在液氦温区（$1\\text{--}10\\,\\mathrm{K}$）测量比热并绘制 $C_V/T$ 对 $T^2$ 的曲线，预期会看到什么特征？",
+      "options": [
+       "一条过原点的直线",
+       "一条具有非零正截距（电子贡献 $\\gamma$）和正斜率（德拜晶格项 $A$）的直线",
+       "一条指数上升曲线",
+       "一条水平直线"
+      ],
+      "answer": 1,
+      "explain": "低温金属总比热为 $C_V = \\gamma T + AT^3$，两边同除以 $T$ 得 $C_V/T = \\gamma + AT^2$，截距给出电子比热系数 $\\gamma$，斜率给出晶格德拜项 $A$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Quantized lattice vibrations explain why solid heat capacities approach the classical Dulong–Petit limit $3R$ at high temperatures yet vanish as $T^3$ (Debye's law) at low temperatures due to phonon freeze-out.",
+    "analogy": "Picture a solid's vibrational modes as concert seats at different ticket prices while thermal energy $k_{\\mathrm{B}}T$ is the audience's budget: at high temperatures everyone affords any seat and every mode carries its classical share $k_{\\mathrm{B}}T$, whereas at low temperatures high-priced high-frequency modes sit empty and only the cheapest long-wavelength acoustic modes get excited. The analogy breaks down because phonons are bosons—a single mode can hold any integer number of quanta rather than just one occupant—and real crystal dispersions bend away from linearity near the Brillouin zone edge.",
+    "principle": [
+     "In classical statistical mechanics, a three-dimensional harmonic crystal of $N$ atoms has $3N$ independent normal modes. By equipartition, each harmonic mode holds $\\frac{1}{2}k_{\\mathrm{B}}T$ of kinetic energy and $\\frac{1}{2}k_{\\mathrm{B}}T$ of potential energy, yielding $U = 3Nk_{\\mathrm{B}}T$ and a temperature-independent constant-volume heat capacity $C_V = 3Nk_{\\mathrm{B}}$ ($3R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ per mole of monatomic solid)—the Dulong–Petit law. While accurate for most monatomic solids at high temperatures ($T \\gg \\Theta_{\\mathrm{D}}$), it fails dramatically at low temperatures, where every solid's heat capacity drops to zero (even at $300\\,\\mathrm{K}$, diamond sits below one quarter of $3R$).",
+     "In 1907 Einstein introduced Planck quantization to solids by treating all $3N$ modes as independent quantum oscillators of a single frequency $\\omega_{\\mathrm{E}}$, giving each mode an average thermal energy $\\hbar\\omega_{\\mathrm{E}}/(e^{\\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}T}-1)$. Defining the Einstein temperature $\\Theta_{\\mathrm{E}} = \\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}$, modes freeze out whenever $T \\ll \\Theta_{\\mathrm{E}}$ because thermal fluctuations cannot supply one quantum $\\hbar\\omega_{\\mathrm{E}}$. Einstein's model captures both the high-$T$ Dulong–Petit limit and flat optical phonon branches remarkably well, but at $T \\to 0$ it predicts an exponential decay $C_V \\propto e^{-\\Theta_{\\mathrm{E}}/T}$—far too steep compared with experiment because it omits gapless, arbitrarily low-frequency acoustic modes.",
+     "In 1912 Debye modeled the crystal as an isotropic elastic continuum with linear acoustic dispersion $\\omega = v_{\\mathrm{s}}k$ (one longitudinal and two transverse branches), introducing a sharp cutoff wavevector $k_{\\mathrm{D}}$ and Debye frequency $\\omega_{\\mathrm{D}}$ so that the total mode count stays exactly $3N$. The resulting Debye temperature $\\Theta_{\\mathrm{D}} = \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}$ reflects bond stiffness and atomic mass: light, stiff crystals (diamond, Si) have high $\\Theta_{\\mathrm{D}}$, while heavy, soft ones (Pb) have low $\\Theta_{\\mathrm{D}}$. For $T \\ll \\Theta_{\\mathrm{D}}$, only long-wavelength acoustic modes with $\\hbar\\omega \\lesssim k_{\\mathrm{B}}T$ are thermally active; their reciprocal-space volume scales as $(T/\\Theta_{\\mathrm{D}})^3$, each holds $\\sim k_{\\mathrm{B}}T$, so $U \\propto T^4$ and $C_V \\propto T^3$.",
+     "When you sweep the temperature $T$ and Debye temperature $\\Theta_{\\mathrm{D}}$ sliders in the interactive visualization, you will see the Dulong–Petit line, Einstein curve, and Debye curve merge toward $3R$ for $T \\gtrsim \\Theta_{\\mathrm{D}}$, whereas lowering $T \\ll \\Theta_{\\mathrm{D}}$ causes the Einstein curve to collapse prematurely to zero while the Debye curve rises smoothly as $T^3$; increasing $\\Theta_{\\mathrm{D}}$ stretches the freeze-out region to higher temperatures. Keep the model's boundaries in mind: both models rely on the harmonic approximation (neglecting high-$T$ anharmonicity that pushes $C_P$ above $3R$), metals add a linear electronic heat capacity $C_{\\mathrm{el}} = \\gamma T$ that dominates at the lowest temperatures, and real non-linear dispersions make an effective $\\Theta_{\\mathrm{D}}(T)$ drift slightly at intermediate $T \\sim 0.1\\Theta_{\\mathrm{D}}$."
+    ],
+    "equations": [
+     {
+      "name": "Dulong–Petit classical limit",
+      "tex": "C_V = 3 N k_{\\mathrm{B}} = 3 R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}",
+      "meaning": "High-temperature harmonic molar heat capacity of a monatomic crystal ($3pR$ for $p$ atoms per formula unit); valid for $T \\gg \\Theta_{\\mathrm{D}}$ neglecting anharmonic and electronic contributions.",
+      "vars": [
+       [
+        "C_V",
+        "heat capacity at constant volume",
+        "\\mathrm{J\\,K^{-1}} \\text{ or } \\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+       ],
+       [
+        "N",
+        "number of atoms",
+        "1"
+       ],
+       [
+        "k_{\\mathrm{B}}",
+        "Boltzmann constant",
+        "1.381\\times 10^{-23}\\,\\mathrm{J\\,K^{-1}}"
+       ],
+       [
+        "R",
+        "molar gas constant",
+        "8.314\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Einstein heat capacity",
+      "tex": "C_V^{\\mathrm{E}}(T) = 3 N k_{\\mathrm{B}} \\left(\\frac{\\Theta_{\\mathrm{E}}}{T}\\right)^2 \\frac{e^{\\Theta_{\\mathrm{E}}/T}}{\\left(e^{\\Theta_{\\mathrm{E}}/T} - 1\\right)^2}",
+      "meaning": "Heat capacity of $3N$ quantized oscillators sharing frequency $\\omega_{\\mathrm{E}}$; accurate for narrow optical branches and high $T$, but decays exponentially too fast as $T \\to 0$.",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{E}}",
+        "Einstein temperature \\hbar\\omega_{\\mathrm{E}}/k_{\\mathrm{B}}",
+        "\\mathrm{K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\omega_{\\mathrm{E}}",
+        "Einstein angular frequency",
+        "\\mathrm{rad\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Debye heat capacity",
+      "tex": "C_V^{\\mathrm{D}}(T) = 9 N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3 \\int_0^{\\Theta_{\\mathrm{D}}/T} \\frac{x^4 e^x}{(e^x - 1)^2}\\,\\mathrm{d}x",
+      "meaning": "Universal lattice heat capacity for an isotropic linear-dispersion continuum with mode-conserving cutoff $\\omega_{\\mathrm{D}}$; depends solely on $T/\\Theta_{\\mathrm{D}}$ and matches both low-$T$ and high-$T$ limits.",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{D}}",
+        "Debye temperature \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}",
+        "\\mathrm{K}"
+       ],
+       [
+        "x",
+        "dimensionless frequency \\hbar\\omega/(k_{\\mathrm{B}}T)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Debye $T^3$ low-temperature law",
+      "tex": "C_V(T) \\approx \\frac{12\\pi^4}{5} N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3 \\approx 233.8\\,N k_{\\mathrm{B}} \\left(\\frac{T}{\\Theta_{\\mathrm{D}}}\\right)^3",
+      "meaning": "Asymptotic low-temperature limit ($T \\ll \\Theta_{\\mathrm{D}}$, typically $T < \\Theta_{\\mathrm{D}}/15$), reflecting long-wavelength 3D acoustic phonons.",
+      "vars": [
+       [
+        "\\Theta_{\\mathrm{D}}",
+        "Debye temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the quantized harmonic crystal: the internal energy sums the Bose–Einstein thermal energy plus zero-point energy over all $3N$ normal modes, $U(T) = \\sum_{\\mathbf{q},s} \\hbar\\omega_s(\\mathbf{q})\\left[\\left(e^{\\hbar\\omega_s(\\mathbf{q})/k_{\\mathrm{B}}T}-1\\right)^{-1} + \\frac{1}{2}\\right]$.",
+     "Differentiate with respect to $T$ at constant volume to obtain $C_V = \\sum_{\\mathbf{q},s} k_{\\mathrm{B}} \\left(\\frac{\\hbar\\omega_s}{k_{\\mathrm{B}}T}\\right)^2 \\frac{e^{\\hbar\\omega_s/k_{\\mathrm{B}}T}}{(e^{\\hbar\\omega_s/k_{\\mathrm{B}}T}-1)^2}$. Setting every $\\omega_s = \\omega_{\\mathrm{E}}$ immediately yields the Einstein formula.",
+     "In the Debye approximation, replace the 3 acoustic branches by linear dispersion $\\omega = v_{\\mathrm{s}}k$ with effective sound speed $3/v_{\\mathrm{s}}^3 = 1/v_{\\mathrm{L}}^3 + 2/v_{\\mathrm{T}}^3$. Under periodic boundary conditions each mode occupies $(2\\pi)^3/V$ in $\\mathbf{k}$-space, giving $g(\\omega) = 3 \\cdot \\frac{V}{(2\\pi)^3} \\cdot \\frac{4\\pi k^2}{\\mathrm{d}\\omega/\\mathrm{d}k} = \\frac{3V\\omega^2}{2\\pi^2 v_{\\mathrm{s}}^3}$.",
+     "Enforce mode conservation $\\int_0^{\\omega_{\\mathrm{D}}} g(\\omega)\\,\\mathrm{d}\\omega = 3N$ to fix the cutoff $\\omega_{\\mathrm{D}} = v_{\\mathrm{s}}(6\\pi^2 N/V)^{1/3}$ and Debye temperature $\\Theta_{\\mathrm{D}} = \\hbar\\omega_{\\mathrm{D}}/k_{\\mathrm{B}}$, so that $g(\\omega) = 9N\\omega^2/\\omega_{\\mathrm{D}}^3$.",
+     "Substitute $g(\\omega)$ into the heat capacity integral and change variables to $x = \\hbar\\omega/(k_{\\mathrm{B}}T)$ with upper limit $x_{\\mathrm{D}} = \\Theta_{\\mathrm{D}}/T$, arriving at $C_V^{\\mathrm{D}}(T) = 9Nk_{\\mathrm{B}}(T/\\Theta_{\\mathrm{D}})^3 \\int_0^{\\Theta_{\\mathrm{D}}/T} \\frac{x^4 e^x}{(e^x-1)^2}\\,\\mathrm{d}x$.",
+     "Check both asymptotics: for $T \\gg \\Theta_{\\mathrm{D}}$, $x \\ll 1$ and the integrand simplifies to $x^2$, integrating to $\\frac{1}{3}(\\Theta_{\\mathrm{D}}/T)^3$ and recovering $C_V = 3Nk_{\\mathrm{B}}$; for $T \\ll \\Theta_{\\mathrm{D}}$, extending the upper limit to $\\infty$ uses $\\int_0^{\\infty} \\frac{x^4 e^x}{(e^x-1)^2}\\,\\mathrm{d}x = \\frac{4\\pi^4}{15}$ to yield $C_V = \\frac{12\\pi^4}{5}Nk_{\\mathrm{B}}(T/\\Theta_{\\mathrm{D}})^3$."
+    ],
+    "example": "Compare the Debye and Einstein molar lattice heat capacities of copper ($\\mathrm{Cu}$, $\\Theta_{\\mathrm{D}} = 343\\,\\mathrm{K}$) at $T = 20\\,\\mathrm{K}$, taking $\\Theta_{\\mathrm{E}} = 250\\,\\mathrm{K}$.\\n1. Debye $T^3$ limit: $T/\\Theta_{\\mathrm{D}} = 20/343 = 0.05831$, so $(T/\\Theta_{\\mathrm{D}})^3 = 1.982\\times 10^{-4}$. With $\\frac{12\\pi^4}{5}R = 233.78 \\times 8.3145 = 1943.8\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$, we get $C_V^{\\mathrm{D}}(20\\,\\mathrm{K}) = 1943.8 \\times 1.982\\times 10^{-4} \\approx 0.385\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ ($1.5\\%$ of the Dulong–Petit value $24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$).\\n2. Einstein model: $\\Theta_{\\mathrm{E}}/T = 250/20 = 12.5$ and $e^{12.5} \\approx 2.683\\times 10^5$, yielding $C_V^{\\mathrm{E}}(20\\,\\mathrm{K}) \\approx 3R (12.5)^2 / e^{12.5} = 24.94 \\times 156.25 / (2.683\\times 10^5) \\approx 0.0145\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$—underestimating the Debye value by a factor of $\\sim 26$ because low-frequency acoustic modes are missing.",
+    "numbers": "Typical Debye temperatures $\\Theta_{\\mathrm{D}}$: $\\mathrm{Pb}\\,105\\,\\mathrm{K}$, $\\mathrm{Na}\\,158\\,\\mathrm{K}$, $\\mathrm{NaCl}\\,321\\,\\mathrm{K}$, $\\mathrm{Cu}\\,343\\,\\mathrm{K}$, $\\mathrm{Al}\\,428\\,\\mathrm{K}$, $\\mathrm{Si}\\,645\\,\\mathrm{K}$, diamond $2230\\,\\mathrm{K}$; high-$T$ monatomic molar limit $3R \\approx 24.94\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$.",
+    "history": "Dulong and Petit noted in 1819 that elemental solids share a molar heat capacity near $3R$, yet diamond and cryogenic data defied classical equipartition for decades. In 1907 Einstein extended Planck's quantum hypothesis from radiation to vibrating atoms, explaining why $C_V \\to 0$ at low $T$. In 1912 Debye derived the $T^3$ law from an elastic continuum, while Born and von Kármán independently formulated discrete lattice dynamics—launching modern phonon physics.",
+    "applications": "Plotting low-temperature specific heat as $C_V/T$ versus $T^2$ separates the electronic Sommerfeld coefficient $\\gamma$ (intercept) from the lattice Debye term (slope); $\\Theta_{\\mathrm{D}}$ also benchmarks lattice stiffness in thermoelectrics, phonon-mediated superconductivity, and cryogenic thermal design.",
+    "misconceptions": [
+     "Misconception: 'Every solid reaches $C_V \\approx 3R$ by room temperature.' Correction: $3R$ requires $T \\gg \\Theta_{\\mathrm{D}}$; diamond ($\\Theta_{\\mathrm{D}} \\approx 2230\\,\\mathrm{K}$) has a room-temperature molar heat capacity of only $\\sim 6.1\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$.",
+     "Misconception: 'The Einstein model is obsolete once we have the Debye model.' Correction: Nearly dispersionless optical branches and 'rattler' guest modes in cage thermoelectrics (such as skutterudites) are often modeled more accurately by Einstein oscillators than by a single Debye spectrum.",
+     "Misconception: 'Metals also follow $C_V \\propto T^3$ down to arbitrarily low temperatures.' Correction: Conduction electrons contribute $C_{\\mathrm{el}} = \\gamma T$, which inevitably dominates over the $T^3$ lattice term at sufficiently low $T$ (below $\\sim 4\\,\\mathrm{K}$ in Cu), giving $C_V = \\gamma T + AT^3$."
+    ],
+    "quiz": [
+     {
+      "q": "Why does the lattice heat capacity of a 3D insulator scale as $C_V \\propto T^3$ when $T \\ll \\Theta_{\\mathrm{D}}$?",
+      "options": [
+       "Each phonon mode's energy grows as $T^3$",
+       "All optical branches become degenerate",
+       "Only acoustic modes with $\\hbar\\omega \\lesssim k_{\\mathrm{B}}T$ are excited, numbering $\\propto T^3$ in 3D $\\mathbf{k}$-space, each carrying $\\sim k_{\\mathrm{B}}T$",
+       "Anharmonic coupling strengthens at low temperatures"
+      ],
+      "answer": 2,
+      "explain": "For 3D linear dispersion, modes inside the thermally active sphere $k_T \\sim k_{\\mathrm{B}}T/(\\hbar v_{\\mathrm{s}})$ scale as $k_T^3 \\propto T^3$, each carrying $\\sim k_{\\mathrm{B}}T$, so $U \\propto T^4$ and $C_V = \\partial U/\\partial T \\propto T^3$."
+     },
+     {
+      "q": "Crystal B has the same structure, lattice constant, and force constants as crystal A, but $4$ times the atomic mass. What is the ratio $\\Theta_{\\mathrm{D},B}/\\Theta_{\\mathrm{D},A}$?",
+      "options": [
+       "$1/4$",
+       "$1/2$",
+       "$2$",
+       "$4$"
+      ],
+      "answer": 1,
+      "explain": "Since $v_{\\mathrm{s}} \\propto \\sqrt{C/M}$, quadrupling the atomic mass halves the sound speed and Debye frequency $\\omega_{\\mathrm{D}}$, reducing $\\Theta_{\\mathrm{D}}$ by a factor of $1/2$."
+     },
+     {
+      "q": "When low-temperature specific heat data of a normal metal like copper ($1\\text{--}10\\,\\mathrm{K}$) are plotted as $C_V/T$ versus $T^2$, what shape is expected?",
+      "options": [
+       "A straight line through the origin",
+       "A straight line with a positive intercept ($\\gamma$) and positive slope (Debye lattice term $A$)",
+       "An exponential curve",
+       "A flat horizontal line"
+      ],
+      "answer": 1,
+      "explain": "Because $C_V = \\gamma T + AT^3$, dividing by $T$ yields $C_V/T = \\gamma + AT^2$: the intercept measures the electronic density of states at $E_{\\mathrm{F}}$ and the slope gives the lattice Debye contribution."
+     }
+    ]
+   }
+  },
+  "phonon_dos": {
+   "zh": {
+    "summary": "声子态密度 $g(\\omega)$ 统计单位频率区间内的晶格振动模式数，而在声子群速度为零的布里渊区临界点处，$g(\\omega)$ 会出现尖峰或折点，即范霍夫奇点。",
+    "analogy": "把倒空间中均匀排布的允许波矢 $\\mathbf{q}$ 想象成一座山坡上按等间距网格站立的观众，而频率 $\\omega(\\mathbf{q})$ 是每人脚下的海拔高度。统计每个海拔高度区间里有多少人，就得到态密度 $g(\\omega)$：坡度越陡（群速度 $v_g$ 越大），同一高度差内的网格点越稀少；而在山顶、谷底或马鞍面（坡度为零的平坦处），大量网格点拥挤在极窄的海拔区间内，形成陡峭的统计尖峰（范霍夫奇点）。但这个类比在维度上容易误导——在三维晶体里，平坦临界点不会让 $g(\\omega)$ 真正发散到无穷大，而是产生导数发散的尖锐折角（扭折）。",
+    "principle": [
+     "德拜模型用简单的抛物线 $g(\\omega) \\propto \\omega^2$ 代替了真实晶体的振动频谱，但真实晶体具有离散的原子周期性与多支色散曲线（声学支与光学支）。将对倒空间允许波矢 $\\mathbf{q}$ 的求和转为对频率 $\\omega$ 的积分时，需要引入声子态密度 $g(\\omega) = \\sum_{\\mathbf{q},s} \\delta(\\omega - \\omega_s(\\mathbf{q}))$，它满足总模式数守恒 $\\int_0^{\\omega_{\\max}} g(\\omega)\\,\\mathrm{d}\\omega = 3pN$（每个原胞含 $p$ 个原子、共 $N$ 个原胞）。任何只依赖频率的热力学量（如内能、热容、亥姆霍兹自由能）都可写成对 $g(\\omega)$ 的单重积分。",
+     "将 $\\mathbf{q}$ 空间积分沿等频面 $S_\\omega$ 拆解，可得到态密度的几何表达：$g_s(\\omega) = \\frac{V}{(2\\pi)^3} \\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})|}$。分母 $|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})| = |\\mathbf{v}_{g,s}(\\mathbf{q})|$ 正是声子的群速度大小！这意味着色散曲线越平缓的频段，单位频率内挤入的模式越多。在低频长波极限 $\\omega \\to 0$，声学支满足 $\\omega = v_s(\\hat{\\mathbf{q}})q$，因此三维下 $g(\\omega) \\propto \\omega^2$（二维下为常数，一维下为常数），而且由于 $g \\propto v^{-3}$，传播更慢的横声学（TA）支在低频态密度中占据压倒性份额（常见金属与半导体中常超过 $80\\text{--}95\\%$）。",
+     "由于晶格的周期性，色散关系 $\\omega_s(\\mathbf{q})$ 必须以倒格矢为周期并在布里渊区边界与高对称点处满足对称性约束，因此必定存在若干群速度为零的临界点 $\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q}_0) = \\mathbf{0}$（极小值、极大值与鞍点）。1953 年范霍夫指出，仅凭布里渊区（高维环面）的拓扑性质就必然存在至少若干类鞍点，从而在 $g(\\omega)$ 中产生不可避免的奇异性（范霍夫奇点）。奇异性的形式强烈依赖空间维度 $d$：在一维中表现为可积的逆平方根发散 $(\\omega_0 - \\omega)^{-1/2}$；在二维（如石墨烯）中极值处出现阶跃、鞍点处出现对数发散 $\\ln|\\omega - \\omega_0|$；在三维中 $g(\\omega)$ 本身保持有限连续，但其一阶导数 $\\mathrm{d}g/\\mathrm{d}\\omega$ 在临界点单侧按 $|\\omega - \\omega_0|^{-1/2}$ 发散，在谱图上呈现标志性的尖锐折角（按局部主曲率负号个数记为 $M_0, M_1, M_2, M_3$ 型奇点）。",
+     "在交互动画中切换维度（1D/2D/3D）、调节原子质量比或拖动频率探测线 $\\omega$ 时，你可以直接观察到：在一维单原子链的布里渊区边界 $q = \\pi/a$ 处，色散曲线趋于水平，$g(\\omega)$ 急剧拉升发散；调节双原子链质量比 $M_1/M_2 > 1$ 时，声学支与光学支之间打开声子带隙，带隙内 $g(\\omega)=0$，而上下带边各出现一个奇点峰；在二维与三维视图中，当等频面刚好触及布里渊区边界并发生拓扑连通性改变（颈部闭合）时，$g(\\omega)$ 同步弹出清晰的范霍夫尖峰或扭折。需要注意的是，上述解析奇点属于理想无序为零的谐振晶体；真实材料中的非谐寿命展宽、同位素无序与仪器分辨率会把尖锐奇点略微圆化。"
+    ],
+    "equations": [
+     {
+      "name": "三维声子态密度的等频面积分",
+      "tex": "g_s(\\omega) = \\frac{V}{(2\\pi)^3} \\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}} \\omega_s(\\mathbf{q})|}",
+      "meaning": "第 $s$ 支声子在频率 $\\omega$ 处的态密度（$g(\\omega) = \\sum_s g_s(\\omega)$），反比于群速度 $|\\nabla_{\\mathbf{q}}\\omega_s|$；在谐近似及热力学极限 $V \\to \\infty$ 下严格成立。",
+      "vars": [
+       [
+        "g_s(\\omega)",
+        "第 $s$ 支声子态密度",
+        "\\mathrm{s\\,rad^{-1}}"
+       ],
+       [
+        "V",
+        "晶体体积",
+        "\\mathrm{m^3}"
+       ],
+       [
+        "S_\\omega",
+        "倒空间等频面 \\omega_s(\\mathbf{q})=\\omega",
+        "\\mathrm{m^{-2}}"
+       ],
+       [
+        "\\nabla_{\\mathbf{q}}\\omega_s",
+        "声子群速度 \\mathbf{v}_{g,s}",
+        "\\mathrm{m\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "总模式数归一化条件",
+      "tex": "\\int_0^{\\omega_{\\max}} g(\\omega)\\,\\mathrm{d}\\omega = 3 p N",
+      "meaning": "所有声子分支在全频段上的态密度积分严格等于晶格总自由度数 $3pN$，用来检验理论或实验声子谱的归一化。",
+      "vars": [
+       [
+        "p",
+        "每个原胞中的原子数",
+        "1"
+       ],
+       [
+        "N",
+        "晶体中的原胞总数",
+        "1"
+       ],
+       [
+        "\\omega_{\\max}",
+        "最高声子角频率",
+        "\\mathrm{rad\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "一维单原子链精确态密度",
+      "tex": "g_{\\mathrm{1D}}(\\omega) = \\frac{2N}{\\pi\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}}, \\quad 0 < \\omega < \\omega_{\\mathrm{m}}",
+      "meaning": "最近邻力常数 $C$、原子质量 $M$ 的一维链（$\\omega_{\\mathrm{m}} = 2\\sqrt{C/M}$）精确解；在 $\\omega \\to \\omega_{\\mathrm{m}}^-$（区边界 $q = \\pm\\pi/a$）处呈现典型的一维逆平方根型范霍夫发散。",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{m}}",
+        "最大角频率 2\\sqrt{C/M}",
+        "\\mathrm{rad\\,s^{-1}}"
+       ],
+       [
+        "N",
+        "链中原子数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "三维低频声学态密度",
+      "tex": "g(\\omega) = \\frac{V}{2\\pi^2}\\left(\\frac{1}{v_{\\mathrm{L}}^3} + \\frac{2}{v_{\\mathrm{T}}^3}\\right)\\omega^2 \\quad (\\omega \\to 0)",
+      "meaning": "各向同性三维晶体在长波极限下的态密度，呈 $\\omega^2$ 增长且因 $v_{\\mathrm{T}} < v_{\\mathrm{L}}$ 而主要由两支横声学模主导；仅在波长远大于晶格常数时有效。",
+      "vars": [
+       [
+        "v_{\\mathrm{L}}",
+        "纵波声速",
+        "\\mathrm{m\\,s^{-1}}"
+       ],
+       [
+        "v_{\\mathrm{T}}",
+        "横波声速",
+        "\\mathrm{m\\,s^{-1}}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在周期性边界条件下，三维体积 $V$ 的晶体在倒空间中的态密度为均匀常数 $V/(2\\pi)^3$。因此，第 $s$ 支声子落在频率区间 $[\\omega, \\omega+\\mathrm{d}\\omega]$ 内的模式数为 $g_s(\\omega)\\,\\mathrm{d}\\omega = \\frac{V}{(2\\pi)^3} \\int_{\\omega \\le \\omega_s(\\mathbf{q}) \\le \\omega + \\mathrm{d}\\omega} \\mathrm{d}^3 q$。",
+     "将薄壳体元 $\\mathrm{d}^3 q$ 写成等频面面元 $\\mathrm{d}S_{\\mathbf{q}}$ 与沿梯度方向厚度 $\\mathrm{d}q_\\perp$ 的乘积：因 $\\mathrm{d}\\omega = |\\nabla_{\\mathbf{q}}\\omega_s|\\,\\mathrm{d}q_\\perp$，消去 $\\mathrm{d}\\omega$ 即得 $g_s(\\omega) = \\frac{V}{(2\\pi)^3}\\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})|}$。",
+     "以一维单原子链检验：色散 $\\omega(q) = \\omega_{\\mathrm{m}}|\\sin(qa/2)|$，对正负 $q$ 对称求和得 $g_{\\mathrm{1D}}(\\omega) = 2 \\cdot \\frac{L}{2\\pi}\\left|\\frac{\\mathrm{d}\\omega}{\\mathrm{d}q}\\right|^{-1}$。利用 $\\frac{\\mathrm{d}\\omega}{\\mathrm{d}q} = \\frac{a\\omega_{\\mathrm{m}}}{2}\\cos(qa/2) = \\frac{a}{2}\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}$ 及 $L = Na$，即得 $g_{\\mathrm{1D}}(\\omega) = \\frac{2N}{\\pi\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}}$，积分从 $0$ 到 $\\omega_{\\mathrm{m}}$ 恰好等于 $N$。",
+     "对三维临界点 $\\mathbf{q}_0$（$\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q}_0) = \\mathbf{0}$）做二阶泰勒展开，选主轴坐标系得 $\\omega(\\mathbf{q}) \\approx \\omega_0 + \\alpha_1 \\Delta q_1^2 + \\alpha_2 \\Delta q_2^2 + \\alpha_3 \\Delta q_3^2$。",
+     "若三个主曲率全为正（$M_0$ 极小值），等频面为椭球，计算积分得 $\\omega > \\omega_0$ 一侧 $g(\\omega) \\propto \\sqrt{\\omega - \\omega_0}$；若存在一负两正（$M_1$ 鞍点）或两负一正（$M_2$ 鞍点），等频面从单叶双曲面穿过锥面变为双叶双曲面，在临界点一侧引入形如 $-C\\sqrt{|\\omega - \\omega_0|}$ 的奇异修正项，使 $g(\\omega)$ 连续但斜率 $\\mathrm{d}g/\\mathrm{d}\\omega \\propto |\\omega - \\omega_0|^{-1/2}$ 发散。"
+    ],
+    "example": "计算面心立方铝（$\\mathrm{Al}$，晶格常数 $a = 4.05\\,\\text{Å}$，纵波声速 $v_{\\mathrm{L}} = 6420\\,\\mathrm{m\\,s^{-1}}$，横波声速 $v_{\\mathrm{T}} = 3040\\,\\mathrm{m\\,s^{-1}}$）在低频区 $f = 2.0\\,\\mathrm{THz}$（$\\omega = 1.257\\times 10^{13}\\,\\mathrm{rad\\,s^{-1}}$）的声子态密度及横波占比。\\n1. 原子数密度：$n = 4/a^3 = 4/(4.05\\times 10^{-10}\\,\\mathrm{m})^3 = 6.02\\times 10^{28}\\,\\mathrm{m^{-3}}$。\\n2. 声速倒数立方项：$v_{\\mathrm{L}}^{-3} = 3.78\\times 10^{-12}\\,\\mathrm{s^3\\,m^{-3}}$，$2v_{\\mathrm{T}}^{-3} = 7.12\\times 10^{-11}\\,\\mathrm{s^3\\,m^{-3}}$，合计 $7.50\\times 10^{-11}\\,\\mathrm{s^3\\,m^{-3}}$。由此可见，两支横声学模贡献了 $7.12/7.50 \\approx 95\\%$ 的低频态密度！对应有效声速 $v_{\\mathrm{s}} = (3/7.50\\times 10^{-11})^{1/3} \\approx 3420\\,\\mathrm{m\\,s^{-1}}$，德拜截断频率 $f_{\\mathrm{D}} = \\frac{v_{\\mathrm{s}}}{2\\pi}(6\\pi^2 n)^{1/3} \\approx 8.32\\,\\mathrm{THz}$。\\n3. $2.0\\,\\mathrm{THz}$ 处的态密度：$g(\\omega)/V = \\frac{1}{2\\pi^2}(7.50\\times 10^{-11})\\omega^2 = 3.80\\times 10^{-12} \\times (1.257\\times 10^{13})^2 \\approx 6.00\\times 10^{14}\\,\\mathrm{m^{-3}\\,(rad\\,s^{-1})^{-1}}$；折算为每原子的频率态密度则为 $g(f)/N = 2\\pi g(\\omega)/(nV) \\approx 0.0625\\,\\mathrm{THz^{-1}}$。",
+    "numbers": "典型晶体最高声子频率 $f_{\\max}$：$\\mathrm{Pb}\\sim 2.2\\,\\mathrm{THz}$、$\\mathrm{Cu}\\sim 7.3\\,\\mathrm{THz}$、$\\mathrm{Al}\\sim 9.7\\,\\mathrm{THz}$、$\\mathrm{Si}\\sim 15.6\\,\\mathrm{THz}$、金刚石 $\\sim 40\\,\\mathrm{THz}$（对应声子能量约 $9\\text{--}165\\,\\mathrm{meV}$）。",
+    "history": "1912 年玻恩与冯·卡门建立了周期性晶格的离散动力学框架，使人们得以超越德拜的连续介质近似去计算真实声子频谱。1953 年莱昂·范霍夫（Léon Van Hove）借助莫尔斯拓扑理论证明，任何周期性晶体中色散关系的临界点都会在态密度中产生必然的奇异性；随后非弹性中子散射与隧道谱实验直接观测到了硅、铅、铝等晶体中的范霍夫奇点。",
+    "applications": "真实声子态密度可直接由非弹性中子散射、拉曼散射或密度泛函微扰理论（DFPT）获得，是精准计算自由能、相变边界（如铁电软模）、超导艾利亚什伯格函数 $\\alpha^2 F(\\omega)$ 以及热电晶格热导的核心输入。",
+    "misconceptions": [
+     "误区：“范霍夫奇点意味着三维晶体中的声子态密度 $g(\\omega)$ 会发散到无穷大。”纠正：仅在一维（逆平方根发散）和二维鞍点（对数发散）中 $g(\\omega)$ 发散；在三维晶体中 $g(\\omega)$ 保持有限，发散的是其导数 $\\mathrm{d}g/\\mathrm{d}\\omega$，表现为尖锐的折点（扭折）。",
+     "误区：“因为纵波声速比横波快，所以纵声学声子对低频态密度和低温热容贡献最大。”纠正：恰好相反，三维低频态密度正比于 $v^{-3}$，声速更慢且有两支简并的横声学（TA）支通常贡献了 $80\\text{--}95\\%$ 以上的低温声子态密度。",
+     "误区：“布里渊区边界以外还存在新的声子态密度峰值。”纠正：第一布里渊区已包含全部 $3pN$ 个独立简正模式，超出第一布里渊区的波矢只是物理上完全等价的晶格振动重复表示。"
+    ],
+    "quiz": [
+     {
+      "q": "在三维晶体的声子态密度 $g(\\omega)$ 曲线上，一个内部鞍点型（$M_1$ 或 $M_2$）范霍夫奇点通常呈现什么几何特征？",
+      "options": [
+       "$g(\\omega)$ 发散到正无穷",
+       "$g(\\omega)$ 突然跳变为零",
+       "$g(\\omega)$ 本身有限且连续，但在临界频率处出现一阶导数发散的尖锐折点（扭折）",
+       "$g(\\omega)$ 完全光滑且所有阶导数连续"
+      ],
+      "answer": 2,
+      "explain": "在三维空间中，鞍点处的等频面积分收敛，因此 $g(\\omega)$ 有限连续，但单侧存在 $\\sqrt{|\\omega-\\omega_0|}$ 项，导致导数 $\\mathrm{d}g/\\mathrm{d}\\omega$ 发散并形成尖折。"
+     },
+     {
+      "q": "若某各向同性三维晶体的纵波声速 $v_{\\mathrm{L}}$ 是横波声速 $v_{\\mathrm{T}}$ 的 $2$ 倍，则在低频极限下两支横声学模与一支纵声学模对 $g(\\omega)$ 的贡献之比为？",
+      "options": [
+       "$2:1$",
+       "$4:1$",
+       "$8:1$",
+       "$16:1$"
+      ],
+      "answer": 3,
+      "explain": "单支贡献正比于 $v^{-3}$，因此两支横波与一支纵波之比为 $(2/v_{\\mathrm{T}}^3):(1/v_{\\mathrm{L}}^3) = 2(v_{\\mathrm{L}}/v_{\\mathrm{T}})^3 = 2 \\times 2^3 = 16:1$。"
+     },
+     {
+      "q": "在二维晶体（如单层石墨烯）的声子谱中，频率 $\\omega \\to 0$ 时的线性声学支（LA/TA）对应的二维声子态密度 $g_{\\mathrm{2D}}(\\omega)$ 随频率如何标度？",
+      "options": [
+       "与 $\\omega^2$ 成正比",
+       "与 $\\omega$ 成正比",
+       "趋于非零常数",
+       "与 $\\omega^{-1/2}$ 成正比"
+      ],
+      "answer": 1,
+      "explain": "二维倒空间等频环面积元为 $2\\pi q\\,\\mathrm{d}q$，对线性色散 $\\omega = vq$ 有 $g_{\\mathrm{2D}}(\\omega) \\propto q(\\mathrm{d}q/\\mathrm{d}\\omega) = \\omega/v^2 \\propto \\omega$（而石墨烯的弯曲声学支 ZA 满足 $\\omega \\propto q^2$，其 $g_{\\mathrm{2D}}(\\omega)$ 才趋于常数）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The phonon density of states $g(\\omega)$ counts vibrational modes per unit frequency, exhibiting sharp kinks or peaks—Van Hove singularities—wherever the phonon group velocity vanishes in the Brillouin zone.",
+    "analogy": "Imagine allowed wavevectors $\\mathbf{q}$ as people standing on a uniform grid across a hilly landscape whose elevation represents frequency $\\omega(\\mathbf{q})$. Counting how many people fall into each narrow elevation band gives $g(\\omega)$: steep slopes (high group velocity $v_g$) spread people thinly across frequencies, while flat hilltops, valleys, and saddle passes (zero slope) pack many grid points into a tiny frequency interval, producing sharp spikes. The analogy has a dimensional catch: in 3D crystals, flat critical points do not make $g(\\omega)$ blow up to infinity—they remain finite and instead produce sharp kinks where the slope $\\mathrm{d}g/\\mathrm{d}\\omega$ diverges.",
+    "principle": [
+     "While the Debye model replaces the real vibrational spectrum with a smooth parabola $g(\\omega) \\propto \\omega^2$, actual crystals have discrete periodicity and multiple acoustic and optical branches. Converting reciprocal-space sums over $\\mathbf{q}$ into frequency integrals introduces the phonon density of states $g(\\omega) = \\sum_{\\mathbf{q},s} \\delta(\\omega - \\omega_s(\\mathbf{q}))$, normalized to the total number of degrees of freedom $\\int_0^{\\omega_{\\max}} g(\\omega)\\,\\mathrm{d}\\omega = 3pN$ ($p$ atoms per primitive cell, $N$ primitive cells). Any thermodynamic quantity depending only on frequency—internal energy, heat capacity, or Helmholtz free energy—then reduces to a single integral over $g(\\omega)$.",
+     "Slicing the $\\mathbf{q}$-space integral along constant-frequency surfaces $S_\\omega$ gives the geometric formula $g_s(\\omega) = \\frac{V}{(2\\pi)^3} \\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})|}$. The denominator $|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})| = |\\mathbf{v}_{g,s}(\\mathbf{q})|$ is the phonon group velocity: flatter dispersion bands pack more modes into each frequency slice. In the long-wavelength acoustic limit $\\omega \\to 0$ with $\\omega = v_s(\\hat{\\mathbf{q}})q$, 3D crystals follow $g(\\omega) \\propto \\omega^2$ (2D linear branches scale as $\\omega$, 1D as a constant). Because each branch scales as $v^{-3}$, the slower, doubly degenerate transverse acoustic (TA) branches dominate the low-frequency DOS, typically supplying $80\\text{--}95\\%$ of all low-energy phonons.",
+     "Lattice periodicity forces $\\omega_s(\\mathbf{q})$ to be periodic on the Brillouin zone torus, which topologically guarantees critical points where $\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q}_0) = \\mathbf{0}$ (minima, maxima, and saddle points). As Léon Van Hove proved in 1953 using Morse theory, these critical points inevitably imprint singularities on $g(\\omega)$ whose form depends sharply on dimensionality $d$: in 1D, an integrable inverse-square-root divergence $(\\omega_0 - \\omega)^{-1/2}$; in 2D (such as graphene), step discontinuities at extrema and logarithmic divergences $\\ln|\\omega - \\omega_0|$ at saddle points; and in 3D, a finite, continuous $g(\\omega)$ whose derivative $\\mathrm{d}g/\\mathrm{d}\\omega$ diverges as $|\\omega - \\omega_0|^{-1/2}$ on one side of the critical frequency, creating characteristic sharp kinks classified as $M_0, M_1, M_2, M_3$ by the number of negative principal curvatures.",
+     "In the interactive visualization, switching dimensionality ($1\\mathrm{D}/2\\mathrm{D}/3\\mathrm{D}$), adjusting the atomic mass ratio, or sweeping the frequency probe $\\omega$ reveals these features directly: at the 1D Brillouin zone edge $q = \\pi/a$ the dispersion flattens and $g(\\omega)$ shoots upward; raising $M_1/M_2 > 1$ in a diatomic chain opens a phonon band gap ($g(\\omega)=0$) flanked by sharp singularities; and in 2D/3D, whenever a constant-frequency contour touches the zone boundary and changes topology, a distinct Van Hove peak or kink appears in $g(\\omega)$. Keep in mind that exact singularities belong to an ideal, infinitely sharp harmonic crystal; anharmonic lifetime broadening, isotope disorder, and instrumental resolution slightly round these features in real solids."
+    ],
+    "equations": [
+     {
+      "name": "3D phonon DOS surface integral",
+      "tex": "g_s(\\omega) = \\frac{V}{(2\\pi)^3} \\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}} \\omega_s(\\mathbf{q})|}",
+      "meaning": "Density of states of branch $s$ (total $g(\\omega) = \\sum_s g_s(\\omega)$), weighted inversely by the group velocity $|\\nabla_{\\mathbf{q}}\\omega_s|$; exact in the harmonic approximation and thermodynamic limit $V \\to \\infty$.",
+      "vars": [
+       [
+        "g_s(\\omega)",
+        "branch-$s$ phonon DOS",
+        "\\mathrm{s\\,rad^{-1}}"
+       ],
+       [
+        "V",
+        "crystal volume",
+        "\\mathrm{m^3}"
+       ],
+       [
+        "S_\\omega",
+        "constant-frequency surface \\omega_s(\\mathbf{q})=\\omega",
+        "\\mathrm{m^{-2}}"
+       ],
+       [
+        "\\nabla_{\\mathbf{q}}\\omega_s",
+        "phonon group velocity \\mathbf{v}_{g,s}",
+        "\\mathrm{m\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Mode-count normalization",
+      "tex": "\\int_0^{\\omega_{\\max}} g(\\omega)\\,\\mathrm{d}\\omega = 3 p N",
+      "meaning": "Total integral of the phonon DOS across all branches equals the total number of lattice degrees of freedom $3pN$.",
+      "vars": [
+       [
+        "p",
+        "atoms per primitive cell",
+        "1"
+       ],
+       [
+        "N",
+        "number of primitive cells",
+        "1"
+       ],
+       [
+        "\\omega_{\\max}",
+        "maximum phonon angular frequency",
+        "\\mathrm{rad\\,s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "1D monatomic chain exact DOS",
+      "tex": "g_{\\mathrm{1D}}(\\omega) = \\frac{2N}{\\pi\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}}, \\quad 0 < \\omega < \\omega_{\\mathrm{m}}",
+      "meaning": "Exact DOS for a nearest-neighbor 1D chain ($\\omega_{\\mathrm{m}} = 2\\sqrt{C/M}$), displaying an integrable inverse-square-root Van Hove divergence at the zone boundary $\\omega \\to \\omega_{\\mathrm{m}}^-$.",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{m}}",
+        "maximum angular frequency 2\\sqrt{C/M}",
+        "\\mathrm{rad\\,s^{-1}}"
+       ],
+       [
+        "N",
+        "number of atoms in the chain",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "3D low-frequency acoustic DOS",
+      "tex": "g(\\omega) = \\frac{V}{2\\pi^2}\\left(\\frac{1}{v_{\\mathrm{L}}^3} + \\frac{2}{v_{\\mathrm{T}}^3}\\right)\\omega^2 \\quad (\\omega \\to 0)",
+      "meaning": "Long-wavelength isotropic 3D DOS scaling as $\\omega^2$, overwhelmingly weighted toward the slower transverse acoustic branches; valid only for wavelengths much larger than the lattice spacing.",
+      "vars": [
+       [
+        "v_{\\mathrm{L}}",
+        "longitudinal sound speed",
+        "\\mathrm{m\\,s^{-1}}"
+       ],
+       [
+        "v_{\\mathrm{T}}",
+        "transverse sound speed",
+        "\\mathrm{m\\,s^{-1}}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under periodic boundary conditions, allowed wavevectors in a 3D crystal of volume $V$ have uniform density $V/(2\\pi)^3$. The number of modes of branch $s$ in $[\\omega, \\omega + \\mathrm{d}\\omega]$ is therefore $g_s(\\omega)\\,\\mathrm{d}\\omega = \\frac{V}{(2\\pi)^3} \\int_{\\omega \\le \\omega_s(\\mathbf{q}) \\le \\omega + \\mathrm{d}\\omega} \\mathrm{d}^3 q$.",
+     "Decompose the shell volume element into an area element $\\mathrm{d}S_{\\mathbf{q}}$ on the constant-frequency surface $S_\\omega$ times the perpendicular thickness $\\mathrm{d}q_\\perp = \\mathrm{d}\\omega / |\\nabla_{\\mathbf{q}}\\omega_s|$. Canceling $\\mathrm{d}\\omega$ yields $g_s(\\omega) = \\frac{V}{(2\\pi)^3}\\int_{S_\\omega} \\frac{\\mathrm{d}S_{\\mathbf{q}}}{|\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q})|}$.",
+     "Verify on the 1D monatomic chain $\\omega(q) = \\omega_{\\mathrm{m}}|\\sin(qa/2)|$: accounting for $\\pm q$ gives $g_{\\mathrm{1D}}(\\omega) = 2 \\cdot \\frac{L}{2\\pi}|\\mathrm{d}\\omega/\\mathrm{d}q|^{-1}$. Substituting $\\mathrm{d}\\omega/\\mathrm{d}q = \\frac{a}{2}\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}$ and $L = Na$ gives $g_{\\mathrm{1D}}(\\omega) = \\frac{2N}{\\pi\\sqrt{\\omega_{\\mathrm{m}}^2 - \\omega^2}}$, which integrates from $0$ to $\\omega_{\\mathrm{m}}$ to exactly $N$.",
+     "Near a 3D critical point $\\mathbf{q}_0$ where $\\nabla_{\\mathbf{q}}\\omega_s(\\mathbf{q}_0) = \\mathbf{0}$, expand in principal axes: $\\omega(\\mathbf{q}) \\approx \\omega_0 + \\alpha_1 \\Delta q_1^2 + \\alpha_2 \\Delta q_2^2 + \\alpha_3 \\Delta q_3^2$.",
+     "If all three $\\alpha_i > 0$ ($M_0$ minimum), ellipsoidal constant-frequency shells give $g(\\omega) \\propto \\sqrt{\\omega - \\omega_0}$ for $\\omega > \\omega_0$. At a saddle point ($M_1$ or $M_2$, mixed signs of $\\alpha_i$), the surface changes topology across a cone from a one-sheeted to a two-sheeted hyperboloid, adding a one-sided $-C\\sqrt{|\\omega - \\omega_0|}$ singularity: $g(\\omega)$ stays finite and continuous, while $\\mathrm{d}g/\\mathrm{d}\\omega \\propto |\\omega - \\omega_0|^{-1/2}$ diverges."
+    ],
+    "example": "Compute the low-frequency phonon DOS and transverse-mode share for fcc aluminum ($\\mathrm{Al}$, $a = 4.05\\,\\text{Å}$, $v_{\\mathrm{L}} = 6420\\,\\mathrm{m\\,s^{-1}}$, $v_{\\mathrm{T}} = 3040\\,\\mathrm{m\\,s^{-1}}$) at $f = 2.0\\,\\mathrm{THz}$ ($\\omega = 1.257\\times 10^{13}\\,\\mathrm{rad\\,s^{-1}}$).\\n1. Atomic density: $n = 4/a^3 = 4/(4.05\\times 10^{-10}\\,\\mathrm{m})^3 = 6.02\\times 10^{28}\\,\\mathrm{m^{-3}}$.\\n2. Inverse-cubed sound speeds: $v_{\\mathrm{L}}^{-3} = 3.78\\times 10^{-12}\\,\\mathrm{s^3\\,m^{-3}}$ and $2v_{\\mathrm{T}}^{-3} = 7.12\\times 10^{-11}\\,\\mathrm{s^3\\,m^{-3}}$, totaling $7.50\\times 10^{-11}\\,\\mathrm{s^3\\,m^{-3}}$. Thus the two transverse branches account for $7.12/7.50 \\approx 95\\%$ of the low-frequency DOS! The effective Debye speed is $v_{\\mathrm{s}} = (3/7.50\\times 10^{-11})^{1/3} \\approx 3420\\,\\mathrm{m\\,s^{-1}}$, giving $f_{\\mathrm{D}} = \\frac{v_{\\mathrm{s}}}{2\\pi}(6\\pi^2 n)^{1/3} \\approx 8.32\\,\\mathrm{THz}$.\\n3. DOS at $2.0\\,\\mathrm{THz}$: $g(\\omega)/V = \\frac{1}{2\\pi^2}(7.50\\times 10^{-11})\\omega^2 = 3.80\\times 10^{-12} \\times (1.257\\times 10^{13})^2 \\approx 6.00\\times 10^{14}\\,\\mathrm{m^{-3}\\,(rad\\,s^{-1})^{-1}}$, or per atom in ordinary frequency $g(f)/N = 2\\pi g(\\omega)/(nV) \\approx 0.0625\\,\\mathrm{THz^{-1}}$.",
+    "numbers": "Typical maximum phonon frequencies $f_{\\max}$: $\\mathrm{Pb}\\sim 2.2\\,\\mathrm{THz}$, $\\mathrm{Cu}\\sim 7.3\\,\\mathrm{THz}$, $\\mathrm{Al}\\sim 9.7\\,\\mathrm{THz}$, $\\mathrm{Si}\\sim 15.6\\,\\mathrm{THz}$, diamond $\\sim 40\\,\\mathrm{THz}$ (energies $\\sim 9\\text{--}165\\,\\mathrm{meV}$).",
+    "history": "Born and von Kármán's 1912 discrete lattice theory enabled realistic vibrational spectra beyond Debye's continuum approximation. In 1953 Léon Van Hove used Morse topology on the Brillouin-zone torus to prove that critical-point singularities in $g(\\omega)$ are mathematically unavoidable in any periodic crystal; inelastic neutron scattering and superconducting tunneling soon resolved these sharp Van Hove kinks in Pb, Al, and Si.",
+    "applications": "Experimentally measured (via inelastic neutron or X-ray scattering) and first-principles (DFPT) phonon densities of states are essential inputs for computing vibrational free energies, structural phase transitions, the Eliashberg electron–phonon spectral function $\\alpha^2 F(\\omega)$ in superconductors, and thermal transport.",
+    "misconceptions": [
+     "Misconception: 'A Van Hove singularity means $g(\\omega)$ diverges to infinity in 3D crystals.' Correction: $g(\\omega)$ actually diverges only in 1D (inverse-square-root) and at 2D saddle points (logarithmic); in 3D it stays finite while its slope $\\mathrm{d}g/\\mathrm{d}\\omega$ diverges, producing a sharp kink.",
+     "Misconception: 'Because longitudinal waves travel faster than transverse waves, longitudinal phonons contribute most to the low-frequency DOS.' Correction: The opposite is true—because $g(\\omega) \\propto v^{-3}$ and there are two transverse branches, slower TA phonons typically contribute $80\\text{--}95\\%$ of the low-frequency DOS.",
+     "Misconception: 'Wavevectors outside the first Brillouin zone add extra peaks to the phonon DOS.' Correction: The first Brillouin zone already accounts for all $3pN$ independent normal modes; larger wavevectors represent identical physical atomic displacements."
+    ],
+    "quiz": [
+     {
+      "q": "What geometric feature does an interior saddle-point ($M_1$ or $M_2$) Van Hove singularity produce in the phonon DOS $g(\\omega)$ of a 3D crystal?",
+      "options": [
+       "$g(\\omega)$ diverges to $+\\infty$",
+       "$g(\\omega)$ drops discontinuously to zero",
+       "$g(\\omega)$ remains finite and continuous, with a sharp kink where $\\mathrm{d}g/\\mathrm{d}\\omega$ diverges on one side",
+       "$g(\\omega)$ stays completely smooth to all derivatives"
+      ],
+      "answer": 2,
+      "explain": "In 3D, the surface integral remains convergent at a saddle point, so $g(\\omega)$ is finite and continuous while a one-sided $\\sqrt{|\\omega-\\omega_0|}$ term makes its derivative diverge."
+     },
+     {
+      "q": "In an isotropic 3D solid with $v_{\\mathrm{L}} = 2 v_{\\mathrm{T}}$, what is the ratio of the two transverse acoustic branches' combined contribution to the single longitudinal branch's contribution in the low-frequency DOS?",
+      "options": [
+       "$2:1$",
+       "$4:1$",
+       "$8:1$",
+       "$16:1$"
+      ],
+      "answer": 3,
+      "explain": "Each branch contributes proportionally to $v^{-3}$, so the ratio is $(2/v_{\\mathrm{T}}^3):(1/v_{\\mathrm{L}}^3) = 2(v_{\\mathrm{L}}/v_{\\mathrm{T}})^3 = 2\\times 8 = 16:1$."
+     },
+     {
+      "q": "For linear in-plane acoustic branches ($\\omega = vq$) in a 2D crystal like graphene, how does the 2D phonon DOS $g_{\\mathrm{2D}}(\\omega)$ scale as $\\omega \\to 0$?",
+      "options": [
+       "Proportional to $\\omega^2$",
+       "Proportional to $\\omega$",
+       "Approaches a nonzero constant",
+       "Proportional to $\\omega^{-1/2}$"
+      ],
+      "answer": 1,
+      "explain": "In 2D, the area of a constant-frequency ring is $2\\pi q\\,\\mathrm{d}q$, so for $\\omega = vq$ one gets $g_{\\mathrm{2D}}(\\omega) \\propto q(\\mathrm{d}q/\\mathrm{d}\\omega) = \\omega/v^2 \\propto \\omega$ (only quadratic flexural modes $\\omega \\propto q^2$ yield a constant 2D DOS)."
+     }
+    ]
+   }
+  },
+  "thermal_expansion": {
+   "zh": {
+    "summary": "严格谐振的晶体不会热膨胀；正是原子间势能曲线的非对称非谐项（以及声子频率随体积的变化）驱动了热膨胀，并由无量纲的格林艾森参数统一刻画。",
+    "analogy": "把两个相邻原子想象成在非对称碗底滚来滚去的小球：碗的左边（原子靠近挤压）陡峭如绝壁，右边（原子拉开）则平缓得多。能量越低（低温），小球只在碗底对称的窄槽里小幅摆动，平均位置几乎不动；温度升高、能量变大后，小球向右滚得远得多、在右侧停留的时间也更长，于是平均间距变大——晶体膨胀了。但单个一维非对称碗的类比不能解释负热膨胀材料：在三维骨架晶体中，原子横向“扯紧琴弦”式的弯曲振动反而会把两端向内拉近，导致升温时体积缩小。",
+    "principle": [
+     "在谐近似下，原子间势能 $U(x) = cx^2$ 关于平衡位置 $x = r - r_0 = 0$ 完全对称。无论温度升到多高、振动振幅有多大，热平衡下的平均位移 $\\langle x \\rangle$ 恒严格为零，因此理想谐振晶体既不会热膨胀，其弹性模量也不随温度变化，且热容 $C_P = C_V$。真实晶体（如兰纳–琼斯势、莫尔斯势或金属与离子键势能）之所以普遍热胀冷缩，根源在于原子间相互作用的非谐性：当原子相互靠近时电子云交叠引发极强的泡利排斥，势能曲线在压缩侧（$x < 0$）远比拉伸侧（$x > 0$）陡峭。",
+     "将平衡点附近的势能展开至四次项 $U(x) = cx^2 - gx^3 - fx^4$（其中 $c, g, f > 0$）。在经典统计极限（$T \\gg \\Theta_{\\mathrm{D}}$）下用玻尔兹曼分布计算平均位移，可得到 $\\langle x \\rangle \\approx \\frac{3g}{4c^2}k_{\\mathrm{B}}T$：正比于三次非对称系数 $g$ 与温度 $T$，从而给出高温下近似常数的线膨胀系数 $\\alpha_L = \\frac{1}{r_0}\\frac{\\mathrm{d}\\langle x \\rangle}{\\mathrm{d}T} \\approx \\frac{3gk_{\\mathrm{B}}}{4c^2 r_0}$。注意对称的四次项 $-fx^4$ 不会在一阶上产生热膨胀，但它会改变振子有效频率，影响弹性常数随温度的软化。",
+     "上述经典公式在低温下失效（它预言 $\\alpha_L$ 为常数，违背热力学第三定律 $\\alpha_V \\to 0$）。为了纳入量子声子效应，格林艾森提出准谐近似（quasi-harmonic approximation）：仍把晶格视为一组独立量子声子，但允许每支模式频率 $\\omega_i(V)$ 随晶体体积 $V$ 变化，并定义无量纲的模式格林艾森参数 $\\gamma_i = -\\frac{\\partial \\ln \\omega_i}{\\partial \\ln V}$。通常压缩晶体（$V$ 减小）会使原子键变硬、频率升高，故 $\\gamma_i > 0$（多数常见固体在 $1\\text{--}2$ 之间）。极小化总亥姆霍兹自由能后可导出简洁的格林艾森关系：$\\alpha_V = \\frac{\\gamma c_V}{B_T}$，表明体积热膨胀系数与单位体积热容 $c_V$ 具有相同的温度依赖——高温趋于常数，低温严格按 $T^3$ 趋零！",
+     "在交互动画中调节非谐系数 $g$ 与温度 $T$ 滑块时，你可以清晰看到：当 $g = 0$ 时势阱完全左右对称，无论怎样升高 $T$，波包与热概率分布的均值线 $\\langle x \\rangle$ 始终钉在原点 $x = 0$；一旦增大 $g > 0$，势阱右侧变缓、左侧变陡，升高 $T$ 时概率分布向右拖尾，平均键长随之线性外移。此外，如果某些低频横声学模或刚性多面体摆动模的频率在体积膨胀时反而升高（即 $\\gamma_i < 0$，类似拉紧的吉他弦横向振动频率升高），在它们主导的温区就会出现奇特的负热膨胀现象——例如硅（$\\mathrm{Si}$）在 $18\\text{--}120\\,\\mathrm{K}$ 之间、以及钨酸锆（$\\mathrm{ZrW_2O_8}$）在 $0.3\\text{--}1050\\,\\mathrm{K}$ 的宽温区内均呈现受热收缩。"
+    ],
+    "equations": [
+     {
+      "name": "一维非谐势能展开",
+      "tex": "U(x) = c x^2 - g x^3 - f x^4",
+      "meaning": "原子偏离平衡位置 $x = r - r_0$ 时的局域势能展开（$c,g,f>0$）；三次项 $-gx^3$ 打破左右对称性，直接导致热膨胀，四次项 $-fx^4$ 保持对称。",
+      "vars": [
+       [
+        "x",
+        "相对平衡位置的位移 r-r_0",
+        "\\mathrm{m}"
+       ],
+       [
+        "c",
+        "谐振恢复力系数",
+        "\\mathrm{J\\,m^{-2}}"
+       ],
+       [
+        "g",
+        "三次非谐系数（非对称项）",
+        "\\mathrm{J\\,m^{-3}}"
+       ],
+       [
+        "f",
+        "四次非谐系数",
+        "\\mathrm{J\\,m^{-4}}"
+       ]
+      ]
+     },
+     {
+      "name": "经典高温平均热位移",
+      "tex": "\\langle x \\rangle \\approx \\frac{3 g}{4 c^2} k_{\\mathrm{B}} T",
+      "meaning": "在高温经典极限（$T \\gg \\Theta_{\\mathrm{D}}$）且微扰条件 $|gx^3|, |fx^4| \\ll k_{\\mathrm{B}}T$ 下，由三次非谐项给出与 $T$ 成正比的热膨胀；在低温量子冻结区不再适用。",
+      "vars": [
+       [
+        "\\langle x \\rangle",
+        "热平衡平均位移",
+        "\\mathrm{m}"
+       ],
+       [
+        "k_{\\mathrm{B}}",
+        "玻尔兹曼常数",
+        "1.381\\times 10^{-23}\\,\\mathrm{J\\,K^{-1}}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "模式格林艾森参数",
+      "tex": "\\gamma_i = -\\frac{\\partial \\ln \\omega_i}{\\partial \\ln V} = -\\frac{V}{\\omega_i}\\frac{\\partial \\omega_i}{\\partial V}",
+      "meaning": "度量第 $i$ 个声子模式频率对体积变化的敏感度；通常 $\\gamma_i > 0$（压缩硬化），若某些横向模满足 $\\gamma_i < 0$ 则可引发负热膨胀。",
+      "vars": [
+       [
+        "\\gamma_i",
+        "模式格林艾森参数",
+        "1"
+       ],
+       [
+        "\\omega_i",
+        "第 $i$ 模式角频率",
+        "\\mathrm{rad\\,s^{-1}}"
+       ],
+       [
+        "V",
+        "晶体体积",
+        "\\mathrm{m^3}"
+       ]
+      ]
+     },
+     {
+      "name": "格林艾森热膨胀关系",
+      "tex": "\\alpha_V = \\frac{1}{V}\\left(\\frac{\\partial V}{\\partial T}\\right)_P = \\frac{\\gamma c_V}{B_T}",
+      "meaning": "准谐近似下连接热膨胀、热容与弹性的核心公式（各向同性晶体线膨胀系数 $\\alpha_L = \\alpha_V/3$），解释了为何 $\\alpha_V(T)$ 与 $c_V(T)$ 同步在低温按 $T^3$ 趋零；在接近熔点强非谐区会出现修正。",
+      "vars": [
+       [
+        "\\alpha_V",
+        "体积热膨胀系数",
+        "\\mathrm{K^{-1}}"
+       ],
+       [
+        "\\gamma",
+        "热容加权平均格林艾森参数",
+        "1"
+       ],
+       [
+        "c_V",
+        "单位体积定容热容 C_V/V",
+        "\\mathrm{J\\,m^{-3}\\,K^{-1}}"
+       ],
+       [
+        "B_T",
+        "等温体弹性模量 -V(\\partial P/\\partial V)_T",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "经典单原子势阱推导：记 $\\beta = 1/(k_{\\mathrm{B}}T)$，热平均位移为 $\\langle x \\rangle = \\frac{\\int_{-\\infty}^{\\infty} x e^{-\\beta(cx^2 - gx^3 - fx^4)}\\,\\mathrm{d}x}{\\int_{-\\infty}^{\\infty} e^{-\\beta(cx^2 - gx^3 - fx^4)}\\,\\mathrm{d}x}$。",
+     "将非谐项视为小量展开 $e^{\\beta(gx^3 + fx^4)} \\approx 1 + \\beta gx^3 + \\beta fx^4$。由奇偶对称性，分子中只留偶函数 $\\beta g x^4 e^{-\\beta c x^2}$，分母一阶仅留 $e^{-\\beta c x^2}$。",
+     "利用高斯积分比值 $\\frac{\\int_{-\\infty}^{\\infty} x^4 e^{-ax^2}\\,\\mathrm{d}x}{\\int_{-\\infty}^{\\infty} e^{-ax^2}\\,\\mathrm{d}x} = \\frac{3}{4a^2}$（令 $a = \\beta c$），立得 $\\langle x \\rangle \\approx \\beta g \\cdot \\frac{3}{4\\beta^2 c^2} = \\frac{3g}{4c^2}k_{\\mathrm{B}}T$。",
+     "准谐量子推导：晶体的亥姆霍兹自由能为静晶格能与量子声子自由能之和 $F(V,T) = U_{\\mathrm{eq}}(V) + \\sum_i \\left[\\frac{1}{2}\\hbar\\omega_i(V) + k_{\\mathrm{B}}T\\ln\\left(1 - e^{-\\hbar\\omega_i(V)/k_{\\mathrm{B}}T}\\right)\\right]$。",
+     "由热力学压强 $P = -(\\partial F/\\partial V)_T$ 求偏导并代入 $\\gamma_i = -(V/\\omega_i)(\\partial \\omega_i/\\partial V)$，得到米–格林艾森状态方程：$P(V,T) = -\\frac{\\mathrm{d}U_{\\mathrm{eq}}}{\\mathrm{d}V} + \\frac{1}{V}\\sum_i \\gamma_i u_i(T)$，其中 $u_i(T) = \\hbar\\omega_i\\left(n_i + \\frac{1}{2}\\right)$ 为单模能量。",
+     "对 $P$ 在定容下求温度偏导得 $(\\partial P/\\partial T)_V = \\frac{1}{V}\\sum_i \\gamma_i c_{V,i} = \\gamma c_V$（其中 $\\gamma = \\sum_i \\gamma_i c_{V,i}/\\sum_i c_{V,i}$）。最后利用热力学恒等式 $\\alpha_V = \\frac{1}{B_T}(\\partial P/\\partial T)_V$，即得 $\\alpha_V = \\frac{\\gamma c_V}{B_T}$。"
+    ],
+    "example": "根据室温（$300\\,\\mathrm{K}$）实验数据计算铜（$\\mathrm{Cu}$）的格林艾森参数 $\\gamma$，并检验 $C_P - C_V$ 差值：已知线膨胀系数 $\\alpha_L = 16.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$（故 $\\alpha_V = 3\\alpha_L = 49.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$），等温体模量 $B_T = 137\\,\\mathrm{GPa} = 1.37\\times 10^{11}\\,\\mathrm{Pa}$，摩尔体积 $V_{\\mathrm{m}} = 7.11\\times 10^{-6}\\,\\mathrm{m^3\\,mol^{-1}}$，摩尔定压热容 $C_{P,\\mathrm{m}} = 24.44\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$。\\n1. 先算定压与定容热容之差：$C_{P,\\mathrm{m}} - C_{V,\\mathrm{m}} = T V_{\\mathrm{m}} B_T \\alpha_V^2 = 300 \\times 7.11\\times 10^{-6} \\times 1.37\\times 10^{11} \\times (49.5\\times 10^{-6})^2 \\approx 0.72\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，故 $C_{V,\\mathrm{m}} = 24.44 - 0.72 = 23.72\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$。\\n2. 代入格林艾森公式 $\\gamma = \\frac{\\alpha_V B_T V_{\\mathrm{m}}}{C_{V,\\mathrm{m}}}$：分子为 $49.5\\times 10^{-6} \\times 1.37\\times 10^{11} \\times 7.11\\times 10^{-6} = 48.22\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，因此 $\\gamma = 48.22 / 23.72 \\approx 2.03$，与多数面心立方金属 $\\gamma \\approx 2$ 的规律完全一致。一根 $1\\,\\mathrm{m}$ 长的铜棒升温 $100\\,\\mathrm{K}$ 将伸长 $\\Delta L = \\alpha_L L \\Delta T = 1.65\\,\\mathrm{mm}$。",
+    "numbers": "室温线膨胀系数 $\\alpha_L$：$\\mathrm{Si}\\,2.6\\times 10^{-6}\\,\\mathrm{K^{-1}}$、$\\mathrm{Fe}\\,11.8\\times 10^{-6}\\,\\mathrm{K^{-1}}$、$\\mathrm{Cu}\\,16.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$、$\\mathrm{Al}\\,23.1\\times 10^{-6}\\,\\mathrm{K^{-1}}$、$\\mathrm{NaCl}\\,40\\times 10^{-6}\\,\\mathrm{K^{-1}}$、因瓦合金（$\\mathrm{Fe_{64}Ni_{36}}$）$<1.2\\times 10^{-6}\\,\\mathrm{K^{-1}}$；常见固体格林艾森参数 $\\gamma \\approx 1.0\\text{--}2.5$（$\\mathrm{Si}$ 室温约 $0.45$）。",
+    "history": "1908 年爱德华·格林艾森（Eduard Grüneisen）在系统分析金属实验数据时发现，线膨胀系数与比热容之比在宽温区内几乎不随温度变化。随后德拜与米（Gustav Mie）从非谐振子与体积依赖声子谱的角度为格林艾森定律建立了统计力学基础，将其发展为高压物理与地球内部状态方程的基石。",
+    "applications": "热膨胀匹配在半导体异质外延、芯片封装防翘曲与光刻机低膨胀光学镜座中至关重要；通过将正热膨胀基体与 $\\mathrm{ZrW_2O_8}$ 等负热膨胀材料复合，可工程设计近零热膨胀结构件，而米–格林艾森方程则是冲击波与行星深部高压物态方程的标准工具。",
+    "misconceptions": [
+     "误区：“晶体受热膨胀仅仅是因为原子振动幅度变大了。”纠正：若原子间势能是对称的抛物线（谐近似），无论振幅多大，原子的时间平均位置仍停在平衡点，热膨胀严格为零；膨胀必须依赖势能的非对称（非谐）性。",
+     "误区：“所有材料都是热胀冷缩的。”纠正：存在大量负热膨胀材料（如低温下的硅、液态水在 $0\\text{--}4\\,^\\circ\\mathrm{C}$、以及框架氧化物 $\\mathrm{ZrW_2O_8}$），在晶体中这源于横向振动模式具有负的格林艾森参数 $\\gamma_i < 0$。",
+     "误区：“固体的 $C_P$ 和 $C_V$ 总是完全相等。”纠正：虽然常温下 $C_P - C_V = T V B_T \\alpha_V^2$ 通常只有几个百分点（如铜在 $300\\,\\mathrm{K}$ 约 $3\\%$），但在高温接近熔点或高膨胀晶体（如碱金属与碱卤化物）中两者差异可达 $10\\%$ 以上，不可忽视。"
+    ],
+    "quiz": [
+     {
+      "q": "在一维势能展开 $U(x) = cx^2 - gx^3 - fx^4$ 中，哪个非谐项在最低阶上直接导致了热膨胀？",
+      "options": [
+       "二次项 $cx^2$",
+       "三次非对称项 $-gx^3$",
+       "四次对称项 $-fx^4$",
+       "只有高于六次的项才能引起热膨胀"
+      ],
+      "answer": 1,
+      "explain": "计算 $\\langle x \\rangle$ 时被积函数需要 $x$ 乘以一个奇次势能项才能变成偶函数而获得非零积分，因此最低阶贡献来自打破左右对称性的三次项 $-gx^3$。"
+     },
+     {
+      "q": "根据格林艾森关系 $\\alpha_V = \\gamma c_V / B_T$，非磁性绝缘晶体在极低温 $T \\to 0$ 时，体积热膨胀系数 $\\alpha_V(T)$ 如何随温度变化？",
+      "options": [
+       "保持非零常数",
+       "与 $T$ 成正比",
+       "与 $T^3$ 成正比",
+       "与 $1/T$ 成正比"
+      ],
+      "answer": 2,
+      "explain": "低温下 $\\gamma$ 与体模量 $B_T$ 趋近常数，而晶格热容 $c_V \\propto T^3$，因此 $\\alpha_V(T) \\propto T^3$ 趋于零，满足热力学第三定律。"
+     },
+     {
+      "q": "某些晶体在特定温区表现出负热膨胀（受热收缩），从声子格林艾森参数的视角看，这是因为？",
+      "options": [
+       "晶体的体弹性模量 $B_T$ 变为负值",
+       "晶格热容 $c_V$ 变为负值",
+       "占主导的横向低频声子模式具有负的格林艾森参数 $\\gamma_i < 0$（体积增大时频率反而升高）",
+       "晶体中完全没有声子被激发"
+      ],
+      "answer": 2,
+      "explain": "热力学稳定性要求 $B_T > 0$ 且 $c_V > 0$，因此 $\\alpha_V < 0$ 必定来自热容加权平均格林艾森参数 $\\gamma < 0$，即拉伸键或框架使横向振动频率升高。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A strictly harmonic crystal does not expand upon heating; thermal expansion arises from the asymmetric anharmonicity of interatomic potentials (volume-dependent phonon frequencies) and is quantified by the dimensionless Grüneisen parameter.",
+    "analogy": "Imagine an atom rolling inside an asymmetric bowl whose left wall (compression) rises steeply like a cliff while its right wall (stretching) slopes gently. At low energy (low $T$) the ball oscillates symmetrically near the bottom so its mean position barely moves, but at higher temperatures it rolls much farther up the gentle right slope and spends more time there, shifting the average bond length outward. This single-bowl picture breaks down for negative thermal expansion: in open 3D framework crystals, transverse 'guitar-string' vibrations pull endpoints closer together as amplitude grows, shrinking the crystal upon heating.",
+    "principle": [
+     "Within the harmonic approximation, the interatomic potential $U(x) = cx^2$ is perfectly symmetric around equilibrium $x = r - r_0 = 0$. No matter how high the temperature or how large the vibrational amplitude, the thermal average displacement $\\langle x \\rangle$ remains identically zero: an ideal harmonic solid has zero thermal expansion, temperature-independent elastic moduli, and $C_P = C_V$. Real solids—governed by Lennard-Jones, Morse, ionic, or metallic potentials—expand when heated because Pauli exclusion makes the repulsive wall at short distances ($x < 0$) much steeper than the attractive tail at large distances ($x > 0$).",
+     "Expanding the local potential to quartic order, $U(x) = cx^2 - gx^3 - fx^4$ ($c, g, f > 0$), and averaging $x$ with the classical Boltzmann factor ($T \\gg \\Theta_{\\mathrm{D}}$) yields $\\langle x \\rangle \\approx \\frac{3g}{4c^2}k_{\\mathrm{B}}T$. Thus thermal expansion scales directly with the cubic asymmetry $g$ and gives a nearly constant high-temperature linear expansion coefficient $\\alpha_L = \\frac{1}{r_0}\\frac{\\mathrm{d}\\langle x \\rangle}{\\mathrm{d}T} \\approx \\frac{3gk_{\\mathrm{B}}}{4c^2 r_0}$. The symmetric quartic term $-fx^4$ produces no lowest-order expansion, though it renormalizes vibrational frequencies and softens elastic constants with temperature.",
+     "The classical result fails at low $T$, where it predicts a constant $\\alpha_L$ in violation of the third law of thermodynamics ($\\alpha_V \\to 0$). To include phonon quantization, Grüneisen's quasi-harmonic approximation treats phonons as independent quantized modes whose frequencies depend on volume, $\\omega_i(V)$, defining the dimensionless mode Grüneisen parameter $\\gamma_i = -\\frac{\\partial \\ln \\omega_i}{\\partial \\ln V}$. Usually compression stiffens bonds so $\\gamma_i > 0$ (typically $1\\text{--}2$). Minimizing the Helmholtz free energy yields the Grüneisen relation $\\alpha_V = \\frac{\\gamma c_V}{B_T}$: volumetric thermal expansion tracks the heat capacity $c_V(T)$, leveling off at high $T$ and vanishing cleanly as $T^3$ as $T \\to 0$.",
+     "In the interactive animation, sweeping the anharmonicity $g$ and temperature $T$ sliders makes this mechanism unmistakable: when $g = 0$ the potential well is symmetric and the thermal mean position $\\langle x \\rangle$ stays pinned at $x = 0$ at any $T$; turning on $g > 0$ tilts the well so that heating skews the probability distribution rightward and shifts the mean lattice spacing outward. Conversely, if low-frequency transverse or rigid-unit modes stiffen under expansion ($\\gamma_i < 0$, like a taut string), their dominance produces negative thermal expansion—observed in silicon between $18$ and $120\\,\\mathrm{K}$ and in $\\mathrm{ZrW_2O_8}$ across $0.3\\text{--}1050\\,\\mathrm{K}$."
+    ],
+    "equations": [
+     {
+      "name": "1D anharmonic potential expansion",
+      "tex": "U(x) = c x^2 - g x^3 - f x^4",
+      "meaning": "Taylor expansion of interatomic potential around equilibrium $x = r - r_0$ ($c,g,f>0$); the cubic term $-gx^3$ breaks symmetry and drives thermal expansion, while $-fx^4$ is symmetric.",
+      "vars": [
+       [
+        "x",
+        "displacement from equilibrium r-r_0",
+        "\\mathrm{m}"
+       ],
+       [
+        "c",
+        "harmonic stiffness constant",
+        "\\mathrm{J\\,m^{-2}}"
+       ],
+       [
+        "g",
+        "cubic anharmonicity coefficient",
+        "\\mathrm{J\\,m^{-3}}"
+       ],
+       [
+        "f",
+        "quartic anharmonicity coefficient",
+        "\\mathrm{J\\,m^{-4}}"
+       ]
+      ]
+     },
+     {
+      "name": "Classical thermal mean displacement",
+      "tex": "\\langle x \\rangle \\approx \\frac{3 g}{4 c^2} k_{\\mathrm{B}} T",
+      "meaning": "High-temperature classical displacement ($T \\gg \\Theta_{\\mathrm{D}}$) valid for weak anharmonicity $|gx^3|, |fx^4| \\ll k_{\\mathrm{B}}T$; breaks down in the low-$T$ quantum freeze-out regime.",
+      "vars": [
+       [
+        "\\langle x \\rangle",
+        "thermal average displacement",
+        "\\mathrm{m}"
+       ],
+       [
+        "k_{\\mathrm{B}}",
+        "Boltzmann constant",
+        "1.381\\times 10^{-23}\\,\\mathrm{J\\,K^{-1}}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Mode Grüneisen parameter",
+      "tex": "\\gamma_i = -\\frac{\\partial \\ln \\omega_i}{\\partial \\ln V} = -\\frac{V}{\\omega_i}\\frac{\\partial \\omega_i}{\\partial V}",
+      "meaning": "Measures how strongly phonon frequency $\\omega_i$ shifts with crystal volume; typically positive (compression hardens modes), while negative $\\gamma_i$ drives negative thermal expansion.",
+      "vars": [
+       [
+        "\\gamma_i",
+        "mode Grüneisen parameter",
+        "1"
+       ],
+       [
+        "\\omega_i",
+        "angular frequency of mode i",
+        "\\mathrm{rad\\,s^{-1}}"
+       ],
+       [
+        "V",
+        "crystal volume",
+        "\\mathrm{m^3}"
+       ]
+      ]
+     },
+     {
+      "name": "Grüneisen thermal expansion relation",
+      "tex": "\\alpha_V = \\frac{1}{V}\\left(\\frac{\\partial V}{\\partial T}\\right)_P = \\frac{\\gamma c_V}{B_T}",
+      "meaning": "Quasi-harmonic link between thermal expansion, volumetric heat capacity, and bulk modulus ($\\alpha_L = \\alpha_V/3$ for isotropic solids); explains why $\\alpha_V(T)$ mirrors $c_V(T)$ down to $T^3$ at low $T$, with higher-order anharmonic corrections near melting.",
+      "vars": [
+       [
+        "\\alpha_V",
+        "volumetric thermal expansion coefficient",
+        "\\mathrm{K^{-1}}"
+       ],
+       [
+        "\\gamma",
+        "heat-capacity-weighted Grüneisen parameter",
+        "1"
+       ],
+       [
+        "c_V",
+        "volumetric heat capacity C_V/V",
+        "\\mathrm{J\\,m^{-3}\\,K^{-1}}"
+       ],
+       [
+        "B_T",
+        "isothermal bulk modulus -V(\\partial P/\\partial V)_T",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Classical 1D derivation: with $\\beta = 1/(k_{\\mathrm{B}}T)$, write $\\langle x \\rangle = \\frac{\\int_{-\\infty}^{\\infty} x e^{-\\beta(cx^2 - gx^3 - fx^4)}\\,\\mathrm{d}x}{\\int_{-\\infty}^{\\infty} e^{-\\beta(cx^2 - gx^3 - fx^4)}\\,\\mathrm{d}x}$.",
+     "Treat anharmonic terms perturbatively: $e^{\\beta(gx^3 + fx^4)} \\approx 1 + \\beta gx^3 + \\beta fx^4$. By odd/even symmetry, only $\\beta g x^4 e^{-\\beta c x^2}$ survives in the numerator and $e^{-\\beta c x^2}$ to leading order in the denominator.",
+     "Apply the Gaussian moment ratio $\\frac{\\int_{-\\infty}^{\\infty} x^4 e^{-ax^2}\\,\\mathrm{d}x}{\\int_{-\\infty}^{\\infty} e^{-ax^2}\\,\\mathrm{d}x} = \\frac{3}{4a^2}$ with $a = \\beta c$ to obtain $\\langle x \\rangle \\approx \\beta g \\cdot \\frac{3}{4\\beta^2 c^2} = \\frac{3g}{4c^2}k_{\\mathrm{B}}T$.",
+     "Quasi-harmonic quantum derivation: write the Helmholtz free energy as static lattice energy plus quantized phonons, $F(V,T) = U_{\\mathrm{eq}}(V) + \\sum_i \\left[\\frac{1}{2}\\hbar\\omega_i(V) + k_{\\mathrm{B}}T\\ln\\left(1 - e^{-\\hbar\\omega_i(V)/k_{\\mathrm{B}}T}\\right)\\right]$.",
+     "Differentiate $P = -(\\partial F/\\partial V)_T$ and substitute $\\gamma_i = -(V/\\omega_i)(\\partial \\omega_i/\\partial V)$ to obtain the Mie–Grüneisen equation of state: $P(V,T) = -\\frac{\\mathrm{d}U_{\\mathrm{eq}}}{\\mathrm{d}V} + \\frac{1}{V}\\sum_i \\gamma_i u_i(T)$, where $u_i(T) = \\hbar\\omega_i(n_i + \\frac{1}{2})$.",
+     "Take $(\\partial P/\\partial T)_V = \\frac{1}{V}\\sum_i \\gamma_i c_{V,i} = \\gamma c_V$ (with $\\gamma = \\sum_i \\gamma_i c_{V,i}/\\sum_i c_{V,i}$) and use the thermodynamic identity $\\alpha_V = \\frac{1}{B_T}(\\partial P/\\partial T)_V$ to reach $\\alpha_V = \\frac{\\gamma c_V}{B_T}$."
+    ],
+    "example": "Determine the Grüneisen parameter $\\gamma$ of copper ($\\mathrm{Cu}$) at $300\\,\\mathrm{K}$ from experimental data: $\\alpha_L = 16.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$ ($\\alpha_V = 3\\alpha_L = 49.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$), isothermal bulk modulus $B_T = 137\\,\\mathrm{GPa} = 1.37\\times 10^{11}\\,\\mathrm{Pa}$, molar volume $V_{\\mathrm{m}} = 7.11\\times 10^{-6}\\,\\mathrm{m^3\\,mol^{-1}}$, and $C_{P,\\mathrm{m}} = 24.44\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\\n1. First find $C_{P,\\mathrm{m}} - C_{V,\\mathrm{m}} = T V_{\\mathrm{m}} B_T \\alpha_V^2 = 300 \\times 7.11\\times 10^{-6} \\times 1.37\\times 10^{11} \\times (49.5\\times 10^{-6})^2 \\approx 0.72\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$, giving $C_{V,\\mathrm{m}} = 24.44 - 0.72 = 23.72\\,\\mathrm{J\\,mol^{-1}\\,K^{-1}}$.\\n2. Evaluate $\\gamma = \\frac{\\alpha_V B_T V_{\\mathrm{m}}}{C_{V,\\mathrm{m}}} = \\frac{49.5\\times 10^{-6} \\times 1.37\\times 10^{11} \\times 7.11\\times 10^{-6}}{23.72} = \\frac{48.22}{23.72} \\approx 2.03$, typical of fcc metals. Heating a $1\\,\\mathrm{m}$ copper rod by $100\\,\\mathrm{K}$ lengthens it by $\\Delta L = \\alpha_L L \\Delta T = 1.65\\,\\mathrm{mm}$.",
+    "numbers": "Room-temperature $\\alpha_L$: $\\mathrm{Si}\\,2.6\\times 10^{-6}\\,\\mathrm{K^{-1}}$, $\\mathrm{Fe}\\,11.8\\times 10^{-6}\\,\\mathrm{K^{-1}}$, $\\mathrm{Cu}\\,16.5\\times 10^{-6}\\,\\mathrm{K^{-1}}$, $\\mathrm{Al}\\,23.1\\times 10^{-6}\\,\\mathrm{K^{-1}}$, $\\mathrm{NaCl}\\,40\\times 10^{-6}\\,\\mathrm{K^{-1}}$, Invar ($\\mathrm{Fe_{64}Ni_{36}}$) $<1.2\\times 10^{-6}\\,\\mathrm{K^{-1}}$; typical $\\gamma \\approx 1.0\\text{--}2.5$ ($\\mathrm{Si}$ $\\approx 0.45$ at $300\\,\\mathrm{K}$).",
+    "history": "In 1908 Eduard Grüneisen empirically discovered that the ratio of thermal expansion to specific heat remains nearly constant over wide temperature ranges in metals. Debye and Gustav Mie soon anchored this law in anharmonic lattice dynamics and volume-dependent phonon spectra, creating the Mie–Grüneisen equation of state used throughout high-pressure physics and geophysics.",
+    "applications": "Matching thermal expansion prevents warping and cracking in semiconductor heteroepitaxy, chip packaging, and precision lithography optics; combining positive-expansion matrices with negative-expansion frameworks like $\\mathrm{ZrW_2O_8}$ yields near-zero-expansion composites, while the Mie–Grüneisen equation models planetary interiors under megabar pressures.",
+    "misconceptions": [
+     "Misconception: 'Solids expand when heated simply because atoms vibrate with larger amplitudes.' Correction: In a symmetric harmonic well, larger amplitude never shifts the time-averaged atomic position; expansion strictly requires an asymmetric (anharmonic) potential.",
+     "Misconception: 'Every solid expands upon heating.' Correction: Several crystals exhibit negative thermal expansion—including Si ($18\\text{--}120\\,\\mathrm{K}$) and $\\mathrm{ZrW_2O_8}$ ($0.3\\text{--}1050\\,\\mathrm{K}$)—when transverse modes with negative Grüneisen parameters $\\gamma_i < 0$ dominate.",
+     "Misconception: '$C_P$ and $C_V$ are always identical for solids.' Correction: Although $C_P - C_V = T V B_T \\alpha_V^2$ is only $\\sim 3\\%$ for Cu at $300\\,\\mathrm{K}$, it exceeds $10\\%$ at high temperatures near melting or in high-expansion alkali metals and halides."
+    ],
+    "quiz": [
+     {
+      "q": "In the 1D potential expansion $U(x) = cx^2 - gx^3 - fx^4$, which term produces thermal expansion at lowest order?",
+      "options": [
+       "The harmonic term $cx^2$",
+       "The asymmetric cubic term $-gx^3$",
+       "The symmetric quartic term $-fx^4$",
+       "Only terms beyond sixth order"
+      ],
+      "answer": 1,
+      "explain": "Because $\\langle x \\rangle$ integrates $x$ against the Boltzmann weight, an odd potential term is required to make the integrand even and nonzero; thus $-gx^3$ drives leading-order expansion."
+     },
+     {
+      "q": "By the Grüneisen relation $\\alpha_V = \\gamma c_V / B_T$, how does the volumetric thermal expansion $\\alpha_V(T)$ of a non-magnetic insulator behave as $T \\to 0$?",
+      "options": [
+       "Approaches a nonzero constant",
+       "Scales linearly with $T$",
+       "Scales as $T^3$",
+       "Diverges as $1/T$"
+      ],
+      "answer": 2,
+      "explain": "At low $T$, $\\gamma$ and $B_T$ approach finite constants while $c_V \\propto T^3$, so $\\alpha_V \\propto T^3 \\to 0$, in accord with the third law of thermodynamics."
+     },
+     {
+      "q": "From a phonon perspective, why do certain crystals exhibit negative thermal expansion over a temperature range?",
+      "options": [
+       "Their bulk modulus $B_T$ becomes negative",
+       "Their heat capacity $c_V$ becomes negative",
+       "Dominant low-frequency transverse modes have negative Grüneisen parameters $\\gamma_i < 0$ (frequencies rise upon expansion)",
+       "All phonons are frozen out"
+      ],
+      "answer": 2,
+      "explain": "Thermodynamic stability requires $B_T > 0$ and $c_V > 0$, so $\\alpha_V < 0$ must come from a negative weighted average $\\gamma < 0$, where expanding the lattice stiffens transverse vibrational modes."
+     }
+    ]
+   }
+  },
+  "thermal_conductivity": {
+   "zh": {
+    "summary": "绝缘体和半导体中的热量由“声子气体”输运，其热导率 $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$ 受限于边界、杂质以及打破准动量守恒的倒逆（Umklapp）声子–声子散射。",
+    "analogy": "可以把晶格中的热传导想象成一群信使（声子）在长廊里来回奔跑递送热量：如果长廊笔直光滑且信使之间互不碰撞（理想谐振晶体），热量会以声速瞬间从热端冲到冷端，热导率趋于无穷大！真实固体之所以有有限的热阻，是因为信使既会撞上墙壁（晶粒与样品边界）和路障（杂质、同位素缺陷），高温下还会彼此相撞并“撞到走廊柱子反弹回头”（倒逆散射）。但气体分子类比有一个关键局限：声子总数并不守恒（高温下会不断产生和湮灭），且声子携带的是周期晶格中的准动量而非普通机械动量，因此仅靠普通的正常碰撞并不能产生热阻。",
+    "principle": [
+     "在存在温度梯度 $\\nabla T$ 的固体中，热流密度遵循傅里叶定律 $\\mathbf{j}_Q = -\\kappa \\nabla T$。把晶格振动视为在晶体中自由穿行的声子气体，在弛豫时间近似下借用气体分子动理论，立得晶格热导率 $\\kappa = \\frac{1}{3} c_V v_{\\mathrm{s}} \\ell = \\frac{1}{3} c_V v_{\\mathrm{s}}^2 \\tau$，其中 $c_V$ 为单位体积热容，$v_{\\mathrm{s}}$ 为声子群速度（声速），$\\ell = v_{\\mathrm{s}}\\tau$ 为声子平均自由程。需要强调的是，在谐近似下不同声子模式彼此完全独立、永不散射，$\\ell \\to \\infty$；要获得有限的本征晶格热导率，必须引入非谐三声子相互作用。",
+     "派尔斯（Peierls）在 1929 年揭示了一个极为精妙的事实：并非所有声子–声子散射都能造成热阻！在三声子碰撞中，能量守恒 $\\omega_1 + \\omega_2 = \\omega_3$，而晶格平移对称性给出准动量守恒 $\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3 + \\mathbf{G}$（$\\mathbf{G}$ 为倒格矢）。当 $\\mathbf{G} = \\mathbf{0}$ 时称为正常过程（N 过程），它严格守恒总声子准动量 $\\sum \\hbar\\mathbf{q}$，因此无法让沿热流方向的净声子漂移衰减，单独存在仍导致热导率无穷大；只有当 $\\mathbf{G} \\neq \\mathbf{0}$ 时——即倒逆过程（Umklapp / U 过程）——合成波矢越出第一布里渊区并折返到相反方向，净热流才能真正被阻尼并产生有限热阻。",
+     "结合马西森（Matthiessen）定则 $\\ell^{-1} = \\ell_{\\mathrm{U}}^{-1} + \\ell_{\\mathrm{imp}}^{-1} + \\ell_{\\mathrm{bdry}}^{-1}$，我们可以完整理解纯净绝缘体晶格热导率 $\\kappa(T)$ 标志性的“先升后降”钟形曲线：在极低温区（$T \\ll \\Theta_{\\mathrm{D}}$），声子波长很长且数量稀少，U 过程和点缺陷散射均被冻结，$\\ell$ 受限于样品尺寸或晶粒直径 $L$（卡西米尔边界区），因而 $\\kappa(T) \\propto c_V L \\propto T^3 L$；升温至中低温（约 $\\Theta_{\\mathrm{D}}/20\\text{--}\\Theta_{\\mathrm{D}}/10$）时，激发 $\\mathbf{q} \\sim \\mathbf{G}/2$ 声子所需的阈值使得 U 过程平均自由程按指数规律 $\\ell_{\\mathrm{U}} \\propto e^{\\Theta_{\\mathrm{D}}/(bT)}$（$b \\approx 2\\text{--}3$）急剧缩短，于是 $\\kappa(T)$ 达到极高的峰值后陡然回落；在高温区（$T \\gtrsim \\Theta_{\\mathrm{D}}$），$c_V$ 趋于杜隆–珀蒂常数，声子数密度 $n_{\\mathrm{ph}} \\propto T$ 导致散射率 $\\tau_{\\mathrm{U}}^{-1} \\propto T$，从而给出经典的欧肯（Eucken）定律 $\\kappa(T) \\propto 1/T$。",
+     "在交互动画中拖动温度 $T$、杂质浓度与样品尺寸 $L$ 滑块时，你会观察到三个清晰响应：缩小样品尺寸 $L$ 会直接压低极低温左侧的 $T^3$ 上升段；增加杂质或同位素无序（瑞利散射 $\\tau_{\\mathrm{imp}}^{-1} \\propto \\omega^4$）会大幅削平中温处的 $\\kappa$ 峰值并将其向低温微移，而对高温区的 $1/T$ 尾巴影响较小。还要注意模型的适用边界：在金属（如铜、铝）中，自由电子导热通常远超晶格声子（遵循维德曼–弗兰茨定律），但在金刚石等极硬且轻的绝缘体中，高声速与高 $\\Theta_{\\mathrm{D}}$ 抑制了室温 U 过程，使其晶格热导率高达 $\\sim 2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$，超过纯铜（$\\sim 400\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$）五倍以上；当样品纳米尺度小于 $\\ell$ 时，扩散傅里叶定律本身会失效并过渡到弹道输运。"
+    ],
+    "equations": [
+     {
+      "name": "傅里叶热传导定律",
+      "tex": "\\mathbf{j}_Q = -\\kappa \\nabla T",
+      "meaning": "描述扩散区热流密度与温度梯度的线性响应关系；在平均自由程远小于样品特征尺度（$\\ell \\ll L$）且温度梯度温和时成立。",
+      "vars": [
+       [
+        "\\mathbf{j}_Q",
+        "热流密度矢量",
+        "\\mathrm{W\\,m^{-2}}"
+       ],
+       [
+        "\\kappa",
+        "热导率（各向异性晶体中为张量）",
+        "\\mathrm{W\\,m^{-1}\\,K^{-1}}"
+       ],
+       [
+        "\\nabla T",
+        "温度梯度",
+        "\\mathrm{K\\,m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "声子气体动理论热导率",
+      "tex": "\\kappa = \\frac{1}{3} c_V v_{\\mathrm{s}} \\ell = \\frac{1}{3} c_V v_{\\mathrm{s}}^2 \\tau",
+      "meaning": "单模平均弛豫时间近似下的晶格热导率（更严格形式为对各支声子积分 $\\kappa = \\frac{1}{3}\\sum_s \\int c_s(\\mathbf{q}) v_s^2(\\mathbf{q})\\tau_s(\\mathbf{q})\\,\\frac{\\mathrm{d}^3 q}{(2\\pi)^3}$）；忽略不同频率声子自由程的巨大跨度时仅作数量级估算。",
+      "vars": [
+       [
+        "c_V",
+        "单位体积热容",
+        "\\mathrm{J\\,m^{-3}\\,K^{-1}}"
+       ],
+       [
+        "v_{\\mathrm{s}}",
+        "平均声子群速度（声速）",
+        "\\mathrm{m\\,s^{-1}}"
+       ],
+       [
+        "\\ell",
+        "声子平均自由程 v_{\\mathrm{s}}\\tau",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\tau",
+        "声子弛豫时间",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "三声子散射准动量守恒（N 与 U 过程）",
+      "tex": "\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3 + \\mathbf{G}",
+      "meaning": "非谐三声子散射的波矢选择定则：$\\mathbf{G} = \\mathbf{0}$ 为不直接产生热阻的正常（N）过程，$\\mathbf{G} \\neq \\mathbf{0}$ 为翻转热流并产生本征热阻的倒逆（U）过程。",
+      "vars": [
+       [
+        "\\mathbf{q}_1, \\mathbf{q}_2, \\mathbf{q}_3",
+        "参与散射的声子波矢",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "\\mathbf{G}",
+        "倒格矢",
+        "\\mathrm{m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "马西森散射率叠加定则",
+      "tex": "\\frac{1}{\\tau} = \\frac{1}{\\tau_{\\mathrm{U}}} + \\frac{1}{\\tau_{\\mathrm{imp}}} + \\frac{1}{\\tau_{\\mathrm{bdry}}}",
+      "meaning": "假设不同散射机制相互独立时总散射率等于各机制之和；由短板效应决定主导热阻来源（低温边界、中温杂质/U 过程冻结、高温 U 过程 $\\tau_{\\mathrm{U}}^{-1}\\propto T$）。",
+      "vars": [
+       [
+        "\\tau_{\\mathrm{U}}",
+        "倒逆声子–声子散射时间",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\tau_{\\mathrm{imp}}",
+        "杂质与同位素缺陷散射时间",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\tau_{\\mathrm{bdry}}",
+        "晶粒或样品边界散射时间 L/v_{\\mathrm{s}}",
+        "\\mathrm{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑沿 $x$ 方向存在小温度梯度 $\\mathrm{d}T/\\mathrm{d}x$ 的三维各向同性声子气体，设声子以速率 $v_{\\mathrm{s}}$ 沿各方向均匀运动，并在平均自由程 $\\ell = v_{\\mathrm{s}}\\tau$ 后通过散射达到局域热平衡。",
+     "考察通过 $x = 0$ 平面、运动方向与 $+x$ 轴夹角为 $\\theta$ 的声子：它们平均来自上一碰撞点 $x_0 = -\\ell\\cos\\theta$，其携带的局域能量密度为 $u(x_0) \\approx u(0) - \\ell\\cos\\theta\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x} = u(0) - c_V \\ell\\cos\\theta\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x}$。",
+     "穿过 $x = 0$ 平面的净热流密度为 $j_Q = \\int_0^{\\pi} u(-\\ell\\cos\\theta)\\,(v_{\\mathrm{s}}\\cos\\theta)\\,\\frac{1}{2}\\sin\\theta\\,\\mathrm{d}\\theta$。",
+     "常数项 $u(0)$ 乘以 $\\cos\\theta$ 的立体角积分为零，剩余梯度项给出 $j_Q = -c_V v_{\\mathrm{s}} \\ell \\frac{\\mathrm{d}T}{\\mathrm{d}x} \\cdot \\frac{1}{2}\\int_0^{\\pi} \\cos^2\\theta\\sin\\theta\\,\\mathrm{d}\\theta$。",
+     "计算角向平均 $\\langle \\cos^2\\theta \\rangle = \\frac{1}{2}\\int_{-1}^{1} \\mu^2\\,\\mathrm{d}\\mu = \\frac{1}{3}$，得 $j_Q = -\\frac{1}{3}c_V v_{\\mathrm{s}}\\ell\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x}$。对照傅里叶定律 $j_Q = -\\kappa\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x}$，即得 $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$。",
+     "进一步纳入高温 U 过程标度：当 $T \\gtrsim \\Theta_{\\mathrm{D}}$ 时，热平衡声子数 $n(\\omega) \\approx k_{\\mathrm{B}}T/(\\hbar\\omega) \\propto T$，故被散射声子遇到的靶声子密度正比于 $T$，即 $\\ell_{\\mathrm{U}} \\propto 1/T$；而此时 $c_V$ 与 $v_{\\mathrm{s}}$ 近似为常数，立得高温晶格热导率 $\\kappa(T) \\propto 1/T$。"
+    ],
+    "example": "估算单晶硅（$\\mathrm{Si}$）在室温 $300\\,\\mathrm{K}$ 下的等效声子平均自由程 $\\ell$ 与弛豫时间 $\\tau$：已知室温热导率 $\\kappa = 148\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$，单位体积热容 $c_V = 1.64\\times 10^6\\,\\mathrm{J\\,m^{-3}\\,K^{-1}}$，平均声速 $v_{\\mathrm{s}} = 6400\\,\\mathrm{m\\,s^{-1}}$。\\n1. 由 $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$ 解出平均自由程：$\\ell = \\frac{3\\kappa}{c_V v_{\\mathrm{s}}} = \\frac{3 \\times 148}{1.64\\times 10^6 \\times 6400} = \\frac{444}{1.050\\times 10^{10}} \\approx 4.23\\times 10^{-8}\\,\\mathrm{m} = 42.3\\,\\mathrm{nm}$，约相当于 $78$ 个硅晶格常数（$a = 0.543\\,\\mathrm{nm}$）。\\n2. 等效弛豫时间：$\\tau = \\ell/v_{\\mathrm{s}} = 4.23\\times 10^{-8}/6400 \\approx 6.6\\,\\mathrm{ps}$。需要指出的是，实际硅中不同频率声子的自由程跨度很大：该单值估算给出的是光谱平均量，而真正承载大部分热流的低频声学声子在室温下的自由程可达 $0.1\\text{--}10\\,\\mu\\mathrm{m}$。",
+    "numbers": "室温热导率 $\\kappa$：非晶 $\\mathrm{SiO_2}\\,1.4$、热电材料 $\\mathrm{Bi_2Te_3}\\,1.5$、$\\mathrm{NaCl}\\,6.5$、蓝宝石 $\\mathrm{Al_2O_3}\\,35$、$\\mathrm{Si}\\,148$、$\\mathrm{Cu}\\,400$（电子主导）、金刚石 $2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$（声子主导）；高纯晶体在 $20\\,\\mathrm{K}$ 附近峰值可达 $10^3\\text{--}10^4\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$。",
+    "history": "1911 年欧肯在实验中发现多种非金属晶体的热导率在高温下近似反比于温度（$1/T$）。1914 年德拜首次将气体分子动理论推广到声子并指出非谐性对有限热导的必要性。1929 年鲁道夫·派尔斯建立声子玻尔兹曼输运方程并区分了正常过程与倒逆（Umklapp）过程，最终解开了完美晶体为何仍具有有限热导的深层谜题。",
+    "applications": "高功率芯片散热与氮化镓射频器件追求极高晶格热导率（如金刚石、$\\mathrm{SiC}$、$\\mathrm{AlN}$ 衬底）；相反，热电发电与制冷材料（如 $\\mathrm{Bi_2Te_3}$、$\\mathrm{PbTe}$）通过合金化、纳米晶界与强非谐性刻意压低 $\\kappa_{\\mathrm{ph}}$（“声子玻璃–电子晶体”策略）以提高优值 $ZT$。",
+    "misconceptions": [
+     "误区：“金属的导热能力一定比绝缘体强。”纠正：室温下天然金刚石（宽禁带绝缘体）的晶格热导率高达 $\\sim 2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$，是纯铜（$\\sim 400\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$）的五倍以上，因为碳原子极轻、共价键极强，使德拜温度高达 $2230\\,\\mathrm{K}$，室温下倒逆散射被强烈抑制。",
+     "误区：“任何声子–声子碰撞都会阻碍热传导并产生热阻。”纠正：满足 $\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3$ 的正常（N）过程守恒总声子准动量，无法衰减净热流；只有涉及非零倒格矢 $\\mathbf{G}$ 的倒逆（U）过程才能直接翻转热流并产生本征热阻。",
+     "误区：“非晶玻璃的声子平均自由程也随降温无限拉长。”纠正：非晶材料（如石英玻璃）缺乏长程晶格周期性，高温下振动模式局域化，平均自由程固定在原子间距量级（$\\sim 0.5\\,\\mathrm{nm}$），其热导率随温度降低单调减小，不会出现晶体的低温导热峰。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么严格只存在正常（Normal）三声子过程的无缺陷无限大晶体不会有有限的热阻？",
+      "options": [
+       "正常过程不满足能量守恒",
+       "正常过程严格守恒总声子准动量 $\\sum \\hbar\\mathbf{q}$，无法使沿温度梯度方向的净声子流衰减",
+       "正常过程只发生在光学声子之间",
+       "正常过程会使热容变为无穷大"
+      ],
+      "answer": 1,
+      "explain": "当 $\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3$（$\\mathbf{G}=\\mathbf{0}$）时，碰撞前后总准动量不变，净热流不会因散射归零；必须依靠 $\\mathbf{G} \\neq \\mathbf{0}$ 的倒逆（Umklapp）过程或外部缺陷/边界散射打破准动量守恒。"
+     },
+     {
+      "q": "纯净绝缘单晶的晶格热导率 $\\kappa(T)$ 随温度升高先快速上升、出现峰值后再下降，其极低温上升段和高温下降段分别主要受什么主导？",
+      "options": [
+       "低温受 U 过程主导，高温受边界散射主导",
+       "低温受杂质散射与 $c_V\\propto T$ 主导，高温受电子散射主导",
+       "低温受边界散射与 $c_V\\propto T^3$ 主导（$\\kappa \\propto T^3 L$），高温受 U 过程散射率 $\\tau_{\\mathrm{U}}^{-1}\\propto T$ 主导（$\\kappa \\propto 1/T$）",
+       "低温与高温均只取决于声速随温度的变化"
+      ],
+      "answer": 2,
+      "explain": "极低温下平均自由程饱和为样品尺寸 $L$，故 $\\kappa \\propto c_V L \\propto T^3 L$；高温下 $c_V$ 趋于常数，声子数密度正比于 $T$ 使 U 过程自由程 $\\ell_{\\mathrm{U}} \\propto 1/T$，故 $\\kappa \\propto 1/T$。"
+     },
+     {
+      "q": "在热电材料设计中，为了大幅降低晶格热导率 $\\kappa_{\\mathrm{ph}}$ 而不严重损害电导率，通常采用以下哪类声子工程策略？",
+      "options": [
+       "提高晶体纯度并增大单晶尺寸至厘米级",
+       "引入合金原子质量无序、纳米晶界或强非谐结构以缩短声子平均自由程 $\\ell$",
+       "选用极轻的原子和极强的共价键以提高 $\\Theta_{\\mathrm{D}}$",
+       "在绝对零度下工作以消除 U 过程"
+      ],
+      "answer": 1,
+      "explain": "缩短声子平均自由程（合金点缺陷散射高频声子、纳米晶界散射中低频声子、强非谐增强 U 过程）是降低 $\\kappa_{\\mathrm{ph}}$ 的核心途径，而提高纯度或 $\\Theta_{\\mathrm{D}}$ 会反而增大 $\\kappa_{\\mathrm{ph}}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Heat in insulators and semiconductors is carried by a 'phonon gas' whose conductivity $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$ is limited by boundaries, impurities, and momentum-flipping Umklapp phonon–phonon scattering.",
+    "analogy": "Picture lattice heat conduction as couriers (phonons) sprinting down a hallway carrying energy packets: in an ideal harmonic hallway with no walls, obstacles, or collisions, energy would zip from hot to cold at the speed of sound with infinite thermal conductivity. Finite thermal resistance requires couriers to scatter off hallway walls (crystal boundaries), obstacles (impurities and isotopes), or bounce off one another and reverse direction off the pillars (Umklapp scattering). Unlike ordinary gas molecules, however, phonon number is not conserved, and phonons carry crystal quasimomentum rather than ordinary momentum—so ordinary momentum-conserving collisions alone cannot create thermal resistance.",
+    "principle": [
+     "Under a temperature gradient $\\nabla T$, heat flux follows Fourier's law $\\mathbf{j}_Q = -\\kappa \\nabla T$. Treating lattice vibrations as a dilute phonon gas in the relaxation-time approximation borrows kinetic theory directly to yield $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell = \\frac{1}{3}c_V v_{\\mathrm{s}}^2 \\tau$, where $c_V$ is the volumetric heat capacity, $v_{\\mathrm{s}}$ is the average phonon group velocity (sound speed), and $\\ell = v_{\\mathrm{s}}\\tau$ is the phonon mean free path. Crucially, harmonic normal modes are strictly independent and never scatter ($\\ell \\to \\infty$); finite intrinsic lattice thermal conductivity is fundamentally an anharmonic phenomenon driven by three-phonon interactions.",
+     "In 1929 Rudolf Peierls uncovered a subtle rule: not all phonon–phonon collisions resist heat flow! Three-phonon scattering conserves energy ($\\omega_1 + \\omega_2 = \\omega_3$) and crystal momentum up to a reciprocal lattice vector ($\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3 + \\mathbf{G}$). When $\\mathbf{G} = \\mathbf{0}$ (Normal or N processes), total crystal momentum $\\sum \\hbar\\mathbf{q}$ is strictly conserved, so a net drifting phonon current never decays—N processes alone still leave $\\kappa = \\infty$. Only when $\\mathbf{G} \\neq \\mathbf{0}$ (Umklapp or U processes, from German for 'flipping over') does the combined wavevector spill past the Brillouin zone boundary and fold back into the opposite direction, directly relaxing the heat current.",
+     "Combining scattering rates via Matthiessen's rule, $\\ell^{-1} = \\ell_{\\mathrm{U}}^{-1} + \\ell_{\\mathrm{imp}}^{-1} + \\ell_{\\mathrm{bdry}}^{-1}$, explains the iconic bell-shaped $\\kappa(T)$ curve of clean insulators. At very low $T \\ll \\Theta_{\\mathrm{D}}$, both U processes and point-defect scattering freeze out, pinning $\\ell$ to the sample or grain size $L$ (Casimir boundary regime) so $\\kappa(T) \\propto c_V L \\propto T^3 L$. As $T$ rises into the intermediate regime ($\\sim \\Theta_{\\mathrm{D}}/20\\text{--}\\Theta_{\\mathrm{D}}/10$), phonons with $q \\sim G/2$ begin to populate and U scattering turns on exponentially ($\\ell_{\\mathrm{U}} \\propto e^{\\Theta_{\\mathrm{D}}/(bT)}$ with $b \\approx 2\\text{--}3$), creating a dramatic peak followed by a steep drop. At high $T \\gtrsim \\Theta_{\\mathrm{D}}$, $c_V$ saturates near the Dulong–Petit value while the thermal phonon population grows as $n_{\\mathrm{ph}} \\propto T$, giving $\\tau_{\\mathrm{U}}^{-1} \\propto T$ and Eucken's law $\\kappa(T) \\propto 1/T$.",
+     "When you adjust the temperature $T$, impurity concentration, and sample size $L$ sliders in the interactive visualization, you will see three distinct responses: shrinking $L$ pulls down the low-$T$ $T^3$ flank; adding impurities or isotope disorder (Rayleigh scattering $\\tau_{\\mathrm{imp}}^{-1} \\propto \\omega^4$) strongly suppresses and shifts the intermediate-$T$ peak while barely changing the high-$T$ $1/T$ tail. Note two important boundaries: in metals like Cu and Al, free electrons typically dominate thermal conduction over phonons (via the Wiedemann–Franz law), yet diamond's extreme stiffness and light carbon mass suppress room-temperature U scattering so strongly that its phonon conductivity ($\\sim 2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$) beats copper ($\\sim 400\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$) by over fivefold; and in nanostructures smaller than $\\ell$, diffusive Fourier transport breaks down into ballistic conduction."
+    ],
+    "equations": [
+     {
+      "name": "Fourier's law of heat conduction",
+      "tex": "\\mathbf{j}_Q = -\\kappa \\nabla T",
+      "meaning": "Linear diffusive relation between heat flux and temperature gradient; valid when $\\ell \\ll L$ and temperature variations are gentle on the scale of $\\ell$.",
+      "vars": [
+       [
+        "\\mathbf{j}_Q",
+        "heat flux density",
+        "\\mathrm{W\\,m^{-2}}"
+       ],
+       [
+        "\\kappa",
+        "thermal conductivity (a tensor in anisotropic crystals)",
+        "\\mathrm{W\\,m^{-1}\\,K^{-1}}"
+       ],
+       [
+        "\\nabla T",
+        "temperature gradient",
+        "\\mathrm{K\\,m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Phonon-gas kinetic thermal conductivity",
+      "tex": "\\kappa = \\frac{1}{3} c_V v_{\\mathrm{s}} \\ell = \\frac{1}{3} c_V v_{\\mathrm{s}}^2 \\tau",
+      "meaning": "Gray-model relaxation-time estimate of lattice thermal conductivity (more accurately integrated over branches and wavevectors: $\\kappa = \\frac{1}{3}\\sum_s \\int c_s(\\mathbf{q}) v_s^2(\\mathbf{q})\\tau_s(\\mathbf{q})\\,\\frac{\\mathrm{d}^3 q}{(2\\pi)^3}$).",
+      "vars": [
+       [
+        "c_V",
+        "volumetric heat capacity",
+        "\\mathrm{J\\,m^{-3}\\,K^{-1}}"
+       ],
+       [
+        "v_{\\mathrm{s}}",
+        "average phonon group velocity (sound speed)",
+        "\\mathrm{m\\,s^{-1}}"
+       ],
+       [
+        "\\ell",
+        "phonon mean free path v_{\\mathrm{s}}\\tau",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\tau",
+        "phonon relaxation time",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Three-phonon quasimomentum conservation",
+      "tex": "\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3 + \\mathbf{G}",
+      "meaning": "Crystal momentum selection rule for anharmonic three-phonon scattering: $\\mathbf{G} = \\mathbf{0}$ denotes Normal (N) processes (no direct thermal resistance); $\\mathbf{G} \\neq \\mathbf{0}$ denotes Umklapp (U) processes (intrinsic thermal resistance).",
+      "vars": [
+       [
+        "\\mathbf{q}_1, \\mathbf{q}_2, \\mathbf{q}_3",
+        "phonon wavevectors involved in scattering",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector",
+        "\\mathrm{m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Matthiessen's rule for phonon scattering",
+      "tex": "\\frac{1}{\\tau} = \\frac{1}{\\tau_{\\mathrm{U}}} + \\frac{1}{\\tau_{\\mathrm{imp}}} + \\frac{1}{\\tau_{\\mathrm{bdry}}}",
+      "meaning": "Adds independent scattering rates so the shortest relaxation time governs thermal resistance in each temperature regime (boundary at low $T$, impurity/U-freeze-out near the peak, Umklapp $\\tau_{\\mathrm{U}}^{-1} \\propto T$ at high $T$).",
+      "vars": [
+       [
+        "\\tau_{\\mathrm{U}}",
+        "Umklapp phonon–phonon scattering time",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\tau_{\\mathrm{imp}}",
+        "impurity and isotope scattering time",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\tau_{\\mathrm{bdry}}",
+        "boundary scattering time L/v_{\\mathrm{s}}",
+        "\\mathrm{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider an isotropic 3D phonon gas under a small temperature gradient $\\mathrm{d}T/\\mathrm{d}x$, with phonons moving at speed $v_{\\mathrm{s}}$ and equilibrating after a mean free path $\\ell = v_{\\mathrm{s}}\\tau$.",
+     "Phonons crossing the plane $x = 0$ at angle $\\theta$ to the $+x$ axis last equilibrated at $x_0 = -\\ell\\cos\\theta$, carrying local energy density $u(x_0) \\approx u(0) - \\ell\\cos\\theta\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x} = u(0) - c_V \\ell\\cos\\theta\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x}$.",
+     "Integrate the net heat flux crossing $x = 0$ over all solid angles: $j_Q = \\int_0^{\\pi} u(-\\ell\\cos\\theta)\\,(v_{\\mathrm{s}}\\cos\\theta)\\,\\frac{1}{2}\\sin\\theta\\,\\mathrm{d}\\theta$.",
+     "The uniform term $u(0)\\cos\\theta$ integrates to zero, leaving $j_Q = -c_V v_{\\mathrm{s}}\\ell\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x} \\cdot \\frac{1}{2}\\int_0^{\\pi} \\cos^2\\theta\\sin\\theta\\,\\mathrm{d}\\theta$.",
+     "Evaluate the angular average $\\langle\\cos^2\\theta\\rangle = \\frac{1}{2}\\int_{-1}^{1} \\mu^2\\,\\mathrm{d}\\mu = \\frac{1}{3}$ to obtain $j_Q = -\\frac{1}{3}c_V v_{\\mathrm{s}}\\ell\\,\\frac{\\mathrm{d}T}{\\mathrm{d}x}$, and compare with Fourier's law to identify $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$.",
+     "For the high-$T$ scaling ($T \\gtrsim \\Theta_{\\mathrm{D}}$), thermal phonon occupancy grows as $n(\\omega) \\approx k_{\\mathrm{B}}T/(\\hbar\\omega) \\propto T$, so the density of target phonons for U scattering scales as $T$, giving $\\ell_{\\mathrm{U}} \\propto 1/T$; with $c_V$ and $v_{\\mathrm{s}}$ roughly constant, $\\kappa(T) \\propto 1/T$."
+    ],
+    "example": "Estimate the effective room-temperature ($300\\,\\mathrm{K}$) phonon mean free path $\\ell$ and relaxation time $\\tau$ in crystalline silicon ($\\mathrm{Si}$), given $\\kappa = 148\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$, volumetric heat capacity $c_V = 1.64\\times 10^6\\,\\mathrm{J\\,m^{-3}\\,K^{-1}}$, and average acoustic speed $v_{\\mathrm{s}} = 6400\\,\\mathrm{m\\,s^{-1}}$.\\n1. From $\\kappa = \\frac{1}{3}c_V v_{\\mathrm{s}}\\ell$, solve for $\\ell = \\frac{3\\kappa}{c_V v_{\\mathrm{s}}} = \\frac{3 \\times 148}{1.64\\times 10^6 \\times 6400} = \\frac{444}{1.050\\times 10^{10}} \\approx 4.23\\times 10^{-8}\\,\\mathrm{m} = 42.3\\,\\mathrm{nm}$ (about $78$ silicon lattice constants, $a = 0.543\\,\\mathrm{nm}$).\\n2. Effective relaxation time: $\\tau = \\ell / v_{\\mathrm{s}} = 4.23\\times 10^{-8}/6400 \\approx 6.6\\,\\mathrm{ps}$. Note that this gray-model average masks a wide spectral spread: in real Si at $300\\,\\mathrm{K}$, low-frequency acoustic phonons with mean free paths of $0.1\\text{--}10\\,\\mu\\mathrm{m}$ carry a major fraction of the heat.",
+    "numbers": "Room-temperature $\\kappa$: amorphous $\\mathrm{SiO_2}\\,1.4$, $\\mathrm{Bi_2Te_3}\\,1.5$, $\\mathrm{NaCl}\\,6.5$, sapphire $\\mathrm{Al_2O_3}\\,35$, $\\mathrm{Si}\\,148$, $\\mathrm{Cu}\\,400$ (electron-dominated), diamond $2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$ (phonon-dominated); ultra-pure crystals peak at $10^3\\text{--}10^4\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$ near $20\\,\\mathrm{K}$.",
+    "history": "In 1911 Arnold Eucken measured $\\kappa \\propto 1/T$ at high temperatures in non-metallic crystals, and in 1914 Debye adapted gas kinetic theory to phonons, linking finite thermal conductivity to anharmonicity. In 1929 Rudolf Peierls formulated the phonon Boltzmann transport equation and distinguished Normal from Umklapp scattering, resolving why even a defect-free crystal resists heat flow.",
+    "applications": "High-power electronics and GaN RF devices rely on ultra-high-conductivity phonon heat spreaders (diamond, $\\mathrm{SiC}$, $\\mathrm{AlN}$), whereas thermoelectrics ($\\mathrm{Bi_2Te_3}$, $\\mathrm{PbTe}$) deliberately suppress $\\kappa_{\\mathrm{ph}}$ via alloying, nanostructuring, and strong anharmonicity ('phonon-glass electron-crystal') to maximize $ZT$.",
+    "misconceptions": [
+     "Misconception: 'Metals always conduct heat better than electrical insulators.' Correction: At $300\\,\\mathrm{K}$, electrical insulator diamond conducts heat at $\\sim 2200\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$—over five times better than pure copper ($\\sim 400\\,\\mathrm{W\\,m^{-1}\\,K^{-1}}$)—because light carbon atoms and stiff covalent bonds give a huge $\\Theta_{\\mathrm{D}} = 2230\\,\\mathrm{K}$ that strongly suppresses Umklapp scattering.",
+     "Misconception: 'Every phonon–phonon collision creates thermal resistance.' Correction: Normal (N) processes ($\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3$) conserve total crystal momentum and cannot relax a net heat current; intrinsic resistance requires Umklapp (U) processes involving a nonzero reciprocal lattice vector $\\mathbf{G}$.",
+     "Misconception: 'Amorphous glasses show the same sharp low-$T$ thermal conductivity peak as crystals.' Correction: Without long-range periodicity, vibrational modes in glasses like fused silica have mean free paths pinned near the interatomic spacing ($\\sim 0.5\\,\\mathrm{nm}$), so $\\kappa(T)$ falls monotonically upon cooling with no crystalline peak."
+    ],
+    "quiz": [
+     {
+      "q": "Why would an infinitely large, defect-free crystal with only Normal (N) three-phonon scattering still have infinite thermal conductivity?",
+      "options": [
+       "Normal processes violate energy conservation",
+       "Normal processes conserve total crystal momentum $\\sum \\hbar\\mathbf{q}$, so a net drifting heat current cannot decay",
+       "Normal processes occur only between optical phonons",
+       "Normal processes make $c_V$ infinite"
+      ],
+      "answer": 1,
+      "explain": "Because $\\mathbf{q}_1 + \\mathbf{q}_2 = \\mathbf{q}_3$ ($\\mathbf{G}=\\mathbf{0}$) leaves total quasimomentum unchanged, N collisions alone never relax a steady heat flux; Umklapp ($\\mathbf{G}\\neq\\mathbf{0}$) or boundary/defect scattering is required."
+     },
+     {
+      "q": "What dominates the low-temperature rising flank and the high-temperature falling tail of $\\kappa(T)$ in a clean insulating crystal?",
+      "options": [
+       "Umklapp scattering at low $T$ and boundary scattering at high $T$",
+       "Impurity scattering with $c_V \\propto T$ at low $T$, electron scattering at high $T$",
+       "Boundary scattering with $c_V \\propto T^3$ at low $T$ ($\\kappa \\propto T^3 L$), and Umklapp scattering $\\tau_{\\mathrm{U}}^{-1} \\propto T$ at high $T$ ($\\kappa \\propto 1/T$)",
+       "Temperature dependence of the sound speed in both regimes"
+      ],
+      "answer": 2,
+      "explain": "At low $T$, $\\ell$ saturates at sample size $L$ so $\\kappa \\propto c_V L \\propto T^3 L$; at high $T$, $c_V$ approaches $3Nk_{\\mathrm{B}}/V$ while thermal phonon density $\\propto T$ makes $\\ell_{\\mathrm{U}} \\propto 1/T$, yielding $\\kappa \\propto 1/T$."
+     },
+     {
+      "q": "Which phonon-engineering strategy is used to lower lattice thermal conductivity $\\kappa_{\\mathrm{ph}}$ in thermoelectric materials?",
+      "options": [
+       "Growing larger, higher-purity single crystals",
+       "Introducing alloy mass disorder, nanograins, or strong anharmonicity to shorten the phonon mean free path $\\ell$",
+       "Choosing very light atoms with ultra-stiff covalent bonds to raise $\\Theta_{\\mathrm{D}}$",
+       "Operating near $0\\,\\mathrm{K}$ to eliminate Umklapp scattering"
+      ],
+      "answer": 1,
+      "explain": "Shortening $\\ell$ across the phonon spectrum—alloy point defects for high-frequency phonons, nanograin boundaries for low-frequency phonons, and anharmonicity for stronger U scattering—suppresses $\\kappa_{\\mathrm{ph}}$, whereas high purity or high $\\Theta_{\\mathrm{D}}$ increases it."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "thermal": {
+   "zh": "固体的热学性质由量子化的晶格振动——声子——所支配。在谐近似下，独立声子谱与态密度精妙地解释了晶格热容从高温杜隆–珀蒂极限向低温德拜 $T^3$ 定律的量子冻结，以及布里渊区临界点处的范霍夫奇点；而一旦超越谐近似引入非谐相互作用，热膨胀与受倒逆散射限制的有限晶格热导率便自然浮现。",
+   "en": "The thermal properties of solids are governed by quantized lattice vibrations—phonons. Within the harmonic approximation, independent phonons and their density of states explain the quantum freeze-out of heat capacity from the high-temperature Dulong–Petit limit to Debye's $T^3$ law as well as Van Hove singularities at Brillouin-zone critical points; stepping beyond harmonicity into anharmonic coupling unlocks both thermal expansion and finite lattice thermal conductivity limited by Umklapp scattering."
+  }
+ }
+}

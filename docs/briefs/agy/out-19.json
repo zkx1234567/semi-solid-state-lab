@@ -1,0 +1,1286 @@
+{
+ "topic": {
+  "diamagnetism": {
+   "zh": {
+    "summary": "抗磁性是所有物质普遍具备的量子效应：外磁场在束缚电子轨道中诱导出反向环流（拉莫尔抗磁性），并在金属自由电子中通过朗道能级量子化产生额外的抗磁响应（朗道抗磁性），从而使磁化率 $\\chi < 0$。",
+    "analogy": "可以把束缚电子云想象成一枚套在无阻力超导线圈上的微小陀螺：当你把磁铁靠近它时，电磁感应（楞次定律）会让线圈里立刻生出反向电流，产生一股微弱的排斥力，且只要磁场不变，这种无耗散的环流就一直维持。但这个经典比喻在金属的自由电子气里会彻底失效——按照玻尔—范李文定理，经典自由电子在热平衡时的总磁矩严格为零，边界上反向反弹的“跳动轨道”会精确抵消体内的回旋电流，金属的朗道抗磁性必须借助量子力学的能级分立化才能产生。",
+    "principle": [
+     "任何材料放进外磁场 $\\mathbf{B}$ 中都会表现出抗磁性，只是在含有未配对磁矩的顺磁或铁磁材料中，更强的正磁化率把它掩盖了。在闭壳层原子、离子晶体（如 $\\text{NaCl}$）、惰性气体固体（如固态 $\\text{Ar}$）和分子晶体（如水、石英）中，原子固有磁矩为零，此时**拉莫尔抗磁性**（Larmor diamagnetism）主导。在量子力学中，外磁场通过最小耦合 $\\mathbf{p} \\to \\mathbf{p} + e\\mathbf{A}$ 引入正比于 $B^2$ 的抗磁项 $\\hat{H}_{\\text{dia}} = \\frac{e^2 B^2}{8m_e}\\sum_i (x_i^2 + y_i^2)$。该项把基态能量整体抬高，因此感应磁矩 $m = -\\partial \\Delta E / \\partial B$ 必然与外场反向。在交互动画中拖动外磁场 $B$ 时，你会看到电子云的拉莫尔进动角频率 $\\omega_L = eB/(2m_e)$ 和感应磁化强度 $M$ 均随 $B$ 严格线性增大，但方向始终指向 $-\\mathbf{B}$；而改变温度 $T$ 时，闭壳层波函数几乎不受热激发影响，抗磁磁化率基本是一条水平直线。",
+     "在金属中，除了离子实贡献的拉莫尔抗磁性外，传导电子也会产生轨道抗磁性，即**朗道抗磁性**（Landau diamagnetism）。经典统计力学中，玻尔—范李文定理（Bohr–van Leeuwen theorem）证明：对经典配分函数作动量平移 $\\mathbf{p}' = \\mathbf{p} + e\\mathbf{A}$ 后，磁场从自由能中完全消失，故经典磁化率严格为零。朗道在 1930 年指出，量子力学将垂直于磁场方向的自由电子运动量子化为一系列简并的**朗道能级**（Landau levels），能级间距为 $\\hbar\\omega_c$。当外磁场把原本连续的态重新归并到分立的朗道管上时，费米海内电子的平均动能略微上升（欧拉—麦克劳林展开的二阶余项），由此在 $T \\ll T_F$ 下给出 $\\chi_{\\text{Landau}} = -\\frac{1}{3}(m_e/m^*)^2 \\chi_{\\text{Pauli}}$。",
+     "这两类抗磁性建立在独立电子、弱场（$\\hbar\\omega_c \\ll E_F$）与球对称闭壳层（或抛物线能带）近似之上。若电子能带有效质量 $m^*$ 极小，$(m_e/m^*)^2$ 因子会极大放大朗道抗磁性——这就是为什么半金属铋（Bi）和热解石墨（pyrolytic graphite）具有非超导固体中最强的抗磁性，甚至能实现室温磁悬浮；在动画中调小有效质量 $m^*$，你会立刻观察到朗道能级间距拉大、抗磁磁化率急剧增强。当磁场极强且温度极低（$\\hbar\\omega_c \\gtrsim k_B T$）时，弱场近似失效，磁化率随 $1/B$ 周期性振荡，即德哈斯—范阿尔芬效应（dHvA effect）。此外，超导体的完全抗磁性（迈斯纳效应，$\\chi = -1$）源于宏观相干库珀对的超流屏蔽，其强度比普通抗磁性高出约 $10^5$ 倍，不能用单原子拉莫尔公式解释。"
+    ],
+    "equations": [
+     {
+      "name": "拉莫尔进动频率",
+      "tex": "\\omega_L = \\frac{e B}{2 m_e}",
+      "meaning": "束缚电子在外磁场中叠加的附加轨道进动角频率（拉莫尔定理）；要求 $\\omega_L$ 远小于原子内部电子的原有轨道频率（在实验室常见磁场下完全成立）。",
+      "vars": [
+       [
+        "\\omega_L",
+        "拉莫尔进动角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "B",
+        "磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "m_e",
+        "自由电子质量",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "拉莫尔抗磁磁化率",
+      "tex": "\\chi_{\\text{Larmor}} = -\\frac{\\mu_0 n e^2}{6 m_e}\\sum_{i=1}^{Z}\\langle r_i^2 \\rangle",
+      "meaning": "球对称闭壳层原子的体积抗磁磁化率（SI 制），负号表示排斥磁场，正比于原子数密度和各电子均方半径之和；几乎不依赖温度。适用于无固有磁矩的闭壳层原子、离子实及弱场条件。",
+      "vars": [
+       [
+        "\\chi_{\\text{Larmor}}",
+        "拉莫尔体积磁化率",
+        "1"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率",
+        "\\text{N/A}^2"
+       ],
+       [
+        "n",
+        "原子（或离子）数密度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "Z",
+        "单原子内闭壳层电子数",
+        "1"
+       ],
+       [
+        "\\langle r_i^2 \\rangle",
+        "第 i 个电子距核的均方半径",
+        "\\text{m}^2"
+       ]
+      ]
+     },
+     {
+      "name": "朗道能级色散",
+      "tex": "E_\\nu(k_z) = \\hbar\\omega_c\\left(\\nu + \\frac{1}{2}\\right) + \\frac{\\hbar^2 k_z^2}{2 m^*}, \\qquad \\omega_c = \\frac{e B}{m^*}",
+      "meaning": "磁场沿 $z$ 方向时，金属中传导电子的量子化能谱：垂直平面内的运动冻结为谐振子能级，沿磁场方向仍保持自由运动。适用于抛物线能带的有效质量近似。",
+      "vars": [
+       [
+        "E_\\nu(k_z)",
+        "朗道能级能量",
+        "\\text{J}"
+       ],
+       [
+        "\\nu",
+        "朗道能级量子数（0, 1, 2, ...）",
+        "1"
+       ],
+       [
+        "\\omega_c",
+        "回旋角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "k_z",
+        "沿磁场方向的波矢分量",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "m^*",
+        "电子能带有效质量",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "朗道抗磁磁化率",
+      "tex": "\\chi_{\\text{Landau}} = -\\frac{1}{3}\\left(\\frac{m_e}{m^*}\\right)^2 \\chi_{\\text{Pauli}} = -\\frac{\\mu_0 \\mu_B^2}{3}\\left(\\frac{m_e}{m^*}\\right)^2 g(E_F)",
+      "meaning": "简并自由电子气（$T \\ll T_F$）在弱场（$\\hbar\\omega_c \\ll k_B T \\ll E_F$）下的轨道抗磁磁化率；自由电子（$m^*=m_e$）时恰好为泡利顺磁磁化率的 $-1/3$。",
+      "vars": [
+       [
+        "\\chi_{\\text{Landau}}",
+        "朗道抗磁磁化率",
+        "1"
+       ],
+       [
+        "\\chi_{\\text{Pauli}}",
+        "泡利顺磁磁化率",
+        "1"
+       ],
+       [
+        "\\mu_B",
+        "玻尔磁子",
+        "\\text{J/T}"
+       ],
+       [
+        "g(E_F)",
+        "费米能处的总态密度",
+        "\\text{J}^{-1}\\text{m}^{-3}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从单个闭壳层原子的量子哈密顿量出发，取对称规范 $\\mathbf{A} = \\frac{1}{2}(\\mathbf{B} \\times \\mathbf{r})$，磁场沿 $z$ 轴，则单电子动能项展开为 $\\frac{1}{2m_e}(\\mathbf{p} + e\\mathbf{A})^2 = \\frac{p^2}{2m_e} + \\frac{eB}{2m_e}L_z + \\frac{e^2 B^2}{8m_e}(x^2 + y^2)$。",
+     "对闭壳层原子（总轨道角动量与自旋均为零，$L = S = 0$），一阶顺磁项 $\\langle 0|\\sum_i L_{iz}|0\\rangle = 0$，基态能量移动完全由二阶抗磁项的一阶微扰决定：$\\Delta E = \\frac{e^2 B^2}{8m_e}\\sum_{i=1}^Z \\langle x_i^2 + y_i^2 \\rangle$。",
+     "利用球对称闭壳层的各向同性条件 $\\langle x_i^2 \\rangle = \\langle y_i^2 \\rangle = \\langle z_i^2 \\rangle = \\frac{1}{3}\\langle r_i^2 \\rangle$，得到 $\\langle x_i^2 + y_i^2 \\rangle = \\frac{2}{3}\\langle r_i^2 \\rangle$，代入能量移动式得 $\\Delta E = \\frac{e^2 B^2}{12 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$。",
+     "由热力学关系求单个原子的感应磁矩：$m = -\\frac{\\partial \\Delta E}{\\partial B} = -\\frac{e^2 B}{6 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$。",
+     "将原子数密度 $n$ 乘以单原子磁矩得磁化强度 $M = n m$；因 $|\\chi| \\ll 1$ 有 $B \\approx \\mu_0 H$，于是导出拉莫尔抗磁磁化率 $\\chi_{\\text{Larmor}} = \\frac{\\mu_0 M}{B} = -\\frac{\\mu_0 n e^2}{6 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$。",
+     "对于金属传导电子，通过将垂直动量量子化为朗道能级 $E_\\nu(k_z) = \\hbar\\omega_c(\\nu + \\tfrac{1}{2}) + \\frac{\\hbar^2 k_z^2}{2m^*}$，利用欧拉—麦克劳林公式对简并度 $\\frac{eB}{h}$ 的能级求巨势 $\\Omega(B)$ 的 $B^2$ 展开项，可得 $M = -\\frac{1}{V}\\frac{\\partial \\Omega}{\\partial B}$，从而得到 $\\chi_{\\text{Landau}} = -\\frac{\\mu_0 \\mu_B^2}{3}\\left(\\frac{m_e}{m^*}\\right)^2 g(E_F)$。"
+    ],
+    "example": "计算 $4\\text{ K}$ 下固态氩（面心立方 Ar，$Z = 18$）的拉莫尔抗磁磁化率。已知原子数密度 $n = 2.75 \\times 10^{28}\\text{ m}^{-3}$，量子力学计算的电子均方半径之和 $\\sum_{i=1}^{18}\\langle r_i^2 \\rangle = 6.92 \\times 10^{-20}\\text{ m}^2$（等效平均半径约 $0.62\\text{ Å}$）。第一步，计算普适常数因子：$\\frac{\\mu_0 e^2}{6 m_e} = \\frac{(4\\pi \\times 10^{-7}\\text{ N/A}^2)(1.602 \\times 10^{-19}\\text{ C})^2}{6(9.109 \\times 10^{-31}\\text{ kg})} = 5.90 \\times 10^{-15}\\text{ m}$。第二步，代入拉莫尔公式：$\\chi_{\\text{Larmor}} = -(2.75 \\times 10^{28}\\text{ m}^{-3})(5.90 \\times 10^{-15}\\text{ m})(6.92 \\times 10^{-20}\\text{ m}^2) = -1.12 \\times 10^{-5}$。若施加 $B = 1.0\\text{ T}$（$H \\approx 7.96 \\times 10^5\\text{ A/m}$）的磁场，固态氩中感应出的反向磁化强度为 $M = \\chi H \\approx -8.9\\text{ A/m}$，与实验测量值吻合良好。",
+    "numbers": "常见抗磁体的体积磁化率（SI）：水 $-9.0 \\times 10^{-6}$，铜 $-9.6 \\times 10^{-6}$，金刚石 $-2.2 \\times 10^{-5}$，铋 $-1.66 \\times 10^{-4}$，热解石墨（垂直层面）约 $-4.5 \\times 10^{-4}$；理想超导体（迈斯纳态）$-1$。",
+    "history": "1845 年，迈克尔·法拉第发现铋和重玻璃会被强磁铁排斥，并正式创造了“抗磁性”（diamagnetism）一词；1905 年，保罗·朗之万利用拉莫尔进动给出了原子抗磁性的经典定量公式。1930 年，列夫·朗道在克服玻尔—范李文经典零磁矩定理的困扰后，用量子力学发现了自由电子气的轨道能级量子化与朗道抗磁性，成为量子凝聚态物理的奠基性成果之一。",
+    "applications": "强抗磁材料（铋、热解石墨）被广泛用于无源室温磁悬浮演示、精密磁力仪与微重力悬浮实验；超导迈斯纳抗磁性则是磁悬浮列车和超导磁屏蔽的核心物理基础。",
+    "misconceptions": [
+     "误区：只有铋、水、铜等少数“抗磁材料”才具有抗磁性。纠正：所有物质都具有拉莫尔抗磁性；顺磁体和铁磁体里抗磁性同样存在，只是因为其量级仅约 $-10^{-5}$，被更强的正磁化率掩盖了。",
+     "误区：朗道抗磁性可以用经典洛伦兹力让自由电子做回旋运动直接导出。纠正：玻尔—范李文定理严格证明经典自由电子气的平衡态磁化率为零（边界反射电流完全抵消体内回旋电流），朗道抗磁性是纯粹的量子效应。",
+     "误区：金属铜有大量自由传导电子，所以它应该像钠一样呈顺磁性。纠正：铜的传导电子确实提供约 $+0.8 \\times 10^{-5}$ 的净顺磁贡献，但 $\\text{Cu}^+$ 满壳层 $3d^{10}$ 离子实的拉莫尔抗磁性更强（约 $-2 \\times 10^{-5}$），两者叠加后总磁化率仍为负值（$-9.6 \\times 10^{-6}$）。"
+    ],
+    "quiz": [
+     {
+      "q": "经典统计力学中自由电子气在热平衡时磁化率为零（玻尔—范李文定理），而真实金属中存在朗道抗磁性，其根本原因是什么？",
+      "options": [
+       "金属中的离子晶格阻挡了电子在边界处形成反向电流",
+       "量子力学将电子垂直于磁场的运动量子化为分立的朗道能级，使费米海总能量随磁场升高",
+       "电子自旋磁矩与外磁场反平行排列导致排斥",
+       "金属中的电阻耗散破坏了热力学平衡"
+      ],
+      "answer": 1,
+      "explain": "经典相空间积分中矢势 $\\mathbf{A}$ 可通过动量平移完全消去，故经典磁化率为零；量子力学中分立朗道能级的重排使总自由能出现正比于 $+B^2$ 的项，从而产生朗道抗磁性。"
+     },
+     {
+      "q": "对于闭壳层原子固体，拉莫尔抗磁磁化率 $\\chi_{\\text{Larmor}}$ 如何依赖温度 $T$ 与原子电子云均方半径 $\\langle r^2 \\rangle$？",
+      "options": [
+       "与 $1/T$ 成正比，与 $\\langle r^2 \\rangle$ 无关",
+       "随 $T$ 线性增大，与 $1/\\langle r^2 \\rangle$ 成正比",
+       "几乎与温度 $T$ 无关，且与 $-\\sum \\langle r_i^2 \\rangle$ 成正比",
+       "在居里温度以下突然变为 $-1$"
+      ],
+      "answer": 2,
+      "explain": "闭壳层激发能远大于 $k_B T$，因此拉莫尔抗磁性几乎不随温度变化；公式 $\\chi_{\\text{Larmor}} = -\\frac{\\mu_0 n e^2}{6m_e}\\sum \\langle r_i^2 \\rangle$ 表明电子云半径越大，感应抗磁越强。"
+     },
+     {
+      "q": "半金属铋（Bi）的抗磁磁化率高达 $-1.66 \\times 10^{-4}$，远强于铜等普通金属，最主要的原因是？",
+      "options": [
+       "铋的导带/价带有效质量 $m^*$ 极小，通过 $(m_e/m^*)^2$ 因子大幅增强了朗道抗磁性",
+       "铋在室温下处于超导迈斯纳态",
+       "铋原子没有内层闭壳层电子，只有自由电子",
+       "铋的费米能远大于所有其他金属"
+      ],
+      "answer": 0,
+      "explain": "朗道抗磁磁化率满足 $\\chi_{\\text{Landau}} \\propto (m_e/m^*)^2$。铋的能带极值处载流子有效质量可小至 $0.01 m_e$ 量级，使其轨道抗磁性异常强烈。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Diamagnetism is a universal quantum response present in all matter: an applied magnetic field induces opposing orbital currents in bound electron shells (Larmor diamagnetism) and quantizes conduction electrons into Landau levels (Landau diamagnetism), giving a negative susceptibility $\\chi < 0$.",
+    "analogy": "Picture each closed-shell electron cloud as a frictionless miniature superconducting ring: bringing a magnet near induces an opposing current by Lenz's law that weakly repels the field and persists as long as the field stays on. Yet this classical picture breaks down completely for free conduction electrons in a metal—by the Bohr–van Leeuwen theorem, a classical free-electron gas in thermal equilibrium has strictly zero magnetization because bouncing edge orbits cancel the bulk cyclotron currents; Landau diamagnetism is purely quantum mechanical.",
+    "principle": [
+     "Every material exhibits diamagnetism when placed in a magnetic field $\\mathbf{B}$, though in paramagnets and ferromagnets it is masked by much larger positive susceptibilities. In closed-shell atoms, ionic insulators (such as $\\text{NaCl}$), noble-gas solids (such as solid $\\text{Ar}$), and molecular solids (water, quartz), permanent atomic moments vanish and **Larmor diamagnetism** dominates. Under minimal coupling $\\mathbf{p} \\to \\mathbf{p} + e\\mathbf{A}$, the Hamiltonian acquires a diamagnetic term $\\hat{H}_{\\text{dia}} = \\frac{e^2 B^2}{8m_e}\\sum_i (x_i^2 + y_i^2)$ that raises the ground-state energy quadratically in $B$, forcing the induced moment $m = -\\partial \\Delta E/\\partial B$ to oppose $\\mathbf{B}$. As you sweep the magnetic field slider $B$ in the interactive animation, both the Larmor precession frequency $\\omega_L = eB/(2m_e)$ and the opposing magnetization $M$ grow linearly with $B$, whereas sweeping the temperature slider $T$ leaves $\\chi_{\\text{Larmor}}$ virtually flat because closed-shell excitations lie far above $k_B T$.",
+     "In metals, conduction electrons contribute an additional orbital diamagnetism known as **Landau diamagnetism**. Classically, the **Bohr–van Leeuwen theorem** proves that shifting canonical momentum $\\mathbf{p}' = \\mathbf{p} + e\\mathbf{A}$ eliminates $\\mathbf{B}$ from the classical partition function identically, yielding $\\chi = 0$. In 1930, Lev Landau showed that quantum mechanics quantizes electronic motion perpendicular to $\\mathbf{B}$ into discrete, highly degenerate **Landau levels** spaced by $\\hbar\\omega_c$. Coalescing a continuous 2D $k$-space into discrete Landau tubes raises the average kinetic energy slightly (captured by the Euler–Maclaurin expansion), producing a weak-field ($\\hbar\\omega_c \\ll k_B T \\ll E_F$) diamagnetic susceptibility $\\chi_{\\text{Landau}} = -\\frac{1}{3}(m_e/m^*)^2 \\chi_{\\text{Pauli}}$.",
+     "Both results rely on independent-electron, weak-field, and spherical-shell (or parabolic-band) approximations. When a band has a tiny effective mass $m^*$, the factor $(m_e/m^*)^2$ dramatically amplifies Landau diamagnetism—explaining why semimetallic bismuth (Bi) and pyrolytic graphite are the strongest non-superconducting diamagnets, capable of passive room-temperature magnetic levitation. Lowering the effective-mass knob $m^*$ in the simulation visibly widens the Landau level spacing and boosts the diamagnetic response. At very high fields and low temperatures ($\\hbar\\omega_c \\gtrsim k_B T$), the weak-field expansion breaks down and the susceptibility oscillates periodically in $1/B$ (the de Haas–van Alphen effect). Finally, the perfect diamagnetism of superconductors (Meissner effect, $\\chi = -1$) arises from macroscopic coherent supercurrents and is roughly $10^5$ times stronger than atomic or Landau diamagnetism."
+    ],
+    "equations": [
+     {
+      "name": "Larmor precession frequency",
+      "tex": "\\omega_L = \\frac{e B}{2 m_e}",
+      "meaning": "Additional angular precession frequency acquired by bound electrons in a magnetic field (Larmor's theorem); valid whenever $\\omega_L$ is much smaller than the unperturbed atomic orbital frequency.",
+      "vars": [
+       [
+        "\\omega_L",
+        "Larmor angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "e",
+        "elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "B",
+        "magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "m_e",
+        "free electron mass",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Larmor diamagnetic susceptibility",
+      "tex": "\\chi_{\\text{Larmor}} = -\\frac{\\mu_0 n e^2}{6 m_e}\\sum_{i=1}^{Z}\\langle r_i^2 \\rangle",
+      "meaning": "Volume magnetic susceptibility (SI) of spherically symmetric closed-shell atoms; negative, nearly temperature-independent, and proportional to the atomic number density and summed mean-square electron radii. Valid in weak fields for closed shells ($L = S = 0$).",
+      "vars": [
+       [
+        "\\chi_{\\text{Larmor}}",
+        "Larmor volume susceptibility",
+        "1"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability",
+        "\\text{N/A}^2"
+       ],
+       [
+        "n",
+        "atomic (or ionic) number density",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "Z",
+        "number of closed-shell electrons per atom",
+        "1"
+       ],
+       [
+        "\\langle r_i^2 \\rangle",
+        "mean-square radius of the i-th electron",
+        "\\text{m}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Landau level spectrum",
+      "tex": "E_\\nu(k_z) = \\hbar\\omega_c\\left(\\nu + \\frac{1}{2}\\right) + \\frac{\\hbar^2 k_z^2}{2 m^*}, \\qquad \\omega_c = \\frac{e B}{m^*}",
+      "meaning": "Quantized energy dispersion of conduction electrons in a uniform field $\\mathbf{B} = B\\hat{\\mathbf{z}}$: harmonic-oscillator levels in the transverse plane plus free motion along $z$. Valid within the parabolic effective-mass approximation.",
+      "vars": [
+       [
+        "E_\\nu(k_z)",
+        "Landau level energy",
+        "\\text{J}"
+       ],
+       [
+        "\\nu",
+        "Landau level index (0, 1, 2, ...)",
+        "1"
+       ],
+       [
+        "\\omega_c",
+        "cyclotron angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "k_z",
+        "wavevector component along B",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "m^*",
+        "band effective mass",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Landau diamagnetic susceptibility",
+      "tex": "\\chi_{\\text{Landau}} = -\\frac{1}{3}\\left(\\frac{m_e}{m^*}\\right)^2 \\chi_{\\text{Pauli}} = -\\frac{\\mu_0 \\mu_B^2}{3}\\left(\\frac{m_e}{m^*}\\right)^2 g(E_F)",
+      "meaning": "Orbital diamagnetic susceptibility of a degenerate electron gas ($T \\ll T_F$) in the weak-field limit ($\\hbar\\omega_c \\ll k_B T \\ll E_F$); equals $-\\frac{1}{3}\\chi_{\\text{Pauli}}$ for free electrons ($m^* = m_e$).",
+      "vars": [
+       [
+        "\\chi_{\\text{Landau}}",
+        "Landau diamagnetic susceptibility",
+        "1"
+       ],
+       [
+        "\\chi_{\\text{Pauli}}",
+        "Pauli paramagnetic susceptibility",
+        "1"
+       ],
+       [
+        "\\mu_B",
+        "Bohr magneton",
+        "\\text{J/T}"
+       ],
+       [
+        "g(E_F)",
+        "total density of states at the Fermi energy",
+        "\\text{J}^{-1}\\text{m}^{-3}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the single-atom Hamiltonian in a uniform field $\\mathbf{B} = B\\hat{\\mathbf{z}}$ using the symmetric gauge $\\mathbf{A} = \\frac{1}{2}(\\mathbf{B} \\times \\mathbf{r})$, expanding the kinetic term as $\\frac{1}{2m_e}(\\mathbf{p} + e\\mathbf{A})^2 = \\frac{p^2}{2m_e} + \\frac{eB}{2m_e}L_z + \\frac{e^2 B^2}{8m_e}(x^2 + y^2)$.",
+     "For a closed-shell atom ($L = S = 0$), the first-order paramagnetic expectation value $\\langle 0|\\sum_i L_{iz}|0\\rangle$ vanishes, so the ground-state energy shift comes from first-order perturbation theory on the $B^2$ term: $\\Delta E = \\frac{e^2 B^2}{8m_e}\\sum_{i=1}^Z \\langle x_i^2 + y_i^2 \\rangle$.",
+     "By spherical symmetry, $\\langle x_i^2 \\rangle = \\langle y_i^2 \\rangle = \\langle z_i^2 \\rangle = \\frac{1}{3}\\langle r_i^2 \\rangle$, giving $\\langle x_i^2 + y_i^2 \\rangle = \\frac{2}{3}\\langle r_i^2 \\rangle$ and $\\Delta E = \\frac{e^2 B^2}{12 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$.",
+     "Differentiate to obtain the induced atomic magnetic moment: $m = -\\frac{\\partial \\Delta E}{\\partial B} = -\\frac{e^2 B}{6 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$.",
+     "Multiply by the atomic density $n$ to get $M = n m$; since $|\\chi| \\ll 1$, $B \\approx \\mu_0 H$, yielding $\\chi_{\\text{Larmor}} = \\frac{\\mu_0 M}{B} = -\\frac{\\mu_0 n e^2}{6 m_e}\\sum_{i=1}^Z \\langle r_i^2 \\rangle$.",
+     "For conduction electrons, quantize transverse motion into Landau levels $E_\\nu(k_z) = \\hbar\\omega_c(\\nu + \\tfrac{1}{2}) + \\frac{\\hbar^2 k_z^2}{2m^*}$ with degeneracy $\\frac{eB}{h}$ per unit area, apply the Euler–Maclaurin formula to extract the $B^2$ term of the grand potential $\\Omega(B)$, and differentiate $M = -\\frac{1}{V}\\frac{\\partial \\Omega}{\\partial B}$ to obtain $\\chi_{\\text{Landau}} = -\\frac{\\mu_0 \\mu_B^2}{3}\\left(\\frac{m_e}{m^*}\\right)^2 g(E_F)$."
+    ],
+    "example": "Calculate the Larmor diamagnetic susceptibility of solid argon (FCC Ar, $Z = 18$) at $4\\text{ K}$, given atomic density $n = 2.75 \\times 10^{28}\\text{ m}^{-3}$ and the quantum-mechanical sum $\\sum_{i=1}^{18}\\langle r_i^2 \\rangle = 6.92 \\times 10^{-20}\\text{ m}^2$ (an RMS radius of about $0.62\\text{ Å}$ per electron). Step 1: evaluate the universal prefactor $\\frac{\\mu_0 e^2}{6 m_e} = \\frac{(4\\pi \\times 10^{-7}\\text{ N/A}^2)(1.602 \\times 10^{-19}\\text{ C})^2}{6(9.109 \\times 10^{-31}\\text{ kg})} = 5.90 \\times 10^{-15}\\text{ m}$. Step 2: substitute $n$ and $\\sum \\langle r_i^2 \\rangle$ to obtain $\\chi_{\\text{Larmor}} = -(2.75 \\times 10^{28}\\text{ m}^{-3})(5.90 \\times 10^{-15}\\text{ m})(6.92 \\times 10^{-20}\\text{ m}^2) = -1.12 \\times 10^{-5}$. In a field $B = 1.0\\text{ T}$ ($H \\approx 7.96 \\times 10^5\\text{ A/m}$), solid argon develops an opposing magnetization $M = \\chi H \\approx -8.9\\text{ A/m}$, closely matching experiment.",
+    "numbers": "Typical volume susceptibilities (SI): water $-9.0 \\times 10^{-6}$, copper $-9.6 \\times 10^{-6}$, diamond $-2.2 \\times 10^{-5}$, bismuth $-1.66 \\times 10^{-4}$, pyrolytic graphite ($\\perp$ layers) $\\approx -4.5 \\times 10^{-4}$; ideal superconductor (Meissner state) $-1$.",
+    "history": "In 1845, Michael Faraday discovered that bismuth and heavy glass are repelled by strong magnets and coined the term \"diamagnetism\"; Paul Langevin derived the classical atomic formula using Larmor precession in 1905. In 1930, Lev Landau resolved the Bohr–van Leeuwen paradox by showing that quantum Landau quantization gives free electrons an orbital diamagnetic response, laying a cornerstone of quantum condensed-matter physics.",
+    "applications": "Strong diamagnets such as bismuth and pyrolytic graphite enable passive room-temperature magnetic levitation, precision magnetometry, and microgravity simulations, while superconducting Meissner diamagnetism underpins maglev trains and magnetic shielding.",
+    "misconceptions": [
+     "Misconception: Only special \"diamagnetic\" substances like bismuth, copper, or water exhibit diamagnetism. Correction: All matter has Larmor diamagnetism; in paramagnets and ferromagnets it is still present at the $-10^{-5}$ level but overwhelmed by much larger positive susceptibilities.",
+     "Misconception: Landau diamagnetism follows directly from classical Lorentz-force cyclotron orbits of free electrons. Correction: The Bohr–van Leeuwen theorem proves that a classical electron gas has strictly zero equilibrium magnetization because boundary skipping orbits cancel bulk currents; Landau diamagnetism is purely quantum mechanical.",
+     "Misconception: Because copper is a good metal with abundant free electrons, it must be paramagnetic like sodium. Correction: Copper's conduction electrons do give a net positive contribution ($\\sim +0.8 \\times 10^{-5}$), but the filled $3d^{10}$ core of $\\text{Cu}^+$ produces a stronger Larmor diamagnetism ($\\sim -2 \\times 10^{-5}$), leaving copper net diamagnetic ($-9.6 \\times 10^{-6}$)."
+    ],
+    "quiz": [
+     {
+      "q": "Why does a classical free-electron gas have zero equilibrium magnetization (Bohr–van Leeuwen theorem), whereas real metals display Landau diamagnetism?",
+      "options": [
+       "Ionic cores block electrons from forming compensating boundary currents",
+       "Quantum mechanics quantizes transverse motion into discrete Landau levels, raising the total energy of the Fermi sea in a field",
+       "Electron spins align antiparallel to the applied field",
+       "Ohmic resistance prevents the system from reaching thermal equilibrium"
+      ],
+      "answer": 1,
+      "explain": "In classical statistical mechanics, shifting the canonical momentum removes the vector potential identically from the partition function; quantum Landau quantization produces a positive $B^2$ term in the grand potential, yielding diamagnetism."
+     },
+     {
+      "q": "How does the Larmor diamagnetic susceptibility $\\chi_{\\text{Larmor}}$ of a closed-shell solid depend on temperature $T$ and the mean-square electron radii $\\langle r_i^2 \\rangle$?",
+      "options": [
+       "Proportional to $1/T$ and independent of $\\langle r_i^2 \\rangle$",
+       "Linearly increasing with $T$ and proportional to $1/\\langle r_i^2 \\rangle$",
+       "Nearly independent of $T$ and proportional to $-\\sum \\langle r_i^2 \\rangle$",
+       "Drops discontinuously to $-1$ below the Curie temperature"
+      ],
+      "answer": 2,
+      "explain": "Closed-shell excitations lie far above $k_B T$, making Larmor diamagnetism nearly temperature-independent, and $\\chi_{\\text{Larmor}} = -\\frac{\\mu_0 n e^2}{6m_e}\\sum \\langle r_i^2 \\rangle$ scales directly with the size of the electron clouds."
+     },
+     {
+      "q": "Why is semimetallic bismuth (Bi) far more strongly diamagnetic ($\\chi \\approx -1.66 \\times 10^{-4}$) than ordinary metals like copper?",
+      "options": [
+       "Its carriers have an anomalously small effective mass $m^*$, enhancing Landau diamagnetism by $(m_e/m^*)^2$",
+       "Bismuth is a room-temperature superconductor in the Meissner state",
+       "Bismuth atoms lack closed core shells",
+       "Bismuth has the largest Fermi energy of any elemental metal"
+      ],
+      "answer": 0,
+      "explain": "Since $\\chi_{\\text{Landau}} \\propto (m_e/m^*)^2$, the very small effective mass ($\\sim 0.01 m_e$) near bismuth's band extrema greatly amplifies its orbital diamagnetism."
+     }
+    ]
+   }
+  },
+  "curie_paramagnetism": {
+   "zh": {
+    "summary": "含有未配对局域磁矩的绝缘体或稀磁盐在外磁场中受塞曼取向与热涨落竞争，磁化强度由布里渊函数精确描述，并在高温弱场下退化为磁化率与温度成反比的居里定律 $\\chi = C/T$。",
+    "analogy": "把晶体里每个磁性离子想象成一枚放在不断震动桌面上的小指南针：外磁场 $B$ 像一只手试图把所有指针朝北拨齐，而温度 $T$ 则是桌面的剧烈抖动，不断把指针晃乱。磁场越强或桌面越安静，指针排列越整齐，直到全部指北而“饱和”；但这个经典指南针类比忽略了角动量的空间量子化——真实原子磁矩只能取 $2J+1$ 个分立投影（布里渊函数而非连续的朗之万函数），且在晶体场作用下，过渡金属的轨道磁矩还可能被“冻结”掉。",
+    "principle": [
+     "当固体中的原子或离子含有未填满的 $3d$ 或 $4f$ 电子壳层时（例如稀土盐 $\\text{Gd}_2(\\text{SO}_4)_3\\cdot 8\\text{H}_2\\text{O}$ 或过渡金属顺磁盐），依据洪特规则（Hund's rules），每个离子携带固有总角动量量子数 $J$ 与磁矩 $\\boldsymbol{\\mu} = -g_J \\mu_B \\mathbf{J}/\\hbar$（$g_J$ 为朗德 $g$ 因子）。假设这些局域磁矩彼此之间无相互作用，施加外磁场 $\\mathbf{B} = B\\hat{\\mathbf{z}}$ 后，原本 $(2J+1)$ 度简并的基态多重态发生塞曼分裂，能级为 $E_{m_J} = m_J g_J \\mu_B B$（$m_J = -J, -J+1, \\dots, +J$）。",
+     "在温度 $T$ 的正则系综中，各塞曼能级按玻尔兹曼因子 $e^{-E_{m_J}/(k_B T)}$ 占据。热平衡磁化强度仅由无量纲比值 $x = \\frac{g_J \\mu_B J B}{k_B T}$（磁能与热能之比）决定，精确给出 $M = n g_J \\mu_B J\\, B_J(x)$，其中 $B_J(x)$ 即为**布里渊函数**（Brillouin function）。在交互动画中同时调节 $B$ 和 $T$，你会发现磁化曲线只依赖于比值 $B/T$：当 $x \\ll 1$（高温或弱场）时，曲线呈过原点的直线，热扰动使大部分磁矩仍随机取向，磁化率服从**居里定律** $\\chi = C/T$；当低温强场使 $x \\gg 1$ 时，$B_J(x) \\to 1$，磁化强度迅速弯曲并趋向饱和磁化强度 $M_s = n g_J \\mu_B J$。拖动角动量旋钮 $J$ 时，曲线从 $J=1/2$ 时的 $\\tanh(x)$ 逐渐过渡到 $J \\to \\infty$ 时的经典朗之万函数 $L(x) = \\coth(x) - 1/x$。",
+     "理想居里模型基于三项关键近似，在真实固体中必须注意其适用边界：（1）**无相互作用近似**：若磁性离子间距较近而存在交换相互作用，居里定律在高温顺磁区修正为居里—外斯定律 $\\chi = C/(T - \\theta)$，低温下还会发生铁磁或反铁磁相变；（2）**自由离子近似**：对 $4f$ 稀土离子，内层 $4f$ 壳层被外层 $5s,5p$ 电子屏蔽，$p_{\\text{eff}} = g_J\\sqrt{J(J+1)}$ 与实验吻合极好；但对 $3d$ 过渡金属离子（如 $\\text{Fe}^{2+}, \\text{Cr}^{3+}, \\text{Cu}^{2+}$），裸露的 $3d$ 轨道受邻近配体晶体电场强烈劈裂，导致**轨道角动量猝灭**（orbital quenching，$\\langle L_z \\rangle = 0$），实验值改由“纯自旋公式” $p_{\\text{eff}} \\approx 2\\sqrt{S(S+1)}$ 描述；（3）**单多重态近似**：若最低激发多重态间距与 $k_B T$ 相当（如 $\\text{Sm}^{3+}, \\text{Eu}^{3+}$），热激发与范弗莱克顺磁性（Van Vleck paramagnetism）会打破简单居里定律。"
+    ],
+    "equations": [
+     {
+      "name": "布里渊磁化公式",
+      "tex": "M = n g_J \\mu_B J\\, B_J(x), \\qquad x = \\frac{g_J \\mu_B J B}{k_B T}",
+      "meaning": "无相互作用局域磁矩体系在任意磁场与温度下的精确磁化强度；$B_J(x) \\to 1$ 对应低温强场饱和。适用于相互独立的局域磁矩且 $k_B T$ 远小于激发多重态能隙。",
+      "vars": [
+       [
+        "M",
+        "磁化强度",
+        "\\text{A/m}"
+       ],
+       [
+        "n",
+        "磁性离子数密度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "g_J",
+        "朗德 g 因子",
+        "1"
+       ],
+       [
+        "J",
+        "总角动量量子数",
+        "1"
+       ],
+       [
+        "x",
+        "磁能与热能之比",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "布里渊函数",
+      "tex": "B_J(x) = \\frac{2J+1}{2J}\\coth\\!\\left(\\frac{2J+1}{2J}x\\right) - \\frac{1}{2J}\\coth\\!\\left(\\frac{x}{2J}\\right)",
+      "meaning": "描述 $(2J+1)$ 个分立塞曼能级热占据统计平均的标度函数；$J=1/2$ 时退化为 $\\tanh(x)$，$J \\to \\infty$ 时退化为经典朗之万函数 $\\coth(x)-1/x$。",
+      "vars": [
+       [
+        "B_J(x)",
+        "布里渊函数",
+        "1"
+       ],
+       [
+        "J",
+        "总角动量量子数",
+        "1"
+       ],
+       [
+        "x",
+        "无量纲标度变量 g_J\\mu_B J B/(k_B T)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "居里定律与居里常数",
+      "tex": "\\chi = \\frac{C}{T}, \\qquad C = \\frac{\\mu_0 n g_J^2 \\mu_B^2 J(J+1)}{3 k_B} = \\frac{\\mu_0 n p_{\\text{eff}}^2 \\mu_B^2}{3 k_B}",
+      "meaning": "高温弱场（$g_J \\mu_B J B \\ll k_B T$）下顺磁磁化率与绝对温度成反比；有效磁子数 $p_{\\text{eff}} = g_J\\sqrt{J(J+1)}$（$3d$ 离子轨道猝灭时取 $2\\sqrt{S(S+1)}$）。",
+      "vars": [
+       [
+        "\\chi",
+        "体积磁化率（SI）",
+        "1"
+       ],
+       [
+        "C",
+        "居里常数",
+        "\\text{K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J/K}"
+       ],
+       [
+        "p_{\\text{eff}}",
+        "有效玻尔磁子数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出单个局域磁矩在磁场 $\\mathbf{B}=B\\hat{\\mathbf{z}}$ 中的 $(2J+1)$ 个塞曼能级 $E_{m_J} = m_J g_J \\mu_B B$，其中 $m_J = -J, -J+1, \\dots, J$。",
+     "令 $y = \\frac{g_J \\mu_B B}{k_B T} = \\frac{x}{J}$，计算单离子正则配分函数，它是一个有限等比级数：$Z = \\sum_{m_J=-J}^{J} e^{-m_J y} = \\frac{e^{(J+1/2)y} - e^{-(J+1/2)y}}{e^{y/2} - e^{-y/2}} = \\frac{\\sinh\\left(\\frac{2J+1}{2J}x\\right)}{\\sinh\\left(\\frac{x}{2J}\\right)}$。",
+     "由亥姆霍兹自由能 $F = -N k_B T \\ln Z$ 求磁化强度 $M = -\\frac{1}{V}\\frac{\\partial F}{\\partial B} = n k_B T \\frac{\\partial \\ln Z}{\\partial x}\\frac{\\partial x}{\\partial B}$。",
+     "对 $\\ln Z$ 求导得 $\\frac{\\partial \\ln Z}{\\partial x} = \\frac{2J+1}{2J}\\coth\\left(\\frac{2J+1}{2J}x\\right) - \\frac{1}{2J}\\coth\\left(\\frac{x}{2J}\\right) \\equiv B_J(x)$，代入 $\\frac{\\partial x}{\\partial B} = \\frac{g_J \\mu_B J}{k_B T}$，立即得到布里渊磁化公式 $M = n g_J \\mu_B J\\, B_J(x)$。",
+     "在高温弱场极限 $x \\ll 1$ 下，利用展开式 $\\coth u \\approx \\frac{1}{u} + \\frac{u}{3}$ 得 $B_J(x) \\approx \\frac{(2J+1)^2 - 1}{12 J^2}x = \\frac{J+1}{3J}x$。",
+     "将小 $x$ 展开代回 $M$ 并取 $\\chi = \\frac{\\mu_0 M}{B}$，化简即得居里定律 $\\chi = \\frac{\\mu_0 n g_J^2 \\mu_B^2 J(J+1)}{3 k_B T} = \\frac{C}{T}$。"
+    ],
+    "example": "考察经典的布里渊实验材料——硫酸钆八水合物 $\\text{Gd}_2(\\text{SO}_4)_3\\cdot 8\\text{H}_2\\text{O}$。$\\text{Gd}^{3+}$ 为半满 $4f^7$ 构型，故 $L=0, S=J=7/2, g_J=2$，离子数密度 $n = 4.85 \\times 10^{27}\\text{ m}^{-3}$。（1）有效磁子数 $p_{\\text{eff}} = 2\\sqrt{\\frac{7}{2}\\cdot\\frac{9}{2}} = \\sqrt{63} \\approx 7.94$，居里常数 $C = \\frac{\\mu_0 n p_{\\text{eff}}^2 \\mu_B^2}{3 k_B} = \\frac{(4.85\\times 10^{27})(63)(1.081\\times 10^{-52})}{3(1.381\\times 10^{-23})} = 0.80\\text{ K}$，室温 $300\\text{ K}$ 下 $\\chi = C/T = 2.66 \\times 10^{-3}$。（2）当外磁场 $B = 2.0\\text{ T}$ 时，单离子最大磁能 $g_J \\mu_B J B = 7 \\mu_B B = 1.30 \\times 10^{-22}\\text{ J}$。在 $T = 300\\text{ K}$ 下，$x = \\frac{1.30\\times 10^{-22}}{4.14\\times 10^{-21}} = 0.0314 \\ll 1$，磁化程度 $B_{7/2}(x) \\approx \\frac{3}{7}x = 1.34\\%$（线性居里区）；而降至 $T = 1.3\\text{ K}$ 时，$x = 7.23$，$B_{7/2}(7.23) = \\frac{8}{7}\\coth(8.27) - \\frac{1}{7}\\coth(1.03) = 0.959$，达到饱和磁化强度的 $95.9\\%$！",
+    "numbers": "顺磁盐室温体积磁化率通常为 $10^{-4}\\text{--}10^{-3}$；居里常数 $C \\sim 0.1\\text{--}10\\text{ K}$；液氦温区（$T \\sim 1\\text{--}4\\text{ K}$）施加数特斯拉磁场即可接近磁饱和（$x > 5$）。",
+    "history": "1895 年，皮埃尔·居里在系统测量氧、硫酸亚铁等物质随温度变化的磁化率后，发现了著名的经验规律 $\\chi = C/T$。1905 年朗之万给出了经典统计解释，1927 年莱昂·布里渊将其推广到角动量量子化情形；1952 年沃伦·亨利在 $1.3\\text{ K}$ 强磁场下精确测量了铬明矾、硫酸铁铵与硫酸钆的磁化曲线，完美验证了不同 $J$ 值的布里渊函数。",
+    "applications": "顺磁盐的熵在磁场变化时可逆改变，构成了毫开尔文级低温的绝热去磁制冷（ADR）技术核心；顺磁性 $\\text{Gd}^{3+}$ 螯合物也是临床磁共振成像（MRI）最常用的造影剂。",
+    "misconceptions": [
+     "误区：只要把顺磁体降温，它的磁化强度就会按 $M \\propto B/T$ 无限增大。纠正：居里定律仅在 $g_J \\mu_B J B \\ll k_B T$ 时成立；在低温强场下磁化强度受限于全部磁矩同向排列的饱和值 $M_s = n g_J \\mu_B J$（布里渊饱和），且真实材料常在更低温下因相互作用发生磁有序相变。",
+     "误区：所有含未配对电子的顺磁离子都可以直接用自由离子的 $g_J\\sqrt{J(J+1)}$ 计算居里常数。纠正：对 $3d$ 过渡金属离子，周围配体的晶体电场会猝灭轨道角动量，实验有效磁矩接近纯自旋值 $2\\sqrt{S(S+1)}$；只有被屏蔽的 $4f$ 稀土离子才较好服从 $g_J\\sqrt{J(J+1)}$。",
+     "误区：只要材料呈顺磁性，磁化率就必然满足 $\\chi \\propto 1/T$。纠正：金属传导电子的泡利顺磁性由于费米简并几乎不随温度变化，范弗莱克顺磁性同样与温度无关；$\\chi = C/T$ 专指无相互作用的局域磁矩体系。"
+    ],
+    "quiz": [
+     {
+      "q": "在低温下固定温度 $T$ 并不断增大外磁场 $B$，使 $g_J \\mu_B J B \\gg k_B T$，理想居里顺磁体的磁化强度 $M$ 会如何变化？",
+      "options": [
+       "继续按 $M \\propto B$ 无限线性增长",
+       "先增大后因热激发而降回零",
+       "偏离线性居里定律并趋近饱和磁化强度 $M_s = n g_J \\mu_B J$",
+       "突然反号变为抗磁性"
+      ],
+      "answer": 2,
+      "explain": "当无量纲参量 $x = g_J \\mu_B J B/(k_B T) \\gg 1$ 时，布里渊函数 $B_J(x) \\to 1$，所有局域磁矩几乎完全沿外场排列，磁化强度趋于饱和值 $M_s$。"
+     },
+     {
+      "q": "为什么 $3d$ 过渡金属顺磁盐的有效磁子数更接近纯自旋公式 $2\\sqrt{S(S+1)}$，而 $4f$ 稀土盐却很好地符合 $g_J\\sqrt{J(J+1)}$？",
+      "options": [
+       "$3d$ 电子没有轨道角动量量子数",
+       "$3d$ 电子位于外层，受晶体电场强烈作用而发生轨道角动量猝灭；$4f$ 电子被外层 $5s,5p$ 壳层屏蔽",
+       "稀土离子只存在自旋磁矩，没有轨道磁矩",
+       "$3d$ 过渡金属盐都是自由电子气而非局域磁矩"
+      ],
+      "answer": 1,
+      "explain": "裸露的 $3d$ 轨道在晶体场中形成实波函数组合，使轨道角动量期望值 $\\langle L_z \\rangle = 0$（轨道猝灭），而内层 $4f$ 轨道受晶体场影响弱，仍保持总角动量 $J$ 耦合。"
+     },
+     {
+      "q": "在弱场线性区（$x \\ll 1$）内保持外磁场 $B$ 不变，将理想居里顺磁体的绝对温度 $T$ 提高为原来的 2 倍，其磁化率 $\\chi$ 将变为原来的多少？",
+      "options": [
+       "4 倍",
+       "2 倍",
+       "不变",
+       "1/2"
+      ],
+      "answer": 3,
+      "explain": "由居里定律 $\\chi = C/T$，磁化率与绝对温度成反比，温度加倍使热扰动增强，磁化率减半。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In insulators or dilute salts containing localized unpaired magnetic moments, competition between Zeeman alignment and thermal disorder is captured exactly by the Brillouin function, which reduces at high temperature and weak field to Curie's law $\\chi = C/T$.",
+    "analogy": "Picture each magnetic ion as a tiny compass needle resting on a vibrating table: the applied field $B$ tries to align every needle north, while temperature $T$ shakes the table and scrambles their directions. Stronger fields or quieter shaking align more needles until every needle points north at saturation; however, this classical compass picture misses spatial quantization—real atomic moments only take $2J+1$ discrete projections (the Brillouin function rather than the classical Langevin curve), and crystal electric fields can \"quench\" the orbital contribution in transition-metal salts.",
+    "principle": [
+     "When a solid contains atoms or ions with partially filled $3d$ or $4f$ shells—such as rare-earth salts like $\\text{Gd}_2(\\text{SO}_4)_3\\cdot 8\\text{H}_2\\text{O}$ or transition-metal salts—Hund's rules endow each ion with a permanent total angular momentum $J$ and magnetic moment $\\boldsymbol{\\mu} = -g_J \\mu_B \\mathbf{J}/\\hbar$, where $g_J$ is the Landé $g$-factor. Assuming the moments are localized and non-interacting, applying a magnetic field $\\mathbf{B} = B\\hat{\\mathbf{z}}$ splits the $(2J+1)$-fold degenerate ground multiplet into Zeeman levels $E_{m_J} = m_J g_J \\mu_B B$ ($m_J = -J, -J+1, \\dots, +J$).",
+     "In canonical thermal equilibrium at temperature $T$, the level populations follow the Boltzmann factor $e^{-E_{m_J}/(k_B T)}$. The resulting magnetization depends solely on the dimensionless ratio $x = \\frac{g_J \\mu_B J B}{k_B T}$ of magnetic to thermal energy: $M = n g_J \\mu_B J\\, B_J(x)$, where $B_J(x)$ is the **Brillouin function**. As you vary $B$ and $T$ in the interactive animation, you will see the magnetization trace a single master curve of $B/T$: for $x \\ll 1$ (high $T$ or low $B$), thermal agitation keeps alignment small and $M$ rises linearly with $B$ while $\\chi$ obeys **Curie's law**, $\\chi = C/T$; for $x \\gg 1$ (cryogenic $T$ and high $B$), $B_J(x) \\to 1$ and $M$ bends over to the saturation magnetization $M_s = n g_J \\mu_B J$. Adjusting the angular-momentum slider $J$ smoothly morphs the curve from $\\tanh(x)$ at $J = 1/2$ toward the classical Langevin function $L(x) = \\coth(x) - 1/x$ as $J \\to \\infty$.",
+     "The ideal Curie model rests on three approximations whose limits appear clearly in real solids: (1) **Non-interacting moments**: once exchange coupling between neighbors becomes non-negligible, Curie's law generalizes above the ordering temperature to the Curie–Weiss law $\\chi = C/(T - \\theta)$, and magnetic order sets in at low $T$. (2) **Free-ion multiplet**: shielded $4f$ rare-earth ions match $p_{\\text{eff}} = g_J\\sqrt{J(J+1)}$ accurately, whereas exposed $3d$ transition-metal ions (such as $\\text{Fe}^{2+}, \\text{Cr}^{3+}, \\text{Cu}^{2+}$) experience strong crystal-field splitting that causes **orbital quenching** ($\\langle L_z \\rangle = 0$), leaving the spin-only formula $p_{\\text{eff}} \\approx 2\\sqrt{S(S+1)}$ in much better agreement with experiment. (3) **Isolated ground multiplet**: when excited $J$ multiplets lie within $\\sim k_B T$ (as in $\\text{Sm}^{3+}$ and $\\text{Eu}^{3+}$), thermal population and Van Vleck paramagnetism cause deviations from simple $1/T$ behavior."
+    ],
+    "equations": [
+     {
+      "name": "Brillouin magnetization",
+      "tex": "M = n g_J \\mu_B J\\, B_J(x), \\qquad x = \\frac{g_J \\mu_B J B}{k_B T}",
+      "meaning": "Exact magnetization of non-interacting localized moments at arbitrary field and temperature, saturating at $M_s = n g_J \\mu_B J$ for $x \\gg 1$. Valid when inter-ion exchange is negligible and excited multiplets lie well above $k_B T$.",
+      "vars": [
+       [
+        "M",
+        "magnetization",
+        "\\text{A/m}"
+       ],
+       [
+        "n",
+        "magnetic ion number density",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "g_J",
+        "Landé g-factor",
+        "1"
+       ],
+       [
+        "J",
+        "total angular momentum quantum number",
+        "1"
+       ],
+       [
+        "x",
+        "ratio of magnetic to thermal energy",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Brillouin function",
+      "tex": "B_J(x) = \\frac{2J+1}{2J}\\coth\\!\\left(\\frac{2J+1}{2J}x\\right) - \\frac{1}{2J}\\coth\\!\\left(\\frac{x}{2J}\\right)",
+      "meaning": "Statistical scaling function for $(2J+1)$ discrete Zeeman levels; reduces to $\\tanh(x)$ for $J = 1/2$ and to the classical Langevin function $\\coth(x) - 1/x$ as $J \\to \\infty$.",
+      "vars": [
+       [
+        "B_J(x)",
+        "Brillouin function",
+        "1"
+       ],
+       [
+        "J",
+        "total angular momentum quantum number",
+        "1"
+       ],
+       [
+        "x",
+        "dimensionless scaling variable g_J\\mu_B J B/(k_B T)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Curie's law and Curie constant",
+      "tex": "\\chi = \\frac{C}{T}, \\qquad C = \\frac{\\mu_0 n g_J^2 \\mu_B^2 J(J+1)}{3 k_B} = \\frac{\\mu_0 n p_{\\text{eff}}^2 \\mu_B^2}{3 k_B}",
+      "meaning": "Inverse-temperature susceptibility in the weak-field/high-temperature limit ($g_J \\mu_B J B \\ll k_B T$), with effective magneton number $p_{\\text{eff}} = g_J\\sqrt{J(J+1)}$ (or spin-only $2\\sqrt{S(S+1)}$ when orbital angular momentum is quenched).",
+      "vars": [
+       [
+        "\\chi",
+        "volume susceptibility (SI)",
+        "1"
+       ],
+       [
+        "C",
+        "Curie constant",
+        "\\text{K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J/K}"
+       ],
+       [
+        "p_{\\text{eff}}",
+        "effective Bohr magneton number",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the $(2J+1)$ Zeeman energies of one localized ion in $\\mathbf{B} = B\\hat{\\mathbf{z}}$ as $E_{m_J} = m_J g_J \\mu_B B$ for $m_J = -J, -J+1, \\dots, J$.",
+     "Define $y = \\frac{g_J \\mu_B B}{k_B T} = \\frac{x}{J}$ and sum the finite geometric series for the single-ion canonical partition function: $Z = \\sum_{m_J=-J}^{J} e^{-m_J y} = \\frac{e^{(J+1/2)y} - e^{-(J+1/2)y}}{e^{y/2} - e^{-y/2}} = \\frac{\\sinh\\left(\\frac{2J+1}{2J}x\\right)}{\\sinh\\left(\\frac{x}{2J}\\right)}$.",
+     "From the Helmholtz free energy $F = -N k_B T \\ln Z$, compute the magnetization $M = -\\frac{1}{V}\\frac{\\partial F}{\\partial B} = n k_B T \\frac{\\partial \\ln Z}{\\partial x}\\frac{\\partial x}{\\partial B}$.",
+     "Differentiate $\\ln Z$ to obtain $\\frac{\\partial \\ln Z}{\\partial x} = \\frac{2J+1}{2J}\\coth\\left(\\frac{2J+1}{2J}x\\right) - \\frac{1}{2J}\\coth\\left(\\frac{x}{2J}\\right) \\equiv B_J(x)$; substituting $\\frac{\\partial x}{\\partial B} = \\frac{g_J \\mu_B J}{k_B T}$ yields $M = n g_J \\mu_B J\\, B_J(x)$.",
+     "In the weak-field/high-temperature limit $x \\ll 1$, use $\\coth u \\approx \\frac{1}{u} + \\frac{u}{3}$ to find $B_J(x) \\approx \\frac{(2J+1)^2 - 1}{12 J^2}x = \\frac{J+1}{3J}x$.",
+     "Substitute this linear approximation into $M$ and take $\\chi = \\frac{\\mu_0 M}{B}$ to arrive at Curie's law: $\\chi = \\frac{\\mu_0 n g_J^2 \\mu_B^2 J(J+1)}{3 k_B T} = \\frac{C}{T}$."
+    ],
+    "example": "Consider gadolinium sulfate octahydrate, $\\text{Gd}_2(\\text{SO}_4)_3\\cdot 8\\text{H}_2\\text{O}$, used in classic Brillouin-function tests. Each $\\text{Gd}^{3+}$ ion has a half-filled $4f^7$ shell ($L=0, S=J=7/2, g_J=2$) with ion density $n = 4.85 \\times 10^{27}\\text{ m}^{-3}$. (1) The effective magneton number is $p_{\\text{eff}} = 2\\sqrt{\\frac{7}{2}\\cdot\\frac{9}{2}} = \\sqrt{63} \\approx 7.94$, giving a Curie constant $C = \\frac{\\mu_0 n p_{\\text{eff}}^2 \\mu_B^2}{3 k_B} = \\frac{(4.85\\times 10^{27})(63)(1.081\\times 10^{-52})}{3(1.381\\times 10^{-23})} = 0.80\\text{ K}$ and room-temperature susceptibility $\\chi(300\\text{ K}) = 2.66 \\times 10^{-3}$. (2) In $B = 2.0\\text{ T}$, the maximum Zeeman energy is $g_J \\mu_B J B = 7\\mu_B B = 1.30 \\times 10^{-22}\\text{ J}$. At $T = 300\\text{ K}$, $x = \\frac{1.30\\times 10^{-22}}{4.14\\times 10^{-21}} = 0.0314 \\ll 1$, so $B_{7/2}(x) \\approx \\frac{3}{7}x = 1.34\\%$ of saturation (linear Curie regime). Cooling to $T = 1.3\\text{ K}$ raises $x$ to $7.23$, giving $B_{7/2}(7.23) = \\frac{8}{7}\\coth(8.27) - \\frac{1}{7}\\coth(1.03) = 0.959$—reaching $95.9\\%$ of full saturation.",
+    "numbers": "Room-temperature volume susceptibilities of paramagnetic salts are typically $10^{-4}\\text{--}10^{-3}$; Curie constants $C \\sim 0.1\\text{--}10\\text{ K}$; saturation ($x > 5$) is readily reached at liquid-helium temperatures ($1\\text{--}4\\text{ K}$) in fields of a few tesla.",
+    "history": "In 1895, Pierre Curie systematically measured the temperature dependence of magnetic susceptibilities and established the empirical law $\\chi = C/T$. Paul Langevin provided the classical statistical explanation in 1905, and Léon Brillouin generalized it to quantized angular momentum in 1927; in 1952, Warren Henry measured magnetization curves of chrome alum, iron ammonium alum, and gadolinium sulfate down to $1.3\\text{ K}$, confirming the Brillouin curves across multiple $J$ values.",
+    "applications": "Reversible magnetic entropy changes in paramagnetic salts drive adiabatic demagnetization refrigeration (ADR) down to millikelvin temperatures, and paramagnetic $\\text{Gd}^{3+}$ complexes serve as the workhorse contrast agents in clinical MRI.",
+    "misconceptions": [
+     "Misconception: Cooling a paramagnet causes its magnetization to grow without bound as $M \\propto B/T$. Correction: Curie's law holds only for $g_J \\mu_B J B \\ll k_B T$; at low $T$ and high $B$, magnetization saturates at $M_s = n g_J \\mu_B J$ (Brillouin saturation), and real materials eventually undergo magnetic ordering due to inter-ion interactions.",
+     "Misconception: The free-ion formula $g_J\\sqrt{J(J+1)}$ always predicts the measured Curie constant of any magnetic ion. Correction: In $3d$ transition-metal salts, the crystal electric field quenches orbital angular momentum so experiment matches the spin-only value $2\\sqrt{S(S+1)}$; shielded $4f$ rare-earth ions follow $g_J\\sqrt{J(J+1)}$.",
+     "Misconception: Every paramagnetic material obeys $\\chi \\propto 1/T$. Correction: Conduction electrons in metals exhibit nearly temperature-independent Pauli paramagnetism, and Van Vleck paramagnetism is also temperature-independent; $\\chi = C/T$ specifically describes non-interacting localized moments."
+    ],
+    "quiz": [
+     {
+      "q": "At fixed low temperature $T$, what happens to the magnetization $M$ of an ideal Curie paramagnet as the applied field $B$ increases into the regime $g_J \\mu_B J B \\gg k_B T$?",
+      "options": [
+       "It keeps increasing linearly as $M \\propto B$ without limit",
+       "It peaks and then returns to zero due to thermal agitation",
+       "It bends away from Curie's law and saturates toward $M_s = n g_J \\mu_B J$",
+       "It reverses sign and becomes diamagnetic"
+      ],
+      "answer": 2,
+      "explain": "When $x = g_J \\mu_B J B/(k_B T) \\gg 1$, the Brillouin function approaches $1$, meaning nearly all moments are aligned with the field and $M$ saturates at $M_s$."
+     },
+     {
+      "q": "Why does the spin-only expression $p_{\\text{eff}} = 2\\sqrt{S(S+1)}$ fit $3d$ transition-metal salts better than $g_J\\sqrt{J(J+1)}$, whereas rare-earth ($4f$) salts closely obey $g_J\\sqrt{J(J+1)}$?",
+      "options": [
+       "$3d$ electrons have zero orbital quantum number $L$",
+       "Exposed $3d$ orbitals interact strongly with the crystal electric field, quenching their orbital angular momentum, whereas $4f$ shells are shielded by outer $5s,5p$ electrons",
+       "Rare-earth ions possess only spin magnetic moments",
+       "$3d$ transition-metal salts behave as free-electron gases rather than localized moments"
+      ],
+      "answer": 1,
+      "explain": "Crystal-field splitting locks $3d$ electrons into real orbital combinations with $\\langle L_z \\rangle = 0$ (orbital quenching), while inner $4f$ shells are screened from the crystal field and retain strong $J$ coupling."
+     },
+     {
+      "q": "If you double the absolute temperature $T$ of an ideal Curie paramagnet in the weak-field regime ($x \\ll 1$) at fixed $B$, how does its susceptibility $\\chi$ change?",
+      "options": [
+       "Increases by a factor of 4",
+       "Increases by a factor of 2",
+       "Stays unchanged",
+       "Decreases to half its value"
+      ],
+      "answer": 3,
+      "explain": "By Curie's law $\\chi = C/T$, susceptibility is inversely proportional to $T$, so doubling $T$ halves $\\chi$."
+     }
+    ]
+   }
+  },
+  "pauli_paramagnetism": {
+   "zh": {
+    "summary": "金属传导电子受泡利不相容原理制约，在 $T \\ll T_F$ 时只有费米面附近宽度约 $\\mu_B B$ 的薄层电子能翻转自旋以顺应外磁场，因而呈现极微弱且几乎与温度无关的泡利顺磁性 $\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)$。",
+    "analogy": "把金属里自旋向上和自旋向下的电子态想象成两座并排的立体停车场，每一层都已停满车，一直停到顶层的“费米楼层”。外磁场相当于把其中一座车库整体下沉半层、另一座抬高半层，诱使汽车向更低的那座转移；但深埋在底层的汽车被周围的车死死堵住，根本无法换库，只有最顶层费米面边缘的极少数车辆能开到对面去。这个类比直观展现了不相容原理的“锁死”效应，但它把电子当成了彼此无关的孤立车辆——真实金属中电子之间的库仑交换作用（斯通纳增强）会让车辆产生“结伴换库”的集体趋势，在铁、镍或钯中尤为显著。",
+    "principle": [
+     "在 1920 年代，经典自由电子论曾遭遇一个尖锐矛盾：如果钠、铝等简单金属中的传导电子（密度 $n \\sim 10^{28}\\text{ m}^{-3}$）像经典局域自旋一样服从居里定律 $\\chi_{\\text{Curie}} = \\frac{\\mu_0 n \\mu_B^2}{k_B T}$，那么室温下其磁化率应高达 $\\sim 10^{-3}$，且在液氦温度下飙升至 $\\sim 10^{-1}$。然而实验测得简单金属的顺磁磁化率仅为 $\\sim 10^{-5}$，而且从室温降到液氦温度几乎纹丝不动！",
+     "1927 年，沃尔夫冈·泡利用费米—狄拉克统计漂亮地解开了这一谜题。金属中的传导电子是高度简并的费米气体，费米温度 $T_F = E_F/k_B \\sim 10^4\\text{--}10^5\\text{ K}$ 远高于室温。没有磁场时，磁矩平行与反平行于 $z$ 轴的两个自旋子带态密度各占总态密度的一半 $\\frac{1}{2}g(E)$，填充至同一费米能 $E_F$。施加外磁场 $\\mathbf{B}$ 后，磁矩顺场（能量降低 $-\\mu_B B$）与逆场（能量升高 $+\\mu_B B$）的两个子带在能量上相对错开 $2\\mu_B B$。为了恢复两子带统一的化学势 $\\mu$，能量高于 $\\mu$ 的逆场电子会翻转自旋落入顺场子带的空态中；但深处 $E \\ll E_F - \\mu_B B$ 的电子两翼均已填满，受泡利不相容原理禁止，无法翻转。在交互动画中拖动外磁场 $B$ 时，你能清楚地看到左右两个自旋态密度子带相对上下滑动，唯有费米面附近薄层内的电子完成“跨带翻转”；而当你拖动温度 $T$（保持 $T \\ll T_F$）时，费米分布边缘虽然略有展宽，但净自旋差与磁化率几乎纹丝不动。",
+     "由此算得的净顺场电子密度差为 $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B\\,g(E_F)$，给出**泡利顺磁磁化率** $\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)$。对三维自由电子气，$g(E_F) = \\frac{3n}{2E_F}$，故 $\\chi_{\\text{Pauli}} = \\frac{3T}{2T_F}\\chi_{\\text{Curie}}$——直观说明只有约 $T/T_F \\sim 1\\%$ 比例的电子真正参与了顺磁响应！结合同为弱场自由电子效应的朗道抗磁性 $\\chi_{\\text{Landau}} = -\\frac{1}{3}\\chi_{\\text{Pauli}}$，独立自由电子气的净磁化率为 $\\frac{2}{3}\\chi_{\\text{Pauli}}$（仍为顺磁）。",
+     "独立电子与 $T \\ll T_F$ 近似在两方面需要修正：首先，温度升高带来的索末菲展开修正为 $-\\frac{\\pi^2}{12}(T/T_F)^2$，在室温下仅约 $10^{-4}$ 量级；其次，真实金属中能带有效质量会改变 $g(E_F)$，更重要的是电子—电子交换相互作用引入**斯通纳增强因子**（Stoner enhancement）$\\chi = \\frac{\\chi_{\\text{Pauli}}}{1 - I g(E_F)/2}$。在钯（Pd）和铂（Pt）等过渡金属中，$d$ 带费米面态密度极高，使 $I g(E_F)/2$ 接近 $1$，泡利磁化率被放大十倍以上（所谓“近铁磁金属”）；一旦 $I g(E_F)/2 > 1$，系统就会失稳并自发劈裂为巡游铁磁体（如 Fe、Co、Ni）。"
+    ],
+    "equations": [
+     {
+      "name": "泡利顺磁磁化率（一般能带）",
+      "tex": "\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)",
+      "meaning": "任意独立电子能带金属在 $T \\ll T_F$ 且 $\\mu_B B \\ll E_F$ 下的自旋顺磁磁化率，直接正比于费米能处的总态密度 $g(E_F)$。",
+      "vars": [
+       [
+        "\\chi_{\\text{Pauli}}",
+        "泡利体积磁化率（SI）",
+        "1"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率",
+        "\\text{N/A}^2"
+       ],
+       [
+        "\\mu_B",
+        "玻尔磁子",
+        "\\text{J/T}"
+       ],
+       [
+        "g(E_F)",
+        "费米能处总态密度（含双自旋）",
+        "\\text{J}^{-1}\\text{m}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "三维自由电子气与居里定律之比",
+      "tex": "\\chi_{\\text{Pauli}} = \\frac{3 n \\mu_0 \\mu_B^2}{2 E_F} = \\frac{3 T}{2 T_F}\\,\\chi_{\\text{Curie}}",
+      "meaning": "对三维抛物线能带代入 $g(E_F) = \\frac{3n}{2E_F}$ 所得结果，定量表明泡利不相容原理将顺磁响应压低了 $T/T_F$ 量级。",
+      "vars": [
+       [
+        "n",
+        "传导电子数密度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "E_F",
+        "费米能",
+        "\\text{J}"
+       ],
+       [
+        "T_F",
+        "费米温度 E_F/k_B",
+        "\\text{K}"
+       ],
+       [
+        "\\chi_{\\text{Curie}}",
+        "同密度经典自旋 1/2 的居里磁化率",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "低温索末菲修正",
+      "tex": "\\chi_{\\text{Pauli}}(T) = \\mu_0 \\mu_B^2 g(E_F)\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{T}{T_F}\\right)^2\\right]",
+      "meaning": "三维自由电子气在 $T \\ll T_F$ 下的领先阶温度依赖，解释了简单金属顺磁磁化率几乎不随温度变化的实验事实。",
+      "vars": [
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ],
+       [
+        "T_F",
+        "费米温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "斯通纳交换增强",
+      "tex": "\\chi_{\\text{Stoner}} = \\frac{\\chi_{\\text{Pauli}}}{1 - \\frac{1}{2} I g(E_F)}",
+      "meaning": "计入巡游电子间短程库仑交换作用（斯通纳参量 $I$）后的增强磁化率；当分母趋于零（斯通纳判据 $\\frac{1}{2} I g(E_F) > 1$）时发生巡游铁磁相变。",
+      "vars": [
+       [
+        "\\chi_{\\text{Stoner}}",
+        "交换增强后的自旋磁化率",
+        "1"
+       ],
+       [
+        "I",
+        "斯通纳交换参量",
+        "\\text{J}\\cdot\\text{m}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将传导电子分为磁矩平行于外磁场（能量 $E = \\varepsilon_k - \\mu_B B$）与反平行于外磁场（能量 $E = \\varepsilon_k + \\mu_B B$）两个子带，每个子带在零场下的态密度均为 $\\frac{1}{2}g(\\varepsilon)$。",
+     "热平衡时两子带共享同一化学势 $\\mu$，因此顺场与逆场电子数密度分别为 $n_\\parallel = \\int_0^\\infty \\frac{1}{2}g(E + \\mu_B B)f(E)\\,dE$ 和 $n_{\\text{anti}} = \\int_0^\\infty \\frac{1}{2}g(E - \\mu_B B)f(E)\\,dE$，其中 $f(E)$ 为费米—狄拉克分布函数。",
+     "在弱场条件 $\\mu_B B \\ll E_F$ 下对 $g(E \\pm \\mu_B B)$ 作一阶泰勒展开，求差得 $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B \\int_0^\\infty g'(E)f(E)\\,dE$。",
+     "利用分部积分（边界项因 $g(0)=0$ 和 $f(\\infty)=0$ 消失），将其化为 $n_\\parallel - n_{\\text{anti}} = \\mu_B B \\int_0^\\infty g(E)\\left(-\\frac{\\partial f}{\\partial E}\\right)dE$。",
+     "当 $T \\ll T_F$ 时，$-\\frac{\\partial f}{\\partial E}$ 是集中在 $E = E_F$ 附近的尖峰，近似为 $\\delta(E - E_F)$，由此得出 $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B\\,g(E_F)$。",
+     "计算磁化强度 $M = \\mu_B(n_\\parallel - n_{\\text{anti}}) = \\mu_B^2 g(E_F) B$，并由 $\\chi_{\\text{Pauli}} = \\frac{\\mu_0 M}{B}$ 得到 $\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)$；对三维自由电子气代入 $g(E_F) = \\frac{3n}{2E_F}$ 即得 $\\chi_{\\text{Pauli}} = \\frac{3n\\mu_0\\mu_B^2}{2E_F}$。"
+    ],
+    "example": "计算典型自由电子金属钠（Na）的泡利顺磁磁化率，并与经典居里值对比。已知钠的价电子数密度 $n = 2.65 \\times 10^{28}\\text{ m}^{-3}$，费米能 $E_F = 3.24\\text{ eV} = 5.19 \\times 10^{-19}\\text{ J}$（对应费米温度 $T_F = 3.76 \\times 10^4\\text{ K}$），常数 $\\mu_0 \\mu_B^2 = 1.081 \\times 10^{-52}\\text{ J}\\cdot\\text{m}^3$。第一步，计算自由电子泡利磁化率：$\\chi_{\\text{Pauli}} = \\frac{3 n \\mu_0 \\mu_B^2}{2 E_F} = \\frac{1.5(2.65 \\times 10^{28})(1.081 \\times 10^{-52})}{5.19 \\times 10^{-19}} = 8.27 \\times 10^{-6}$。第二步，计算同等密度经典电子气在室温 $T = 300\\text{ K}$ 下的居里磁化率：$\\chi_{\\text{Curie}} = \\frac{\\mu_0 n \\mu_B^2}{k_B T} = \\frac{(2.65 \\times 10^{28})(1.081 \\times 10^{-52})}{(1.381 \\times 10^{-23})(300)} = 6.91 \\times 10^{-4}$，可见泡利值仅为经典值的 $\\frac{3T}{2T_F} = 1.2\\%$（小约 $84$ 倍）。第三步，计入朗道抗磁性（$-\\frac{1}{3}\\chi_{\\text{Pauli}} = -2.76 \\times 10^{-6}$）后自由电子净值为 $+5.52 \\times 10^{-6}$；实验测得钠的总磁化率为 $+8.5 \\times 10^{-6}$，高出的部分正反映了电子—电子斯通纳交换增强效应（扣除了 $\\text{Na}^+$ 离子实约 $-2 \\times 10^{-6}$ 的抗磁贡献后，实测自旋磁化率约 $1.4 \\times 10^{-5}$）。",
+    "numbers": "简单金属的泡利磁化率（SI）：Na 约 $8.3 \\times 10^{-6}$（自由电子值），K 约 $5.3 \\times 10^{-6}$，Al 约 $1.6 \\times 10^{-5}$（实测总 $\\chi \\approx +2.1 \\times 10^{-5}$）；强斯通纳增强金属 Pd 实测总磁化率高达 $+8.0 \\times 10^{-4}$。",
+    "history": "1927 年，沃尔夫冈·泡利首次将刚刚建立的费米—狄拉克统计应用于金属传导电子的自旋磁性，成功解释了金属顺磁磁化率既微弱又不随温度变化的长期难题。这一工作不仅早于索末菲完整的金属电子论，也成为量子统计在固体物理中取得的首批决定性胜利之一。",
+    "applications": "核磁共振中的奈特位移（Knight shift）直接正比于 $\\chi_{\\text{Pauli}}$，是测量金属费米面态密度 $g(E_F)$ 和检验超导自旋单态配对（$T < T_c$ 时泡利磁化率趋零）的核心实验探针。",
+    "misconceptions": [
+     "误区：金属里泡利顺磁性很弱，是因为自由电子的自旋磁矩比束缚电子小。纠正：自由电子的磁矩同样是 $1\\,\\mu_B$；磁化率比居里定律小两个数量级，完全是因为泡利不相容原理锁死了费米海深处绝大多数电子，只有约 $T/T_F$ 的电子能参与翻转。",
+     "误区：在磁场中，顺场子带和逆场子带的费米能（化学势）会变得一高一低。纠正：热平衡要求两子带保持完全相同的化学势 $\\mu$；正是为了拉平因塞曼移动产生的化学势差，电子才从逆场子带翻转进入顺场子带。",
+     "误区：泡利顺磁性严格不随温度变化，任何温度下都是常数。纠正：仅在简并区 $T \\ll T_F$ 下近乎恒定（存在 $-\\frac{\\pi^2}{12}(T/T_F)^2$ 微小修正）；若将电子气加热到非简并区 $T \\gg T_F$（如轻掺杂半导体中），费米—狄拉克分布退化为玻尔兹曼分布，磁化率将平滑过渡回居里 $1/T$ 定律。"
+    ],
+    "quiz": [
+     {
+      "q": "钠（Na）在室温下的顺磁磁化率比同密度经典居里定律预言的小了近两个数量级，其根本原因是什么？",
+      "options": [
+       "受泡利不相容原理限制，只有费米面附近薄层内的电子能翻转自旋，有效参与比例约 $3T/(2T_F)$",
+       "钠原子的核电荷屏蔽了外磁场",
+       "自由电子的磁矩远小于 $1\\,\\mu_B$",
+       "钠的朗道抗磁性几乎完全抵消了泡利顺磁性"
+      ],
+      "answer": 0,
+      "explain": "费米海深处的上下自旋态均已占满，无法翻转；只有费米能 $E_F$ 附近宽度约 $\\mu_B B$ 的电子可翻转，使 $\\chi_{\\text{Pauli}} = \\frac{3T}{2T_F}\\chi_{\\text{Curie}}$。"
+     },
+     {
+      "q": "在 $T \\ll T_F$ 的三维自由电子气模型（$m^* = m_e$）中，泡利自旋顺磁性与朗道轨道抗磁性叠加后的净磁化率是多少？",
+      "options": [
+       "$0$（完全抵消）",
+       "$-\\frac{1}{3}\\chi_{\\text{Pauli}}$（净抗磁）",
+       "$\\frac{2}{3}\\chi_{\\text{Pauli}}$（净顺磁）",
+       "$\\frac{4}{3}\\chi_{\\text{Pauli}}$（顺磁增强）"
+      ],
+      "answer": 2,
+      "explain": "自由电子的朗道抗磁磁化率为 $\\chi_{\\text{Landau}} = -\\frac{1}{3}\\chi_{\\text{Pauli}}$，两者相加得 $\\chi_{\\text{cond}} = \\frac{2}{3}\\chi_{\\text{Pauli}}$，仍为顺磁性。"
+     },
+     {
+      "q": "将简单金属从 $10\\text{ K}$ 升温至 $300\\text{ K}$（仍满足 $T \\ll T_F$），其泡利顺磁磁化率 $\\chi_{\\text{Pauli}}$ 将如何变化？",
+      "options": [
+       "按 $1/T$ 急剧下降为原来的 $1/30$",
+       "几乎保持不变，仅随 $(T/T_F)^2$ 出现极微小的下降",
+       "按 $T^2$ 急剧上升",
+       "在德拜温度处发生符号反转"
+      ],
+      "answer": 1,
+      "explain": "由索末菲展开 $\\chi_{\\text{Pauli}}(T) = \\chi_{\\text{Pauli}}(0)[1 - \\frac{\\pi^2}{12}(T/T_F)^2]$，因 $T_F \\sim 10^4\\text{--}10^5\\text{ K}$，从 $10\\text{ K}$ 到 $300\\text{ K}$ 变化不到万分之一。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Constrained by the Pauli exclusion principle, only conduction electrons within a thin energy shell of width $\\sim \\mu_B B$ around the Fermi surface can flip their spins at $T \\ll T_F$, yielding a tiny, nearly temperature-independent Pauli paramagnetic susceptibility $\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)$.",
+    "analogy": "Imagine the spin-up and spin-down conduction states as two twin multi-story parking garages filled bumper-to-bumper up to the top \"Fermi floor.\" Applying a magnetic field lowers one garage by half a story and raises the other, enticing cars to drive over to the lower garage; yet cars deep in the basement are boxed in with nowhere to move, so only a sliver of cars on the top floor can switch sides. This picture captures Pauli blocking well, though it treats cars as non-interacting—in real metals, electron-electron exchange (Stoner enhancement) makes electrons prefer switching collectively, strongly boosting the response in palladium or driving ferromagnetism in iron.",
+    "principle": [
+     "Classical free-electron theory ran into a striking paradox in the 1920s: if conduction electrons in simple metals like sodium or aluminum ($n \\sim 10^{28}\\text{ m}^{-3}$) obeyed Curie's law $\\chi_{\\text{Curie}} = \\frac{\\mu_0 n \\mu_B^2}{k_B T}$, their susceptibility would be $\\sim 10^{-3}$ at room temperature and surge to $\\sim 10^{-1}$ at liquid-helium temperatures. Instead, experiments showed a feeble susceptibility of $\\sim 10^{-5}$ that barely budged with temperature.",
+     "In 1927, Wolfgang Pauli resolved the paradox using Fermi–Dirac statistics. Conduction electrons form a deeply degenerate Fermi gas with Fermi temperature $T_F = E_F/k_B \\sim 10^4\\text{--}10^5\\text{ K} \\gg T$. In zero field, the spin sub-bands with moments parallel and antiparallel to $\\mathbf{B}$ each have density of states $\\frac{1}{2}g(E)$ and fill up to $E_F$. Turning on $\\mathbf{B}$ shifts the parallel sub-band down by $-\\mu_B B$ and the antiparallel sub-band up by $+\\mu_B B$. To maintain a common chemical potential $\\mu$, antiparallel electrons just above $\\mu$ flip their spins into empty parallel states; electrons deep inside the Fermi sea ($E \\ll E_F - \\mu_B B$) cannot flip because all target states are occupied. In the interactive animation, increasing the field slider $B$ visibly slides the two spin-split DOS sub-bands past each other and transfers only the thin sliver of states around $E_F$, whereas sweeping temperature $T$ (with $T \\ll T_F$) slightly smears the Fermi edge while leaving the net spin imbalance and $\\chi_{\\text{Pauli}}$ nearly flat.",
+     "The resulting spin density imbalance is $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B\\,g(E_F)$, giving the **Pauli paramagnetic susceptibility** $\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)$. For a 3D free-electron gas where $g(E_F) = \\frac{3n}{2E_F}$, this becomes $\\chi_{\\text{Pauli}} = \\frac{3T}{2T_F}\\chi_{\\text{Curie}}$—showing directly that only a fraction $\\sim T/T_F \\sim 1\\%$ of electrons participate compared to a classical gas. Combining Pauli spin paramagnetism with Landau orbital diamagnetism ($\\chi_{\\text{Landau}} = -\\frac{1}{3}\\chi_{\\text{Pauli}}$ for $m^* = m_e$) yields a net free-electron susceptibility of $+\\frac{2}{3}\\chi_{\\text{Pauli}}$.",
+     "Two key refinements go beyond the $T=0$ independent-electron model. First, finite temperature introduces a tiny Sommerfeld correction proportional to $-\\frac{\\pi^2}{12}(T/T_F)^2$ (parts per $10^4$ at room temperature). Second, band structure alters $g(E_F)$ and electron-electron exchange amplifies the spin response via the **Stoner enhancement factor**, $\\chi = \\frac{\\chi_{\\text{Pauli}}}{1 - \\frac{1}{2}I g(E_F)}$. In transition metals like Pd and Pt with high $d$-band $g(E_F)$, $\\frac{1}{2}I g(E_F)$ approaches $1$ and boosts $\\chi$ by an order of magnitude (nearly ferromagnetic metals); once $\\frac{1}{2}I g(E_F) > 1$, the paramagnetic state becomes unstable and splits spontaneously into an itinerant ferromagnet (Fe, Co, Ni)."
+    ],
+    "equations": [
+     {
+      "name": "Pauli paramagnetic susceptibility (general band)",
+      "tex": "\\chi_{\\text{Pauli}} = \\mu_0 \\mu_B^2 g(E_F)",
+      "meaning": "Spin paramagnetic susceptibility of independent conduction electrons for $T \\ll T_F$ and $\\mu_B B \\ll E_F$, directly proportional to the total density of states at the Fermi energy.",
+      "vars": [
+       [
+        "\\chi_{\\text{Pauli}}",
+        "Pauli volume susceptibility (SI)",
+        "1"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability",
+        "\\text{N/A}^2"
+       ],
+       [
+        "\\mu_B",
+        "Bohr magneton",
+        "\\text{J/T}"
+       ],
+       [
+        "g(E_F)",
+        "total density of states (both spins) at E_F",
+        "\\text{J}^{-1}\\text{m}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "3D free-electron gas vs. Curie's law",
+      "tex": "\\chi_{\\text{Pauli}} = \\frac{3 n \\mu_0 \\mu_B^2}{2 E_F} = \\frac{3 T}{2 T_F}\\,\\chi_{\\text{Curie}}",
+      "meaning": "Evaluates $\\chi_{\\text{Pauli}}$ using $g(E_F) = \\frac{3n}{2E_F}$ for a 3D parabolic band, showing quantitatively how Fermi degeneracy suppresses susceptibility by $O(T/T_F)$.",
+      "vars": [
+       [
+        "n",
+        "conduction electron density",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "E_F",
+        "Fermi energy",
+        "\\text{J}"
+       ],
+       [
+        "T_F",
+        "Fermi temperature E_F/k_B",
+        "\\text{K}"
+       ],
+       [
+        "\\chi_{\\text{Curie}}",
+        "classical spin-1/2 Curie susceptibility at density n",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Low-temperature Sommerfeld correction",
+      "tex": "\\chi_{\\text{Pauli}}(T) = \\mu_0 \\mu_B^2 g(E_F)\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{T}{T_F}\\right)^2\\right]",
+      "meaning": "Leading finite-temperature dependence for a 3D free-electron gas at $T \\ll T_F$, explaining why simple metals have nearly constant paramagnetic susceptibility.",
+      "vars": [
+       [
+        "T",
+        "absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "T_F",
+        "Fermi temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Stoner exchange enhancement",
+      "tex": "\\chi_{\\text{Stoner}} = \\frac{\\chi_{\\text{Pauli}}}{1 - \\frac{1}{2} I g(E_F)}",
+      "meaning": "Spin susceptibility enhanced by short-range electron-electron exchange interaction (Stoner parameter $I$); divergence at $\\frac{1}{2} I g(E_F) > 1$ marks the Stoner instability to itinerant ferromagnetism.",
+      "vars": [
+       [
+        "\\chi_{\\text{Stoner}}",
+        "exchange-enhanced spin susceptibility",
+        "1"
+       ],
+       [
+        "I",
+        "Stoner exchange parameter",
+        "\\text{J}\\cdot\\text{m}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Separate conduction electrons into two spin sub-bands with moments parallel ($E = \\varepsilon_k - \\mu_B B$) and antiparallel ($E = \\varepsilon_k + \\mu_B B$) to $\\mathbf{B}$, each carrying half the zero-field density of states $\\frac{1}{2}g(\\varepsilon)$.",
+     "In thermal equilibrium both sub-bands share one chemical potential $\\mu$, giving densities $n_\\parallel = \\int_0^\\infty \\frac{1}{2}g(E + \\mu_B B)f(E)\\,dE$ and $n_{\\text{anti}} = \\int_0^\\infty \\frac{1}{2}g(E - \\mu_B B)f(E)\\,dE$, where $f(E)$ is the Fermi–Dirac distribution.",
+     "Expand $g(E \\pm \\mu_B B)$ to first order for weak fields ($\\mu_B B \\ll E_F$) and subtract: $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B \\int_0^\\infty g'(E)f(E)\\,dE$.",
+     "Integrate by parts (boundary terms vanish because $g(0) = 0$ and $f(\\infty) = 0$) to obtain $n_\\parallel - n_{\\text{anti}} = \\mu_B B \\int_0^\\infty g(E)\\left(-\\frac{\\partial f}{\\partial E}\\right)dE$.",
+     "For $T \\ll T_F$, $-\\frac{\\partial f}{\\partial E}$ is sharply peaked at $E_F$ and acts as $\\delta(E - E_F)$, yielding $n_\\parallel - n_{\\text{anti}} \\approx \\mu_B B\\,g(E_F)$.",
+     "Form the magnetization $M = \\mu_B(n_\\parallel - n_{\\text{anti}}) = \\mu_B^2 g(E_F) B$ and take $\\chi_{\\text{Pauli}} = \\frac{\\mu_0 M}{B} = \\mu_0 \\mu_B^2 g(E_F)$; substituting $g(E_F) = \\frac{3n}{2E_F}$ for 3D free electrons gives $\\chi_{\\text{Pauli}} = \\frac{3 n \\mu_0 \\mu_B^2}{2 E_F}$."
+    ],
+    "example": "Calculate the Pauli susceptibility of sodium (Na) and compare it with the classical Curie prediction. Sodium has valence electron density $n = 2.65 \\times 10^{28}\\text{ m}^{-3}$ and Fermi energy $E_F = 3.24\\text{ eV} = 5.19 \\times 10^{-19}\\text{ J}$ ($T_F = 3.76 \\times 10^4\\text{ K}$), with $\\mu_0 \\mu_B^2 = 1.081 \\times 10^{-52}\\text{ J}\\cdot\\text{m}^3$. Step 1: $\\chi_{\\text{Pauli}} = \\frac{3 n \\mu_0 \\mu_B^2}{2 E_F} = \\frac{1.5(2.65 \\times 10^{28})(1.081 \\times 10^{-52})}{5.19 \\times 10^{-19}} = 8.27 \\times 10^{-6}$. Step 2: a classical spin-$1/2$ gas of the same density at $T = 300\\text{ K}$ would give $\\chi_{\\text{Curie}} = \\frac{\\mu_0 n \\mu_B^2}{k_B T} = \\frac{(2.65 \\times 10^{28})(1.081 \\times 10^{-52})}{(1.381 \\times 10^{-23})(300)} = 6.91 \\times 10^{-4}$—about $84$ times larger (ratio $\\frac{3T}{2T_F} = 1.2\\%$). Step 3: adding Landau diamagnetism ($-\\frac{1}{3}\\chi_{\\text{Pauli}} = -2.76 \\times 10^{-6}$) gives a free-electron net value of $+5.52 \\times 10^{-6}$; the higher experimental total susceptibility of Na ($+8.5 \\times 10^{-6}$, even after $-2 \\times 10^{-6}$ $\\text{Na}^+$ core diamagnetism) reflects Stoner exchange enhancement raising the spin susceptibility to $\\approx 1.4 \\times 10^{-5}$.",
+    "numbers": "Free-electron Pauli susceptibilities (SI): Na $\\approx 8.3 \\times 10^{-6}$, K $\\approx 5.3 \\times 10^{-6}$, Al $\\approx 1.6 \\times 10^{-5}$ (measured total $\\approx +2.1 \\times 10^{-5}$); strongly Stoner-enhanced Pd reaches a measured total susceptibility of $+8.0 \\times 10^{-4}$.",
+    "history": "In 1927, Wolfgang Pauli applied the newly formulated Fermi–Dirac statistics to conduction-electron spins, resolving why metallic paramagnetism is both weak and nearly temperature-independent. This breakthrough predated Sommerfeld's full quantum theory of metals and provided one of the earliest decisive triumphs of quantum statistics in solids.",
+    "applications": "The NMR Knight shift in metals is directly proportional to $\\chi_{\\text{Pauli}}$, making it an essential probe of the Fermi-level density of states $g(E_F)$ and a classic test of spin-singlet Cooper pairing in superconductors (where the spin susceptibility vanishes as $T \\to 0$).",
+    "misconceptions": [
+     "Misconception: Pauli paramagnetism is weak because conduction electrons carry a smaller magnetic moment than bound electrons. Correction: Every electron carries $1\\,\\mu_B$; the susceptibility is suppressed by two orders of magnitude solely because the Pauli exclusion principle prevents deep Fermi-sea electrons from flipping.",
+     "Misconception: A magnetic field leaves the spin-up and spin-down sub-bands with different Fermi levels (chemical potentials). Correction: Thermal equilibrium enforces a single chemical potential $\\mu$ across both spin sub-bands; it is precisely the equalization of $\\mu$ that drives spins to flip into the lower-energy sub-band.",
+     "Misconception: Pauli susceptibility is strictly independent of temperature at all $T$. Correction: It is nearly constant only in the degenerate regime $T \\ll T_F$ (with a tiny $-\\frac{\\pi^2}{12}(T/T_F)^2$ shift); when heated into the non-degenerate limit $T \\gg T_F$ (as in lightly doped semiconductors), it smoothly crosses over to Curie's $1/T$ law."
+    ],
+    "quiz": [
+     {
+      "q": "Why is the room-temperature paramagnetic susceptibility of sodium roughly two orders of magnitude smaller than the classical Curie prediction?",
+      "options": [
+       "The Pauli exclusion principle restricts spin flips to a thin shell near $E_F$, suppressing $\\chi$ by a factor of $3T/(2T_F)$",
+       "Sodium nuclei screen out the external magnetic field",
+       "Free conduction electrons have a magnetic moment much smaller than $1\\,\\mu_B$",
+       "Landau diamagnetism cancels Pauli paramagnetism almost exactly in sodium"
+      ],
+      "answer": 0,
+      "explain": "Deep inside the Fermi sea both spin states are filled and cannot flip; only states near $E_F$ contribute, reducing the susceptibility to $\\chi_{\\text{Pauli}} = \\frac{3T}{2T_F}\\chi_{\\text{Curie}}$."
+     },
+     {
+      "q": "In the 3D free-electron model ($m^* = m_e$) at $T \\ll T_F$, what is the combined susceptibility of Pauli spin paramagnetism and Landau orbital diamagnetism?",
+      "options": [
+       "$0$ (exact cancellation)",
+       "$-\\frac{1}{3}\\chi_{\\text{Pauli}}$ (net diamagnetic)",
+       "$\\frac{2}{3}\\chi_{\\text{Pauli}}$ (net paramagnetic)",
+       "$\\frac{4}{3}\\chi_{\\text{Pauli}}$ (enhanced paramagnetic)"
+      ],
+      "answer": 2,
+      "explain": "Because $\\chi_{\\text{Landau}} = -\\frac{1}{3}\\chi_{\\text{Pauli}}$ for free electrons, the total conduction-electron susceptibility is $+\\frac{2}{3}\\chi_{\\text{Pauli}}$, remaining paramagnetic."
+     },
+     {
+      "q": "How does the Pauli susceptibility $\\chi_{\\text{Pauli}}$ of a simple metal change when temperature rises from $10\\text{ K}$ to $300\\text{ K}$ (still with $T \\ll T_F$)?",
+      "options": [
+       "It drops by a factor of $30$ following $1/T$",
+       "It stays nearly constant, decreasing only slightly by a correction proportional to $(T/T_F)^2$",
+       "It increases sharply as $T^2$",
+       "It flips sign at the Debye temperature"
+      ],
+      "answer": 1,
+      "explain": "By the Sommerfeld expansion $\\chi_{\\text{Pauli}}(T) = \\chi_{\\text{Pauli}}(0)[1 - \\frac{\\pi^2}{12}(T/T_F)^2]$, with $T_F \\sim 10^4\\text{--}10^5\\text{ K}$ the change between $10\\text{ K}$ and $300\\text{ K}$ is less than one part in $10^4$."
+     }
+    ]
+   }
+  },
+  "exchange": {
+   "zh": {
+    "summary": "交换相互作用并非磁偶极之间的磁力，而是电子间静电库仑排斥与泡利不相容原理（总波函数反对称性）协同产生的纯量子效应，正是它以电子伏特量级的静电能量差驱动了室温铁磁与反铁磁有序。",
+    "analogy": "想象两位讨厌挤在一起的住客（库仑排斥）住进一栋带特殊门禁规定的公寓（泡利原理）：如果两人穿着同色外套（自旋平行，自旋三重态），门禁强制他们必须待在不同房间（空间波函数反对称，接触概率为零），从而免去了互相挤撞的烦恼；如果穿着异色外套（自旋反平行，自旋单态），他们被允许挤进同一间房（空间波函数对称），更容易共享房间的公共好视野（如双原子间吸引势），但也增加彼此排斥。外套颜色本身没有任何引力或斥力，却通过规则间接决定了总能量！不过这个生活类比没有体现量子叠加态和原子轨道交叠积分的精细竞争——真实晶体中 $J_{\\text{ex}}$ 是正还是负，往往取决于动能降低与库仑排斥之间毫厘之差。",
+    "principle": [
+     "为什么铁（Fe）在高达 $1043\\text{ K}$ 的高温下依然能保持铁磁有序？初学者常以为是相邻原子小磁针之间的**磁偶极—偶极相互作用**把它们拉齐了。然而定量估算立刻否定了这一直觉：两个间隔 $r \\approx 2.5\\text{ Å}$、磁矩约 $2\\,\\mu_B$ 的铁原子之间的磁偶极能仅有 $U_{\\text{dip}} \\sim \\frac{\\mu_0 \\mu^2}{4\\pi r^3} \\sim 10^{-5}\\text{ eV}$，折合温度不过 $0.2\\text{ K}$——比铁的居里温度低了整整四个数量级！磁偶极力太弱，只能在微米尺度的磁畴形状和磁各向异性中发挥作用，绝不可能是室温磁有序的幕后推手。",
+     "真正的答案来自量子力学。考虑两个全同电子，即便哈密顿量 $\\hat{H}$ 中完全不含自旋项、只有动能与静电库仑相互作用，泡利不相容原理仍要求总波函数 $\\Psi(1,2) = \\psi_{\\text{space}}(\\mathbf{r}_1,\\mathbf{r}_2)\\chi_{\\text{spin}}(\\mathbf{s}_1,\\mathbf{s}_2)$ 在交换粒子标签时**反对称**。因此自旋取向直接绑定了空间对称性：自旋反平行的**单态**（$S=0$，$\\chi_S$ 反对称）必须搭配对称的空间波函数 $\\psi_S$，电子在两核之间聚集的概率更高；自旋平行的**三重态**（$S=1$，$\\chi_T$ 对称）必须搭配反对称的空间波函数 $\\psi_T$，当 $\\mathbf{r}_1 = \\mathbf{r}_2$ 时 $\\psi_T = 0$，仿佛在每个电子周围挖出一个“交换空穴”（exchange hole），自动把同向自旋的电子隔开，从而降低它们之间的库仑排斥能。",
+     "单态与三重态的能量差 $E_S - E_T \\equiv 2 J_{\\text{ex}}$ 虽然源于静电库仑能与动能，但在低能下可以等效写成一个极其简洁的自旋算符形式——**海森堡哈密顿量**（Heisenberg Hamiltonian）$\\hat{H}_{\\text{ex}} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$。在交互动画中拖动交换耦合旋钮 $J_{\\text{ex}}$ 或原子间距 $r$ 时，你会直观看到单态与三重态能级发生交叉与劈裂：当 $J_{\\text{ex}} > 0$ 时，三重态（平行自旋）能量更低，体系倾向**铁磁**排列（例如原子内的洪特第一规则，以及 Fe、Co、Ni）；当 $J_{\\text{ex}} < 0$ 时，单态（反平行自旋）能量更低，体系倾向**反铁磁**排列（例如 $\\text{H}_2$ 共价键中电子在双核间聚集降低动能和核吸引能，以及绝大多数磁性氧化物）。",
+     "严格来说，简单的两电子直接交换（Heitler–London 模型）和局域海森堡模型只是起点，在真实固体中磁交换呈现出更丰富的机制与适用边界：（1）由于波函数交叠随距离指数衰减，**直接交换**仅限于极近邻，其符号随 $d$ 壳层半径与原子间距之比变化（经验性的贝特—斯莱特曲线 Bethe–Slater curve）；（2）在 $\\text{MnO}$、铜氧化物等磁性绝缘体中，磁性离子相距太远，电子通过中间的非磁性氧离子 $\\text{O}^{2-}$ 发生虚跃迁，产生强反铁磁的**超交换**（superexchange）；（3）在稀土金属和磁性多层膜中，局域 $f$ 磁矩通过极化传导电子自旋进行长程振荡耦合，即 **RKKY 相互作用**；（4）在 Fe、Co、Ni 等金属铁磁体中，$3d$ 电子既局域又巡游，海森堡局域自旋模型仅作近似有效，必须结合能带斯通纳理论共同描述。"
+    ],
+    "equations": [
+     {
+      "name": "海森堡交换哈密顿量",
+      "tex": "\\hat{H}_{\\text{Heis}} = -\\sum_{\\langle i,j \\rangle} 2 J_{ij}\\,\\hat{\\mathbf{S}}_i \\cdot \\hat{\\mathbf{S}}_j",
+      "meaning": "将静电库仑能与泡利反对称性的联合效应映射为局域自旋算符的等效相互作用；$J_{ij} > 0$ 为铁磁耦合，$J_{ij} < 0$ 为反铁磁耦合。适用于局域磁矩且忽略自旋—轨道各向异性的近似。",
+      "vars": [
+       [
+        "\\hat{H}_{\\text{Heis}}",
+        "海森堡自旋哈密顿量",
+        "\\text{J}"
+       ],
+       [
+        "J_{ij}",
+        "格点 i 与 j 之间的交换积分（交换常数）",
+        "\\text{J}"
+       ],
+       [
+        "\\hat{\\mathbf{S}}_i",
+        "第 i 个格点的无量纲自旋算符（以 \\hbar 为单位）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "单态—三重态能级劈裂",
+      "tex": "J_{\\text{ex}} = \\frac{E_S - E_T}{2}",
+      "meaning": "定义两自旋 $1/2$ 体系有效交换常数的精确关系：$E_S$ 与 $E_T$ 分别为自旋单态（$S=0$）与三重态（$S=1$）的能量。",
+      "vars": [
+       [
+        "J_{\\text{ex}}",
+        "两体交换常数",
+        "\\text{J}"
+       ],
+       [
+        "E_S",
+        "自旋单态能量",
+        "\\text{J}"
+       ],
+       [
+        "E_T",
+        "自旋三重态能量",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "正交轨道的直接交换积分",
+      "tex": "K = \\iint \\phi_a^*(\\mathbf{r}_1)\\phi_b^*(\\mathbf{r}_2)\\frac{e^2}{4\\pi\\varepsilon_0 |\\mathbf{r}_1 - \\mathbf{r}_2|}\\phi_b(\\mathbf{r}_1)\\phi_a(\\mathbf{r}_2)\\,d^3r_1\\,d^3r_2",
+      "meaning": "当两个单电子轨道 $\\phi_a, \\phi_b$ 正交（如同一原子的不同轨道）时，$E_S - E_T = 2K > 0$，恒倾向平行自旋（洪特第一规则）；非正交近邻原子轨道还需计入交叠与动能项，导致 $J_{\\text{ex}}$ 可正可负。",
+      "vars": [
+       [
+        "K",
+        "静电交换积分",
+        "\\text{J}"
+       ],
+       [
+        "\\phi_a,\\phi_b",
+        "单电子空间波函数",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\text{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "平均场居里温度估算",
+      "tex": "k_B T_C = \\frac{2}{3} z J_{\\text{ex}} S(S+1)",
+      "meaning": "海森堡铁磁体（$z$ 个最近邻、自旋量子数 $S$）在分子场近似下的居里温度，将微观交换常数 $J_{\\text{ex}}$ 与宏观铁磁相变温度直接相连；因忽略自旋波涨落，通常略高估真实 $T_C$。",
+      "vars": [
+       [
+        "T_C",
+        "居里温度",
+        "\\text{K}"
+       ],
+       [
+        "z",
+        "最近邻配位数",
+        "1"
+       ],
+       [
+        "S",
+        "单格点自旋量子数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出双电子系统在忽略自旋—轨道耦合时的空间波函数：根据总波函数反对称要求，自旋单态（$S=0$）对应对称空间态 $\\psi_S = \\frac{1}{\\sqrt{2}}[\\phi_a(1)\\phi_b(2) + \\phi_b(1)\\phi_a(2)]$，自旋三重态（$S=1$）对应反对称空间态 $\\psi_T = \\frac{1}{\\sqrt{2}}[\\phi_a(1)\\phi_b(2) - \\phi_b(1)\\phi_a(2)]$（先假定 $\\phi_a, \\phi_b$ 正交归一化）。",
+     "计算不含自旋的静电哈密顿量 $\\hat{H} = \\hat{h}_1 + \\hat{h}_2 + V_{12}$（其中 $V_{12} = \\frac{e^2}{4\\pi\\varepsilon_0 r_{12}}$）在两态下的期望值：$E_S = E_a + E_b + C + K$，$E_T = E_a + E_b + C - K$，其中 $C$ 为直接库仑积分，$K$ 为交换积分，两态之差为 $E_S - E_T = 2K$（对非正交分子轨道，一般记作 $E_S - E_T = 2J_{\\text{ex}}$）。",
+     "利用两自旋 $1/2$ 算符的恒等式 $\\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2 = \\frac{1}{2}[(\\hat{\\mathbf{S}}_1 + \\hat{\\mathbf{S}}_2)^2 - \\hat{\\mathbf{S}}_1^2 - \\hat{\\mathbf{S}}_2^2]$，求出其本征值：单态（$S=0$）为 $-\\frac{3}{4}$，三重态（$S=1$）为 $+\\frac{1}{4}$，两者相差正好为 $1$。",
+     "由此可构造只含自旋算符的等效哈密顿量 $\\hat{H}_{\\text{eff}} = \\frac{E_S + 3E_T}{4} - (E_S - E_T)\\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$，检查可知它在单态和三重态上精确复现 $E_S$ 与 $E_T$。",
+     "略去与自旋取向无关的常数项并代入 $J_{\\text{ex}} = \\frac{E_S - E_T}{2}$，即得到两体海森堡交换哈密顿量 $\\hat{H}_{\\text{Heis}} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$；推广到晶格所有近邻对即构成多体海森堡模型。",
+     "在平均场近似下，将每个自旋的 $z$ 个近邻替换为其热平均值 $\\langle S_z \\rangle$，产生等效分子场 $g\\mu_B B_{\\text{eff}} = 2 z J_{\\text{ex}} \\langle S_z \\rangle$；代入高温居里自洽关系 $\\langle S_z \\rangle = \\frac{S(S+1)}{3 k_B T} g\\mu_B B_{\\text{eff}}$，令系数为 $1$ 即得 $k_B T_C = \\frac{2}{3} z J_{\\text{ex}} S(S+1)$。"
+    ],
+    "example": "以体心立方铁（BCC Fe，配位数 $z = 8$，最近邻间距 $r = 2.48\\text{ Å}$，原子磁矩 $\\mu \\approx 2.2\\,\\mu_B$，等效自旋 $S \\approx 1$，实验居里温度 $T_C = 1043\\text{ K}$）为例对比磁偶极能与交换能。（1）先估算近邻磁偶极相互作用能：$U_{\\text{dip}} \\sim \\frac{\\mu_0 \\mu^2}{4\\pi r^3} = \\frac{(10^{-7}\\text{ N/A}^2)(2.2 \\times 9.274 \\times 10^{-24}\\text{ J/T})^2}{(2.48 \\times 10^{-10}\\text{ m})^3} = 2.73 \\times 10^{-24}\\text{ J} = 1.7 \\times 10^{-5}\\text{ eV}$，对应特征温度 $T_{\\text{dip}} = U_{\\text{dip}}/k_B \\approx 0.20\\text{ K}$，比 $T_C = 1043\\text{ K}$ 小了约 $5000$ 倍！（2）再用平均场公式估算铁的交换常数：$k_B T_C = (1.381 \\times 10^{-23}\\text{ J/K})(1043\\text{ K}) = 1.44 \\times 10^{-20}\\text{ J} = 89.9\\text{ meV}$；由于 $\\frac{2}{3}z S(S+1) = \\frac{2}{3}(8)(2) = 10.67$，得 $J_{\\text{ex}} = \\frac{89.9\\text{ meV}}{10.67} \\approx 8.4\\text{ meV}$（非弹性中子散射测得的自旋波刚度对应 $J_{\\text{ex}} \\approx 11\\text{--}18\\text{ meV}$，略高于平均场估算，因平均场低估了自旋波涨落且铁兼具巡游磁性特征）。",
+    "numbers": "固体中交换常数典型量级 $J_{\\text{ex}} \\sim 1\\text{--}30\\text{ meV}$（对应有序温度 $10^1\\text{--}10^3\\text{ K}$）；相比之下，近邻磁偶极能仅 $10^{-5}\\text{ eV}$（$\\sim 0.1\\text{ K}$），而氢分子共价键单态—三重态劈裂高达数 $\\text{eV}$。",
+    "history": "1926 年海森堡在解释氦原子光谱（正氦与仲氦能级劈裂）时首次发现交换效应，海特勒与伦敦于 1927 年将其用于解释氢分子共价键；1928 年海森堡将这一机制推广到固体，写出了著名的自旋交换哈密顿量，终于揭开了外斯早在 1907 年提出的巨大“分子场”（高达数百特斯拉）的量子起源。1950 年代安德森与古迪纳夫—金森进一步建立了过渡金属氧化物中的超交换理论。",
+    "applications": "调控界面交换耦合（如反铁磁/铁磁界面的交换偏置效应与多层膜中的 RKKY 振荡耦合）是巨磁阻（GMR）读出磁头、磁性随机存储器（MRAM）与自旋电子学器件的核心设计原则。",
+    "misconceptions": [
+     "误区：铁磁体中相邻原子自旋之所以平行排列，是因为它们像两块小磁铁那样通过磁场彼此吸引。纠正：两个原子磁矩间的经典磁偶极能只有约 $0.1\\text{ K}$，远不足以抵抗室温热扰动；铁磁有序源于电子伏特量级的静电库仑排斥与泡利反对称性（交换相互作用）。",
+     "误区：交换相互作用总是让自旋平行（铁磁性）。纠正：只有同原子正交轨道的直接交换积分 $K$ 恒为正；在两原子间，非正交轨道交叠带来的动能降低和超交换往往使 $J_{\\text{ex}} < 0$，这就是为什么自然界中反铁磁体（如 $\\text{MnO}$、$\\text{Cr}_2\\text{O}_3$、铜氧化物母体）实际上比铁磁体更常见。",
+     "误区：海森堡哈密顿量 $\\hat{H} = -2J_{\\text{ex}}\\hat{\\mathbf{S}}_1\\cdot\\hat{\\mathbf{S}}_2$ 意味着电子自旋之间存在一种新的基本力。纠正：基本作用力仍是静电库仑力；海森堡式只是把空间波函数对称性导致的静电能量差，用自旋算符做出的低能等效改写。"
+    ],
+    "quiz": [
+     {
+      "q": "在铁等室温铁磁体中，促使相邻原子自旋平行排列的交换相互作用本质上源于什么物理机制？",
+      "options": [
+       "相邻原子磁偶极矩之间的静磁吸引",
+       "电子间的静电库仑相互作用与泡利不相容原理（总波函数反对称性）的联合效应",
+       "原子核磁矩对电子自旋的强超精细耦合",
+       "晶格声子与电子自旋之间的直接引力"
+      ],
+      "answer": 1,
+      "explain": "交换作用并非磁力，而是无自旋依赖的库仑静电作用在泡利反对称约束下，对自旋单态与三重态给出不同空间电荷分布与能量所导致的量子效应。"
+     },
+     {
+      "q": "在两体海森堡哈密顿量 $\\hat{H} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$ 中，交换常数 $J_{\\text{ex}}$ 的符号决定了什么？",
+      "options": [
+       "$J_{\\text{ex}} > 0$ 倾向自旋平行（三重态、铁磁），$J_{\\text{ex}} < 0$ 倾向自旋反平行（单态、反铁磁）",
+       "$J_{\\text{ex}} > 0$ 倾向反铁磁，$J_{\\text{ex}} < 0$ 倾向铁磁",
+       "$J_{\\text{ex}}$ 的符号只影响抗磁磁化率，不影响自旋取向",
+       "$J_{\\text{ex}}$ 在任何固体中都恒为正值"
+      ],
+      "answer": 0,
+      "explain": "三重态本征值 $\\mathbf{S}_1\\cdot\\mathbf{S}_2 = +1/4$，单态为 $-3/4$，故 $E_S - E_T = 2J_{\\text{ex}}$：$J_{\\text{ex}} > 0$ 使三重态能量更低（铁磁），$J_{\\text{ex}} < 0$ 使单态能量更低（反铁磁）。"
+     },
+     {
+      "q": "为什么经典磁偶极—偶极相互作用无法解释铁高达 $1043\\text{ K}$ 的居里温度？",
+      "options": [
+       "磁偶极相互作用在晶体中严格为零",
+       "磁偶极相互作用只能产生反铁磁，不能产生铁磁",
+       "铁原子不具有固有磁偶极矩",
+       "在典型原子间距（$\\sim 2.5\\text{ Å}$）下，磁偶极能仅约 $10^{-5}\\text{ eV}$（特征温度约 $0.2\\text{ K}$），比 $k_B T_C$ 小四个数量级"
+      ],
+      "answer": 3,
+      "explain": "估算 $\\frac{\\mu_0 \\mu^2}{4\\pi r^3}$ 仅得约 $0.2\\text{ K}$，在室温下早已被热涨落彻底摧毁，必须由 $\\sim 10\\text{ meV}$ 量级的量子交换作用才能维持 $1043\\text{ K}$ 的铁磁有序。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The exchange interaction is not a magnetic dipole force, but a purely quantum interplay of electrostatic Coulomb repulsion and the Pauli exclusion principle (total wavefunction antisymmetry) that drives room-temperature ferromagnetic and antiferromagnetic order on an electrostatic energy scale.",
+    "analogy": "Picture two roommates who dislike crowding (Coulomb repulsion) living under a strict house rule (the Pauli principle): if they wear matching jackets (parallel spins, triplet), the rule forbids them from standing in the same spot (antisymmetric spatial wavefunction), automatically keeping them apart and lowering repulsion; if they wear opposite jackets (antiparallel spins, singlet), they are allowed into the same room (symmetric spatial wavefunction), letting them share favorable bonding spots at the cost of higher repulsion. The jackets exert no force on each other, yet the rule makes energy depend strongly on jacket color! This picture misses the delicate competition between kinetic energy and orbital overlap in real crystals, which decides whether $J_{\\text{ex}}$ turns out positive or negative.",
+    "principle": [
+     "Why does iron (Fe) stay ferromagnetic up to $T_C = 1043\\text{ K}$? A natural first guess is that neighboring atomic magnets align via **magnetic dipole–dipole attraction**. A quick estimate rules this out decisively: two iron moments ($\\mu \\approx 2.2\\,\\mu_B$) separated by $r = 2.48\\text{ Å}$ have a dipole energy $U_{\\text{dip}} \\sim \\frac{\\mu_0 \\mu^2}{4\\pi r^3} \\sim 10^{-5}\\text{ eV}$, corresponding to $T_{\\text{dip}} \\approx 0.2\\text{ K}$—nearly four orders of magnitude too weak! Magnetic dipolar forces shape macroscopic domains and magnetostatic anisotropy, but they cannot create room-temperature magnetic order.",
+     "The true cause is purely quantum mechanical. Consider two identical electrons whose Hamiltonian $\\hat{H}$ contains no spin-dependent forces at all—only kinetic energy and electrostatic Coulomb interactions. Because the Pauli exclusion principle demands that the total wavefunction $\\Psi(1,2) = \\psi_{\\text{space}}(\\mathbf{r}_1,\\mathbf{r}_2)\\chi_{\\text{spin}}(\\mathbf{s}_1,\\mathbf{s}_2)$ be **antisymmetric** under particle exchange, spin symmetry locks spatial symmetry: the antiparallel **singlet** ($S = 0$, antisymmetric $\\chi_S$) requires a symmetric spatial state $\\psi_S$ with elevated probability of finding both electrons close together, whereas the parallel **triplet** ($S = 1$, symmetric $\\chi_T$) requires an antisymmetric spatial state $\\psi_T$ that vanishes whenever $\\mathbf{r}_1 = \\mathbf{r}_2$. This \"exchange hole\" keeps parallel-spin electrons apart and lowers their mutual Coulomb repulsion.",
+     "Even though the singlet–triplet splitting $E_S - E_T \\equiv 2J_{\\text{ex}}$ is purely electrostatic and kinetic in origin, at low energies it maps exactly onto an effective spin-operator interaction—the **Heisenberg Hamiltonian**, $\\hat{H}_{\\text{Heis}} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$. When you adjust the exchange coupling $J_{\\text{ex}}$ or interatomic spacing $r$ in the interactive animation, you watch the singlet and triplet levels split and cross: $J_{\\text{ex}} > 0$ puts the triplet lowest, favoring **ferromagnetic** alignment (as in intra-atomic Hund's first rule and Fe, Co, Ni), whereas $J_{\\text{ex}} < 0$ puts the singlet lowest, favoring **antiferromagnetic** alignment (as in the $\\text{H}_2$ covalent bond, where piling charge between nuclei lowers kinetic and nuclear-attraction energy, and in most magnetic oxides).",
+     "The simple two-electron direct exchange (Heitler–London) and localized Heisenberg models are only starting points in real solids: (1) **Direct exchange** falls off exponentially with orbital overlap and changes sign with the ratio of interatomic spacing to $d$-shell radius (empirically summarized by the Bethe–Slater curve). (2) In magnetic insulators such as $\\text{MnO}$ and cuprates, metal ions are too far apart for direct overlap; instead, virtual electron hopping via intervening $\\text{O}^{2-}$ ligands generates strong antiferromagnetic **superexchange**. (3) In rare-earth metals and magnetic multilayers, localized moments couple over long distances via oscillatory spin polarization of conduction electrons (**RKKY interaction**). (4) In metallic ferromagnets (Fe, Co, Ni), $3d$ electrons are partly itinerant, so localized Heisenberg models must be complemented by band-based Stoner theory."
+    ],
+    "equations": [
+     {
+      "name": "Heisenberg exchange Hamiltonian",
+      "tex": "\\hat{H}_{\\text{Heis}} = -\\sum_{\\langle i,j \\rangle} 2 J_{ij}\\,\\hat{\\mathbf{S}}_i \\cdot \\hat{\\mathbf{S}}_j",
+      "meaning": "Effective spin Hamiltonian capturing the electrostatic + Pauli energy difference between spin configurations; $J_{ij} > 0$ is ferromagnetic and $J_{ij} < 0$ is antiferromagnetic. Valid for localized moments when spin–orbit anisotropy is small.",
+      "vars": [
+       [
+        "\\hat{H}_{\\text{Heis}}",
+        "Heisenberg spin Hamiltonian",
+        "\\text{J}"
+       ],
+       [
+        "J_{ij}",
+        "exchange constant between sites i and j",
+        "\\text{J}"
+       ],
+       [
+        "\\hat{\\mathbf{S}}_i",
+        "dimensionless spin operator at site i (in units of \\hbar)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Singlet–triplet energy splitting",
+      "tex": "J_{\\text{ex}} = \\frac{E_S - E_T}{2}",
+      "meaning": "Exact definition of the two-spin-$1/2$ exchange constant in terms of the singlet ($S=0$) and triplet ($S=1$) energies.",
+      "vars": [
+       [
+        "J_{\\text{ex}}",
+        "two-site exchange constant",
+        "\\text{J}"
+       ],
+       [
+        "E_S",
+        "spin-singlet energy",
+        "\\text{J}"
+       ],
+       [
+        "E_T",
+        "spin-triplet energy",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Direct exchange integral (orthogonal orbitals)",
+      "tex": "K = \\iint \\phi_a^*(\\mathbf{r}_1)\\phi_b^*(\\mathbf{r}_2)\\frac{e^2}{4\\pi\\varepsilon_0 |\\mathbf{r}_1 - \\mathbf{r}_2|}\\phi_b(\\mathbf{r}_1)\\phi_a(\\mathbf{r}_2)\\,d^3r_1\\,d^3r_2",
+      "meaning": "For orthogonal orbitals $\\phi_a, \\phi_b$ (e.g., on the same atom), $E_S - E_T = 2K > 0$, strictly favoring parallel spins (Hund's first rule); non-orthogonal neighboring orbitals add overlap and kinetic terms that can flip the sign of $J_{\\text{ex}}$.",
+      "vars": [
+       [
+        "K",
+        "electrostatic exchange integral",
+        "\\text{J}"
+       ],
+       [
+        "\\phi_a,\\phi_b",
+        "single-electron spatial wavefunctions",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "vacuum permittivity",
+        "\\text{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Mean-field Curie temperature",
+      "tex": "k_B T_C = \\frac{2}{3} z J_{\\text{ex}} S(S+1)",
+      "meaning": "Mean-field ordering temperature of a Heisenberg ferromagnet with $z$ nearest neighbors and spin $S$, directly linking microscopic $J_{\\text{ex}}$ to macroscopic $T_C$; typically overestimates true $T_C$ by neglecting spin-wave fluctuations.",
+      "vars": [
+       [
+        "T_C",
+        "Curie temperature",
+        "\\text{K}"
+       ],
+       [
+        "z",
+        "number of nearest neighbors",
+        "1"
+       ],
+       [
+        "S",
+        "spin quantum number per site",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Construct two-electron spatial states dictated by total antisymmetry (neglecting spin–orbit coupling): the spin singlet ($S = 0$) pairs with the symmetric state $\\psi_S = \\frac{1}{\\sqrt{2}}[\\phi_a(1)\\phi_b(2) + \\phi_b(1)\\phi_a(2)]$, and the spin triplet ($S = 1$) pairs with the antisymmetric state $\\psi_T = \\frac{1}{\\sqrt{2}}[\\phi_a(1)\\phi_b(2) - \\phi_b(1)\\phi_a(2)]$ (assuming orthonormal $\\phi_a, \\phi_b$ first).",
+     "Evaluate the spin-independent electrostatic Hamiltonian $\\hat{H} = \\hat{h}_1 + \\hat{h}_2 + V_{12}$ ($V_{12} = \\frac{e^2}{4\\pi\\varepsilon_0 r_{12}}$) in both states: $E_S = E_a + E_b + C + K$ and $E_T = E_a + E_b + C - K$, where $C$ is the direct Coulomb integral and $K$ is the exchange integral, giving $E_S - E_T = 2K$ (written generally as $E_S - E_T = 2J_{\\text{ex}}$ when non-orthogonal overlap is included).",
+     "Use the spin-$1/2$ identity $\\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2 = \\frac{1}{2}[(\\hat{\\mathbf{S}}_1 + \\hat{\\mathbf{S}}_2)^2 - \\hat{\\mathbf{S}}_1^2 - \\hat{\\mathbf{S}}_2^2]$, whose eigenvalues are $-\\frac{3}{4}$ (singlet, $S=0$) and $+\\frac{1}{4}$ (triplet, $S=1$), differing by exactly $1$.",
+     "Write the effective spin operator $\\hat{H}_{\\text{eff}} = \\frac{E_S + 3E_T}{4} - (E_S - E_T)\\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$, which reproduces both $E_S$ and $E_T$ identically.",
+     "Drop the spin-independent constant and substitute $J_{\\text{ex}} = \\frac{E_S - E_T}{2}$ to obtain the two-body Heisenberg Hamiltonian $\\hat{H}_{\\text{Heis}} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$, then sum over all interacting lattice pairs.",
+     "In mean-field theory, replace the $z$ neighbors of each spin by the thermal average $\\langle S_z \\rangle$, creating an effective molecular field $g\\mu_B B_{\\text{eff}} = 2 z J_{\\text{ex}} \\langle S_z \\rangle$; substituting into the high-$T$ Curie relation $\\langle S_z \\rangle = \\frac{S(S+1)}{3 k_B T} g\\mu_B B_{\\text{eff}}$ and setting the prefactor to $1$ yields $k_B T_C = \\frac{2}{3} z J_{\\text{ex}} S(S+1)$."
+    ],
+    "example": "Compare the magnetic dipole energy and the exchange energy in BCC iron ($z = 8$, nearest-neighbor distance $r = 2.48\\text{ Å}$, atomic moment $\\mu \\approx 2.2\\,\\mu_B$, effective spin $S \\approx 1$, experimental $T_C = 1043\\text{ K}$). (1) Dipole–dipole scale: $U_{\\text{dip}} \\sim \\frac{\\mu_0 \\mu^2}{4\\pi r^3} = \\frac{(10^{-7}\\text{ N/A}^2)(2.2 \\times 9.274 \\times 10^{-24}\\text{ J/T})^2}{(2.48 \\times 10^{-10}\\text{ m})^3} = 2.73 \\times 10^{-24}\\text{ J} = 1.7 \\times 10^{-5}\\text{ eV}$, corresponding to $T_{\\text{dip}} = U_{\\text{dip}}/k_B \\approx 0.20\\text{ K}$—about $5000$ times smaller than $T_C = 1043\\text{ K}$. (2) Exchange constant from mean-field theory: $k_B T_C = (1.381 \\times 10^{-23}\\text{ J/K})(1043\\text{ K}) = 1.44 \\times 10^{-20}\\text{ J} = 89.9\\text{ meV}$; with $\\frac{2}{3}z S(S+1) = \\frac{2}{3}(8)(2) = 10.67$, we find $J_{\\text{ex}} = \\frac{89.9\\text{ meV}}{10.67} \\approx 8.4\\text{ meV}$ (spin-wave neutron scattering gives $J_{\\text{ex}} \\approx 11\\text{--}18\\text{ meV}$, higher because mean-field theory neglects spin-wave fluctuations and Fe also has itinerant $3d$ character).",
+    "numbers": "Typical solid-state exchange constants $J_{\\text{ex}} \\sim 1\\text{--}30\\text{ meV}$ (ordering temperatures $10^1\\text{--}10^3\\text{ K}$); by contrast, atomic dipole–dipole energies are $\\sim 10^{-5}\\text{ eV}$ ($\\sim 0.1\\text{ K}$), while the $\\text{H}_2$ singlet–triplet splitting is several $\\text{eV}$.",
+    "history": "Werner Heisenberg uncovered the exchange effect in 1926 while explaining the ortho–para spectrum of helium, and Walter Heitler and Fritz London applied it to the $\\text{H}_2$ covalent bond in 1927. In 1928, Heisenberg formulated the spin-exchange Hamiltonian for solids, finally explaining the quantum origin of Pierre Weiss's huge \"molecular field\" (hundreds of tesla) proposed in 1907; Philip Anderson, John Goodenough, and Junjiro Kanamori later developed superexchange theory in the 1950s.",
+    "applications": "Engineering interfacial exchange coupling—such as exchange bias at ferromagnet/antiferromagnet interfaces and oscillatory RKKY coupling across metallic spacers—is the foundation of giant magnetoresistance (GMR) read heads, MRAM, and modern spintronics.",
+    "misconceptions": [
+     "Misconception: Neighboring atomic spins in iron align parallel because they attract each other magnetically like tiny bar magnets. Correction: Atomic magnetic dipole–dipole energy is only $\\sim 0.1\\text{ K}$, far too weak to survive room temperature; ferromagnetism originates from the electrostatic Coulomb interaction combined with the Pauli exclusion principle.",
+     "Misconception: The exchange interaction always favors parallel spins (ferromagnetism). Correction: Only the direct exchange integral $K$ between orthogonal orbitals on one atom is strictly positive; between neighboring atoms, orbital overlap and superexchange frequently yield $J_{\\text{ex}} < 0$, which is why antiferromagnets (such as $\\text{MnO}$, $\\text{Cr}_2\\text{O}_3$, and parent cuprates) are actually more common in nature than ferromagnets.",
+     "Misconception: The Heisenberg Hamiltonian $\\hat{H} = -2J_{\\text{ex}}\\hat{\\mathbf{S}}_1\\cdot\\hat{\\mathbf{S}}_2$ introduces a new fundamental spin-to-spin force. Correction: The underlying force is purely electrostatic Coulomb interaction; the Heisenberg form is an effective low-energy spin representation of the symmetry-imposed spatial energy splitting."
+    ],
+    "quiz": [
+     {
+      "q": "What is the fundamental physical mechanism responsible for the exchange interaction that drives room-temperature ferromagnetism in iron?",
+      "options": [
+       "Magnetostatic attraction between neighboring atomic magnetic dipoles",
+       "Electrostatic Coulomb interaction combined with the Pauli exclusion principle (total wavefunction antisymmetry)",
+       "Strong hyperfine coupling between nuclear spins and electron spins",
+       "Direct gravitational coupling between lattice phonons and electron spins"
+      ],
+      "answer": 1,
+      "explain": "Exchange is not a magnetic force: it arises because total antisymmetry ties spin alignment to spatial symmetry, altering the electrostatic Coulomb and kinetic energy between singlet and triplet states."
+     },
+     {
+      "q": "In the two-spin Heisenberg Hamiltonian $\\hat{H} = -2 J_{\\text{ex}} \\hat{\\mathbf{S}}_1 \\cdot \\hat{\\mathbf{S}}_2$, what does the sign of $J_{\\text{ex}}$ determine?",
+      "options": [
+       "$J_{\\text{ex}} > 0$ favors parallel spins (triplet, ferromagnetic), while $J_{\\text{ex}} < 0$ favors antiparallel spins (singlet, antiferromagnetic)",
+       "$J_{\\text{ex}} > 0$ favors antiferromagnetism, while $J_{\\text{ex}} < 0$ favors ferromagnetism",
+       "The sign of $J_{\\text{ex}}$ affects only diamagnetic susceptibility, not spin alignment",
+       "$J_{\\text{ex}}$ is always strictly positive in every solid"
+      ],
+      "answer": 0,
+      "explain": "Because $\\mathbf{S}_1\\cdot\\mathbf{S}_2$ has eigenvalues $+1/4$ (triplet) and $-3/4$ (singlet), $E_S - E_T = 2J_{\\text{ex}}$: positive $J_{\\text{ex}}$ lowers the triplet (ferromagnetic) and negative $J_{\\text{ex}}$ lowers the singlet (antiferromagnetic)."
+     },
+     {
+      "q": "Why can magnetic dipole–dipole interactions between neighboring atoms NOT explain iron's Curie temperature of $T_C = 1043\\text{ K}$?",
+      "options": [
+       "Magnetic dipole interactions vanish identically in crystals",
+       "Magnetic dipole interactions can only produce antiferromagnetism",
+       "Iron atoms carry no permanent magnetic dipole moment",
+       "At interatomic spacing ($\\sim 2.5\\text{ Å}$), the dipole energy is only $\\sim 10^{-5}\\text{ eV}$ ($\\sim 0.2\\text{ K}$), four orders of magnitude smaller than $k_B T_C$"
+      ],
+      "answer": 3,
+      "explain": "Evaluating $\\frac{\\mu_0 \\mu^2}{4\\pi r^3}$ gives roughly $0.2\\text{ K}$, which thermal agitation completely overwhelms at room temperature; only $\\sim 10\\text{ meV}$ quantum exchange coupling can sustain ferromagnetism up to $1043\\text{ K}$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "magnetism": {
+   "zh": "固体的磁性归根结底是一场纯量子力学的戏剧：经典物理学（玻尔—范李文定理）预言热平衡体系不存在任何磁性，而真实材料却因轨道量子化、电子自旋、泡利不相容原理与库仑交换作用，演化出抗磁、顺磁、铁磁与反铁磁等丰富磁态。本单元从单原子和自由电子的微弱抗磁与顺磁响应出发，逐步揭示电子统计与量子交换如何将微观自旋编织成宏观自发磁有序。",
+   "en": "Magnetism in solids is fundamentally a quantum-mechanical phenomenon: classical statistical mechanics (the Bohr–van Leeuwen theorem) forbids any equilibrium magnetization, yet orbital quantization, electron spin, the Pauli exclusion principle, and Coulomb exchange produce the rich spectrum of diamagnetic, paramagnetic, ferromagnetic, and antiferromagnetic phases. This section progresses from the weak diamagnetic and paramagnetic responses of closed shells, localized moments, and degenerate metals to the quantum exchange coupling that locks microscopic spins into macroscopic magnetic order."
+  }
+ }
+}

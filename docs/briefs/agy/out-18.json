@@ -1,0 +1,732 @@
+{
+ "topic": {
+  "ferroelectricity": {
+   "zh": {
+    "summary": "铁电性是指某些非中心对称极性晶体在居里温度 $T_C$ 以下具有可被外加电场反向的自发极化 $P_s$，可用朗道–德文希尔自由能展开描述，并呈现出标志性的电滞回线。",
+    "analogy": "可以把铁电体的自由能想象成一条会随温度变形的地形曲线：高温时它是一个居中的单碗，小球稳稳停在 $P=0$；降到 $T_C$ 以下，碗底鼓起变成左右对称的双势阱，小球只能落入 $+P_s$ 或 $-P_s$ 两个山谷之一。施加外电场就像把整个地形向左或向右倾斜，直到原先的浅谷消失，小球才会“滚翻”到另一侧，这就形成了滞后翻转的电滞回线。这个类比的局限在于：它把整块晶体当成同步翻转的单个宏偶极子，而真实晶体为降低表面退极化能会分裂成大量铁电畴，翻转是通过局部成核与畴壁侧向移动完成的，因此实测矫顽场通常比朗道理论给出的本征翻转场小 1～2 个数量级；此外，平均场朗道理论也忽略了紧邻 $T_C$ 处的空间涨落。",
+    "principle": [
+     "铁电体是热释电体（属于 32 个晶体学点群中的 10 个极性点群，均无对称中心）的子集。当温度低于铁电居里温度 $T_C$ 时，晶体从高对称的顺电相（paraelectric phase）经历结构相变进入低对称的铁电相，晶胞内正负电荷中心发生相对偏离，产生非零自发极化 $P_s$；与普通热释电体（如纤锌矿 $\\mathrm{ZnO}$）的关键区别在于，铁电体的 $P_s$ 可以在低于介质击穿场强的外电场 $E$ 作用下实现可逆翻转。",
+     "微观上，铁电相变主要分为两类机制：其一是位移型（displacive，如 $\\mathrm{BaTiO}_3$、$\\mathrm{PbTiO}_3$），在高温立方钙钛矿相中，长程偶极–偶极静电吸引与短程排斥恢复力近乎抵消，导致布里渊区中心（$\\mathbf{q}=0$）的一支横向光学声子（TO 模）随降温“软化”（$\\omega_{\\mathrm{TO}}^2 \\propto T - T_0$）。由莱登–萨克斯–泰勒（LST）关系可知静态介电常数随之发散，最终在相变点该软模频率趋零并“冻结”为 $\\mathrm{Ti}^{4+}$ 与 $\\mathrm{O}^{2-}$ 氧八面体的静态相对位移。其二是有序–无序型（order-disorder，如 $\\mathrm{KH}_2\\mathrm{PO}_4$ 即 KDP、罗息盐），高温下局域永久电偶极子（如氢键双势阱中的质子）在等效取向间无序热跃迁，降温后由于偶极间协同相互作用而锁定为长程有序排列。",
+     "唯象上，朗道–德文希尔（Landau–Devonshire）理论假设相变附近自由能密度 $g(T,P)$ 可按序参量 $P$ 展开；因顺电母相具有反演对称性（$P \\to -P$ 时自由能不变），只允许出现偶次幂项，再叠加外场耦合项 $-EP$。当四次项系数 $\\beta > 0$ 时发生二级（连续）相变（如硫酸三甘肽 TGS），$T_C = T_0$，$P_s$ 在 $T_0$ 以下连续按 $(T_0 - T)^{1/2}$ 增长，且铁电相的零场极化率恰好比同温差顺电相小一半；当 $\\beta < 0$ 且六次项系数 $\\gamma > 0$ 时发生一级（不连续）相变（如 $\\mathrm{BaTiO}_3$），在 $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$ 处 $P_s$ 发生有限跳变，伴随相变潜热与热滞。",
+     "在交互动画中拖动温度滑块 $T$ 跨过 $T_C$，可以直观看到 $g(P)$ 曲线由单势阱平滑演变为双势阱（一级相变在 $T_C$ 附近还会出现三势阱共存）；缓慢往复扫描外电场 $E$ 时，势阱随 $-EP$ 左右倾斜，系统停留在局域极小值直至拐点失稳跃迁，从而勾勒出带有剩余极化 $P_r$、饱和极化 $P_{\\mathrm{sat}}$ 与矫顽场 $E_c$ 的 $P\\text{–}E$ 电滞回线。需要牢记的是，朗道理论属于空间均匀的平均场近似：在极靠近 $T_C$ 的临界区内（金兹堡判据）需考虑涨落修正，不过单轴铁电体中的长程偶极相互作用会强烈抑制涨落，使其临界指数非常接近平均场值（仅含对数修正）。"
+    ],
+    "equations": [
+     {
+      "name": "朗道–德文希尔自由能密度",
+      "tex": "g(T, P) = g_0 + \\frac{1}{2}\\alpha(T - T_0)P^2 + \\frac{1}{4}\\beta P^4 + \\frac{1}{6}\\gamma P^6 - E P",
+      "meaning": "在平均场与小极化展开近似下给出铁电体单位体积的吉布斯自由能；$\\beta > 0$（可取 $\\gamma = 0$）描述二级相变，$\\beta < 0, \\gamma > 0$ 描述一级相变；仅适用于相变温度附近且忽略梯度项（畴壁）的均匀体系。",
+      "vars": [
+       [
+        "g",
+        "吉布斯自由能密度",
+        "\\mathrm{J/m^3}"
+       ],
+       [
+        "P",
+        "电极化强度（序参量）",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "T, T_0",
+        "热力学温度与居里–外斯温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\alpha",
+        "二次项温度系数（$\\alpha > 0$）",
+        "\\mathrm{m/(F\\cdot K)}"
+       ],
+       [
+        "\\beta, \\gamma",
+        "四次与六次朗道展开系数",
+        "\\mathrm{J\\cdot m^5/C^4},\\ \\mathrm{J\\cdot m^9/C^6}"
+       ],
+       [
+        "E",
+        "外加电场强度",
+        "\\mathrm{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "平衡态方程（$E\\text{–}P$ 关系）",
+      "tex": "E = \\alpha(T - T_0)P + \\beta P^3 + \\gamma P^5",
+      "meaning": "由极值条件 $\\partial g / \\partial P = 0$ 得到的热力学状态方程；在 $T < T_0$ 时呈 S 形曲线，中间斜率为负（$\\partial E / \\partial P < 0$）的区段力学不稳定，对应单畴翻转的跳变区。",
+      "vars": [
+       [
+        "E",
+        "外加电场强度",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "P",
+        "电极化强度",
+        "\\mathrm{C/m^2}"
+       ]
+      ]
+     },
+     {
+      "name": "二级相变自发极化与本征矫顽场",
+      "tex": "P_s = \\sqrt{\\frac{\\alpha(T_0 - T)}{\\beta}}, \\qquad E_c^{\\mathrm{Landau}} = \\frac{2}{3\\sqrt{3}}\\,\\alpha(T_0 - T)P_s",
+      "meaning": "适用于 $\\beta > 0, \\gamma = 0$ 且 $T < T_0$ 的均匀单畴铁电体；$E_c^{\\mathrm{Landau}}$ 是局域势阱消失的旋节线场强，给出热力学翻转上限，远大于由畴壁运动主导的实验 $E_c$。",
+      "vars": [
+       [
+        "P_s",
+        "零场自发极化强度",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "E_c^{\\mathrm{Landau}}",
+        "朗道本征（旋节线）矫顽场",
+        "\\mathrm{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "居里–外斯定律与二级相变极化率不对称性",
+      "tex": "\\chi_e = \\begin{cases} \\dfrac{C}{T - T_0}, & T > T_0 \\\\[6pt] \\dfrac{C}{2(T_0 - T)}, & T < T_0 \\end{cases}, \\qquad C = \\frac{1}{\\varepsilon_0 \\alpha}",
+      "meaning": "描述顺电相介电响应随接近 $T_0$ 按反比发散的居里–外斯定律；在二级相变平均场理论中，铁电相在同等温差下的极化率严格为顺电相的一半。",
+      "vars": [
+       [
+        "\\chi_e",
+        "静态电极化率（$\\varepsilon_r = 1 + \\chi_e$）",
+        "1"
+       ],
+       [
+        "C",
+        "居里–外斯常数",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数（$8.854\\times 10^{-12}$）",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "莱登–萨克斯–泰勒（LST）关系与软模",
+      "tex": "\\frac{\\varepsilon_r(0)}{\\varepsilon_r(\\infty)} = \\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2}, \\qquad \\omega_{\\mathrm{TO}}^2 \\propto T - T_0",
+      "meaning": "在谐振子与忽略阻尼的近似下，把位移型铁电体的静态相对介电常数发散与 $\\mathbf{q}=0$ 横向光学声子软化直接联系起来。",
+      "vars": [
+       [
+        "\\varepsilon_r(0), \\varepsilon_r(\\infty)",
+        "静态与高频（光学）相对介电常数",
+        "1"
+       ],
+       [
+        "\\omega_{\\mathrm{LO}}, \\omega_{\\mathrm{TO}}",
+        "布里渊区中心纵向与横向光学声子角频率",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从具有反演对称性的顺电相出发，将自由能密度按极化强度 $P$ 展开至四次项（二级相变情形，取 $\\beta > 0, \\gamma = 0$）：$g(T,P) = g_0 + \\frac{1}{2}\\alpha(T-T_0)P^2 + \\frac{1}{4}\\beta P^4 - EP$。",
+     "对 $P$ 求一阶偏导并令 $\\partial g / \\partial P = 0$，得到平衡态方程：$E = \\alpha(T - T_0)P + \\beta P^3$；稳定性要求二阶偏导 $\\partial^2 g / \\partial P^2 = \\alpha(T-T_0) + 3\\beta P^2 > 0$。",
+     "设外电场 $E = 0$：当 $T > T_0$ 时唯一实数稳定解为 $P = 0$（顺电相）；当 $T < T_0$ 时，$P = 0$ 变为极大值点（不稳定），出现两个等价的稳定极小值 $P_s = \\pm\\sqrt{\\alpha(T_0 - T)/\\beta}$（铁电相），说明极化在 $T_0$ 处连续出现。",
+     "求小信号零场极化率 $\\chi_e = \\varepsilon_0^{-1}(\\partial P / \\partial E)_{E=0} = [\\varepsilon_0 (\\partial E / \\partial P)_{E=0}]^{-1}$：在 $T > T_0$ 处代入 $P = 0$ 得 $\\chi_e = [\\varepsilon_0 \\alpha(T-T_0)]^{-1} = C/(T-T_0)$；在 $T < T_0$ 处代入 $P_s^2 = \\alpha(T_0 - T)/\\beta$ 得 $\\partial E/\\partial P = \\alpha(T-T_0) + 3\\alpha(T_0-T) = 2\\alpha(T_0-T)$，故 $\\chi_e = C/[2(T_0-T)]$。",
+     "计算单畴反向翻转的本征矫顽场 $E_c^{\\mathrm{Landau}}$：反转失稳发生在 $E(P)$ 曲线的极值点（旋节线），令 $\\partial E/\\partial P = \\alpha(T-T_0) + 3\\beta P_c^2 = 0$，解得临界极化 $P_c = \\sqrt{\\alpha(T_0 - T)/(3\\beta)} = P_s / \\sqrt{3}$。",
+     "将 $P_c$ 代回状态方程：$E_c^{\\mathrm{Landau}} = |\\alpha(T-T_0)P_c + \\beta P_c^3| = \\left|-\\frac{1}{\\sqrt{3}} + \\frac{1}{3\\sqrt{3}}\\right|\\alpha(T_0 - T)P_s = \\frac{2}{3\\sqrt{3}}\\alpha(T_0 - T)P_s$。",
+     "对于一级相变（$\\beta < 0, \\gamma > 0$），在 $E = 0$ 下同时满足自由能简并 $g(P_s) = g(0)$ 与极小值条件 $\\alpha(T_C-T_0) + \\beta P_s^2 + \\gamma P_s^4 = 0$，消去 $P_s$ 即得跳变极化 $P_s(T_C) = \\sqrt{-3\\beta/(4\\gamma)}$ 与相变温度 $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$。"
+    ],
+    "example": "以经典的二级相变单轴铁电体硫酸三甘肽（TGS）为例：取 $T_0 = T_C = 322\\ \\mathrm{K}$，居里–外斯常数 $C = 3200\\ \\mathrm{K}$，四次系数 $\\beta = 1.0\\times 10^{12}\\ \\mathrm{J\\cdot m^5/C^4}$，计算室温 $T = 300\\ \\mathrm{K}$（$\\Delta T = T_0 - T = 22\\ \\mathrm{K}$）下的各项参数。首先由 $C = 1/(\\varepsilon_0 \\alpha)$ 得 $\\alpha = 1/(8.854\\times 10^{-12} \\times 3200) = 3.53\\times 10^7\\ \\mathrm{m/(F\\cdot K)}$，于是 $\\alpha(T_0 - T) = 3.53\\times 10^7 \\times 22 = 7.76\\times 10^8\\ \\mathrm{V\\cdot m/C}$。自发极化为 $P_s = \\sqrt{7.76\\times 10^8 / 1.0\\times 10^{12}} = 2.79\\times 10^{-2}\\ \\mathrm{C/m^2} = 2.79\\ \\mu\\mathrm{C/cm^2}$，与实验值 $2.8\\ \\mu\\mathrm{C/cm^2}$ 高度吻合。朗道本征矫顽场为 $E_c^{\\mathrm{Landau}} = \\frac{2}{3\\sqrt{3}} \\times 7.76\\times 10^8 \\times 2.79\\times 10^{-2} \\approx 8.3\\times 10^6\\ \\mathrm{V/m} = 83\\ \\mathrm{kV/cm}$，而体相 TGS 的实测矫顽场仅为 $0.4\\text{--}1\\ \\mathrm{kV/cm}$，相差约两个数量级，直观印证了畴壁成核与扩展机制。此外，在 $T = 344\\ \\mathrm{K}$（$T_0 + 22\\ \\mathrm{K}$）时顺电相 $\\chi_e = 3200/22 \\approx 145$（$\\varepsilon_r \\approx 146$），而在 $T = 300\\ \\mathrm{K}$（$T_0 - 22\\ \\mathrm{K}$）时铁电相 $\\chi_e = 3200/44 \\approx 73$（$\\varepsilon_r \\approx 74$），体现出严格的两倍关系。",
+    "numbers": "$\\mathrm{BaTiO}_3$：$T_C \\approx 393\\ \\mathrm{K}$，$P_s \\approx 0.26\\ \\mathrm{C/m^2}$，$C \\approx 1.5\\times 10^5\\ \\mathrm{K}$，近 $T_C$ 处 $\\varepsilon_r \\sim 10^4$，体相 $E_c \\sim 1\\ \\mathrm{kV/cm}$；PZT：$T_C \\approx 620\\ \\mathrm{K}$，$P_s \\approx 0.3\\text{--}0.5\\ \\mathrm{C/m^2}$；KDP：$T_C \\approx 123\\ \\mathrm{K}$（氘代后跃升至 $213\\ \\mathrm{K}$）；CMOS 兼容掺杂 $\\mathrm{HfO}_2$ 薄膜：$P_s \\approx 0.1\\text{--}0.2\\ \\mathrm{C/m^2}$，$E_c \\sim 1\\ \\mathrm{MV/cm}$。",
+    "history": "1920 年，约瑟夫·瓦拉塞克（Joseph Valasek）在罗息盐（酒石酸钾钠四水合物）中首次观察到与铁磁滞回线高度相似的电滞回线，开启了铁电物理研究。1940 年代中期，结构简单的无机钙钛矿 $\\mathrm{BaTiO}_3$ 铁电性的发现推动了实用化浪潮，也促使金兹堡（1945）与德文希尔（1949）建立起朗道–德文希尔唯象理论；随后科克伦（1959）与安德森（1960）提出软模晶格动力学理论，从微观声子视角统一解释了位移型铁电相变。",
+    "applications": "铁电体凭借 $T_C$ 附近的超高介电常数广泛用于多层陶瓷电容器（MLCC），利用双稳态剩余极化制造非易失铁电存储器（FeRAM）及基于 $\\mathrm{Hf}_{0.5}\\mathrm{Zr}_{0.5}\\mathrm{O}_2$ 的铁电场效应晶体管（FeFET），同时也是热释电红外探测器与 $\\mathrm{LiNbO}_3$ 电光调制器的核心材料。",
+    "misconceptions": [
+     "误区：“铁电体含有铁元素（Fe）。” 纠正：“铁电（ferroelectric）”一词纯粹源于其电滞回线、畴结构与居里温度和铁磁体（ferromagnetic）的高度类比，绝大多数经典铁电体（如 $\\mathrm{BaTiO}_3$、PZT、$\\mathrm{LiNbO}_3$、KDP）并不含铁。",
+     "误区：“只要晶体具有自发极化 $P_s$，它就是铁电体。” 纠正：具有自发极化的晶体称为热释电体（共 10 个极性点群），只有当 $P_s$ 能在低于介质击穿场强的外电场下反向翻转时才称为铁电体；例如纤锌矿 $\\mathrm{GaN}$、$\\mathrm{ZnO}$ 与电气石都是热释电体，但常规体材料并非铁电体。",
+     "误区：“实验测得的矫顽场等于朗道理论给出的失稳临界场。” 纠正：朗道旋节线场强假定整块晶体同步一致翻转，通常比体单晶实测 $E_c$ 高出 1～2 个数量级；实际翻转通过缺陷处的反畴成核和畴壁推进实现，因而能耗和门槛场强低得多。",
+     "误区：“所有铁电相变都是连续的二级相变。” 纠正：许多最重要的位移型铁电体（如 $\\mathrm{BaTiO}_3$、$\\mathrm{PbTiO}_3$）具有 $\\beta < 0$ 与 $\\gamma > 0$，表现为一级相变，在 $T_C > T_0$ 处 $P_s$ 发生不连续跳变并伴随相变潜热。"
+    ],
+    "quiz": [
+     {
+      "q": "在二级相变朗道理论（$\\beta > 0, \\gamma = 0$）中，铁电相温度 $T_0 - \\Delta T$ 处的零场电极化率 $\\chi_e$ 与顺电相温度 $T_0 + \\Delta T$ 处的极化率之比为多少？",
+      "options": [
+       "$1:1$（两者相等）",
+       "$1:2$（铁电相是顺电相的一半）",
+       "$2:1$（铁电相是顺电相的两倍）",
+       "$0$（铁电相极化率恒为零）"
+      ],
+      "answer": 1,
+      "explain": "由 $\\partial E/\\partial P = \\alpha(T-T_0) + 3\\beta P^2$，在 $T_0 + \\Delta T$ 处 $P=0$ 得 $\\chi_e = C/\\Delta T$；在 $T_0 - \\Delta T$ 处代入 $P_s^2 = \\alpha\\Delta T/\\beta$ 得 $\\partial E/\\partial P = 2\\alpha\\Delta T$，故 $\\chi_e = C/(2\\Delta T)$，恰好为顺电相的一半。"
+     },
+     {
+      "q": "为什么块体铁电体（如 $\\mathrm{BaTiO}_3$ 或 TGS）的实验矫顽场 $E_c$ 通常比朗道理论预测的本征矫顽场小 1～2 个数量级？",
+      "options": [
+       "热涨落在 $T_C$ 以下所有温度都抹平了双势阱势垒",
+       "实际极化翻转是通过反畴成核与畴壁移动逐步完成的，而非整块晶体同步越过势垒",
+       "铁电体内部的自由电子完全屏蔽了外加电场",
+       "朗道展开遗漏了自由能中的 $P^3$ 项"
+      ],
+      "answer": 1,
+      "explain": "朗道本征矫顽场对应均匀单畴同时翻转的旋节线失稳条件；真实晶体中存在表面、晶界与点缺陷，反向铁电畴可在远低于本征场强时局部成核并通过畴壁侧向运动长大，从而大幅降低表观矫顽场。"
+     },
+     {
+      "q": "关于一级铁电相变（$\\beta < 0, \\gamma > 0$，如 $\\mathrm{BaTiO}_3$），下列说法正确的是？",
+      "options": [
+       "自发极化 $P_s$ 在 $T_C > T_0$ 处发生不连续跳变，并伴随相变潜热与热滞",
+       "自发极化 $P_s$ 在 $T_C = T_0$ 处按 $\\sqrt{T_0 - T}$ 连续趋于零，无潜热",
+       "顺电相中居里–外斯定律完全失效",
+       "一级相变只可能发生在有序–无序型铁电体中"
+      ],
+      "answer": 0,
+      "explain": "当 $\\beta < 0, \\gamma > 0$ 时，自由能在 $T_0$ 以上就出现非零的次级极小值；在 $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$ 处极小值与 $P=0$ 简并，导致 $P_s$ 不连续跳变并出现潜热与热滞，顺电相中仍服从居里–外斯定律（外推发散点为 $T_0 < T_C$）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Ferroelectricity is the appearance below a Curie temperature $T_C$ of a spontaneous electric polarization $P_s$ that can be reversed by an external electric field $E$, captured phenomenologically by Landau–Devonshire free energy and producing a characteristic $P\\text{–}E$ hysteresis loop.",
+    "analogy": "Picture a marble sitting on a flexible energy landscape that reshapes with temperature: above $T_C$ it is a single bowl centered at $P=0$, whereas below $T_C$ the center bulges upward into a barrier and the marble settles into either the $+P_s$ or $-P_s$ valley. Applying an electric field tilts the entire landscape left or right; the marble stays trapped in its valley until the tilt wipes out the local barrier and it snaps across to the opposite minimum, tracing a hysteresis loop. Where the analogy breaks down: it treats the entire crystal as one uniformly switching macro-dipole, whereas real crystals split into domains to reduce depolarization energy and switch via local domain nucleation and sideways wall motion—making measured coercive fields 1–2 orders of magnitude smaller than the intrinsic Landau limit. Moreover, mean-field Landau theory neglects spatial fluctuations very close to $T_C$.",
+    "principle": [
+     "Ferroelectrics form a subclass of pyroelectrics—crystals belonging to the 10 polar crystallographic point groups (all of which lack an inversion centre). Below the Curie temperature $T_C$, the crystal undergoes a structural phase transition from a higher-symmetry paraelectric phase into a polar ferroelectric phase with a non-zero spontaneous polarization $P_s$. What distinguishes a ferroelectric from an ordinary pyroelectric (such as wurtzite $\\mathrm{ZnO}$) is that $P_s$ can be switched between symmetry-equivalent orientations by an external electric field $E$ well below dielectric breakdown.",
+     "Microscopically, ferroelectrics fall broadly into two limits. In displacive ferroelectrics (e.g., $\\mathrm{BaTiO}_3$, $\\mathrm{PbTiO}_3$), long-range dipole–dipole attractions nearly cancel short-range repulsive restoring forces in the cubic perovskite phase, causing a zone-centre ($\\mathbf{q}=0$) transverse optical (TO) phonon to soften as $\\omega_{\\mathrm{TO}}^2 \\propto T - T_0$. By the Lyddane–Sachs–Teller (LST) relation the static permittivity diverges accordingly, and at the transition the soft mode freezes into a permanent relative displacement of $\\mathrm{Ti}^{4+}$ and $\\mathrm{O}^{2-}$ sublattices. In order–disorder ferroelectrics (e.g., $\\mathrm{KH}_2\\mathrm{PO}_4$ or KDP, and Rochelle salt), permanent local dipoles—such as protons in double-well hydrogen bonds—hop thermally at random above $T_C$ and lock into long-range orientational order below $T_C$.",
+     "Phenomenologically, Landau–Devonshire theory expands the Gibbs free energy density $g(T,P)$ in powers of the order parameter $P$. Inversion symmetry of the high-temperature paraelectric phase forbids odd powers, leaving $P^2$, $P^4$, and $P^6$ terms plus the field coupling $-EP$. When $\\beta > 0$, the transition is second-order (continuous, as in triglycine sulfate, TGS): $T_C = T_0$, $P_s$ grows continuously as $(T_0 - T)^{1/2}$, and the zero-field susceptibility below $T_0$ is exactly half that above $T_0$ at equal $|T - T_0|$. When $\\beta < 0$ and $\\gamma > 0$, the transition is first-order (discontinuous, as in $\\mathrm{BaTiO}_3$): $P_s$ jumps abruptly to a finite value at $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$ with latent heat and thermal hysteresis.",
+     "In the interactive animation, dragging the temperature slider $T$ across $T_C$ morphs $g(P)$ from a single parabola into a double well (or a triple-well coexistence near $T_C$ for $\\beta < 0$). Sweeping the electric field slider $E$ back and forth tilts the curve by $-EP$: the state clings to its local minimum until the inflection instability is reached, tracing a $P\\text{–}E$ hysteresis loop characterized by remnant polarization $P_r$, saturation polarization $P_{\\mathrm{sat}}$, and coercive field $E_c$. Keep in mind that Landau theory is a spatially uniform mean-field approximation: critical fluctuations modify behavior very close to $T_C$ (Ginzburg criterion), although long-range dipolar forces strongly suppress fluctuations in uniaxial ferroelectrics so mean-field exponents hold up to logarithmic corrections."
+    ],
+    "equations": [
+     {
+      "name": "Landau–Devonshire Free Energy Density",
+      "tex": "g(T, P) = g_0 + \\frac{1}{2}\\alpha(T - T_0)P^2 + \\frac{1}{4}\\beta P^4 + \\frac{1}{6}\\gamma P^6 - E P",
+      "meaning": "Mean-field Gibbs free energy per unit volume expanded near $T_0$ for a uniform single-domain ferroelectric; $\\beta > 0$ ($\\gamma = 0$) gives a second-order transition, whereas $\\beta < 0, \\gamma > 0$ gives a first-order transition. Valid for small $P$ near $T_C$, neglecting gradient (domain-wall) energy and fluctuations.",
+      "vars": [
+       [
+        "g",
+        "Gibbs free energy density",
+        "\\mathrm{J/m^3}"
+       ],
+       [
+        "P",
+        "electric polarization (order parameter)",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "T, T_0",
+        "temperature and Curie–Weiss temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\alpha",
+        "quadratic temperature coefficient ($\\alpha > 0$)",
+        "\\mathrm{m/(F\\cdot K)}"
+       ],
+       [
+        "\\beta, \\gamma",
+        "quartic and sextic Landau coefficients",
+        "\\mathrm{J\\cdot m^5/C^4},\\ \\mathrm{J\\cdot m^9/C^6}"
+       ],
+       [
+        "E",
+        "applied electric field",
+        "\\mathrm{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermodynamic Equation of State",
+      "tex": "E = \\alpha(T - T_0)P + \\beta P^3 + \\gamma P^5",
+      "meaning": "Obtained from $\\partial g/\\partial P = 0$. Below $T_0$ it forms an S-shaped curve whose negative-slope branch ($\\partial E/\\partial P < 0$) is unstable and marks the abrupt switching jump of an ideal single domain.",
+      "vars": [
+       [
+        "E",
+        "applied electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "P",
+        "electric polarization",
+        "\\mathrm{C/m^2}"
+       ]
+      ]
+     },
+     {
+      "name": "Spontaneous Polarization & Intrinsic Coercive Field (2nd Order)",
+      "tex": "P_s = \\sqrt{\\frac{\\alpha(T_0 - T)}{\\beta}}, \\qquad E_c^{\\mathrm{Landau}} = \\frac{2}{3\\sqrt{3}}\\,\\alpha(T_0 - T)P_s",
+      "meaning": "Valid for a uniform second-order ferroelectric ($\\beta > 0, \\gamma = 0$) at $T < T_0$. $E_c^{\\mathrm{Landau}}$ is the thermodynamic spinodal field where the metastable well disappears—an upper bound far above domain-wall-mediated coercive fields.",
+      "vars": [
+       [
+        "P_s",
+        "zero-field spontaneous polarization",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "E_c^{\\mathrm{Landau}}",
+        "intrinsic (spinodal) Landau coercive field",
+        "\\mathrm{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Curie–Weiss Law & Susceptibility Factor-of-Two",
+      "tex": "\\chi_e = \\begin{cases} \\dfrac{C}{T - T_0}, & T > T_0 \\\\[6pt] \\dfrac{C}{2(T_0 - T)}, & T < T_0 \\end{cases}, \\qquad C = \\frac{1}{\\varepsilon_0 \\alpha}",
+      "meaning": "Curie–Weiss divergence of the static electric susceptibility as $T \\to T_0$. In mean-field second-order theory, $\\chi_e$ below $T_0$ is exactly half its value above $T_0$ at the same $|T - T_0|$.",
+      "vars": [
+       [
+        "\\chi_e",
+        "static electric susceptibility ($\\varepsilon_r = 1 + \\chi_e$)",
+        "1"
+       ],
+       [
+        "C",
+        "Curie–Weiss constant",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\varepsilon_0",
+        "vacuum permittivity ($8.854\\times 10^{-12}$)",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Lyddane–Sachs–Teller (LST) & Soft-Mode Relation",
+      "tex": "\\frac{\\varepsilon_r(0)}{\\varepsilon_r(\\infty)} = \\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2}, \\qquad \\omega_{\\mathrm{TO}}^2 \\propto T - T_0",
+      "meaning": "Within the harmonic undamped lattice approximation, connects the Curie–Weiss divergence of the static dielectric constant in displacive ferroelectrics to the softening of the $\\mathbf{q}=0$ transverse optical phonon.",
+      "vars": [
+       [
+        "\\varepsilon_r(0), \\varepsilon_r(\\infty)",
+        "static and high-frequency (optical) relative permittivity",
+        "1"
+       ],
+       [
+        "\\omega_{\\mathrm{LO}}, \\omega_{\\mathrm{TO}}",
+        "zone-centre longitudinal and transverse optical phonon frequencies",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the inversion-symmetric paraelectric phase and expand the free energy density to quartic order for a second-order transition ($\\beta > 0, \\gamma = 0$): $g(T,P) = g_0 + \\frac{1}{2}\\alpha(T-T_0)P^2 + \\frac{1}{4}\\beta P^4 - EP$.",
+     "Set the first derivative $\\partial g/\\partial P = 0$ to obtain the equation of state $E = \\alpha(T-T_0)P + \\beta P^3$; local stability requires $\\partial^2 g/\\partial P^2 = \\alpha(T-T_0) + 3\\beta P^2 > 0$.",
+     "Evaluate at zero field ($E=0$): for $T > T_0$ the sole real stable solution is $P = 0$ (paraelectric); for $T < T_0$, $P = 0$ becomes a maximum and two degenerate stable minima emerge at $P_s = \\pm\\sqrt{\\alpha(T_0 - T)/\\beta}$, growing continuously from zero.",
+     "Compute the small-signal susceptibility $\\chi_e = \\varepsilon_0^{-1}(\\partial P/\\partial E)_{E=0} = [\\varepsilon_0(\\partial E/\\partial P)_{E=0}]^{-1}$: for $T > T_0$ ($P=0$) this gives $\\chi_e = C/(T-T_0)$ with $C = 1/(\\varepsilon_0\\alpha)$; for $T < T_0$, substituting $P_s^2 = \\alpha(T_0-T)/\\beta$ yields $\\partial E/\\partial P = 2\\alpha(T_0-T)$, so $\\chi_e = C/[2(T_0-T)]$.",
+     "Find the intrinsic spinodal coercive field $E_c^{\\mathrm{Landau}}$ where the metastable minimum loses stability: set $\\partial E/\\partial P = \\alpha(T-T_0) + 3\\beta P_c^2 = 0$, giving $P_c = \\sqrt{\\alpha(T_0-T)/(3\\beta)} = P_s/\\sqrt{3}$.",
+     "Substitute $P_c$ into $E(P)$: $E_c^{\\mathrm{Landau}} = |\\alpha(T-T_0)P_c + \\beta P_c^3| = |-1/\\sqrt{3} + 1/(3\\sqrt{3})|\\,\\alpha(T_0-T)P_s = \\frac{2}{3\\sqrt{3}}\\,\\alpha(T_0-T)P_s$.",
+     "For a first-order transition ($\\beta < 0, \\gamma > 0$), enforcing equal free energy $g(P_s) = g(0)$ together with equilibrium $\\alpha(T_C-T_0) + \\beta P_s^2 + \\gamma P_s^4 = 0$ at $E=0$ yields the discontinuous jump $P_s(T_C) = \\sqrt{-3\\beta/(4\\gamma)}$ at $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$."
+    ],
+    "example": "Consider triglycine sulfate (TGS), a textbook second-order uniaxial ferroelectric with $T_0 = T_C = 322\\ \\mathrm{K}$, Curie–Weiss constant $C = 3200\\ \\mathrm{K}$, and $\\beta = 1.0\\times 10^{12}\\ \\mathrm{J\\cdot m^5/C^4}$, evaluated at room temperature $T = 300\\ \\mathrm{K}$ ($\\Delta T = T_0 - T = 22\\ \\mathrm{K}$). From $C = 1/(\\varepsilon_0 \\alpha)$ we get $\\alpha = 1/(8.854\\times 10^{-12} \\times 3200) = 3.53\\times 10^7\\ \\mathrm{m/(F\\cdot K)}$, so $\\alpha(T_0 - T) = 7.76\\times 10^8\\ \\mathrm{V\\cdot m/C}$. The spontaneous polarization is $P_s = \\sqrt{7.76\\times 10^8 / 1.0\\times 10^{12}} = 2.79\\times 10^{-2}\\ \\mathrm{C/m^2} = 2.79\\ \\mu\\mathrm{C/cm^2}$, matching the experimental value ($2.8\\ \\mu\\mathrm{C/cm^2}$). The intrinsic Landau coercive field is $E_c^{\\mathrm{Landau}} = \\frac{2}{3\\sqrt{3}} \\times 7.76\\times 10^8 \\times 2.79\\times 10^{-2} \\approx 8.3\\times 10^6\\ \\mathrm{V/m}$ ($83\\ \\mathrm{kV/cm}$), roughly 100 times larger than the measured bulk coercive field ($0.4\\text{--}1\\ \\mathrm{kV/cm}$), directly illustrating domain-wall-assisted switching. Finally, at equal distance $\\Delta T = 22\\ \\mathrm{K}$ above ($344\\ \\mathrm{K}$) and below ($300\\ \\mathrm{K}$) $T_0$, the susceptibility drops by half from $\\chi_e = 3200/22 \\approx 145$ ($\\varepsilon_r \\approx 146$) to $\\chi_e = 3200/44 \\approx 73$ ($\\varepsilon_r \\approx 74$).",
+    "numbers": "$\\mathrm{BaTiO}_3$: $T_C \\approx 393\\ \\mathrm{K}$, $P_s \\approx 0.26\\ \\mathrm{C/m^2}$, $C \\approx 1.5\\times 10^5\\ \\mathrm{K}$, $\\varepsilon_r \\sim 10^4$ near $T_C$, bulk $E_c \\sim 1\\ \\mathrm{kV/cm}$; PZT: $T_C \\approx 620\\ \\mathrm{K}$, $P_s \\approx 0.3\\text{--}0.5\\ \\mathrm{C/m^2}$; KDP: $T_C \\approx 123\\ \\mathrm{K}$ ($213\\ \\mathrm{K}$ when deuterated); CMOS-compatible doped $\\mathrm{HfO}_2$ thin films: $P_s \\approx 0.1\\text{--}0.2\\ \\mathrm{C/m^2}$, $E_c \\sim 1\\ \\mathrm{MV/cm}$.",
+    "history": "In 1920, Joseph Valasek discovered switchable spontaneous polarization and electric hysteresis in Rochelle salt ($\\mathrm{KNaC}_4\\mathrm{H}_4\\mathrm{O}_6\\cdot 4\\mathrm{H}_2\\mathrm{O}$), noting its striking formal parallel with ferromagnetism. The discovery of ferroelectricity in the simple inorganic perovskite $\\mathrm{BaTiO}_3$ in the 1940s enabled ceramic capacitors and transducers while inspiring Vitaly Ginzburg (1945) and Alan Devonshire (1949) to develop the Landau–Devonshire theory, followed by William Cochran (1959) and Philip Anderson (1960) who established the soft-mode lattice-dynamical picture.",
+    "applications": "Ferroelectrics underpin multilayer ceramic capacitors (MLCCs, exploiting huge $\\varepsilon_r$ near $T_C$), non-volatile ferroelectric RAM (FeRAM) and CMOS-compatible $\\mathrm{Hf}_{0.5}\\mathrm{Zr}_{0.5}\\mathrm{O}_2$ ferroelectric field-effect transistors (FeFETs), pyroelectric infrared detectors, and $\\mathrm{LiNbO}_3$ electro-optic modulators.",
+    "misconceptions": [
+     "Misconception: \"Ferroelectrics must contain iron (Fe).\" Correction: The prefix \"ferro-\" was coined purely by analogy with ferromagnetism (domains, hysteresis, Curie temperature); iconic ferroelectrics such as $\\mathrm{BaTiO}_3$, PZT, $\\mathrm{LiNbO}_3$, and KDP contain no iron.",
+     "Misconception: \"Any crystal with a spontaneous polarization $P_s$ is ferroelectric.\" Correction: Crystals with $P_s \\neq 0$ are pyroelectric (10 polar point groups); ferroelectricity additionally requires that $P_s$ can be reversed by an applied electric field below breakdown. Bulk wurtzite $\\mathrm{GaN}$, $\\mathrm{ZnO}$, and tourmaline are pyroelectric but not ferroelectric.",
+     "Misconception: \"The measured coercive field equals the Landau instability field.\" Correction: The Landau spinodal field assumes uniform coherent switching of the entire crystal and overestimates bulk experimental $E_c$ by 1–2 orders of magnitude; real switching proceeds by nucleation and propagation of domain walls.",
+     "Misconception: \"Every ferroelectric phase transition is continuous (second order).\" Correction: Many classic displacive ferroelectrics such as $\\mathrm{BaTiO}_3$ and $\\mathrm{PbTiO}_3$ have $\\beta < 0, \\gamma > 0$ and undergo a first-order transition with a discontinuous jump in $P_s$, latent heat, and $T_C > T_0$."
+    ],
+    "quiz": [
+     {
+      "q": "In second-order Landau theory ($\\beta > 0, \\gamma = 0$), what is the ratio of the zero-field susceptibility $\\chi_e$ in the ferroelectric phase at $T_0 - \\Delta T$ to that in the paraelectric phase at $T_0 + \\Delta T$?",
+      "options": [
+       "$1:1$ (identical)",
+       "$1:2$ (half as large below $T_0$)",
+       "$2:1$ (twice as large below $T_0$)",
+       "$0$ (zero everywhere below $T_0$)"
+      ],
+      "answer": 1,
+      "explain": "Since $\\partial E/\\partial P = \\alpha(T-T_0) + 3\\beta P^2$, setting $P=0$ at $T_0 + \\Delta T$ gives $\\chi_e = C/\\Delta T$, whereas substituting $P_s^2 = \\alpha\\Delta T/\\beta$ at $T_0 - \\Delta T$ gives $\\partial E/\\partial P = 2\\alpha\\Delta T$ and hence $\\chi_e = C/(2\\Delta T)$."
+     },
+     {
+      "q": "Why is the experimentally measured coercive field $E_c$ of a bulk ferroelectric crystal typically 1–2 orders of magnitude smaller than the intrinsic Landau spinodal field?",
+      "options": [
+       "Thermal fluctuations eliminate the double-well barrier at all temperatures below $T_C$",
+       "Real polarization reversal occurs via nucleation and motion of domain walls rather than coherent uniform switching of the entire crystal",
+       "Free conduction electrons completely screen the external electric field",
+       "Landau theory omits the $P^3$ term from the free energy"
+      ],
+      "answer": 1,
+      "explain": "The Landau spinodal field assumes the entire crystal switches coherently over the energy barrier at once; in real crystals, reverse domains nucleate at defects or surfaces and expand via wall motion at much lower fields."
+     },
+     {
+      "q": "Which statement correctly characterizes a first-order ferroelectric transition ($\\beta < 0, \\gamma > 0$, as in $\\mathrm{BaTiO}_3$)?",
+      "options": [
+       "$P_s$ jumps discontinuously to zero at $T_C > T_0$ with latent heat and thermal hysteresis",
+       "$P_s$ vanishes continuously as $\\sqrt{T_0 - T}$ at $T_C = T_0$ with no latent heat",
+       "The Curie–Weiss law fails completely in the paraelectric phase",
+       "First-order transitions occur only in order–disorder ferroelectrics"
+      ],
+      "answer": 0,
+      "explain": "With $\\beta < 0$ and $\\gamma > 0$, secondary minima form above $T_0$ and match $g(0)$ at $T_C = T_0 + 3\\beta^2/(16\\alpha\\gamma) > T_0$, causing a discontinuous jump in $P_s$, latent heat, and thermal hysteresis while the paraelectric susceptibility still follows a Curie–Weiss law extrapolating to $T_0 < T_C$."
+     }
+    ]
+   }
+  },
+  "piezoelectricity": {
+   "zh": {
+    "summary": "压电效应是无对称中心晶体中的线性机电耦合现象：施加机械应力可产生电极化（正压电效应），施加外电场则诱发机械应变（逆压电效应），由受反演对称性严格禁戒的三阶压电张量描述。",
+    "analogy": "想象一个没有对称中心的正三角形晶胞，顶点交替排布着正离子与负离子：不受力时正负电荷中心正好重合，对外不显极性；沿着某方向挤压三角形后，正离子与负离子的位移不再对称，正负电荷中心被拉开，上下表面便出现束缚电荷和电压。这个直观模型的局限在于：简单的二维电荷位移图像掩盖了压电系数作为三阶张量的方向性（例如切应力可以诱发纵向极化），忽略了电子云畸变（钳定离子项）与晶胞内部离子弛豫（内应变项）的区分，也无法直接解释为什么同样没有反演中心的立方点群 $432$（$O$）依然不具有压电性。",
+    "principle": [
+     "压电效应的根本判据来自诺伊曼原理（Neumann's principle）：晶体物理性质的对称性不能低于晶体点群的对称性。在正压电效应 $P_i = \\sum_{j,k} d_{ijk} \\sigma_{jk}$ 中，电极化矢量 $P_i$ 是一阶极矢量，在空间反演 $\\mathcal{I}: \\mathbf{r} \\to -\\mathbf{r}$ 下变号（$P_i \\to -P_i$）；应力张量 $\\sigma_{jk}$ 是二阶对称极张量，在空间反演下保持不变（$\\sigma_{jk} \\to +\\sigma_{jk}$）。因此若晶体具有反演中心，必有 $d_{ijk} = -d_{ijk} = 0$，线性压电效应严格禁戒。在 32 个晶体学点群中，11 个有对称中心，其余 21 个无对称中心；但在无对称中心的点群中，立方手性点群 $432$（$O$）的旋转对称操作组合同样迫使全部 $d_{ijk} = 0$，故共有 20 个压电点群。其中 10 个是极性（热释电）点群，而铁电体是这 10 个中自发极化可翻转的子集。",
+     "热力学麦克斯韦关系直接保证了正压电效应与逆压电效应的系数严格相等。在恒温、小信号线性响应近似下，取吉布斯自由能密度微分为 $dg = -u_{jk}\\,d\\sigma_{jk} - D_i\\,dE_i$（$u_{jk}$ 为应变张量，$D_i$ 为电位移），混合二阶偏导可交换即得 $d_{ijk} = (\\partial D_i / \\partial \\sigma_{jk})_E = (\\partial u_{jk} / \\partial E_i)_\\sigma$，且单位 $\\mathrm{C/N}$ 与 $\\mathrm{m/V}$ 恒等。利用应力与应变的对称性（$\\sigma_{jk}=\\sigma_{kj}$），通常采用沃伊特（Voigt）缩并指标（$11\\to 1, 22\\to 2, 33\\to 3, 23\\to 4, 13\\to 5, 12\\to 6$）把三阶张量写成 $3\\times 6$ 矩阵 $d_{i\\lambda}$，从而建立完整的线性压电本构方程。",
+     "压电体不仅把机械能与电能相互转换，还会改变自身的表观弹性与介电常数。机电耦合系数 $k^2 = d_{33}^2 / (\\varepsilon_{33}^{\\sigma} s_{33}^{E})$ 度量单次准静态循环中机电能量转化的比例（热力学稳定性要求 $0 \\le k^2 < 1$）。若电极开路（$D_3 = 0$），外力压缩诱发的内部电场会通过逆压电效应反过来抵抗形变，使柔顺系数减小为 $s_{33}^{D} = s_{33}^{E}(1 - k_{33}^2)$，即“压电硬化（piezoelectric stiffening）”；同理，机械钳定（$u_3 = 0$）下的介电常数小于自由状态，$\\varepsilon_{33}^{u} = \\varepsilon_{33}^{\\sigma}(1 - k_{33}^2)$。还需严格区分压电效应与电致伸缩（electrostriction）：后者满足 $u \\propto E^2$，电场反向时形变不反向，存在于包括中心对称晶体和玻璃在内的一切电介质中。",
+     "在交互动画中调节外加应力 $\\sigma$ 或外加电场 $E$ 滑块，可以看到无对称中心晶胞（如 $\\alpha$-石英或纤锌矿 $\\mathrm{ZnO}$）内的正负离子中心发生不对称错位，从而在端面累积感应电荷或引发线性伸缩；一旦开启“反演对称性”开关，成对离子的位移完全抵消，极化矢量 $\\mathbf{P}$ 始终为零。切换“短路 / 开路”边界条件时，可以观察到开路状态下晶体更难被压缩（压电硬化），并在两端建立开路电压 $V_{\\mathrm{oc}}$。线性本构模型在大应力或强电场（特别是铁电陶瓷发生非 $180^\\circ$ 畴壁翻转而出现滞回与非线性）以及超高频声学共振损耗显著时会失效。"
+    ],
+    "equations": [
+     {
+      "name": "反演对称性选择定则",
+      "tex": "d'_{ijk} = (-1)^3 d_{ijk} = -d_{ijk} \\implies d_{ijk} = 0 \\quad (\\mathcal{I} \\in G)",
+      "meaning": "依据诺伊曼原理，三阶极张量在空间反演下变号，故全部 11 个中心对称点群禁止线性压电效应；21 个非中心对称点群中仅 $432$ 点群因高次旋转对称同样禁戒，其余 20 个点群允许压电。",
+      "vars": [
+       [
+        "d_{ijk}",
+        "三阶压电应变张量分量",
+        "\\mathrm{C/N}\\ (\\mathrm{m/V})"
+       ],
+       [
+        "\\mathcal{I}",
+        "空间反演操作",
+        "—"
+       ],
+       [
+        "G",
+        "晶体点群",
+        "—"
+       ]
+      ]
+     },
+     {
+      "name": "线性压电本构方程（沃伊特记号）",
+      "tex": "D_i = d_{i\\lambda}\\sigma_\\lambda + \\varepsilon_{ij}^{\\sigma} E_j, \\qquad u_\\lambda = s_{\\lambda\\mu}^{E}\\sigma_\\mu + d_{i\\lambda} E_i",
+      "meaning": "等温、小信号线性响应近似下的正/逆压电耦合本构关系（采用爱因斯坦求和，$i,j=1..3$，$\\lambda,\\mu=1..6$）；在强场畴翻转或塑性形变区失效。",
+      "vars": [
+       [
+        "D_i",
+        "电位移分量",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "u_\\lambda",
+        "沃伊特应变分量（工程剪应变含因子 2）",
+        "1"
+       ],
+       [
+        "\\sigma_\\lambda",
+        "沃伊特应力分量",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "E_j",
+        "电场分量",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "d_{i\\lambda}",
+        "压电应变系数矩阵",
+        "\\mathrm{C/N}\\ (\\mathrm{m/V})"
+       ],
+       [
+        "\\varepsilon_{ij}^{\\sigma}",
+        "恒应力（自由）介电常数张量",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "s_{\\lambda\\mu}^{E}",
+        "恒电场（短路）弹性柔顺系数",
+        "\\mathrm{m^2/N}"
+       ]
+      ]
+     },
+     {
+      "name": "正/逆压电热力学互易关系",
+      "tex": "d_{i\\lambda} = \\left(\\frac{\\partial D_i}{\\partial \\sigma_\\lambda}\\right)_{E,T} = \\left(\\frac{\\partial u_\\lambda}{\\partial E_i}\\right)_{\\sigma,T}",
+      "meaning": "由吉布斯自由能密度的麦克斯韦关系直接导出，证明正压电电荷灵敏度（$\\mathrm{C/N}$）与逆压电应变灵敏度（$\\mathrm{m/V}$）在数值与量纲上严格等同。",
+      "vars": [
+       [
+        "d_{i\\lambda}",
+        "正/逆压电系数",
+        "\\mathrm{C/N} = \\mathrm{m/V}"
+       ]
+      ]
+     },
+     {
+      "name": "机电耦合系数与压电硬化关系",
+      "tex": "k_{33}^2 = \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma} s_{33}^{E}}, \\qquad \\frac{\\varepsilon_{33}^{u}}{\\varepsilon_{33}^{\\sigma}} = \\frac{s_{33}^{D}}{s_{33}^{E}} = 1 - k_{33}^2",
+      "meaning": "沿极化轴（3 轴）单轴加载时的准静态能量转换效率平方；热力学正定性要求 $0 \\le k_{33}^2 < 1$，并给出开路弹性硬化与机械钳定介电常数下降的精确比例。",
+      "vars": [
+       [
+        "k_{33}",
+        "纵向机电耦合系数",
+        "1"
+       ],
+       [
+        "\\varepsilon_{33}^{u}",
+        "恒应变（钳定）介电常数",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "s_{33}^{D}",
+        "恒电位移（开路）弹性柔顺系数",
+        "\\mathrm{m^2/N}"
+       ]
+      ]
+     },
+     {
+      "name": "开路压电电压系数",
+      "tex": "E_3 = -g_{33}\\sigma_3, \\qquad g_{33} = \\frac{d_{33}}{\\varepsilon_{33}^{\\sigma}}",
+      "meaning": "在电极开路（$D_3 = 0$）条件下施加单轴应力 $\\sigma_3$ 产生的内部电场；传感器既希望 $d_{33}$ 大，又希望 $\\varepsilon_{33}^{\\sigma}$ 不过高，以获得高电压输出。",
+      "vars": [
+       [
+        "g_{33}",
+        "压电电压系数",
+        "\\mathrm{V\\cdot m/N}"
+       ],
+       [
+        "E_3",
+        "开路感应电场",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\sigma_3",
+        "沿 3 轴的单轴应力",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在等温可逆过程中，将弹性功 $-u_{jk}\\,d\\sigma_{jk}$ 与电功 $-D_i\\,dE_i$ 合并，写出以应力 $\\sigma$ 和电场 $E$ 为自变量的吉布斯自由能密度全微分：$dg = -u_{jk}\\,d\\sigma_{jk} - D_i\\,dE_i$。",
+     "由此得到状态变量 $u_{jk} = -(\\partial g / \\partial \\sigma_{jk})_E$ 与 $D_i = -(\\partial g / \\partial E_i)_\\sigma$；因 $g$ 为状态函数，混合二阶偏导相等，立刻证得热力学互易关系 $(\\partial D_i / \\partial \\sigma_{jk})_E = (\\partial u_{jk} / \\partial E_i)_\\sigma \\equiv d_{ijk}$。",
+     "对零应力、零电场平衡态附近做二阶泰勒展开（线性小信号近似），保留二次弹性项、介电项与交叉压电项：$g(\\sigma, E) = -\\frac{1}{2} s_{\\lambda\\mu}^E \\sigma_\\lambda \\sigma_\\mu - d_{i\\lambda} E_i \\sigma_\\lambda - \\frac{1}{2}\\varepsilon_{ij}^{\\sigma} E_i E_j$（沃伊特记号）。",
+     "分别对 $\\sigma_\\lambda$ 与 $E_i$ 求负偏导，直接导出两条线性压电本构方程：$u_\\lambda = s_{\\lambda\\mu}^E \\sigma_\\mu + d_{i\\lambda} E_i$ 和 $D_i = d_{i\\lambda} \\sigma_\\lambda + \\varepsilon_{ij}^{\\sigma} E_j$。",
+     "考虑沿 3 轴的单轴纵向模式：$D_3 = d_{33}\\sigma_3 + \\varepsilon_{33}^{\\sigma} E_3$ 与 $u_3 = s_{33}^E \\sigma_3 + d_{33} E_3$。在电极开路（$D_3 = 0$）条件下解得感应电场 $E_3 = -(d_{33}/\\varepsilon_{33}^{\\sigma})\\sigma_3 = -g_{33}\\sigma_3$。",
+     "将此开路电场代回应变方程：$u_3 = \\left(s_{33}^E - \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma}}\\right)\\sigma_3 = s_{33}^E\\left(1 - \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma} s_{33}^E}\\right)\\sigma_3 \\equiv s_{33}^D \\sigma_3$，从而自然定义出 $k_{33}^2 = d_{33}^2 / (\\varepsilon_{33}^{\\sigma} s_{33}^E)$ 与压电硬化关系 $s_{33}^D = s_{33}^E(1 - k_{33}^2)$。",
+     "同理，在机械钳定（$u_3 = 0$）条件下由 $\\sigma_3 = -(d_{33}/s_{33}^E)E_3$ 代入 $D_3$ 方程，即得钳定介电常数 $\\varepsilon_{33}^u = \\varepsilon_{33}^{\\sigma}(1 - k_{33}^2)$；因为自由能正定要求 $\\varepsilon_{33}^u > 0$ 与 $s_{33}^D > 0$，必有 $k_{33}^2 < 1$。"
+    ],
+    "example": "取一片极化后的商业 PZT-5A 压电陶瓷圆片，厚度 $L = 2.0\\ \\mathrm{mm}$，横截面积 $A = 1.0\\ \\mathrm{cm}^2 = 1.0\\times 10^{-4}\\ \\mathrm{m}^2$；典型材料参数为 $d_{33} = 374\\ \\mathrm{pC/N} = 3.74\\times 10^{-10}\\ \\mathrm{m/V}$，自由相对介电常数 $\\varepsilon_{33}^{\\sigma}/\\varepsilon_0 = 1700$（故 $\\varepsilon_{33}^{\\sigma} = 1700 \\times 8.854\\times 10^{-12} = 1.505\\times 10^{-8}\\ \\mathrm{F/m}$），短路柔顺系数 $s_{33}^E = 18.8\\times 10^{-12}\\ \\mathrm{m^2/N}$。(1) 逆压电纳米微动器模式：在自由状态下施加 $V = 100\\ \\mathrm{V}$ 电压（$E_3 = V/L = 5.0\\times 10^4\\ \\mathrm{V/m}$），产生应变 $u_3 = d_{33}E_3 = 1.87\\times 10^{-5}$，厚度伸长量 $\\Delta L = u_3 L = d_{33} V = 3.74\\times 10^{-10} \\times 100 = 37.4\\ \\mathrm{nm}$（与厚度 $L$ 无关），足以实现扫描探针显微镜的亚纳米定位。(2) 正压电开路力传感器模式：施加 $F = 10\\ \\mathrm{N}$ 压力（$\\sigma_3 = -F/A = -1.0\\times 10^5\\ \\mathrm{Pa}$），由 $g_{33} = d_{33}/\\varepsilon_{33}^{\\sigma} = 3.74\\times 10^{-10} / (1.505\\times 10^{-8}) = 2.485\\times 10^{-2}\\ \\mathrm{V\\cdot m/N}$，得感应电场 $E_3 = -g_{33}\\sigma_3 = 2.485\\times 10^3\\ \\mathrm{V/m}$，开路电压 $V_{\\mathrm{oc}} = E_3 L = 4.97\\ \\mathrm{V}$。(3) 机电耦合与硬化：计算 $k_{33}^2 = (3.74\\times 10^{-10})^2 / (1.505\\times 10^{-8} \\times 1.88\\times 10^{-11}) = 0.494$（$k_{33} = 0.703$），说明开路状态下的有效弹性模量约为短路状态的 $1/(1-0.494) \\approx 1.98$ 倍。",
+    "numbers": "$\\alpha$-石英（$\\mathrm{SiO}_2$，非铁电、超高 $Q$ 值）：$d_{11} = 2.3\\ \\mathrm{pC/N}$，$k \\approx 0.095$；纤锌矿 $\\mathrm{ZnO}$ / $\\mathrm{AlN}$（MEMS 与射频滤波器）：$d_{33} \\approx 12$ / $5\\ \\mathrm{pC/N}$；极化 PZT 陶瓷：$d_{33} \\approx 200\\text{--}600\\ \\mathrm{pC/N}$，$k_{33} \\approx 0.65\\text{--}0.75$；弛豫铁电单晶 PMN-PT：$d_{33} > 2000\\ \\mathrm{pC/N}$，$k_{33} > 0.90$；柔性聚合物 PVDF：$d_{33} \\approx -33\\ \\mathrm{pC/N}$。",
+    "history": "1880 年，皮埃尔·居里与雅克·居里兄弟通过向石英、电气石与罗息盐施加砝码载荷并测量表面电荷，发现了正压电效应；次年加布里埃尔·李普曼（Gabriel Lippmann）仅凭热力学原理预言了逆压电效应，并迅速由居里兄弟实验证实。1917 年保罗·朗之万利用石英研制成首台超声声呐换能器，1921 年沃尔特·卡迪发明石英晶体振荡器，奠定了现代精密授时与无线通信的基础。",
+    "applications": "压电晶体广泛用于石英晶振（时钟与处理器基准频率）、扫描隧道/原子力显微镜（STM/AFM）亚埃级纳米定位器、医用超声成像探头、智能手机体声波/声表面波（BAW/SAW）射频滤波器以及燃气打火机高压点火器。",
+    "misconceptions": [
+     "误区：“只要没有反演对称中心的晶体就一定具有压电性。” 纠正：32 个晶体学点群中有 21 个无对称中心，但其中立方手性点群 $432$（$O$）的旋转对称操作组合迫使全部压电张量分量为零，因此只有 20 个压电点群。",
+     "误区：“压电体一定具有自发极化，压电就是铁电。” 纠正：最著名的压电晶体 $\\alpha$-石英（点群 $32$）在无外力时自发极化严格为零，它既不是热释电体也不是铁电体；所有铁电体都是压电体，但反之不成立。",
+     "误区：“给压电晶片持续压一块重物就能不断输出直流电。” 纠正：恒定静应力只产生一次性束缚电荷，很快会被漏电流或外电路中和；压电能量收集或连续发电必须依赖随时间交变的动态机械应力。",
+     "误区：“凡是加电场就会伸缩的材料都叫压电体。” 纠正：包括中心对称晶体和各向同性玻璃在内的一切电介质都存在电致伸缩效应（$u \\propto E^2$，电场反向时应变方向不变）；压电效应特指仅存于 20 个非中心对称点群中的线性效应（$u \\propto E$）。"
+    ],
+    "quiz": [
+     {
+      "q": "晶体能够产生线性压电效应的必要对称性条件是什么？",
+      "options": [
+       "晶体必须具有反演对称中心 $\\mathcal{I}$",
+       "晶体必须缺乏反演对称中心（且不属于点群 $432$）",
+       "晶体必须属于立方晶系",
+       "晶体在零应力下必须具有非零自发极化 $P_s$"
+      ],
+      "answer": 1,
+      "explain": "由于 $P_i$ 在反演下变号而 $\\sigma_{jk}$ 不变，任何中心对称晶体的 $d_{ijk}$ 恒为零；21 个非中心对称点群中除去立方点群 $432$ 外的 20 个点群允许压电，且不要求零应力自发极化（如 $\\alpha$-石英）。"
+     },
+     {
+      "q": "在什么电学边界条件下，压电晶体沿工作轴压缩时表现得更“硬”（表观弹性模量更大）？",
+      "options": [
+       "电极短路（$E = 0$），因为感应电荷可以自由流走",
+       "电极开路（$D = 0$），因为应力诱发的内部电场通过逆压电效应反抗形变",
+       "仅在高于居里温度 $T_C$ 时才变硬",
+       "压电晶体的弹性刚度与电学边界条件无关"
+      ],
+      "answer": 1,
+      "explain": "由 $s_{33}^D = s_{33}^E(1 - k_{33}^2) < s_{33}^E$ 可知，开路（$D = 0$）时柔顺系数更小、等效刚度更大，这正是压电硬化效应。"
+     },
+     {
+      "q": "压电效应与电致伸缩（electrostriction）的本质区别是什么？",
+      "options": [
+       "压电应变与电场平方成正比（$u \\propto E^2$），而电致伸缩是线性的（$u \\propto E$）",
+       "压电效应存在于所有电介质中，而电致伸缩仅存于无对称中心晶体",
+       "压电效应是线性效应（$u \\propto E$，电场反向时形变反向）且仅限于 20 个非中心对称点群；电致伸缩是二次效应（$u \\propto E^2$）并存在于一切电介质中",
+       "电致伸缩只存在于金属导体中"
+      ],
+      "answer": 2,
+      "explain": "四阶电致伸缩张量在空间反演下不变，因此所有电介质（含中心对称晶体与玻璃）都有 $u \\propto E^2$ 的电致伸缩；而线性压电效应对应三阶张量，只在 20 个非中心对称点群中非零且随 $E$ 反向而变号。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Piezoelectricity is the linear electromechanical coupling in non-centrosymmetric crystals whereby mechanical stress generates electric polarization (direct effect) and an electric field induces mechanical strain (converse effect), governed by a third-rank tensor forbidden by inversion symmetry.",
+    "analogy": "Imagine a triangular unit cell without a centre of symmetry whose corners hold alternating positive and negative ions: at rest the positive and negative charge centroids coincide, giving zero net dipole, but squeezing the triangle shifts the two sublattices asymmetrically, separating their centres of charge and producing voltage across opposite faces. Where the analogy breaks down: a simple 2D charge-shift cartoon hides the directional third-rank tensor character (shear stresses can generate longitudinal polarization and vice versa), blurs the distinction between electronic (clamped-ion) and internal-strain (relaxed-ion) contributions, and cannot explain why the chiral cubic point group $432$ ($O$) forbids piezoelectricity despite lacking an inversion centre.",
+    "principle": [
+     "The selection rule for piezoelectricity follows directly from Neumann's principle: the symmetry of any physical property tensor must contain at least the point-group symmetry of the crystal. In the direct effect $P_i = \\sum_{j,k} d_{ijk} \\sigma_{jk}$, polarization $P_i$ is a polar vector (odd under spatial inversion $\\mathcal{I}: \\mathbf{r} \\to -\\mathbf{r}$) whereas stress $\\sigma_{jk}$ is a symmetric second-rank polar tensor (even under $\\mathcal{I}$). Consequently, inversion symmetry forces $d_{ijk} = -d_{ijk} = 0$. Of the 32 crystallographic point groups, 11 are centrosymmetric and forbidden; of the remaining 21 non-centrosymmetric groups, 20 are piezoelectric—the lone exception is the chiral cubic group $432$ ($O$), whose combined rotation axes also force every $d_{ijk}$ to vanish. Ten of those 20 groups are polar (pyroelectric), and ferroelectrics form the switchable subset of those ten.",
+     "Thermodynamic Maxwell reciprocity guarantees that the direct and converse piezoelectric coefficients are identically equal. For isothermal, linear small-signal response, the Gibbs free energy density differential is $dg = -u_{jk}\\,d\\sigma_{jk} - D_i\\,dE_i$ (with strain $u_{jk}$ and electric displacement $D_i$), so equality of mixed second partials yields $d_{ijk} = (\\partial D_i/\\partial \\sigma_{jk})_E = (\\partial u_{jk}/\\partial E_i)_\\sigma$, and the units $\\mathrm{C/N}$ and $\\mathrm{m/V}$ are identically equal. Exploiting stress and strain symmetry ($\\sigma_{jk} = \\sigma_{kj}$), Voigt notation compresses pairs of Cartesian indices into $\\lambda = 1,\\dots,6$ ($11\\to 1, 22\\to 2, 33\\to 3, 23\\to 4, 13\\to 5, 12\\to 6$), writing $d_{ijk}$ as a $3\\times 6$ matrix $d_{i\\lambda}$.",
+     "Piezoelectric coupling modifies both the elastic compliance and dielectric permittivity depending on boundary conditions. The electromechanical coupling factor $k_{33}^2 = d_{33}^2 / (\\varepsilon_{33}^{\\sigma} s_{33}^{E})$ measures the fraction of mechanical (or electrical) energy converted to electrical (or mechanical) energy in a quasi-static cycle, bounded by $0 \\le k_{33}^2 < 1$ from thermodynamic stability. Under open-circuit conditions ($D_3 = 0$), the stress-induced internal field opposes the applied deformation via the converse effect, reducing compliance to $s_{33}^{D} = s_{33}^{E}(1 - k_{33}^2)$—known as piezoelectric stiffening. Likewise, mechanical clamping ($u_3 = 0$) lowers the permittivity to $\\varepsilon_{33}^{u} = \\varepsilon_{33}^{\\sigma}(1 - k_{33}^2)$. Piezoelectricity must also be distinguished from electrostriction ($u \\propto E^2$), a quadratic effect that does not change sign when $E$ reverses and occurs in every dielectric regardless of symmetry.",
+     "In the interactive animation, dragging the stress $\\sigma$ or electric field $E$ slider displaces the positive and negative sublattices in a non-centrosymmetric cell (such as $\\alpha$-quartz or wurtzite $\\mathrm{ZnO}$), building up a net dipole $\\mathbf{P}$ and surface charge or inducing linear strain; toggling inversion symmetry ON makes opposite ionic shifts cancel identically so $\\mathbf{P} \\equiv 0$. Switching between short-circuit ($E=0$) and open-circuit ($D=0$) boundaries lets you observe piezoelectric stiffening directly alongside the generated open-circuit voltage $V_{\\mathrm{oc}}$. The linear constitutive equations break down at large fields or stresses—especially in ferroelectric ceramics when non-$180^\\circ$ domain walls move hysteretically—and near high-frequency acoustic resonances with significant damping."
+    ],
+    "equations": [
+     {
+      "name": "Inversion-Symmetry Selection Rule",
+      "tex": "d'_{ijk} = (-1)^3 d_{ijk} = -d_{ijk} \\implies d_{ijk} = 0 \\quad (\\mathcal{I} \\in G)",
+      "meaning": "By Neumann's principle, a third-rank polar tensor changes sign under spatial inversion, forbidding piezoelectricity in all 11 centrosymmetric point groups; among the 21 non-centrosymmetric groups, 20 are piezoelectric (all except cubic $432$).",
+      "vars": [
+       [
+        "d_{ijk}",
+        "third-rank piezoelectric strain tensor",
+        "\\mathrm{C/N}\\ (\\mathrm{m/V})"
+       ],
+       [
+        "\\mathcal{I}",
+        "spatial inversion operation",
+        "—"
+       ],
+       [
+        "G",
+        "crystallographic point group",
+        "—"
+       ]
+      ]
+     },
+     {
+      "name": "Linear Piezoelectric Constitutive Equations (Voigt Form)",
+      "tex": "D_i = d_{i\\lambda}\\sigma_\\lambda + \\varepsilon_{ij}^{\\sigma} E_j, \\qquad u_\\lambda = s_{\\lambda\\mu}^{E}\\sigma_\\mu + d_{i\\lambda} E_i",
+      "meaning": "Isothermal, linear small-signal direct and converse constitutive relations (Einstein summation over $i,j=1..3$ and Voigt $\\lambda,\\mu=1..6$). Breaks down under high-field domain switching or plastic deformation.",
+      "vars": [
+       [
+        "D_i",
+        "electric displacement component",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "u_\\lambda",
+        "Voigt strain component (engineering shear includes factor 2)",
+        "1"
+       ],
+       [
+        "\\sigma_\\lambda",
+        "Voigt stress component",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "E_j",
+        "electric field component",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "d_{i\\lambda}",
+        "piezoelectric charge/strain matrix",
+        "\\mathrm{C/N}\\ (\\mathrm{m/V})"
+       ],
+       [
+        "\\varepsilon_{ij}^{\\sigma}",
+        "constant-stress (free) permittivity tensor",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "s_{\\lambda\\mu}^{E}",
+        "constant-field (short-circuit) elastic compliance",
+        "\\mathrm{m^2/N}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermodynamic Maxwell Reciprocity",
+      "tex": "d_{i\\lambda} = \\left(\\frac{\\partial D_i}{\\partial \\sigma_\\lambda}\\right)_{E,T} = \\left(\\frac{\\partial u_\\lambda}{\\partial E_i}\\right)_{\\sigma,T}",
+      "meaning": "Follows from mixed partial derivatives of the Gibbs free energy density, proving that the direct charge coefficient ($\\mathrm{C/N}$) and converse strain coefficient ($\\mathrm{m/V}$) are identically equal.",
+      "vars": [
+       [
+        "d_{i\\lambda}",
+        "direct and converse piezoelectric coefficient",
+        "\\mathrm{C/N} = \\mathrm{m/V}"
+       ]
+      ]
+     },
+     {
+      "name": "Electromechanical Coupling Factor & Piezoelectric Stiffening",
+      "tex": "k_{33}^2 = \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma} s_{33}^{E}}, \\qquad \\frac{\\varepsilon_{33}^{u}}{\\varepsilon_{33}^{\\sigma}} = \\frac{s_{33}^{D}}{s_{33}^{E}} = 1 - k_{33}^2",
+      "meaning": "Quasi-static electromechanical energy conversion fraction for longitudinal 3-axis loading; positive-definiteness of the free energy enforces $0 \\le k_{33}^2 < 1$ and links open-circuit stiffening to clamped-permittivity reduction.",
+      "vars": [
+       [
+        "k_{33}",
+        "longitudinal electromechanical coupling factor",
+        "1"
+       ],
+       [
+        "\\varepsilon_{33}^{u}",
+        "constant-strain (clamped) permittivity",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "s_{33}^{D}",
+        "constant-$D$ (open-circuit) elastic compliance",
+        "\\mathrm{m^2/N}"
+       ]
+      ]
+     },
+     {
+      "name": "Open-Circuit Piezoelectric Voltage Sensitivity",
+      "tex": "E_3 = -g_{33}\\sigma_3, \\qquad g_{33} = \\frac{d_{33}}{\\varepsilon_{33}^{\\sigma}}",
+      "meaning": "Internal electric field induced by uniaxial stress $\\sigma_3$ under open-circuit conditions ($D_3 = 0$); high-sensitivity voltage sensors favor large $d_{33}$ combined with moderate permittivity $\\varepsilon_{33}^{\\sigma}$.",
+      "vars": [
+       [
+        "g_{33}",
+        "piezoelectric voltage coefficient",
+        "\\mathrm{V\\cdot m/N}"
+       ],
+       [
+        "E_3",
+        "open-circuit induced electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\sigma_3",
+        "uniaxial stress along the 3-axis",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For a reversible isothermal process, combine mechanical and electrical work to write the Gibbs free energy density differential with stress $\\sigma$ and field $E$ as independent variables: $dg = -u_{jk}\\,d\\sigma_{jk} - D_i\\,dE_i$.",
+     "Thus $u_{jk} = -(\\partial g/\\partial \\sigma_{jk})_E$ and $D_i = -(\\partial g/\\partial E_i)_\\sigma$. Equality of mixed second derivatives immediately proves thermodynamic reciprocity: $(\\partial D_i/\\partial \\sigma_{jk})_E = (\\partial u_{jk}/\\partial E_i)_\\sigma \\equiv d_{ijk}$.",
+     "Expand $g(\\sigma, E)$ to quadratic order around the unstressed, zero-field state (linear small-signal approximation) in Voigt notation: $g(\\sigma, E) = -\\frac{1}{2} s_{\\lambda\\mu}^E \\sigma_\\lambda \\sigma_\\mu - d_{i\\lambda} E_i \\sigma_\\lambda - \\frac{1}{2}\\varepsilon_{ij}^{\\sigma} E_i E_j$.",
+     "Differentiating negatively with respect to $\\sigma_\\lambda$ and $E_i$ yields the linear constitutive equations $u_\\lambda = s_{\\lambda\\mu}^E \\sigma_\\mu + d_{i\\lambda} E_i$ and $D_i = d_{i\\lambda}\\sigma_\\lambda + \\varepsilon_{ij}^{\\sigma} E_j$.",
+     "Restrict to uniaxial longitudinal response along the 3-axis: $D_3 = d_{33}\\sigma_3 + \\varepsilon_{33}^{\\sigma} E_3$ and $u_3 = s_{33}^E\\sigma_3 + d_{33}E_3$. Setting $D_3 = 0$ (open circuit) gives the induced field $E_3 = -(d_{33}/\\varepsilon_{33}^{\\sigma})\\sigma_3 = -g_{33}\\sigma_3$.",
+     "Substitute this open-circuit field back into the strain equation: $u_3 = \\left(s_{33}^E - \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma}}\\right)\\sigma_3 = s_{33}^E\\left(1 - \\frac{d_{33}^2}{\\varepsilon_{33}^{\\sigma} s_{33}^E}\\right)\\sigma_3 \\equiv s_{33}^D\\sigma_3$, defining $k_{33}^2 = d_{33}^2/(\\varepsilon_{33}^{\\sigma} s_{33}^E)$ and proving piezoelectric stiffening $s_{33}^D = s_{33}^E(1 - k_{33}^2)$.",
+     "Analogously, imposing mechanical clamping ($u_3 = 0$) gives $\\sigma_3 = -(d_{33}/s_{33}^E)E_3$, which substituted into $D_3$ yields $\\varepsilon_{33}^u = \\varepsilon_{33}^{\\sigma}(1 - k_{33}^2)$; thermodynamic stability requires $\\varepsilon_{33}^u > 0$ and $s_{33}^D > 0$, hence $k_{33}^2 < 1$."
+    ],
+    "example": "Consider a poled PZT-5A ceramic disk of thickness $L = 2.0\\ \\mathrm{mm}$ and area $A = 1.0\\ \\mathrm{cm}^2 = 1.0\\times 10^{-4}\\ \\mathrm{m}^2$, with $d_{33} = 374\\ \\mathrm{pC/N} = 3.74\\times 10^{-10}\\ \\mathrm{m/V}$, free relative permittivity $\\varepsilon_{33}^{\\sigma}/\\varepsilon_0 = 1700$ ($\\varepsilon_{33}^{\\sigma} = 1.505\\times 10^{-8}\\ \\mathrm{F/m}$), and short-circuit compliance $s_{33}^E = 18.8\\times 10^{-12}\\ \\mathrm{m^2/N}$. (1) Converse actuator mode: applying $V = 100\\ \\mathrm{V}$ stress-free ($E_3 = V/L = 5.0\\times 10^4\\ \\mathrm{V/m}$) produces strain $u_3 = d_{33}E_3 = 1.87\\times 10^{-5}$ and thickness change $\\Delta L = u_3 L = d_{33}V = 37.4\\ \\mathrm{nm}$ (independent of $L$), ideal for sub-nanometre STM/AFM positioning. (2) Direct open-circuit sensor mode: applying a compressive force $F = 10\\ \\mathrm{N}$ ($\\sigma_3 = -F/A = -1.0\\times 10^5\\ \\mathrm{Pa}$) with $g_{33} = d_{33}/\\varepsilon_{33}^{\\sigma} = 2.485\\times 10^{-2}\\ \\mathrm{V\\cdot m/N}$ induces $E_3 = -g_{33}\\sigma_3 = 2.485\\times 10^3\\ \\mathrm{V/m}$ and open-circuit voltage $V_{\\mathrm{oc}} = E_3 L = 4.97\\ \\mathrm{V}$. (3) Coupling & stiffening: $k_{33}^2 = (3.74\\times 10^{-10})^2 / (1.505\\times 10^{-8} \\times 1.88\\times 10^{-11}) = 0.494$ ($k_{33} = 0.703$), so open-circuiting the electrodes nearly doubles the effective longitudinal elastic stiffness by $1/(1 - 0.494) \\approx 1.98$.",
+    "numbers": "$\\alpha$-quartz ($\\mathrm{SiO}_2$, non-ferroelectric, ultra-high $Q$): $d_{11} = 2.3\\ \\mathrm{pC/N}$, $k \\approx 0.095$; wurtzite $\\mathrm{ZnO}$ / $\\mathrm{AlN}$ (MEMS & RF filters): $d_{33} \\approx 12$ / $5\\ \\mathrm{pC/N}$; poled PZT ceramics: $d_{33} \\approx 200\\text{--}600\\ \\mathrm{pC/N}$, $k_{33} \\approx 0.65\\text{--}0.75$; relaxor PMN-PT single crystals: $d_{33} > 2000\\ \\mathrm{pC/N}$, $k_{33} > 0.90$; flexible polymer PVDF: $d_{33} \\approx -33\\ \\mathrm{pC/N}$.",
+    "history": "In 1880, Pierre and Jacques Curie discovered the direct piezoelectric effect by measuring surface charges generated when mechanical weights were placed on quartz, tourmaline, and Rochelle salt; in 1881 Gabriel Lippmann deduced the converse effect purely from thermodynamics, which the Curies promptly verified experimentally. Paul Langevin's quartz ultrasonic sonar transducer (1917) and Walter Cady's quartz crystal oscillator (1921) transformed piezoelectricity into a cornerstone of precision timekeeping and RF technology.",
+    "applications": "Piezoelectrics power quartz crystal oscillators in watches, CPUs, and GPS receivers, sub-angstrom nanopositioners in STM/AFM microscopes, medical ultrasound imaging transducers, bulk/surface acoustic wave (BAW/SAW) smartphone RF filters, and spark-igniter actuators.",
+    "misconceptions": [
+     "Misconception: \"Every non-centrosymmetric crystal is piezoelectric.\" Correction: Of the 21 non-centrosymmetric crystallographic point groups, only 20 are piezoelectric; the chiral cubic point group $432$ ($O$) lacks an inversion centre yet its combined rotational symmetries still force every $d_{ijk} = 0$.",
+     "Misconception: \"Piezoelectricity requires a spontaneous polarization (all piezoelectrics are ferroelectric).\" Correction: $\\alpha$-quartz (point group $32$) is the most famous piezoelectric crystal yet has zero spontaneous polarization ($P_s = 0$) and is neither pyroelectric nor ferroelectric; all ferroelectrics are piezoelectric, not vice versa.",
+     "Misconception: \"A constant static weight on a piezoelectric crystal generates continuous DC power.\" Correction: Static stress produces a one-time bound surface charge that is rapidly neutralized by leakage or external current; continuous energy harvesting requires a time-varying (dynamic) mechanical stress.",
+     "Misconception: \"Any dielectric that deforms in an electric field is piezoelectric.\" Correction: Every dielectric—including centrosymmetric crystals and isotropic glass—exhibits electrostriction ($u \\propto E^2$, unchanged when $E$ reverses); piezoelectricity is specifically the linear effect ($u \\propto E$) restricted to the 20 piezoelectric point groups."
+    ],
+    "quiz": [
+     {
+      "q": "What symmetry condition is required for a crystal to exhibit the linear piezoelectric effect?",
+      "options": [
+       "It must possess a centre of inversion $\\mathcal{I}$",
+       "It must lack a centre of inversion (and not belong to cubic point group $432$)",
+       "It must belong to the cubic crystal system",
+       "It must have a non-zero spontaneous polarization $P_s$ at zero stress"
+      ],
+      "answer": 1,
+      "explain": "Because $P_i$ is odd under inversion while $\\sigma_{jk}$ is even, $d_{ijk} = 0$ in all 11 centrosymmetric groups. Of the 21 non-centrosymmetric groups, all except cubic $432$ allow piezoelectricity, and zero-stress spontaneous polarization is not required (e.g., $\\alpha$-quartz)."
+     },
+     {
+      "q": "Under which electrical boundary condition does a piezoelectric crystal behave as elastically stiffer along its active axis?",
+      "options": [
+       "Short-circuited ($E = 0$), because induced charges drain away freely",
+       "Open-circuited ($D = 0$), because the stress-induced internal electric field opposes the mechanical deformation",
+       "Only above the Curie temperature $T_C$",
+       "Its elastic stiffness is completely independent of electrical boundary conditions"
+      ],
+      "answer": 1,
+      "explain": "From $s_{33}^D = s_{33}^E(1 - k_{33}^2) < s_{33}^E$, holding $D = 0$ (open circuit) reduces the elastic compliance and raises the effective modulus—known as piezoelectric stiffening."
+     },
+     {
+      "q": "How does piezoelectricity fundamentally differ from electrostriction?",
+      "options": [
+       "Piezoelectric strain is quadratic in electric field ($u \\propto E^2$), whereas electrostriction is linear ($u \\propto E$)",
+       "Piezoelectricity occurs in all dielectrics, whereas electrostriction occurs only in non-centrosymmetric crystals",
+       "Piezoelectricity is linear ($u \\propto E$), reverses sign with $E$, and is restricted to 20 non-centrosymmetric point groups, whereas electrostriction is quadratic ($u \\propto E^2$) and occurs in all dielectrics",
+       "Electrostriction occurs only in metals"
+      ],
+      "answer": 2,
+      "explain": "Electrostriction is governed by an even-rank (fourth-rank) tensor unaffected by spatial inversion, so every dielectric exhibits $u \\propto E^2$; linear piezoelectricity ($u \\propto E$) requires a third-rank tensor allowed only in the 20 piezoelectric point groups."
+     }
+    ]
+   }
+  }
+ }
+}

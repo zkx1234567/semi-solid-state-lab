@@ -1,0 +1,18 @@
+/* 能带 BandLab — lab widget styles (Claude). Loaded after css/style.css. */
+.dl-lab { background: #0f141b; border: 1px solid #253141; border-radius: 10px; overflow: hidden; color: #d7e0ea; font: 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+.dl-canvas { background: #0f141b; }
+.dl-bar { display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-top: 1px solid #253141; background: #121922; flex-wrap: wrap; }
+.dl-btn, .dl-speed { background: #1c2632; color: #d7e0ea; border: 1px solid #2e3b4c; border-radius: 6px; padding: 3px 10px; cursor: pointer; font: inherit; }
+.dl-btn:hover { background: #253244; }
+.dl-reset { margin-left: auto; }
+.dl-note { color: #8796a8; font-size: 12px; }
+.dl-cap { padding: 8px 12px; min-height: 2.6em; color: #ffd166; background: #131a23; border-top: 1px solid #253141; }
+.dl-ctrl { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 18px; padding: 8px 12px 12px; background: #121922; border-top: 1px solid #253141; }
+.dl-row { display: grid; grid-template-columns: minmax(120px, 42%) 1fr auto; align-items: center; gap: 8px; }
+.dl-row.dl-choice { grid-template-columns: minmax(120px, auto) 1fr; grid-column: 1 / -1; }
+.dl-lbl { color: #a9b7c8; font-size: 12.5px; }
+.dl-val { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; color: #e6edf3; font-size: 12.5px; }
+.dl-row input[type=range] { width: 100%; accent-color: #5fb3ff; }
+.dl-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.dl-seg button { background: #1c2632; color: #a9b7c8; border: 1px solid #2e3b4c; border-radius: 6px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+.dl-seg button.on { background: #24486e; color: #fff; border-color: #5fb3ff; }

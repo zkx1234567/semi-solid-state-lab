@@ -1,0 +1,1230 @@
+{
+ "topic": {
+  "quantum_confinement": {
+   "zh": {
+    "summary": "当晶体在一个、两个或三个空间维度上的尺寸缩小到与电子德布罗意波长或激子玻尔半径相当时，受限方向上的动量与能级量子化，态密度从三维连续抛物线逐级坍缩为阶梯、尖峰乃至离散谱线。",
+    "analogy": "把自由电子想象成在空旷音乐厅里自由传播的声波；把房间一面墙向内推近，就变成只允许特定共振音高的扁平风道（量子阱）；推成细管则像长笛（量子线）；缩成封闭小盒便像音叉或小铃铛，只能发出寥寥几个分立音调（量子点）。但这一声学类比在两处失效：电子是服从泡利不相容原理的带电费米子，受限后不仅改变色散关系，还会剧烈增强电子-空穴库仑束缚；此外，半导体异质结的势垒高度有限，电子波函数会以指数衰减的形式隧穿进入势垒层，而非像声波在刚性墙壁处严格归零。",
+    "principle": [
+     "在宏观三维晶体中，电子在三个方向上都满足周期性边界条件，波矢 $\\mathbf{k}$ 几乎连续分布，导带电子在有效质量近似下呈抛物线色散 $E(\\mathbf{k})=\\hbar^2 k^2/(2m^*)$，态密度满足 $g_{3\\mathrm{D}}(E)\\propto\\sqrt{E}$。然而，当某一方向（如 $z$ 方向）的几何厚度 $L_z$ 缩小到纳米量级、可与费米波长 $\\lambda_F$ 或激子玻尔半径 $a_B^*=4\\pi\\varepsilon_0\\varepsilon_r\\hbar^2/(\\mu e^2)$ 比拟时，电子沿 $z$ 方向的运动成为驻波，波矢 $k_z$ 量子化为分立值，原本连续的能带分裂为一系列二维子带（subband），这种结构称为量子阱（quantum well, QW）。",
+     "在交互动画中依次增大受限维度，可以看到电子态密度（DOS）发生戏剧性重塑：二维量子阱中每个子带贡献恒定的二维态密度，总态密度呈阶梯状上升；若沿 $y,z$ 两维受限形成一维量子线（quantum wire, QWR），每个子带底出现 $1/\\sqrt{E-E_n}$ 型范霍夫奇点（van Hove singularity）；若三维全部受限形成零维量子点（quantum dot, QD），电子在所有方向均无自由平移，态密度退化为一组分立的狄拉克 $\\delta$ 峰，因而量子点常被称为“人造原子”。",
+     "拖动势阱宽度 $L$ 或量子点半径 $R$ 的滑块时，会观察到基态能级随 $1/L^2$ 急剧上移：尺寸越小，动能零点能越高，有效带隙越宽，光学吸收与荧光发射峰发生显著蓝移。对于半导体胶体量子点，当半径 $R\\lesssim a_B^*$ 进入强限域区时，动能限域项（$\\propto 1/R^2$）主导并压倒电子-空穴库仑吸引项（$\\propto -1/R$），使得同一种材料（如 CdSe）仅靠改变颗粒直径就能连续覆盖蓝、绿、红整个可见光谱。",
+     "需要明确这一图像所依赖的近似及其失效边界：标准教科书公式采用包络函数有效质量近似（要求 $L$ 远大于晶格常数 $a$，且能量靠近能带极值点，非抛物线性与多能带耦合可忽略）以及无限深势阱近似。在真实异质结（如 $\\mathrm{GaAs}/\\mathrm{Al}_x\\mathrm{Ga}_{1-x}\\mathrm{As}$）中，导带偏移 $\\Delta E_c$ 有限，波函数渗入势垒会显著降低束缚能级并限制束缚态总数；当尺寸小至几个原子层（$L\\sim 1\\text{--}2\\,\\mathrm{nm}$）时，有效质量近似失效，必须借助紧束缚或第一性原理计算，同时还需计入界面粗糙度、应变和介电失配效应。"
+    ],
+    "equations": [
+     {
+      "name": "无限深量子阱子带色散",
+      "tex": "E(n,\\mathbf{k}_{\\parallel}) = \\frac{\\hbar^2 \\pi^2 n^2}{2 m^* L^2} + \\frac{\\hbar^2 k_{\\parallel}^2}{2 m^*},\\quad n=1,2,3,\\dots",
+      "meaning": "给出沿 $z$ 方向宽度为 $L$ 的二维量子阱中第 $n$ 条子带的能量；限域能按 $n^2/L^2$ 标度。仅适用于有效质量近似（$L\\gg a$）、抛物线单能带及无限高势垒条件；有限势垒会通过波函数渗透降低 $E_n$。",
+      "vars": [
+       [
+        "E",
+        "子带电子能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "n",
+        "限域量子数",
+        "1"
+       ],
+       [
+        "\\mathbf{k}_{\\parallel}",
+        "阱平面内二维波矢",
+        "\\mathrm{m}^{-1}"
+       ],
+       [
+        "m^*",
+        "能带有效质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "L",
+        "量子阱宽度",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "二维量子阱态密度（含自旋）",
+      "tex": "g_{2\\mathrm{D}}(E) = \\frac{m^*}{\\pi \\hbar^2}\\sum_{n=1}^{\\infty}\\Theta(E - E_n)",
+      "meaning": "每单位面积的能量态密度呈等高阶梯状，每跨过一个子带底 $E_n$ 就跃升一个常数台阶 $m^*/(\\pi\\hbar^2)$。假设各向同性抛物线能带且自旋简并度 $g_s=2$（若存在多能谷简并 $g_v$ 则再乘以 $g_v$）。",
+      "vars": [
+       [
+        "g_{2\\mathrm{D}}",
+        "单位面积态密度",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-2}"
+       ],
+       [
+        "\\Theta",
+        "亥维赛阶跃函数",
+        "1"
+       ],
+       [
+        "E_n",
+        "第 $n$ 子带底能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "一维量子线态密度（含自旋）",
+      "tex": "g_{1\\mathrm{D}}(E) = \\frac{1}{\\pi}\\sqrt{\\frac{2 m^*}{\\hbar^2}}\\sum_{n_y,n_z}\\frac{\\Theta(E - E_{n_y,n_z})}{\\sqrt{E - E_{n_y,n_z}}}",
+      "meaning": "每单位长度的态密度在每个子带底 $E_{n_y,n_z}$ 处发散，形成一维范霍夫奇点。实际材料中无序散射与有限寿命会使尖峰展宽，而强相互作用还会将一维电子体系推向卢廷格液体（Luttinger liquid）行为。",
+      "vars": [
+       [
+        "g_{1\\mathrm{D}}",
+        "单位长度态密度",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-1}"
+       ],
+       [
+        "E_{n_y,n_z}",
+        "二维横向限域子带底",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "零维量子点态密度与 Brus 有效带隙",
+      "tex": "g_{0\\mathrm{D}}(E)=2\\sum_{n}\\delta(E-E_n),\\quad E_g(R)\\approx E_g(\\text{bulk})+\\frac{\\hbar^2\\pi^2}{2 R^2}\\left(\\frac{1}{m_e^*}+\\frac{1}{m_h^*}\\right)-\\frac{1.8 e^2}{4\\pi\\varepsilon_0\\varepsilon_r R}",
+      "meaning": "零维量子点具有类原子的分立态密度；Brus 方程给出半径为 $R$ 的球形量子点第一激子跃迁能，由体材料带隙、动能蓝移项（$\\propto R^{-2}$）与电子-空穴库仑红移项（$\\propto -R^{-1}$）组成。适用于强限域区 $R\\ll a_B^*$、球形无限势垒及简单抛物线能带。",
+      "vars": [
+       [
+        "E_g(R)",
+        "量子点有效光学带隙",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "R",
+        "球形量子点半径",
+        "\\mathrm{m}"
+       ],
+       [
+        "m_e^*, m_h^*",
+        "电子与空穴有效质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\varepsilon_r",
+        "半导体相对静态介电常数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从有效质量包络函数定态薛定谔方程出发：$-\\frac{\\hbar^2}{2m^*}\\nabla^2 \\psi(\\mathbf{r}) + V(z)\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$，其中势阱在 $0<z<L$ 内 $V(z)=0$，阱外 $V(z)\\to\\infty$。",
+     "分离变量令 $\\psi(\\mathbf{r}) = \\frac{1}{\\sqrt{A}} e^{i(k_x x + k_y y)} \\phi_n(z)$，代入方程得到平面内自由动能 $\\frac{\\hbar^2 k_\\parallel^2}{2m^*}$ 与沿 $z$ 方向的一维方程 $-\\frac{\\hbar^2}{2m^*}\\phi_n''(z) = E_n \\phi_n(z)$。",
+     "施加硬壁边界条件 $\\phi_n(0)=\\phi_n(L)=0$，得驻波解 $\\phi_n(z)=\\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi z}{L}\\right)$ 与分立子带底 $E_n=\\frac{\\hbar^2\\pi^2 n^2}{2m^* L^2}$（$n=1,2,\\dots$）。",
+     "对单个二维子带计算单位面积态数：计入自旋简并度 $2$，波矢半径 $k_\\parallel$ 内态密度积分为 $N_{2\\mathrm{D}}(E)=2\\int_{k<k_\\parallel}\\frac{d^2k}{(2\\pi)^2}=\\frac{k_\\parallel^2}{2\\pi}=\\frac{m^*(E-E_n)}{\\pi\\hbar^2}$（$E>E_n$）。",
+     "对能量求导即得单子带恒定态密度 $\\frac{dN_{2\\mathrm{D}}}{dE}=\\frac{m^*}{\\pi\\hbar^2}$，对所有已开启子带求和得到阶梯函数 $g_{2\\mathrm{D}}(E)$。",
+     "同理，对一维量子线将 $N_{1\\mathrm{D}}(E)=2\\cdot\\frac{2k_x}{2\\pi}=\\frac{2}{\\pi}\\sqrt{\\frac{2m^*(E-E_{n_y,n_z})}{\\hbar^2}}$ 求导即得 $1/\\sqrt{E-E_{n_y,n_z}}$ 奇点；对三维均受限的球形量子点求解径向方程 $\\sin(kr)/r$ 并用一阶微扰加入库仑能 $-e^2/(4\\pi\\varepsilon_0\\varepsilon_r|\\mathbf{r}_e-\\mathbf{r}_h|)$，即得 Brus 方程。"
+    ],
+    "example": "考虑宽度 $L=10\\,\\mathrm{nm}$ 的 $\\mathrm{GaAs}$ 量子阱，取导带电子有效质量 $m_e^*=0.067\\,m_0$（$m_0=9.109\\times 10^{-31}\\,\\mathrm{kg}$）。在无限深势阱近似下，先算基本标度 $\\frac{\\hbar^2\\pi^2}{2 m_0}=0.3760\\,\\mathrm{eV\\cdot nm^2}$，则基态子带底能量为 $E_1=\\frac{0.3760}{0.067\\times 10^2}=0.0561\\,\\mathrm{eV}=56.1\\,\\mathrm{meV}$；第二子带底为 $E_2=4E_1=224.5\\,\\mathrm{meV}$。两子带间的跃迁能差 $\\Delta E_{21}=E_2-E_1=168.4\\,\\mathrm{meV}$，对应中红外吸收波长 $\\lambda=hc/\\Delta E_{21}\\approx 1240/0.1684\\approx 7.36\\,\\mu\\mathrm{m}$。每级二维态密度台阶高度为 $g_{2\\mathrm{D}}=\\frac{m_e^*}{\\pi\\hbar^2}=2.80\\times 10^{13}\\,\\mathrm{eV^{-1}cm^{-2}}$。注：若换成真实 $\\mathrm{GaAs}/\\mathrm{Al}_{0.3}\\mathrm{Ga}_{0.7}\\mathrm{As}$ 有限势阱（导带垒高 $\\Delta E_c\\approx 0.25\\,\\mathrm{eV}$），波函数渗入势垒会使 $E_1$ 从 $56.1\\,\\mathrm{meV}$ 降至约 $33\\,\\mathrm{meV}$。",
+    "numbers": "典型量子阱厚度 $L\\sim 3\\text{--}20\\,\\mathrm{nm}$；半导体激子玻尔半径 $a_B^*\\approx 11\\,\\mathrm{nm}$（GaAs）、$5.4\\,\\mathrm{nm}$（CdSe）、$4.9\\,\\mathrm{nm}$（Si）；量子点直径 $2\\text{--}10\\,\\mathrm{nm}$，对应限域蓝移 $0.1\\text{--}1.5\\,\\mathrm{eV}$。",
+    "history": "1970 年江崎玲於奈（L. Esaki）与朱兆祥（R. Tsu）率先提出半导体超晶格与量子阱构想；1974 年 Dingle、Wiegmann 与 Henry 在 $\\mathrm{GaAs}/\\mathrm{AlGaAs}$ 量子阱中首次观测到阶梯状光吸收谱，证实了二维子带量子化。1981–1984 年，Ekimov 与 Brus 分别在玻璃基质与胶体溶液中发现并解释了半导体纳米晶的尺寸依赖量子限域效应，相关研究与合成突破于 2023 年获诺贝尔化学奖。",
+    "applications": "量子阱广泛用于高效率蓝光/白光 LED（InGaN/GaN）、半导体激光器及高电子迁移率晶体管（HEMT）；胶体量子点用于广色域 QLED 显示屏、生物荧光标记及单光子源。",
+    "misconceptions": [
+     "误区：只有尺寸小到单个原子尺度（$<0.3\\,\\mathrm{nm}$）才会出现量子限域。纠正：判断标准不是原子间距，而是电子的德布罗意波长或激子玻尔半径；由于半导体有效质量小、介电常数大，$a_B^*$ 可达 $5\\text{--}20\\,\\mathrm{nm}$，因此十几纳米的晶体就能呈现强烈限域效应。",
+     "误区：量子阱中的电子只能取分立能量值，因此吸收光谱是孤立的窄谱线。纠正：量子阱仅在一维受限，在另外两维仍可自由运动，所以能量谱是连续重叠的阶梯子带，光吸收呈阶梯状上升（叠加激子共振峰）；只有三维全受限的量子点才具有分立谱线。",
+     "误区：尺寸越小，电子与空穴之间的库仑吸引能越重要，因此小量子点的带隙会红移。纠正：库仑吸引能按 $-1/R$ 标度，而动能限域能按 $+1/R^2$ 标度；当 $R$ 减小时，$1/R^2$ 项增长更快并占绝对主导，因此量子点尺寸越小带隙越宽（蓝移）。"
+    ],
+    "quiz": [
+     {
+      "q": "在无限深势阱与有效质量近似下，将一维受限的量子阱厚度 $L$ 减半，其基态限域能 $E_1$ 与单个子带的二维态密度 $g_{2\\mathrm{D}}$ 分别如何变化？",
+      "options": [
+       "$E_1$ 变为原来的 $4$ 倍，$g_{2\\mathrm{D}}$ 保持不变",
+       "$E_1$ 变为原来的 $2$ 倍，$g_{2\\mathrm{D}}$ 变为原来的 $2$ 倍",
+       "$E_1$ 变为原来的 $4$ 倍，$g_{2\\mathrm{D}}$ 变为原来的 $1/2$",
+       "$E_1$ 保持不变，$g_{2\\mathrm{D}}$ 变为原来的 $4$ 倍"
+      ],
+      "answer": 0,
+      "explain": "由 $E_1=\\hbar^2\\pi^2/(2m^*L^2)$ 可知 $L$ 减半使 $E_1$ 增大为 $4$ 倍；而单位面积二维态密度台阶高度 $m^*/(\\pi\\hbar^2)$ 仅取决于有效质量 $m^*$，与阱宽 $L$ 无关。"
+     },
+     {
+      "q": "以下关于三维体材料、二维量子阱、一维量子线和零维量子点态密度 $g(E)$ 随能量变化特征的对应关系，哪项完全正确？",
+      "options": [
+       "3D: $\\sqrt{E}$；2D: 阶梯函数；1D: $1/\\sqrt{E-E_n}$ 尖峰；0D: $\\delta$ 函数分立峰",
+       "3D: $E$；2D: $\\sqrt{E}$；1D: 阶梯函数；0D: $1/\\sqrt{E-E_n}$ 尖峰",
+       "3D: $\\sqrt{E}$；2D: $1/\\sqrt{E-E_n}$ 尖峰；1D: 阶梯函数；0D: $\\delta$ 函数分立峰",
+       "3D: 常数；2D: $\\sqrt{E}$；1D: $\\delta$ 函数；0D: 阶梯函数"
+      ],
+      "answer": 0,
+      "explain": "每增加一维空间受限，自由波矢空间的维度减一，态密度奇异性逐级增强：3D 为 $\\sqrt{E}$，2D 为常数阶梯，1D 在子带底发散为 $1/\\sqrt{E-E_n}$，0D 退化为离散 $\\delta$ 峰。"
+     },
+     {
+      "q": "在真实 $\\mathrm{GaAs}/\\mathrm{Al}_{0.3}\\mathrm{Ga}_{0.7}\\mathrm{As}$ 有限深量子阱中，与同宽度无限深势阱模型相比，基态能级 $E_1$ 的真实值会：",
+      "options": [
+       "更低，因为波函数可以指数衰减地渗入势垒，等效展宽了电子活动范围",
+       "更高，因为势垒对电子产生了额外的排斥势",
+       "完全相等，因为势垒外电子概率恒为零",
+       "随有效质量增大而线性升高"
+      ],
+      "answer": 0,
+      "explain": "有限势垒允许电子波函数以倏逝波形式穿透到势垒层中，等效增大了波函数的空间延展度并减小曲率，因此动能和基态能量均低于无限深势阱的估算值。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When a crystal's size along one, two, or three spatial dimensions shrinks to the scale of the electron de Broglie wavelength or exciton Bohr radius, motion quantizes along those axes and the density of states collapses progressively from a smooth 3D square root to steps, sharp peaks, and discrete atom-like lines.",
+    "analogy": "Picture free electrons as sound waves roaming a concert hall: pushing one wall close turns the hall into a flat duct with discrete vertical resonances (a quantum well); narrowing two dimensions makes a flute (a quantum wire); enclosing all three makes a tiny bell that rings only at isolated pitches (a quantum dot). The acoustic picture breaks down in two ways: electrons are charged fermions obeying the Pauli principle whose electron-hole Coulomb attraction strengthens sharply under confinement, and real semiconductor barriers have finite height so the electronic wavefunction leaks exponentially into the barrier instead of vanishing strictly at a hard wall.",
+    "principle": [
+     "In a bulk 3D crystal, periodic boundary conditions yield a quasi-continuous wavevector $\\mathbf{k}$, parabolic dispersion $E(\\mathbf{k})=\\hbar^2 k^2/(2m^*)$ near a band extremum, and a smooth density of states $g_{3\\mathrm{D}}(E)\\propto\\sqrt{E}$. When one thickness $L_z$ is reduced to the nanometer scale—comparable to the Fermi wavelength $\\lambda_F$ or the exciton Bohr radius $a_B^*=4\\pi\\varepsilon_0\\varepsilon_r\\hbar^2/(\\mu e^2)$—electrons form standing waves along $z$, quantizing $k_z$ and splitting the bulk band into a ladder of 2D subbands inside a quantum well (QW).",
+     "Stepping through confinement dimensionality in the interactive animation reveals how drastically the density of states (DOS) reshapes. A 2D quantum well produces a staircase where each subband adds a constant plateau; confining two directions into a 1D quantum wire (QWR) generates $1/\\sqrt{E-E_n}$ van Hove singularities at every subband edge; confining all three directions into a 0D quantum dot (QD) eliminates free translational momentum altogether, collapsing the DOS into discrete Dirac delta peaks—hence the nickname \"artificial atom.\"",
+     "Dragging the width slider $L$ (or dot radius $R$) immediately shifts every quantized level upward as $1/L^2$, widening the effective band gap and blue-shifting optical absorption and luminescence. In colloidal semiconductor quantum dots in the strong-confinement regime ($R\\lesssim a_B^*$), the $+1/R^2$ kinetic confinement energy dominates over the $-1/R$ electron-hole Coulomb attraction, allowing a single material such as CdSe to emit across the entire visible spectrum simply by tuning particle diameter.",
+     "The textbook formulas rely on the envelope-function effective-mass approximation (valid when $L\\gg a$, the lattice constant, and energies stay close to a parabolic band extremum) and an infinite-barrier model. In real heterostructures such as $\\mathrm{GaAs}/\\mathrm{Al}_x\\mathrm{Ga}_{1-x}\\mathrm{As}$, finite band offsets $\\Delta E_c$ let wavefunctions penetrate into the barrier, lowering bound energies and limiting the number of bound states. Once $L$ approaches a few atomic layers ($1\\text{--}2\\,\\mathrm{nm}$), effective-mass theory breaks down and tight-binding or first-principles methods—including band nonparabolicity, strain, and dielectric mismatch—are required."
+    ],
+    "equations": [
+     {
+      "name": "Infinite Quantum Well Subband Dispersion",
+      "tex": "E(n,\\mathbf{k}_{\\parallel}) = \\frac{\\hbar^2 \\pi^2 n^2}{2 m^* L^2} + \\frac{\\hbar^2 k_{\\parallel}^2}{2 m^*},\\quad n=1,2,3,\\dots",
+      "meaning": "Energy of the $n$-th 2D subband in a quantum well of width $L$, combining $1/L^2$ confinement energy with free in-plane kinetic energy. Valid in the parabolic effective-mass ($L\\gg a$) and infinite-barrier limit; finite barriers lower $E_n$.",
+      "vars": [
+       [
+        "E",
+        "Subband electron energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "n",
+        "Confinement quantum number",
+        "1"
+       ],
+       [
+        "\\mathbf{k}_{\\parallel}",
+        "In-plane 2D wavevector",
+        "\\mathrm{m}^{-1}"
+       ],
+       [
+        "m^*",
+        "Band effective mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "L",
+        "Quantum well width",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "2D Quantum Well Density of States (with spin)",
+      "tex": "g_{2\\mathrm{D}}(E) = \\frac{m^*}{\\pi \\hbar^2}\\sum_{n=1}^{\\infty}\\Theta(E - E_n)",
+      "meaning": "DOS per unit area forms a staircase of uniform step height $m^*/(\\pi\\hbar^2)$ as each subband $E_n$ turns on. Assumes an isotropic parabolic band with spin degeneracy $g_s=2$ (multiply by $g_v$ if multiple valleys exist).",
+      "vars": [
+       [
+        "g_{2\\mathrm{D}}",
+        "Areal density of states",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-2}"
+       ],
+       [
+        "\\Theta",
+        "Heaviside step function",
+        "1"
+       ],
+       [
+        "E_n",
+        "Bottom of the $n$-th subband",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Quantum Wire Density of States (with spin)",
+      "tex": "g_{1\\mathrm{D}}(E) = \\frac{1}{\\pi}\\sqrt{\\frac{2 m^*}{\\hbar^2}}\\sum_{n_y,n_z}\\frac{\\Theta(E - E_{n_y,n_z})}{\\sqrt{E - E_{n_y,n_z}}}",
+      "meaning": "DOS per unit length diverges as $(E-E_{n_y,n_z})^{-1/2}$ at each 1D subband onset (van Hove singularity). Disorder broadens these peaks in real wires, and strong electron-electron interactions drive 1D conductors toward Luttinger-liquid behavior.",
+      "vars": [
+       [
+        "g_{1\\mathrm{D}}",
+        "Linear density of states",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-1}"
+       ],
+       [
+        "E_{n_y,n_z}",
+        "Transverse subband edge",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "0D Quantum Dot DOS & Brus Equation",
+      "tex": "g_{0\\mathrm{D}}(E)=2\\sum_{n}\\delta(E-E_n),\\quad E_g(R)\\approx E_g(\\text{bulk})+\\frac{\\hbar^2\\pi^2}{2 R^2}\\left(\\frac{1}{m_e^*}+\\frac{1}{m_h^*}\\right)-\\frac{1.8 e^2}{4\\pi\\varepsilon_0\\varepsilon_r R}",
+      "meaning": "A 0D dot has atom-like discrete levels; the Brus equation estimates the lowest optical gap of a spherical dot of radius $R$ from the bulk gap, kinetic blue shift ($\\propto R^{-2}$), and Coulomb attraction ($\\propto -R^{-1}$). Valid for strong confinement ($R\\ll a_B^*$), infinite barriers, and parabolic bands.",
+      "vars": [
+       [
+        "E_g(R)",
+        "Size-dependent optical gap",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "R",
+        "Spherical quantum dot radius",
+        "\\mathrm{m}"
+       ],
+       [
+        "m_e^*, m_h^*",
+        "Electron and hole effective masses",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\varepsilon_r",
+        "Static relative permittivity",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the effective-mass envelope Schrödinger equation: $-\\frac{\\hbar^2}{2m^*}\\nabla^2 \\psi(\\mathbf{r}) + V(z)\\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$, with $V(z)=0$ for $0<z<L$ and $V(z)\\to\\infty$ outside.",
+     "Separate variables as $\\psi(\\mathbf{r})=\\frac{1}{\\sqrt{A}}e^{i(k_x x + k_y y)}\\phi_n(z)$, splitting the energy into in-plane kinetic energy $\\frac{\\hbar^2 k_\\parallel^2}{2m^*}$ and the 1D confinement equation $-\\frac{\\hbar^2}{2m^*}\\phi_n''(z)=E_n\\phi_n(z)$.",
+     "Enforce hard-wall boundary conditions $\\phi_n(0)=\\phi_n(L)=0$ to obtain standing waves $\\phi_n(z)=\\sqrt{\\frac{2}{L}}\\sin(n\\pi z/L)$ with quantized subband edges $E_n=\\frac{\\hbar^2\\pi^2 n^2}{2m^* L^2}$ ($n=1,2,\\dots$).",
+     "Count states per unit area in one 2D subband (including spin factor $2$): $N_{2\\mathrm{D}}(E)=2\\int_{k<k_\\parallel}\\frac{d^2k}{(2\\pi)^2}=\\frac{k_\\parallel^2}{2\\pi}=\\frac{m^*(E-E_n)}{\\pi\\hbar^2}$ for $E>E_n$.",
+     "Differentiate with respect to $E$ to get the constant step $m^*/(\\pi\\hbar^2)$ per subband, and sum over all occupied subbands to obtain $g_{2\\mathrm{D}}(E)$.",
+     "Applying the same state-counting to 1D ($N_{1\\mathrm{D}}=\\frac{2}{\\pi}\\sqrt{2m^*(E-E_{n_y,n_z})/\\hbar^2}$) yields the $1/\\sqrt{E-E_{n_y,n_z}}$ singularities; for a 0D sphere, solving the radial equation $\\sin(kr)/r$ and adding first-order perturbation for the Coulomb attraction $-e^2/(4\\pi\\varepsilon_0\\varepsilon_r|\\mathbf{r}_e-\\mathbf{r}_h|)$ produces the Brus formula."
+    ],
+    "example": "Consider a $\\mathrm{GaAs}$ quantum well of width $L=10\\,\\mathrm{nm}$ with conduction-band effective mass $m_e^*=0.067\\,m_0$ ($m_0=9.109\\times 10^{-31}\\,\\mathrm{kg}$). Using the free-electron scale $\\frac{\\hbar^2\\pi^2}{2 m_0}=0.3760\\,\\mathrm{eV\\cdot nm^2}$, the infinite-well ground subband sits at $E_1=\\frac{0.3760}{0.067\\times 10^2}=0.0561\\,\\mathrm{eV}=56.1\\,\\mathrm{meV}$, and the second subband at $E_2=4E_1=224.5\\,\\mathrm{meV}$. The intersubband transition energy is $\\Delta E_{21}=168.4\\,\\mathrm{meV}$, corresponding to mid-infrared absorption at $\\lambda=hc/\\Delta E_{21}\\approx 7.36\\,\\mu\\mathrm{m}$. Each 2D DOS plateau has height $g_{2\\mathrm{D}}=\\frac{m_e^*}{\\pi\\hbar^2}=2.80\\times 10^{13}\\,\\mathrm{eV^{-1}cm^{-2}}$. In a realistic finite $\\mathrm{GaAs}/\\mathrm{Al}_{0.3}\\mathrm{Ga}_{0.7}\\mathrm{As}$ well ($\\Delta E_c\\approx 0.25\\,\\mathrm{eV}$), barrier penetration lowers $E_1$ from $56.1\\,\\mathrm{meV}$ to about $33\\,\\mathrm{meV}$.",
+    "numbers": "Typical quantum-well widths $L\\sim 3\\text{--}20\\,\\mathrm{nm}$; exciton Bohr radii $a_B^*\\approx 11\\,\\mathrm{nm}$ (GaAs), $5.4\\,\\mathrm{nm}$ (CdSe), $4.9\\,\\mathrm{nm}$ (Si); colloidal dot diameters $2\\text{--}10\\,\\mathrm{nm}$ yield $0.1\\text{--}1.5\\,\\mathrm{eV}$ blue shifts.",
+    "history": "Esaki and Tsu proposed engineered semiconductor superlattices and quantum wells in 1970, and Dingle, Wiegmann, and Henry observed staircase optical absorption in GaAs/AlGaAs wells in 1974. Ekimov (1981) and Brus (1983–1984) independently discovered and explained size-tunable quantum confinement in semiconductor nanocrystals, work honored alongside colloidal synthesis with the 2023 Nobel Prize in Chemistry.",
+    "applications": "Quantum wells power modern InGaN/GaN LEDs, diode lasers, quantum-cascade lasers, and high-electron-mobility transistors (HEMTs), while colloidal quantum dots are used in wide-gamut QLED displays, biomedical imaging, and single-photon emitters.",
+    "misconceptions": [
+     "Misconception: Quantum confinement only occurs once a crystal is shrunk to atomic spacing ($<0.3\\,\\mathrm{nm}$). Correction: The relevant length scale is the electron de Broglie wavelength or exciton Bohr radius $a_B^*$; because semiconductors have small effective masses and large permittivities, $a_B^*$ reaches $5\\text{--}20\\,\\mathrm{nm}$, so confinement is strong at the 10 nm scale.",
+     "Misconception: A quantum well has purely discrete energy levels and therefore sharp line-like absorption. Correction: Only one dimension is confined while in-plane motion remains free, so the spectrum consists of overlapping continuous subbands producing a staircase absorption profile (with excitonic peaks at each step); only 0D dots have truly discrete lines.",
+     "Misconception: Shrinking a quantum dot increases electron-hole Coulomb attraction and therefore red-shifts its band gap. Correction: While Coulomb attraction scales as $-1/R$, kinetic confinement energy scales as $+1/R^2$ and always wins at small $R$, causing a strong blue shift."
+    ],
+    "quiz": [
+     {
+      "q": "In the infinite-barrier effective-mass model, halving the width $L$ of a 2D quantum well changes its ground subband energy $E_1$ and the height of a single 2D DOS step $g_{2\\mathrm{D}}$ by what factors?",
+      "options": [
+       "$E_1$ increases by $4\\times$; $g_{2\\mathrm{D}}$ is unchanged",
+       "$E_1$ increases by $2\\times$; $g_{2\\mathrm{D}}$ increases by $2\\times$",
+       "$E_1$ increases by $4\\times$; $g_{2\\mathrm{D}}$ decreases by $1/2$",
+       "$E_1$ is unchanged; $g_{2\\mathrm{D}}$ increases by $4\\times$"
+      ],
+      "answer": 0,
+      "explain": "Since $E_1=\\hbar^2\\pi^2/(2m^*L^2)$, halving $L$ quadruples $E_1$. Meanwhile, the areal DOS step height $m^*/(\\pi\\hbar^2)$ depends only on $m^*$ and is independent of $L$."
+     },
+     {
+      "q": "Which row correctly matches the energy dependence of the density of states $g(E)$ across 3D bulk, 2D wells, 1D wires, and 0D dots?",
+      "options": [
+       "3D: $\\sqrt{E}$; 2D: staircase; 1D: $1/\\sqrt{E-E_n}$ peaks; 0D: discrete $\\delta$ spikes",
+       "3D: $E$; 2D: $\\sqrt{E}$; 1D: staircase; 0D: $1/\\sqrt{E-E_n}$ peaks",
+       "3D: $\\sqrt{E}$; 2D: $1/\\sqrt{E-E_n}$ peaks; 1D: staircase; 0D: discrete $\\delta$ spikes",
+       "3D: constant; 2D: $\\sqrt{E}$; 1D: discrete $\\delta$ spikes; 0D: staircase"
+      ],
+      "answer": 0,
+      "explain": "Each added confinement axis removes one free momentum dimension, sharpening the band-edge singularity from $\\sqrt{E}$ (3D) to step jumps (2D), inverse-square-root divergences (1D), and delta functions (0D)."
+     },
+     {
+      "q": "Compared to an idealized infinite-barrier well of the same width, the ground subband energy $E_1$ of a real finite-barrier $\\mathrm{GaAs}/\\mathrm{Al}_{0.3}\\mathrm{Ga}_{0.7}\\mathrm{As}$ quantum well is:",
+      "options": [
+       "Lower, because evanescent penetration into the barriers relaxes the wavefunction curvature",
+       "Higher, because the finite barrier repels the electron more strongly",
+       "Identical, because the electron probability inside the barrier is still zero",
+       "Linearly proportional to the effective mass $m^*$"
+      ],
+      "answer": 0,
+      "explain": "Finite barrier height allows exponential wavefunction tails inside the barriers, effectively widening the confinement region and lowering the kinetic energy relative to a hard-wall well."
+     }
+    ]
+   }
+  },
+  "graphene": {
+   "zh": {
+    "summary": "石墨烯的蜂窝晶格由两套不等价碳原子子格构成，其 $\\pi$ 电子在布里渊区角点 $K$、$K'$ 附近呈线性锥形色散，表现为有效质量为零的二维相对论性狄拉克费米子。",
+    "analogy": "普通金属或半导体中的导带电子像在抛物面碗底滚动的小球，速度越大动能按平方增长；而石墨烯中靠近狄拉克点的电子更像在圆锥面上匀速滑行的光脉冲——无论能量高低，其群速度大小恒为费米速度 $v_F\\approx c/300$，宛如减速三百倍的二维光子。但这一“光子”类比在关键之处失效：石墨烯载流子仍携带基本电荷 $-e$ 并服从费米-狄拉克统计，且其“手性”源自 A、B 两套碳原子子格的赝自旋（pseudospin）而非光子偏振，电子本身在实验室系中完全是非相对论性的。",
+    "principle": [
+     "石墨烯是单原子层厚度的 $\\mathrm{sp}^2$ 杂化碳二维晶体，碳-碳键长 $a_{\\mathrm{CC}}\\approx 0.142\\,\\mathrm{nm}$。蜂窝晶格并非单一布拉菲格子，而是包含 A、B 两个原子的三角布拉菲格子（晶格常数 $a=\\sqrt{3}a_{\\mathrm{CC}}\\approx 0.246\\,\\mathrm{nm}$）。平面内的三个 $\\mathrm{sp}^2$ 键形成强共价 $\\sigma$ 带，远离费米面；垂直于平面的 $2p_z$ 轨道则相互交叠，形成决定低能电学与光学性质的 $\\pi$（价带）与 $\\pi^*$（导带）能带。",
+     "在最近邻紧束缚模型中，A、B 两套子格的跃迁给出 $2\\times 2$ 哈密顿量，其本征能带 $E_{\\pm}(\\mathbf{k})=\\pm t|f(\\mathbf{k})|$ 并非在布里渊区中心闭合，而是在六边形布里渊区的两个不等价角点 $\\mathbf{K}$ 与 $\\mathbf{K}'$ 处精确相触于 $E=0$。由于每个碳原子贡献一个 $2p_z$ 电子，中性石墨烯的费米面恰好落在狄拉克点上，成为零带隙半金属。在交互动画中拖动波矢 $\\mathbf{k}$ 靠近 $K$ 点或切换三维色散视角，可看到锥形的线性色散与 $M$ 点处的鞍点范霍夫奇点。",
+     "在 $\\mathbf{K}$ 点附近做一阶展开 $\\mathbf{k}=\\mathbf{K}+\\mathbf{q}$，有效哈密顿量简化为二维无质量外尔/狄拉克方程 $H_{\\mathbf{K}}(\\mathbf{q})=\\hbar v_F \\boldsymbol{\\sigma}\\cdot\\mathbf{q}$，其中泡利矩阵 $\\boldsymbol{\\sigma}$ 作用在 A/B 子格空间（称作赝自旋），费米速度 $v_F=\\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}\\approx 10^6\\,\\mathrm{m/s}$。电子态的赝自旋严格锁定在动量方向上（具有确定手性），而在 $\\mathbf{K}'$ 能谷手性相反。手性守恒禁止电子发生 $180^\\circ$ 背散射，导致奇特的克莱因隧穿（Klein tunneling）：垂直入射静电势垒的电子透射率恒为 $1$，无论势垒多高多宽。",
+     "线性色散使态密度 $g(E)=\\frac{2|E|}{\\pi(\\hbar v_F)^2}$ 在狄拉克点处线性归零；在交互动画中调节栅压（改变 $E_F$）可连续把载流子从电子型切换到空穴型，并看到费米面半径 $k_F=\\sqrt{\\pi |n|}$ 随浓度平方根变化。施加垂直磁场 $B$ 时，能带量子化为不等距的相对论朗道能级 $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2 |n| B}$，并在 $E=0$ 处存在电子与空穴共享的 $n=0$ 朗道能级，由此产生半整数量子霍尔效应 $\\sigma_{xy}=\\pm 4(n+\\tfrac{1}{2})\\frac{e^2}{h}$。",
+     "该模型的近似边界十分清晰：狄拉克锥线性近似仅在 $|E|\\lesssim 1\\,\\mathrm{eV}$ 成立，高能处会出现三角翘曲（trigonal warping）；加入次近邻跃迁 $t'\\approx 0.1\\text{--}0.2\\,\\mathrm{eV}$ 会破坏电子-空穴对称性；若衬底（如六方氮化硼 hBN）打破 A/B 子格对称性，会在 $H$ 中引入质量项 $\\Delta\\sigma_z$ 并打开带隙 $2\\Delta$；本征自旋轨道耦合极弱（约 $10\\,\\mu\\mathrm{eV}$ 级），而在极低载流子浓度下长程库仑相互作用还会对 $v_F$ 产生对数重整化。"
+    ],
+    "equations": [
+     {
+      "name": "石墨烯最近邻紧束缚色散",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\pm t \\sqrt{1 + 4\\cos\\!\\left(\\frac{3}{2}k_y a_{\\mathrm{CC}}\\right)\\cos\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right) + 4\\cos^2\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right)}",
+      "meaning": "单层石墨烯 $\\pi/\\pi^*$ 能带在全布里渊区的精确最近邻紧束缚色散。忽略次近邻跃迁 $t'$、轨道交叠 $s$ 与自旋轨道耦合。",
+      "vars": [
+       [
+        "E_{\\pm}",
+        "导带（+）与价带（-）能量",
+        "\\mathrm{eV}"
+       ],
+       [
+        "t",
+        "最近邻 $\\pi$ 跃迁积分（约 $2.8\\,\\mathrm{eV}$）",
+        "\\mathrm{eV}"
+       ],
+       [
+        "a_{\\mathrm{CC}}",
+        "碳-碳最近邻键长（$0.142\\,\\mathrm{nm}$）",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "低能有效狄拉克哈密顿量",
+      "tex": "H_{\\mathbf{K}}(\\mathbf{q}) = \\hbar v_F (\\sigma_x q_x + \\sigma_y q_y), \\quad v_F = \\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}",
+      "meaning": "描述 $\\mathbf{K}$ 谷附近无质量手性费米子，本征值为 $E_{\\pm}(\\mathbf{q})=\\pm\\hbar v_F |\\mathbf{q}|$，绕狄拉克点一圈的贝里相位为 $\\pi$。仅在 $|\\mathbf{q}| a_{\\mathrm{CC}}\\ll 1$（$|E|\\lesssim 1\\,\\mathrm{eV}$）且 A/B 子格对称时成立。",
+      "vars": [
+       [
+        "\\mathbf{q}",
+        "相对 $\\mathbf{K}$ 点的波矢偏移",
+        "\\mathrm{m}^{-1}"
+       ],
+       [
+        "v_F",
+        "费米速度（约 $10^6\\,\\mathrm{m/s}$）",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\sigma_x,\\sigma_y",
+        "A/B 赝自旋空间泡利矩阵",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "低能态密度（含自旋与能谷简并）",
+      "tex": "g(E) = \\frac{2 |E|}{\\pi (\\hbar v_F)^2}",
+      "meaning": "计入自旋简并 $g_s=2$ 与能谷简并 $g_v=2$ 后，单位面积态密度随 $|E|$ 呈 V 形线性变化，在狄拉克点为零。仅在线性狄拉克锥能量范围内有效。",
+      "vars": [
+       [
+        "g(E)",
+        "单位面积电子态密度",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-2}"
+       ],
+       [
+        "E",
+        "相对狄拉克点的能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "石墨烯相对论朗道能级",
+      "tex": "E_n = \\operatorname{sgn}(n)\\sqrt{2 e \\hbar v_F^2 |n| B}, \\quad n = 0, \\pm 1, \\pm 2, \\dots",
+      "meaning": "垂直磁场 $B$ 下朗道能级按 $\\sqrt{|n|B}$ 分布而非普通二维电子气的线性 $(n+1/2)\\hbar\\omega_c$，且存在严格位于 $E=0$ 的零级朗道能级。适用于洁净低能狄拉克区，忽略塞曼劈裂与强相互作用对称破缺。",
+      "vars": [
+       [
+        "E_n",
+        "第 $n$ 朗道能级能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "n",
+        "朗道能级指数",
+        "1"
+       ],
+       [
+        "B",
+        "垂直磁感应强度",
+        "\\mathrm{T}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "取 A 原子指向三个最近邻 B 原子的矢量为 $\\boldsymbol{\\delta}_1=a_{\\mathrm{CC}}(\\frac{\\sqrt{3}}{2},-\\frac{1}{2})$、$\\boldsymbol{\\delta}_2=a_{\\mathrm{CC}}(-\\frac{\\sqrt{3}}{2},-\\frac{1}{2})$、$\\boldsymbol{\\delta}_3=a_{\\mathrm{CC}}(0,1)$。",
+     "在 A、B 子格布洛赫基下写出最近邻紧束缚矩阵 $H(\\mathbf{k})=\\begin{pmatrix}0 & -t f(\\mathbf{k}) \\\\ -t f^*(\\mathbf{k}) & 0\\end{pmatrix}$，其中结构因子 $f(\\mathbf{k})=\\sum_{j=1}^3 e^{i\\mathbf{k}\\cdot\\boldsymbol{\\delta}_j}=e^{i k_y a_{\\mathrm{CC}}}+2 e^{-i k_y a_{\\mathrm{CC}}/2}\\cos\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right)$。",
+     "对角化 $H(\\mathbf{k})$ 得 $E_{\\pm}(\\mathbf{k})=\\pm t |f(\\mathbf{k})|$，展开 $|f(\\mathbf{k})|^2$ 即得全布里渊区紧束缚色散；令 $f(\\mathbf{k})=0$ 可解得两个不等价狄拉克点 $\\mathbf{K}=\\left(\\frac{4\\pi}{3\\sqrt{3}a_{\\mathrm{CC}}},0\\right)$ 与 $\\mathbf{K}'=-\\mathbf{K}$。",
+     "在 $\\mathbf{K}$ 点附近令 $\\mathbf{k}=\\mathbf{K}+\\mathbf{q}$ 并做一阶泰勒展开：利用 $\\cos\\!\\left(\\frac{2\\pi}{3}+\\epsilon\\right)\\approx -\\frac{1}{2}-\\frac{\\sqrt{3}}{2}\\epsilon$，得 $f(\\mathbf{K}+\\mathbf{q})\\approx -\\frac{3}{2}a_{\\mathrm{CC}}(q_x - i q_y)$。",
+     "代入哈密顿量得 $-t f(\\mathbf{K}+\\mathbf{q})=\\frac{3}{2}t a_{\\mathrm{CC}}(q_x - i q_y)=\\hbar v_F(q_x - i q_y)$，于是 $H_{\\mathbf{K}}(\\mathbf{q})=\\hbar v_F(\\sigma_x q_x + \\sigma_y q_y)$，本征能量 $E_{\\pm}=\\pm\\hbar v_F q$。",
+     "计入自旋与双谷简并 $g_s g_v=4$，由 $N(E)=4\\cdot\\frac{\\pi q^2}{(2\\pi)^2}=\\frac{E^2}{\\pi(\\hbar v_F)^2}$ 求导得 $g(E)=\\frac{2|E|}{\\pi(\\hbar v_F)^2}$；在磁场下做派尔斯替换 $\\hbar\\mathbf{q}\\to\\mathbf{p}+e\\mathbf{A}$ 并引入升降算符即可求得 $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2|n|B}$。"
+    ],
+    "example": "取最近邻跃迁积分 $t=2.8\\,\\mathrm{eV}$、键长 $a_{\\mathrm{CC}}=0.142\\,\\mathrm{nm}$、$\\hbar=6.582\\times 10^{-16}\\,\\mathrm{eV\\cdot s}$。首先计算紧束缚费米速度：$v_F=\\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}=\\frac{1.5\\times 2.8\\times 1.42\\times 10^{-10}}{6.582\\times 10^{-16}}\\approx 9.06\\times 10^5\\,\\mathrm{m/s}$（计入库仑重整化后实验值约 $1.0\\times 10^6\\,\\mathrm{m/s}$）。当背栅注入载流子浓度 $n=1.0\\times 10^{12}\\,\\mathrm{cm^{-2}}=1.0\\times 10^{16}\\,\\mathrm{m^{-2}}$ 时，费米波矢 $k_F=\\sqrt{\\pi n}=1.77\\times 10^8\\,\\mathrm{m^{-1}}$，费米能 $E_F=\\hbar v_F k_F\\approx 0.106\\,\\mathrm{eV}=106\\,\\mathrm{meV}$。在 $B=10\\,\\mathrm{T}$ 磁场下（取 $v_F=1.0\\times 10^6\\,\\mathrm{m/s}$），$n=0$ 与 $n=1$ 朗道能级间距为 $E_1=\\sqrt{2e\\hbar v_F^2 B}/e\\approx 115\\,\\mathrm{meV}$，远大于室温热能 $k_B T\\approx 26\\,\\mathrm{meV}$，这正是石墨烯能在室温下观测到量子霍尔效应的原因。",
+    "numbers": "碳-碳键长 $a_{\\mathrm{CC}}=0.142\\,\\mathrm{nm}$；费米速度 $v_F\\approx 1.0\\times 10^6\\,\\mathrm{m/s}\\approx c/300$；单层可见光吸收率精确为 $\\pi\\alpha\\approx 2.3\\%$（$\\alpha$ 为精细结构常数）；hBN 封装器件迁移率可达 $10^5\\text{--}10^6\\,\\mathrm{cm^2/(V\\cdot s)}$。",
+    "history": "1947 年 P. R. Wallace 为研究石墨能带首次算出了单层石墨烯的线性色散，1984 年 Semenoff 将其与 (2+1) 维无质量狄拉克场论联系起来。2004 年曼彻斯特大学的 A. Geim 与 K. Novoselov 通过机械剥离法成功制备出稳定的单层石墨烯，并于 2005 年（与哥伦比亚大学 P. Kim 课题组几乎同时）观测到半整数量子霍尔效应，推动了整个二维材料领域爆发，Geim 与 Novoselov 因此荣获 2010 年诺贝尔物理学奖。",
+    "applications": "石墨烯的高迁移率与宽带光学响应被用于高频射频晶体管、宽谱红外/太赫兹光电探测器、透明导电薄膜、量子电阻计量标准以及复合材料散热与力学增强。",
+    "misconceptions": [
+     "误区：石墨烯中的电子运动速度接近光速，因此需要用狭义相对论处理。纠正：石墨烯的费米速度 $v_F\\approx 10^6\\,\\mathrm{m/s}$ 仅为光速的 $1/300$，电子本身完全是非相对论性的；“无质量狄拉克费米子”描述的是布洛赫波包在蜂窝晶格中的有效低能色散方程与相对论狄拉克方程数学同构。",
+     "误区：石墨烯的赝自旋就是电子的真实自旋。纠正：赝自旋描述的是波函数在 A、B 两个碳原子子格上的复振幅比，与电子的真实自旋磁矩完全独立；正因两者独立，石墨烯低能态同时具有自旋简并（2）与能谷简并（2），总简并度为 4。",
+     "误区：因为迁移率极高，所以单层石墨烯可以直接替代硅制作高开关比逻辑晶体管。纠正：本征单层石墨烯没有带隙，且克莱因隧穿使其难以用静电势垒完全关断，导致开关比极低；必须通过纳米带限域、双层外加垂直电场或转角莫尔超晶格等手段打开带隙后才能用于数字逻辑。"
+    ],
+    "quiz": [
+     {
+      "q": "中性单层石墨烯在 $\\mathbf{K}$ 点附近的线性狄拉克锥色散和无带隙接触点，本质上由哪种晶格与对称性特征保护？",
+      "options": [
+       "包含 A、B 两套等价碳原子子格的蜂窝晶格，同时保持空间反演与时间反演对称性",
+       "单原子布拉菲三角晶格中的强自旋轨道耦合",
+       "层间范德华耦合与强库仑排斥",
+       "自由电子气在三维周期势中的近自由电子近似"
+      ],
+      "answer": 0,
+      "explain": "A、B 两套等价子格给出了 $2\\times 2$ 赝自旋结构，而空间反演与时间反演对称性禁止在哈密顿量中出现质量项 $\\Delta\\sigma_z$，从而保护了狄拉克点的无带隙接触。"
+     },
+     {
+      "q": "在垂直磁场 $B$ 下，单层石墨烯的朗道能级 $E_n$ 与磁场 $B$ 及量子数 $n$ 的标度关系是什么？",
+      "options": [
+       "$E_n\\propto \\operatorname{sgn}(n)\\sqrt{|n|B}$，且在 $E=0$ 处存在 $n=0$ 朗道能级",
+       "$E_n\\propto (n+1/2)B$，与普通二维抛物线电子气完全相同",
+       "$E_n\\propto n^2 B^2$，没有零级朗道能级",
+       "$E_n\\propto B/\\sqrt{n}$，随磁场增大间距缩小"
+      ],
+      "answer": 0,
+      "explain": "线性色散 $E=\\pm\\hbar v_F q$ 配合磁长度 $\\ell_B=\\sqrt{\\hbar/(eB)}$ 给出 $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2|n|B}$，其 $n=0$ 能级精确钉扎在零能处，导致半整数量子霍尔平台。"
+     },
+     {
+      "q": "当通过背栅将单层石墨烯的载流子浓度 $n$ 提高到原来的 $4$ 倍时，其费米能级 $|E_F|$（相对狄拉克点）如何变化？",
+      "options": [
+       "变为原来的 $2$ 倍",
+       "变为原来的 $4$ 倍",
+       "变为原来的 $16$ 倍",
+       "保持不变"
+      ],
+      "answer": 0,
+      "explain": "由于 $n=k_F^2/\\pi$ 且 $|E_F|=\\hbar v_F k_F=\\hbar v_F\\sqrt{\\pi n}$，浓度增大为 $4$ 倍时费米能级仅增大为 $\\sqrt{4}=2$ 倍（对比普通二维抛物线电子气 $E_F\\propto n$）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Graphene's two-sublattice honeycomb lattice forces its $\\pi$ bands to touch linearly at the Brillouin-zone corners $K$ and $K'$, turning low-energy carriers into effectively massless two-dimensional Dirac fermions.",
+    "analogy": "Whereas electrons in an ordinary metal or semiconductor behave like marbles rolling inside a parabolic bowl—moving faster as they gain energy—low-energy electrons in graphene behave like light pulses gliding along a cone at a constant speed $v_F\\approx c/300$, like slow two-dimensional photons. The photon analogy breaks in critical ways: graphene's carriers are still charged fermions obeying Fermi-Dirac statistics, their \"chirality\" comes from an A/B sublattice pseudospin rather than optical polarization, and the underlying electrons are completely non-relativistic.",
+    "principle": [
+     "Graphene is a one-atom-thick sheet of $\\mathrm{sp}^2$-bonded carbon with C–C bond length $a_{\\mathrm{CC}}\\approx 0.142\\,\\mathrm{nm}$. Its honeycomb structure is not a Bravais lattice itself, but a triangular Bravais lattice (lattice constant $a=\\sqrt{3}a_{\\mathrm{CC}}\\approx 0.246\\,\\mathrm{nm}$) with a two-atom basis labeled sublattices A and B. While the planar $\\mathrm{sp}^2$ orbitals form deep, rigid $\\sigma$ bands, the perpendicular $2p_z$ orbitals hybridize into $\\pi$ (valence) and $\\pi^*$ (conduction) bands that govern low-energy transport and optics.",
+     "In a nearest-neighbor tight-binding model, hopping between A and B sublattices yields a $2\\times 2$ Bloch Hamiltonian whose eigenvalues $E_{\\pm}(\\mathbf{k})=\\pm t|f(\\mathbf{k})|$ touch at $E=0$ at two inequivalent corners of the hexagonal Brillouin zone, $\\mathbf{K}$ and $\\mathbf{K}'$. With one $2p_z$ electron per carbon atom, charge-neutral graphene has its Fermi level right at these Dirac points, making it a zero-gap semimetal. Moving $\\mathbf{k}$ across the Brillouin zone in the interactive visualization highlights both the linear Dirac cones at $K/K'$ and the saddle-point van Hove singularities at $M$.",
+     "Expanding $\\mathbf{k}=\\mathbf{K}+\\mathbf{q}$ to linear order produces an effective 2D massless Dirac Hamiltonian $H_{\\mathbf{K}}(\\mathbf{q})=\\hbar v_F\\boldsymbol{\\sigma}\\cdot\\mathbf{q}$, where the Pauli matrices $\\boldsymbol{\\sigma}$ act on the A/B sublattice degree of freedom (pseudospin) and $v_F=\\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}\\approx 10^6\\,\\mathrm{m/s}$. Eigenstates lock pseudospin parallel or antiparallel to $\\mathbf{q}$ (definite chirality, opposite at $\\mathbf{K}'$). Chirality conservation forbids $180^\\circ$ backscattering from smooth potentials and produces Klein tunneling: normally incident electrons transmit with probability $1$ through electrostatic barriers of arbitrary height and width.",
+     "Linear dispersion makes the density of states $g(E)=\\frac{2|E|}{\\pi(\\hbar v_F)^2}$ vanish linearly at the Dirac point. Sweeping the gate-voltage knob in the animation shifts $E_F$ smoothly from electrons to holes with $k_F=\\sqrt{\\pi|n|}$. Under a perpendicular magnetic field $B$, the spectrum breaks into unequally spaced relativistic Landau levels $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2|n|B}$, including an $n=0$ level pinned at $E=0$ shared equally by electrons and holes—producing the half-integer quantum Hall effect $\\sigma_{xy}=\\pm 4(n+\\tfrac{1}{2})e^2/h$.",
+     "The Dirac-cone approximation holds only for $|E|\\lesssim 1\\,\\mathrm{eV}$, beyond which trigonal warping distorts the circular contours. Next-nearest-neighbor hopping $t'\\approx 0.1\\text{--}0.2\\,\\mathrm{eV}$ breaks electron-hole symmetry, while a substrate that distinguishes A and B sublattices (such as aligned hexagonal boron nitride) adds a mass term $\\Delta\\sigma_z$ and opens a band gap $2\\Delta$. Intrinsic spin-orbit coupling is tiny ($\\sim 10\\,\\mu\\mathrm{eV}$), and near charge neutrality unscreened Coulomb interactions logarithmically renormalize $v_F$ upward."
+    ],
+    "equations": [
+     {
+      "name": "Nearest-Neighbor Tight-Binding Dispersion",
+      "tex": "E_{\\pm}(\\mathbf{k}) = \\pm t \\sqrt{1 + 4\\cos\\!\\left(\\frac{3}{2}k_y a_{\\mathrm{CC}}\\right)\\cos\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right) + 4\\cos^2\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right)}",
+      "meaning": "Full-Brillouin-zone $\\pi/\\pi^*$ dispersion of monolayer graphene in the nearest-neighbor orthogonal tight-binding approximation, neglecting next-nearest hopping $t'$ and spin-orbit coupling.",
+      "vars": [
+       [
+        "E_{\\pm}",
+        "Conduction (+) and valence (-) bands",
+        "\\mathrm{eV}"
+       ],
+       [
+        "t",
+        "Nearest-neighbor hopping ($\\approx 2.8\\,\\mathrm{eV}$)",
+        "\\mathrm{eV}"
+       ],
+       [
+        "a_{\\mathrm{CC}}",
+        "Carbon–carbon bond length ($0.142\\,\\mathrm{nm}$)",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Low-Energy Dirac Hamiltonian",
+      "tex": "H_{\\mathbf{K}}(\\mathbf{q}) = \\hbar v_F (\\sigma_x q_x + \\sigma_y q_y), \\quad v_F = \\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}",
+      "meaning": "Effective massless chiral Hamiltonian near valley $\\mathbf{K}$ with linear dispersion $E_{\\pm}(\\mathbf{q})=\\pm\\hbar v_F|\\mathbf{q}|$ and a $\\pi$ Berry phase around the Dirac point. Valid for $|\\mathbf{q}|a_{\\mathrm{CC}}\\ll 1$ ($|E|\\lesssim 1\\,\\mathrm{eV}$) with intact A/B sublattice symmetry.",
+      "vars": [
+       [
+        "\\mathbf{q}",
+        "Wavevector offset from $\\mathbf{K}$",
+        "\\mathrm{m}^{-1}"
+       ],
+       [
+        "v_F",
+        "Fermi velocity ($\\approx 10^6\\,\\mathrm{m/s}$)",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\sigma_x,\\sigma_y",
+        "Pauli matrices in A/B pseudospin space",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Low-Energy Density of States",
+      "tex": "g(E) = \\frac{2 |E|}{\\pi (\\hbar v_F)^2}",
+      "meaning": "Areal DOS including spin ($g_s=2$) and valley ($g_v=2$) degeneracies; forms a V-shaped linear curve vanishing at $E=0$. Valid within the linear Dirac-cone regime.",
+      "vars": [
+       [
+        "g(E)",
+        "Areal density of states",
+        "\\mathrm{J}^{-1}\\mathrm{m}^{-2}"
+       ],
+       [
+        "E",
+        "Energy relative to the Dirac point",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Relativistic Landau Levels",
+      "tex": "E_n = \\operatorname{sgn}(n)\\sqrt{2 e \\hbar v_F^2 |n| B}, \\quad n = 0, \\pm 1, \\pm 2, \\dots",
+      "meaning": "Perpendicular-field Landau levels scale as $\\sqrt{|n|B}$ rather than linearly with $B$, with a hallmark $n=0$ level at zero energy. Applies in clean low-energy graphene neglecting Zeeman splitting and interaction-induced symmetry breaking.",
+      "vars": [
+       [
+        "E_n",
+        "$n$-th Landau level energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "n",
+        "Landau level index",
+        "1"
+       ],
+       [
+        "B",
+        "Perpendicular magnetic field",
+        "\\mathrm{T}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Define the three nearest-neighbor vectors from an A site to its B neighbors: $\\boldsymbol{\\delta}_1=a_{\\mathrm{CC}}(\\frac{\\sqrt{3}}{2},-\\frac{1}{2})$, $\\boldsymbol{\\delta}_2=a_{\\mathrm{CC}}(-\\frac{\\sqrt{3}}{2},-\\frac{1}{2})$, and $\\boldsymbol{\\delta}_3=a_{\\mathrm{CC}}(0,1)$.",
+     "In the A/B Bloch basis, write the nearest-neighbor Hamiltonian $H(\\mathbf{k})=\\begin{pmatrix}0 & -t f(\\mathbf{k}) \\\\ -t f^*(\\mathbf{k}) & 0\\end{pmatrix}$, where $f(\\mathbf{k})=\\sum_{j=1}^3 e^{i\\mathbf{k}\\cdot\\boldsymbol{\\delta}_j}=e^{i k_y a_{\\mathrm{CC}}}+2 e^{-i k_y a_{\\mathrm{CC}}/2}\\cos\\!\\left(\\frac{\\sqrt{3}}{2}k_x a_{\\mathrm{CC}}\\right)$.",
+     "Diagonalizing yields $E_{\\pm}(\\mathbf{k})=\\pm t|f(\\mathbf{k})|$; expanding $|f(\\mathbf{k})|^2$ gives the full tight-binding band structure, and setting $f(\\mathbf{k})=0$ locates the two inequivalent Dirac points $\\mathbf{K}=\\left(\\frac{4\\pi}{3\\sqrt{3}a_{\\mathrm{CC}}},0\\right)$ and $\\mathbf{K}'=-\\mathbf{K}$.",
+     "Expand around $\\mathbf{k}=\\mathbf{K}+\\mathbf{q}$ to first order using $\\cos\\!\\left(\\frac{2\\pi}{3}+\\epsilon\\right)\\approx -\\frac{1}{2}-\\frac{\\sqrt{3}}{2}\\epsilon$, giving $f(\\mathbf{K}+\\mathbf{q})\\approx -\\frac{3}{2}a_{\\mathrm{CC}}(q_x - i q_y)$.",
+     "Substitute into $H$ to obtain $-t f(\\mathbf{K}+\\mathbf{q})=\\frac{3}{2}t a_{\\mathrm{CC}}(q_x - i q_y)=\\hbar v_F(q_x - i q_y)$, hence $H_{\\mathbf{K}}(\\mathbf{q})=\\hbar v_F(\\sigma_x q_x + \\sigma_y q_y)$ with linear bands $E_{\\pm}=\\pm\\hbar v_F q$.",
+     "Counting states with $g_s g_v=4$ gives $N(E)=4\\frac{\\pi q^2}{(2\\pi)^2}=\\frac{E^2}{\\pi(\\hbar v_F)^2}$ and $g(E)=dN/d|E|=\\frac{2|E|}{\\pi(\\hbar v_F)^2}$; Peierls substitution $\\hbar\\mathbf{q}\\to\\mathbf{p}+e\\mathbf{A}$ and ladder operators yield $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2|n|B}$."
+    ],
+    "example": "Take $t=2.8\\,\\mathrm{eV}$, $a_{\\mathrm{CC}}=0.142\\,\\mathrm{nm}$, and $\\hbar=6.582\\times 10^{-16}\\,\\mathrm{eV\\cdot s}$. The tight-binding Fermi velocity is $v_F=\\frac{3 t a_{\\mathrm{CC}}}{2\\hbar}=\\frac{1.5\\times 2.8\\times 1.42\\times 10^{-10}}{6.582\\times 10^{-16}}\\approx 9.06\\times 10^5\\,\\mathrm{m/s}$ (interaction renormalization raises the measured value to $\\approx 1.0\\times 10^6\\,\\mathrm{m/s}$). At a gate-induced carrier density $n=1.0\\times 10^{12}\\,\\mathrm{cm^{-2}}=1.0\\times 10^{16}\\,\\mathrm{m^{-2}}$, the Fermi wavevector is $k_F=\\sqrt{\\pi n}=1.77\\times 10^8\\,\\mathrm{m^{-1}}$, giving $E_F=\\hbar v_F k_F\\approx 106\\,\\mathrm{meV}$. In a $B=10\\,\\mathrm{T}$ field (using $v_F=1.0\\times 10^6\\,\\mathrm{m/s}$), the $n=0\\to 1$ Landau gap is $E_1=\\sqrt{2e\\hbar v_F^2 B}/e\\approx 115\\,\\mathrm{meV}\\gg k_B T_{\\mathrm{room}}\\approx 26\\,\\mathrm{meV}$, explaining why the quantum Hall effect survives at room temperature in graphene.",
+    "numbers": "Bond length $a_{\\mathrm{CC}}=0.142\\,\\mathrm{nm}$; Fermi velocity $v_F\\approx 1.0\\times 10^6\\,\\mathrm{m/s}\\approx c/300$; universal visible optical opacity $\\pi\\alpha\\approx 2.3\\%$ per layer ($\\alpha$ is the fine-structure constant); hBN-encapsulated mobilities reach $10^5\\text{--}10^6\\,\\mathrm{cm^2/(V\\cdot s)}$.",
+    "history": "P. R. Wallace first computed the linear band structure of a single graphite plane in 1947, and G. Semenoff connected it to (2+1)D massless Dirac fermions in 1984. In 2004, A. Geim and K. Novoselov at Manchester isolated monolayer graphene by mechanical exfoliation and in 2005 (concurrently with P. Kim's group at Columbia) demonstrated its anomalous half-integer quantum Hall effect, launching modern 2D materials physics and earning Geim and Novoselov the 2010 Nobel Prize in Physics.",
+    "applications": "Graphene enables broadband infrared/terahertz photodetectors, high-frequency RF electronics, transparent conductive electrodes, primary quantum Hall resistance standards, and high-thermal-conductivity composites.",
+    "misconceptions": [
+     "Misconception: Electrons in graphene travel near the speed of light and require special relativity. Correction: At $v_F\\approx 10^6\\,\\mathrm{m/s}\\approx c/300$, the electrons are completely non-relativistic; \"massless Dirac fermion\" means the crystal's low-energy effective Bloch equation has the same mathematical form as the 2D Dirac equation.",
+     "Misconception: Graphene's pseudospin is the electron's physical spin. Correction: Pseudospin encodes the relative wavefunction amplitude on the A and B carbon sublattices and is independent of real spin, which is why graphene has a fourfold degeneracy (2 spin $\\times$ 2 valley).",
+     "Misconception: Because graphene has ultra-high mobility, monolayer graphene can directly replace silicon in digital logic transistors. Correction: Pristine monolayer graphene has zero band gap and suffers Klein tunneling, preventing electrostatic shutoff (very poor on/off ratio); a gap must first be engineered via nanoribbons, gated bilayers, or moiré superlattices."
+    ],
+    "quiz": [
+     {
+      "q": "What symmetry and lattice structure protect the gapless linear Dirac cones of pristine monolayer graphene at $\\mathbf{K}$ and $\\mathbf{K}'$?",
+      "options": [
+       "A two-sublattice honeycomb lattice with equivalent A and B sites plus inversion and time-reversal symmetries",
+       "Strong spin-orbit coupling on a monatomic triangular Bravais lattice",
+       "Interlayer van der Waals bonding and strong Coulomb repulsion",
+       "Nearly free electrons in a 3D cubic periodic potential"
+      ],
+      "answer": 0,
+      "explain": "The two-atom A/B basis creates the $2\\times 2$ pseudospin Hamiltonian, while inversion and time-reversal symmetries forbid a mass term $\\Delta\\sigma_z$ that would otherwise open a gap."
+     },
+     {
+      "q": "How do the Landau levels $E_n$ of monolayer graphene scale with magnetic field $B$ and Landau index $n$?",
+      "options": [
+       "$E_n\\propto \\operatorname{sgn}(n)\\sqrt{|n|B}$, including an $n=0$ level pinned at $E=0$",
+       "$E_n\\propto (n+1/2)B$, identical to a parabolic 2D electron gas",
+       "$E_n\\propto n^2 B^2$ with no $n=0$ level",
+       "$E_n\\propto B/\\sqrt{n}$, narrowing as $B$ increases"
+      ],
+      "answer": 0,
+      "explain": "Linear dispersion $E=\\pm\\hbar v_F q$ combined with the magnetic length $\\ell_B=\\sqrt{\\hbar/(eB)}$ yields $E_n=\\operatorname{sgn}(n)\\sqrt{2e\\hbar v_F^2|n|B}$ and a zero-energy $n=0$ level responsible for the half-integer quantum Hall effect."
+     },
+     {
+      "q": "If an electrostatic gate increases the carrier density $n$ in monolayer graphene by a factor of $4$, by what factor does $|E_F|$ (measured from the Dirac point) increase?",
+      "options": [
+       "$2\\times$",
+       "$4\\times$",
+       "$16\\times$",
+       "It stays constant"
+      ],
+      "answer": 0,
+      "explain": "Because $n=k_F^2/\\pi$ and $|E_F|=\\hbar v_F k_F=\\hbar v_F\\sqrt{\\pi n}$, quadrupling $n$ doubles $|E_F|$ (whereas in a parabolic 2D electron gas $E_F\\propto n$)."
+     }
+    ]
+   }
+  },
+  "berry_phase": {
+   "zh": {
+    "summary": "当量子态随参数或晶格动量沿闭合回路绝热演化一周时，除动力学相位外还会获得只取决于路径几何的贝里相位；其局域“磁场”即贝里曲率，它为布洛赫电子引入反常速度并奠定能带拓扑的数学基础。",
+    "analogy": "想象你站在地球北极点，手持一支始终与地面相切的长矛，沿经线南下至赤道、沿赤道向东走过 $90^\\circ$ 再沿经线北上返回北极点；全程你从未主动旋转长矛（平行输运），归来时矛尖却转过了 $90^\\circ$——旋转角恰好等于闭合路径在球面上包围的立体角。贝里相位就是量子态在希尔伯特空间中“平行输运”留下的几何记忆，而贝里曲率相当于球面的高斯曲率。类比的局限在于：量子相位只对模 $2\\pi$ 可观测，且布洛赫能带的几何发生在抽象的波矢空间（环面布里渊区）而非真实三维空间，其中还可能出现贝里曲率高度集中的能带简并“磁单极子”。",
+    "principle": [
+     "在传统固体物理中，人们往往只关注能带色散 $E_n(\\mathbf{k})$，而忽略了布洛赫波函数周期部分 $|u_{n\\mathbf{k}}\\rangle$ 随波矢 $\\mathbf{k}$ 变化的几何结构。1984 年 M. V. Berry 指出，当一个非简并本征态 $|n(\\mathbf{R})\\rangle$ 随参数 $\\mathbf{R}(t)$ 沿闭合回路 $C$ 缓慢绝热演化并回到起点时，波函数除了积累与演化时间有关的动力学相位 $-\\frac{1}{\\hbar}\\int E_n\\,dt$ 外，还多出一个仅依赖于回路几何形状的贝里相位 $\\gamma_n(C)=\\oint_C \\mathbf{A}_n\\cdot d\\mathbf{R}\\pmod{2\\pi}$。",
+     "这里的贝里联络 $\\mathbf{A}_n(\\mathbf{k})=i\\langle u_{n\\mathbf{k}}|\\nabla_{\\mathbf{k}}u_{n\\mathbf{k}}\\rangle$ 在数学上完全类似电磁学中的磁矢势：若对波函数做局域规范变换 $|u_{n\\mathbf{k}}\\rangle\\to e^{i\\chi(\\mathbf{k})}|u_{n\\mathbf{k}}\\rangle$，$\\mathbf{A}_n$ 会平移 $-\\nabla_{\\mathbf{k}}\\chi$，并非直接可观测量；但它的旋度——贝里曲率 $\\boldsymbol{\\Omega}_n(\\mathbf{k})=\\nabla_{\\mathbf{k}}\\times\\mathbf{A}_n(\\mathbf{k})$——则是严格规范不变的“动量空间磁场”。利用斯托克斯定理，闭合回路的贝里相位等于回路所围曲面的贝里曲率通量。在交互动画中改变参数回路面积或将能带隙 $\\Delta$ 调小时，可以看到贝里曲率如磁单极子般集中在能带最接近处，且回路包围的通量直接决定相位偏转。",
+     "贝里曲率并非抽象数学装饰，而是会直接改写布洛赫电子的半经典运动方程：电子群速度增加了一项垂直于外力的反常速度 $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k})$。由于对称性要求，时间反演对称（$\\mathcal{T}$）强制 $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=-\\boldsymbol{\\Omega}_n(\\mathbf{k})$，空间反演对称（$\\mathcal{P}$）强制 $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=+\\boldsymbol{\\Omega}_n(\\mathbf{k})$。因此，若晶体同时保持 $\\mathcal{P}$ 与 $\\mathcal{T}$ 对称，非简并能带的贝里曲率处处为零；打破 $\\mathcal{T}$ 对称（如铁磁体 Fe、Co）会产生无须外磁场的本征反常霍尔效应；打破 $\\mathcal{P}$ 对称（如单层 $\\mathrm{MoS}_2$ 或带隙石墨烯）则使 $K$、$K'$ 两谷具有大小相等、符号相反的贝里曲率，驱动能谷霍尔效应。",
+     "若对整个二维布里渊区（拓扑上是一个闭合环面 $T^2$）积分某条孤立能带的贝里曲率，所得总通量除以 $2\\pi$ 必为整数，称为陈数（Chern number）$C_n\\in\\mathbb{Z}$。对于填满的绝缘体能带，霍尔电导直接由占据态陈数之和精确量子化：$\\sigma_{xy}=-\\frac{e^2}{h}\\sum_{n\\in\\mathrm{occ}} C_n$（TKNN 公式），这正是整数量子霍尔效应与量子反常霍尔效应具有惊人鲁棒性的拓扑根源。",
+     "以上推导建立在绝热近似（外场驱动频率或变化速率远小于能隙 $\\Delta E/\\hbar$，不发生带间朗道-齐纳隧穿）和非简并能带假设之上。当存在简并能带（如自旋简并或克莱默斯二重简并）时，贝里联络与曲率须推广为非阿贝尔矩阵形式；在真实金属的霍尔测量中，除本征贝里曲率贡献外，还必须区分杂质散射引起的斜散射（skew scattering）与边跳（side jump）外征贡献。"
+    ],
+    "equations": [
+     {
+      "name": "贝里联络与贝里相位",
+      "tex": "\\mathbf{A}_n(\\mathbf{k}) = i\\langle u_{n\\mathbf{k}} | \\nabla_{\\mathbf{k}} u_{n\\mathbf{k}} \\rangle, \\quad \\gamma_n(C) = \\oint_C \\mathbf{A}_n(\\mathbf{k}) \\cdot d\\mathbf{k} \\pmod{2\\pi}",
+      "meaning": "定义布洛赫能带在动量空间的几何矢势与闭合回路贝里相位；$\\gamma_n(C)$ 在单值规范变换下模 $2\\pi$ 不变。适用于非简并、孤立能带的绝热循环演化。",
+      "vars": [
+       [
+        "\\mathbf{A}_n",
+        "第 $n$ 能带的贝里联络",
+        "\\mathrm{m}"
+       ],
+       [
+        "|u_{n\\mathbf{k}}\\rangle",
+        "布洛赫波函数的晶胞周期部分",
+        "1"
+       ],
+       [
+        "\\gamma_n(C)",
+        "沿闭合路径 $C$ 的贝里相位",
+        "\\mathrm{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "贝里曲率与规范无关求和式",
+      "tex": "\\boldsymbol{\\Omega}_n(\\mathbf{k}) = \\nabla_{\\mathbf{k}}\\times\\mathbf{A}_n(\\mathbf{k}) = -\\operatorname{Im}\\sum_{m\\neq n}\\frac{\\langle u_{n\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{m\\mathbf{k}}\\rangle\\times\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{n\\mathbf{k}}\\rangle}{(E_{n\\mathbf{k}}-E_{m\\mathbf{k}})^2}",
+      "meaning": "贝里曲率是严格规范不变的动量空间赝磁场；右侧求和式避免了波函数求导，清晰显示贝里曲率在能带间距 $(E_n-E_m)$ 最小时（能带反交叉点附近）急剧放大。要求 $E_{n\\mathbf{k}}\\neq E_{m\\mathbf{k}}$。",
+      "vars": [
+       [
+        "\\boldsymbol{\\Omega}_n",
+        "第 $n$ 能带的贝里曲率",
+        "\\mathrm{m}^2"
+       ],
+       [
+        "H(\\mathbf{k})",
+        "布洛赫哈密顿量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "E_{n\\mathbf{k}}",
+        "第 $n$ 能带能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "含反常速度的半经典运动方程",
+      "tex": "\\dot{\\mathbf{r}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}} E_n(\\mathbf{k}) - \\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k}), \\quad \\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{E} + \\dot{\\mathbf{r}}\\times\\mathbf{B})",
+      "meaning": "在电场 $\\mathbf{E}$ 驱动下，$\\dot{\\mathbf{k}}$ 与动量空间磁场 $\\boldsymbol{\\Omega}_n$ 叉乘产生横向反常速度，与实空间洛伦兹力呈完美对偶。适用于空间缓变弱外场且无带间跃迁的半经典波包。",
+      "vars": [
+       [
+        "\\dot{\\mathbf{r}}",
+        "布洛赫波包中心速度",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\mathbf{E},\\mathbf{B}",
+        "外加电场与磁场",
+        "\\mathrm{V\\cdot m^{-1}},\\,\\mathrm{T}"
+       ]
+      ]
+     },
+     {
+      "name": "陈数与本征反常霍尔电导",
+      "tex": "C_n = \\frac{1}{2\\pi}\\iint_{\\mathrm{BZ}}\\Omega_{n,z}(\\mathbf{k})\\,d^2 k \\in \\mathbb{Z}, \\quad \\sigma_{xy}^{\\mathrm{int}} = -\\frac{e^2}{\\hbar}\\sum_n\\int_{\\mathrm{BZ}}\\frac{d^2k}{(2\\pi)^2}f(E_{n\\mathbf{k}})\\Omega_{n,z}(\\mathbf{k})",
+      "meaning": "二维孤立能带在整个布里渊区上的贝里曲率积分必为 $2\\pi$ 的整数倍（陈数 $C_n$）；当能带全满（$f=1$）时，本征霍尔电导精确量子化为 $-\\frac{e^2}{h}\\sum C_n$。",
+      "vars": [
+       [
+        "C_n",
+        "第 $n$ 能带的陈数",
+        "1"
+       ],
+       [
+        "\\sigma_{xy}^{\\mathrm{int}}",
+        "二维本征霍尔电导",
+        "\\mathrm{S}\\text{ 或 }e^2/h"
+       ],
+       [
+        "f(E_{n\\mathbf{k}})",
+        "费米-狄拉克分布函数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑含时参数哈密顿量 $H(\\mathbf{R}(t))$ 及其瞬时本征态 $H(\\mathbf{R})|n(\\mathbf{R})\\rangle = E_n(\\mathbf{R})|n(\\mathbf{R})\\rangle$，设演化极慢以维持绝热近似。",
+     "写出绝热近似下的态矢量 $|\\psi(t)\\rangle = e^{i\\gamma_n(t)}\\exp\\!\\left(-\\frac{i}{\\hbar}\\int_0^t E_n(\\mathbf{R}(t'))dt'\\right)|n(\\mathbf{R}(t))\\rangle$，代入含时薛定谔方程 $i\\hbar\\partial_t|\\psi\\rangle = H|\\psi\\rangle$。",
+     "化简并左乘 $\\langle n(\\mathbf{R}(t))|$，动力学相位项正好与 $E_n$ 抵消，留下 $\\dot{\\gamma}_n(t)=i\\langle n(\\mathbf{R})|\\nabla_{\\mathbf{R}}n(\\mathbf{R})\\rangle\\cdot\\dot{\\mathbf{R}}$。",
+     "沿闭合参数路径 $C$ 积分一周，时间 $t$ 消去，得纯几何贝里相位 $\\gamma_n(C)=\\oint_C \\mathbf{A}_n(\\mathbf{R})\\cdot d\\mathbf{R}$；对二能级模型 $H=\\mathbf{d}\\cdot\\boldsymbol{\\sigma}$，可直接算出 $\\boldsymbol{\\Omega}_{\\pm}(\\mathbf{d})=\\mp\\frac{\\mathbf{d}}{2d^3}$，恰为原点处荷为 $\\mp 1/2$ 的磁单极子，对应 $\\gamma_{\\pm}=\\mp\\frac{1}{2}\\Omega_S$（立体角之半）。",
+     "对布洛赫本征方程 $H(\\mathbf{k})|u_{n\\mathbf{k}}\\rangle=E_{n\\mathbf{k}}|u_{n\\mathbf{k}}\\rangle$ 取梯度并投影到 $\\langle u_{m\\mathbf{k}}|$（$m\\neq n$），得 $\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}u_{n\\mathbf{k}}\\rangle=\\frac{\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{n\\mathbf{k}}\\rangle}{E_{n\\mathbf{k}}-E_{m\\mathbf{k}}}$。",
+     "将该式插入 $\\boldsymbol{\\Omega}_n=i\\langle\\nabla_{\\mathbf{k}}u_n|\\times|\\nabla_{\\mathbf{k}}u_n\\rangle$ 的完备性展开中，消去 $m=n$ 项即得到规范无关的贝里曲率求和式；再由布洛赫波包拉格朗日量 $L=\\hbar\\mathbf{k}\\cdot\\dot{\\mathbf{r}}-E_n+\\hbar\\dot{\\mathbf{k}}\\cdot\\mathbf{A}_n$ 的欧拉-拉格朗日方程即可导出反常速度 $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n$。"
+    ],
+    "example": "考虑带隙石墨烯（如对准在 hBN 上）或单层过渡金属硫族化合物的一个能谷，其有效哈密顿量为 $H(\\mathbf{q})=\\hbar v_F(q_x\\sigma_x+q_y\\sigma_y)+\\Delta\\sigma_z$，取 $v_F=1.0\\times 10^6\\,\\mathrm{m/s}$（$\\hbar v_F=0.658\\,\\mathrm{eV\\cdot nm}$）和质量项 $\\Delta=0.050\\,\\mathrm{eV}$（带隙 $2\\Delta=0.10\\,\\mathrm{eV}$）。利用二能级公式 $\\Omega_{-,z}(\\mathbf{q})=\\frac{\\mathbf{d}\\cdot(\\partial_{q_x}\\mathbf{d}\\times\\partial_{q_y}\\mathbf{d})}{2d^3}=\\frac{(\\hbar v_F)^2\\Delta}{2[(\\hbar v_F q)^2+\\Delta^2]^{3/2}}$，在能谷底 $q=0$ 处价带贝里曲率峰值高达 $\\Omega_{-,z}(0)=\\frac{(\\hbar v_F)^2}{2\\Delta^2}=\\frac{0.658^2}{2\\times 0.050^2}=86.6\\,\\mathrm{nm}^2=8.66\\times 10^3\\,\\text{\\AA}^2$。若施加面内电场 $E_x=1.0\\times 10^4\\,\\mathrm{V/m}$，则 $\\dot{k}_x=-e E_x/\\hbar=-1.52\\times 10^{19}\\,\\mathrm{m^{-1}s^{-1}}$，该能谷电子获得显著的横向反常速度 $|v_{\\mathrm{anom},y}|=|\\dot{k}_x\\Omega_{-,z}(0)|\\approx 1.32\\times 10^3\\,\\mathrm{m/s}$（而 $K'$ 谷符号相反，导致两谷电子向样品两侧分离）。此外，半径 $q_F=0.10\\,\\mathrm{nm}^{-1}$ 的圆形回路包围的贝里相位为 $\\gamma_-=\\pi\\left(1-\\frac{\\Delta}{\\sqrt{(\\hbar v_F q_F)^2+\\Delta^2}}\\right)=\\pi(1-0.605)\\approx 0.395\\pi\\approx 1.24\\,\\mathrm{rad}$，当 $\\Delta\\to 0$ 时恰好趋近于无带隙石墨烯的 $\\pi$。",
+    "numbers": "典型铁磁体（Fe、Co）及半导体反交叉点附近贝里曲率量级为 $1\\text{--}10^2\\,\\text{\\AA}^2$，窄带隙狄拉克材料可达 $10^3\\text{--}10^4\\,\\text{\\AA}^2$；二维量子化霍尔电导量子 $e^2/h\\approx 3.874\\times 10^{-5}\\,\\mathrm{S}$；一维极化量子由扎克（Zak）相位决定。",
+    "history": "1956 年 Pancharatnam 在光学偏振中最早发现几何相位现象；1982 年 Thouless、Kohmoto、Nightingale 与 den Nijs（TKNN）首次把整数量子霍尔电导与布洛赫能带的拓扑陈数联系起来。1984 年 M. V. Berry 建立了绝热几何相位的普适框架，随后 Zak（1989）将其引入一维能带，而牛谦（Q. Niu）、肖笛（D. Xiao）与张明哲（M.-C. Chang）等人在 1995–2010 年间系统构建了含贝里曲率的布洛赫电子半经典动力学理论。",
+    "applications": "贝里曲率与拓扑不变量直接解释并指导了反常霍尔效应、铁电体现代电极化理论、单层 $\\mathrm{MoS}_2$ 能谷电子学、自旋霍尔自旋电子学以及量子反常霍尔低耗散互连器件的设计。",
+    "misconceptions": [
+     "误区：贝里相位是波函数的整体任意相位，可以通过重新选择波函数相位（规范变换）完全消去。纠正：开路径的相位确实依赖规范，但闭合回路上的贝里相位在单值规范变换下模 $2\\pi$ 严格不变，贝里曲率本身更是逐点规范不变的物理可观测量。",
+     "误区：只要晶体里有外加磁场才会有贝里曲率，零磁场下贝里曲率为零。纠正：贝里曲率是布洛赫波函数自身在动量空间的内禀几何性质，无须外磁场；只要破坏空间反演对称（如单层 $\\mathrm{MoS}_2$）或时间反演对称（如零场铁磁体），贝里曲率就可以非零。",
+     "误区：只要知道了能带色散曲线 $E_n(\\mathbf{k})$，就能完全确定材料的霍尔电导与拓扑性质。纠正：两个能带结构 $E_n(\\mathbf{k})$ 完全相同的材料可以拥有截然不同的波函数纠缠与陈数（如平庸绝缘体与陈绝缘体），拓扑性质藏在波函数 $|u_{n\\mathbf{k}}\\rangle$ 随 $\\mathbf{k}$ 的演进之中。"
+    ],
+    "quiz": [
+     {
+      "q": "对于一个同时具有空间反演对称性（$\\mathcal{P}$）和时间反演对称性（$\\mathcal{T}$）的晶体，其非简并布洛赫能带的贝里曲率 $\\boldsymbol{\\Omega}_n(\\mathbf{k})$ 满足什么结论？",
+      "options": [
+       "在布里渊区处处恒为零",
+       "在布里渊区处处为非零常数",
+       "在 $\\mathbf{k}$ 与 $-\\mathbf{k}$ 处互为相反数但可非零",
+       "其积分陈数必为非零整数"
+      ],
+      "answer": 0,
+      "explain": "空间反演要求 $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=+\\boldsymbol{\\Omega}_n(\\mathbf{k})$，而时间反演要求 $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=-\\boldsymbol{\\Omega}_n(\\mathbf{k})$，两者同时成立迫使 $\\boldsymbol{\\Omega}_n(\\mathbf{k})\\equiv 0$。"
+     },
+     {
+      "q": "在带有非零贝里曲率 $\\boldsymbol{\\Omega}_n(\\mathbf{k})$ 的二维晶体中，施加沿 $+x$ 方向的恒定电场 $\\mathbf{E}$ 时，电子除沿能带梯度方向运动外，还会获得反常速度 $\\mathbf{v}_{\\mathrm{anom}}=-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n$，其方向位于：",
+      "options": [
+       "垂直于电场 $\\mathbf{E}$ 与 $\\boldsymbol{\\Omega}_n$ 的横向（$y$ 方向）",
+       "平行于电场 $\\mathbf{E}$ 的 $x$ 方向",
+       "沿 $z$ 方向离开二维平面",
+       "始终为零，除非同时施加外磁场"
+      ],
+      "answer": 0,
+      "explain": "电场导致 $\\dot{\\mathbf{k}}=-e\\mathbf{E}/\\hbar$ 沿 $x$ 轴，二维晶体的贝里曲率 $\\boldsymbol{\\Omega}_n$ 沿 $z$ 轴，二者叉乘产生沿 $y$ 轴的横向反常速度，无需外磁场即可贡献霍尔电流。"
+     },
+     {
+      "q": "对于二能级哈密顿量 $H(\\mathbf{d})=\\mathbf{d}\\cdot\\boldsymbol{\\sigma}$，当参数矢量 $\\mathbf{d}$ 沿闭合回路演化并在单位球面上包围立体角 $\\Omega_S$ 时，基态 $|{-}\\rangle$ 获得的贝里相位大小为：",
+      "options": [
+       "$\\frac{1}{2}\\Omega_S$",
+       "$\\Omega_S$",
+       "$2\\Omega_S$",
+       "$0$"
+      ],
+      "answer": 0,
+      "explain": "二能级系统在原点 $\\mathbf{d}=\\mathbf{0}$ 处存在荷为 $+1/2$ 的贝里曲率单极子 $\\boldsymbol{\\Omega}_-(\\mathbf{d})=\\mathbf{d}/(2d^3)$，闭合回路的通量恰好等于所围立体角的一半。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When a quantum state evolves adiabatically around a closed loop in parameter or momentum space, it acquires a geometric Berry phase alongside its dynamical phase; its local curl, the Berry curvature, acts as a momentum-space magnetic field that drives anomalous velocities and defines band topology.",
+    "analogy": "Imagine standing at the North Pole holding a spear tangent to the Earth, walking south to the equator, east by $90^\\circ$, and back north to the pole without ever twisting the spear relative to your path (parallel transport): upon returning, the spear has rotated by $90^\\circ$, equal to the solid angle enclosed on the sphere. The Berry phase is the analogous geometric memory of a quantum state transported in Hilbert space, with Berry curvature playing the role of surface curvature. The analogy breaks down because a quantum phase is observable only modulo $2\\pi$, and Bloch-band geometry lives in abstract crystal-momentum space (a toroidal Brillouin zone) where band degeneracies act as concentrated monopoles of curvature.",
+    "principle": [
+     "Traditional band theory focuses on energy eigenvalues $E_n(\\mathbf{k})$ while overlooking how the cell-periodic Bloch eigenstates $|u_{n\\mathbf{k}}\\rangle$ twist across crystal momentum $\\mathbf{k}$. As M. V. Berry showed in 1984, if a non-degenerate eigenstate $|n(\\mathbf{R})\\rangle$ is steered adiabatically around a closed path $C$ in parameter space, it picks up not only the time-dependent dynamical phase $-\\frac{1}{\\hbar}\\int E_n\\,dt$ but also a purely geometric Berry phase $\\gamma_n(C)=\\oint_C \\mathbf{A}_n\\cdot d\\mathbf{R}\\pmod{2\\pi}$ determined solely by the loop's geometry.",
+     "The Berry connection $\\mathbf{A}_n(\\mathbf{k})=i\\langle u_{n\\mathbf{k}}|\\nabla_{\\mathbf{k}}u_{n\\mathbf{k}}\\rangle$ behaves mathematically like an electromagnetic vector potential: a local gauge rotation $|u_{n\\mathbf{k}}\\rangle\\to e^{i\\chi(\\mathbf{k})}|u_{n\\mathbf{k}}\\rangle$ shifts $\\mathbf{A}_n\\to\\mathbf{A}_n-\\nabla_{\\mathbf{k}}\\chi$. Its curl—the Berry curvature $\\boldsymbol{\\Omega}_n(\\mathbf{k})=\\nabla_{\\mathbf{k}}\\times\\mathbf{A}_n(\\mathbf{k})$—is strictly gauge invariant and serves as an effective magnetic field in $\\mathbf{k}$-space. By Stokes' theorem, the Berry phase equals the flux of $\\boldsymbol{\\Omega}_n$ piercing the loop. In the interactive animation, shrinking an avoided-crossing gap $\\Delta$ focuses the curvature into a sharp monopole-like hotspot, and expanding the loop directly increases the enclosed flux.",
+     "Berry curvature enters real solid-state transport by adding an anomalous velocity $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k})$ to the semiclassical velocity of a Bloch wavepacket. Symmetry tightly constrains $\\boldsymbol{\\Omega}_n$: time-reversal symmetry ($\\mathcal{T}$) enforces $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=-\\boldsymbol{\\Omega}_n(\\mathbf{k})$, whereas spatial inversion ($\\mathcal{P}$) enforces $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=+\\boldsymbol{\\Omega}_n(\\mathbf{k})$. When both $\\mathcal{P}$ and $\\mathcal{T}$ hold, non-degenerate bands have identically zero Berry curvature. Breaking $\\mathcal{T}$ (as in ferromagnets like Fe or Co) generates an intrinsic anomalous Hall effect at zero external field; breaking $\\mathcal{P}$ (as in monolayer $\\mathrm{MoS}_2$ or gapped graphene) yields opposite curvatures in the $K$ and $K'$ valleys, producing the valley Hall effect.",
+     "Integrating $\\Omega_{n,z}(\\mathbf{k})$ over a full 2D Brillouin zone (topologically a closed torus $T^2$) yields $2\\pi$ times an integer—the Chern number $C_n\\in\\mathbb{Z}$. For an insulator whose bands are either completely filled or empty, the Hall conductance locks onto the topological integer sum $\\sigma_{xy}=-\\frac{e^2}{h}\\sum_{n\\in\\mathrm{occ}} C_n$ (the TKNN formula), explaining the exact quantization of both the integer and quantum anomalous Hall effects.",
+     "These results assume adiabatic evolution (external fields weak and slow enough to avoid interband Landau–Zener tunneling) and isolated non-degenerate bands. When bands are degenerate (for example, Kramers pairs in spin-orbit-coupled crystals with $\\mathcal{P}\\mathcal{T}$ symmetry), the Berry connection and curvature generalize to non-Abelian matrices; in real metallic ferromagnets, experimental Hall conductivity also includes extrinsic impurity contributions (skew scattering and side jump) alongside the intrinsic Berry-curvature term."
+    ],
+    "equations": [
+     {
+      "name": "Berry Connection & Berry Phase",
+      "tex": "\\mathbf{A}_n(\\mathbf{k}) = i\\langle u_{n\\mathbf{k}} | \\nabla_{\\mathbf{k}} u_{n\\mathbf{k}} \\rangle, \\quad \\gamma_n(C) = \\oint_C \\mathbf{A}_n(\\mathbf{k}) \\cdot d\\mathbf{k} \\pmod{2\\pi}",
+      "meaning": "Defines the $\\mathbf{k}$-space geometric vector potential and the closed-loop Berry phase, which is gauge-invariant modulo $2\\pi$. Valid for adiabatic cyclic evolution of a non-degenerate band.",
+      "vars": [
+       [
+        "\\mathbf{A}_n",
+        "Berry connection of band $n$",
+        "\\mathrm{m}"
+       ],
+       [
+        "|u_{n\\mathbf{k}}\\rangle",
+        "Cell-periodic Bloch eigenstate",
+        "1"
+       ],
+       [
+        "\\gamma_n(C)",
+        "Berry phase around closed loop $C$",
+        "\\mathrm{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "Berry Curvature (Gauge-Invariant Form)",
+      "tex": "\\boldsymbol{\\Omega}_n(\\mathbf{k}) = \\nabla_{\\mathbf{k}}\\times\\mathbf{A}_n(\\mathbf{k}) = -\\operatorname{Im}\\sum_{m\\neq n}\\frac{\\langle u_{n\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{m\\mathbf{k}}\\rangle\\times\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{n\\mathbf{k}}\\rangle}{(E_{n\\mathbf{k}}-E_{m\\mathbf{k}})^2}",
+      "meaning": "Gauge-invariant $\\mathbf{k}$-space pseudomagnetic field; the sum-over-states form avoids differentiating wavefunctions and reveals sharp peaks wherever $(E_n-E_m)$ is small near avoided crossings. Requires $E_{n\\mathbf{k}}\\neq E_{m\\mathbf{k}}$.",
+      "vars": [
+       [
+        "\\boldsymbol{\\Omega}_n",
+        "Berry curvature of band $n$",
+        "\\mathrm{m}^2"
+       ],
+       [
+        "H(\\mathbf{k})",
+        "Bloch Hamiltonian",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "E_{n\\mathbf{k}}",
+        "Band energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Semiclassical Dynamics with Anomalous Velocity",
+      "tex": "\\dot{\\mathbf{r}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}} E_n(\\mathbf{k}) - \\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k}), \\quad \\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{E} + \\dot{\\mathbf{r}}\\times\\mathbf{B})",
+      "meaning": "An electric field drives $\\dot{\\mathbf{k}}$, which crosses with $\\boldsymbol{\\Omega}_n$ to produce a transverse anomalous velocity—dual to the real-space Lorentz force. Valid for slowly varying weak fields without interband transitions.",
+      "vars": [
+       [
+        "\\dot{\\mathbf{r}}",
+        "Wavepacket center velocity",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\mathbf{E},\\mathbf{B}",
+        "Applied electric and magnetic fields",
+        "\\mathrm{V\\cdot m^{-1}},\\,\\mathrm{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Chern Number & Intrinsic Anomalous Hall Conductivity",
+      "tex": "C_n = \\frac{1}{2\\pi}\\iint_{\\mathrm{BZ}}\\Omega_{n,z}(\\mathbf{k})\\,d^2 k \\in \\mathbb{Z}, \\quad \\sigma_{xy}^{\\mathrm{int}} = -\\frac{e^2}{\\hbar}\\sum_n\\int_{\\mathrm{BZ}}\\frac{d^2k}{(2\\pi)^2}f(E_{n\\mathbf{k}})\\Omega_{n,z}(\\mathbf{k})",
+      "meaning": "The integrated Berry curvature of an isolated 2D band over the Brillouin zone torus is quantized to $2\\pi C_n$; for filled bands ($f=1$), this gives quantized Hall conductance $-\\frac{e^2}{h}\\sum C_n$.",
+      "vars": [
+       [
+        "C_n",
+        "Chern number of band $n$",
+        "1"
+       ],
+       [
+        "\\sigma_{xy}^{\\mathrm{int}}",
+        "Intrinsic 2D Hall conductivity",
+        "\\mathrm{S}\\text{ or }e^2/h"
+       ],
+       [
+        "f(E_{n\\mathbf{k}})",
+        "Fermi-Dirac occupation factor",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with a slowly varying Hamiltonian $H(\\mathbf{R}(t))$ with instantaneous non-degenerate eigenstates $H(\\mathbf{R})|n(\\mathbf{R})\\rangle = E_n(\\mathbf{R})|n(\\mathbf{R})\\rangle$.",
+     "Insert the adiabatic ansatz $|\\psi(t)\\rangle = e^{i\\gamma_n(t)}\\exp\\!\\left(-\\frac{i}{\\hbar}\\int_0^t E_n(\\mathbf{R}(t'))dt'\\right)|n(\\mathbf{R}(t))\\rangle$ into the time-dependent Schrödinger equation $i\\hbar\\partial_t|\\psi\\rangle = H|\\psi\\rangle$.",
+     "Project onto $\\langle n(\\mathbf{R}(t))|$: the dynamical-phase derivative cancels $E_n$, leaving $\\dot{\\gamma}_n(t)=i\\langle n(\\mathbf{R})|\\nabla_{\\mathbf{R}}n(\\mathbf{R})\\rangle\\cdot\\dot{\\mathbf{R}}$.",
+     "Integrating around a closed loop $C$ eliminates time $t$, yielding $\\gamma_n(C)=\\oint_C \\mathbf{A}_n(\\mathbf{R})\\cdot d\\mathbf{R}$. For a two-level system $H=\\mathbf{d}\\cdot\\boldsymbol{\\sigma}$, direct evaluation gives $\\boldsymbol{\\Omega}_{\\pm}(\\mathbf{d})=\\mp\\frac{\\mathbf{d}}{2d^3}$ (a monopole of charge $\\mp 1/2$ at the origin), so $\\gamma_{\\pm}=\\mp\\frac{1}{2}\\Omega_S$.",
+     "Differentiate $H(\\mathbf{k})|u_{n\\mathbf{k}}\\rangle=E_{n\\mathbf{k}}|u_{n\\mathbf{k}}\\rangle$ and project onto $\\langle u_{m\\mathbf{k}}|$ ($m\\neq n$) to obtain $\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}u_{n\\mathbf{k}}\\rangle=\\frac{\\langle u_{m\\mathbf{k}}|\\nabla_{\\mathbf{k}}H|u_{n\\mathbf{k}}\\rangle}{E_{n\\mathbf{k}}-E_{m\\mathbf{k}}}$.",
+     "Insert a complete set of states into $\\boldsymbol{\\Omega}_n=i\\langle\\nabla_{\\mathbf{k}}u_n|\\times|\\nabla_{\\mathbf{k}}u_n\\rangle$ (the $m=n$ term cancels) to reach the gauge-invariant sum formula; applying the Euler-Lagrange equations to the wavepacket Lagrangian $L=\\hbar\\mathbf{k}\\cdot\\dot{\\mathbf{r}}-E_n+\\hbar\\dot{\\mathbf{k}}\\cdot\\mathbf{A}_n$ yields the anomalous velocity $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n$."
+    ],
+    "example": "Consider a single valley of gapped graphene (e.g., aligned on hBN) described by $H(\\mathbf{q})=\\hbar v_F(q_x\\sigma_x+q_y\\sigma_y)+\\Delta\\sigma_z$ with $v_F=1.0\\times 10^6\\,\\mathrm{m/s}$ ($\\hbar v_F=0.658\\,\\mathrm{eV\\cdot nm}$) and mass $\\Delta=0.050\\,\\mathrm{eV}$ (gap $2\\Delta=0.10\\,\\mathrm{eV}$). The valence-band Berry curvature is $\\Omega_{-,z}(\\mathbf{q})=\\frac{(\\hbar v_F)^2\\Delta}{2[(\\hbar v_F q)^2+\\Delta^2]^{3/2}}$, peaking at $q=0$ with $\\Omega_{-,z}(0)=\\frac{(\\hbar v_F)^2}{2\\Delta^2}=\\frac{0.658^2}{2\\times 0.050^2}=86.6\\,\\mathrm{nm}^2=8.66\\times 10^3\\,\\text{\\AA}^2$. Under an in-plane electric field $E_x=1.0\\times 10^4\\,\\mathrm{V/m}$, $\\dot{k}_x=-e E_x/\\hbar=-1.52\\times 10^{19}\\,\\mathrm{m^{-1}s^{-1}}$, producing a transverse anomalous velocity $|v_{\\mathrm{anom},y}|=|\\dot{k}_x\\Omega_{-,z}(0)|\\approx 1.32\\times 10^3\\,\\mathrm{m/s}$ (opposite in sign in the $K'$ valley, driving valley separation). A circular contour of radius $q_F=0.10\\,\\mathrm{nm}^{-1}$ encloses a Berry phase $\\gamma_-=\\pi\\left(1-\\frac{\\Delta}{\\sqrt{(\\hbar v_F q_F)^2+\\Delta^2}}\\right)=\\pi(1-0.605)\\approx 0.395\\pi\\approx 1.24\\,\\mathrm{rad}$, approaching $\\pi$ as $\\Delta\\to 0$.",
+    "numbers": "Typical Berry curvature near avoided crossings in ferromagnets (Fe, Co) is $1\\text{--}10^2\\,\\text{\\AA}^2$, reaching $10^3\\text{--}10^4\\,\\text{\\AA}^2$ in narrow-gap Dirac materials; conductance quantum $e^2/h\\approx 3.874\\times 10^{-5}\\,\\mathrm{S}$; 1D Zak phases set bulk electric polarization modulo $e$.",
+    "history": "Pancharatnam discovered geometric phase in polarized light in 1956, and Thouless, Kohmoto, Nightingale, and den Nijs (TKNN, 1982) tied the integer quantum Hall conductance to the Chern number of Bloch bands. M. V. Berry formulated the general adiabatic geometric phase in 1984; Zak extended it to 1D Brillouin zones in 1989, and Chang, Niu, and Xiao embedded Berry curvature into modern semiclassical Bloch electron dynamics (1995–2010).",
+    "applications": "Berry-phase physics underpins the modern theory of ferroelectric polarization, anomalous Hall and spin Hall spintronics, valleytronics in monolayer $\\mathrm{MoS}_2$, and dissipationless quantum anomalous Hall edge channels.",
+    "misconceptions": [
+     "Misconception: The Berry phase is an arbitrary overall phase that can always be removed by a gauge choice. Correction: While an open-path phase is gauge-dependent, the closed-loop Berry phase is gauge-invariant modulo $2\\pi$, and the Berry curvature is gauge-invariant at every single point $\\mathbf{k}$.",
+     "Misconception: Berry curvature only exists when an external magnetic field is applied. Correction: Berry curvature is an intrinsic geometric property of the Bloch wavefunctions themselves and requires no external magnetic field—breaking inversion symmetry (monolayer $\\mathrm{MoS}_2$) or time-reversal symmetry (zero-field ferromagnets) is sufficient.",
+     "Misconception: Knowing the band dispersion $E_n(\\mathbf{k})$ completely determines a crystal's topological and Hall properties. Correction: Two insulators can have identical dispersions $E_n(\\mathbf{k})$ yet carry different Chern numbers and edge states; topology resides in how the eigenstates $|u_{n\\mathbf{k}}\\rangle$ wind across $\\mathbf{k}$-space."
+    ],
+    "quiz": [
+     {
+      "q": "If a crystal preserves both spatial inversion symmetry ($\\mathcal{P}$) and time-reversal symmetry ($\\mathcal{T}$), what must hold for the Berry curvature $\\boldsymbol{\\Omega}_n(\\mathbf{k})$ of any non-degenerate Bloch band?",
+      "options": [
+       "It is identically zero everywhere in the Brillouin zone",
+       "It is a nonzero constant across the Brillouin zone",
+       "It is odd in $\\mathbf{k}$ and integrates to a nonzero Chern number",
+       "It diverges at the Brillouin zone center"
+      ],
+      "answer": 0,
+      "explain": "Inversion requires $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=+\\boldsymbol{\\Omega}_n(\\mathbf{k})$ while time reversal requires $\\boldsymbol{\\Omega}_n(-\\mathbf{k})=-\\boldsymbol{\\Omega}_n(\\mathbf{k})$, forcing $\\boldsymbol{\\Omega}_n(\\mathbf{k})\\equiv 0$ everywhere."
+     },
+     {
+      "q": "When a steady electric field $\\mathbf{E}$ is applied along $+x$ to a 2D crystal with nonzero Berry curvature $\\Omega_{n,z}(\\mathbf{k})$, in which direction does the anomalous velocity $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n$ point?",
+      "options": [
+       "Transverse to $\\mathbf{E}$, along the $y$-axis",
+       "Parallel to $\\mathbf{E}$, along the $x$-axis",
+       "Out of the 2D plane, along the $z$-axis",
+       "Zero unless an external magnetic field is also present"
+      ],
+      "answer": 0,
+      "explain": "The electric field produces $\\dot{\\mathbf{k}}=-e\\mathbf{E}/\\hbar$ along $x$, and crossing with $\\boldsymbol{\\Omega}_n$ along $z$ generates a transverse $y$-directed velocity—yielding a zero-field Hall current."
+     },
+     {
+      "q": "For a two-level Hamiltonian $H(\\mathbf{d})=\\mathbf{d}\\cdot\\boldsymbol{\\sigma}$, if $\\mathbf{d}$ traces a closed loop subtending solid angle $\\Omega_S$ on the unit sphere, what is the magnitude of the Berry phase acquired by the lower eigenstate $|{-}\\rangle$?",
+      "options": [
+       "$\\frac{1}{2}\\Omega_S$",
+       "$\\Omega_S$",
+       "$2\\Omega_S$",
+       "$0$"
+      ],
+      "answer": 0,
+      "explain": "The Berry curvature $\\boldsymbol{\\Omega}_-(\\mathbf{d})=+\\mathbf{d}/(2d^3)$ is a monopole of charge $+1/2$ at the origin, so the flux through any loop equals half the enclosed solid angle."
+     }
+    ]
+   }
+  },
+  "ssh_model": {
+   "zh": {
+    "summary": "Su-Schrieffer-Heeger（SSH）模型是键长交替的准一维二聚化链，虽具有相同体能带谱，却依胞内与胞间跃迁之比划分为卷绕数为 $0$ 和 $1$ 的两个拓扑相，后者在边界处必然涌现受手性对称保护的零能边缘态。",
+    "analogy": "把 SSH 链想象成一排手拉手站成一列的小朋友：如果每个家庭内部（胞内 $v$）紧紧牵手、相邻家庭之间（胞间 $w$）松手，那么整支队伍刚好两两配对，首尾两端没有人落单（平庸相）；反过来，如果相邻家庭之间紧紧牵手、家庭内部松手，队伍中间依然两两配对，但最左端和最右端各自多出一个“落单”的孩子（拓扑边缘态）。当 $v$ 和 $w$ 都不为零时，这个类比的局限显现：真实的拓扑边缘态不是孤立停留在单个端点原子上，而是以指数衰减的量子波函数形式渗透进体内若干晶胞，且其严格钉扎在零能需要依赖手性（子格）对称性。",
+    "principle": [
+     "SSH 模型最初用于描述反式聚乙炔 $(\\mathrm{CH})_x$ 中的派尔斯二聚化：每个晶胞（长度 $a$）含 A、B 两个格点，胞内跃迁振幅为 $v$，胞间跃迁振幅为 $w$。在布洛赫表象下，紧束缚哈密顿量可写为 $H(k)=\\mathbf{d}(k)\\cdot\\boldsymbol{\\sigma}$，其中 $d_x(k)=v+w\\cos(ka)$、$d_y(k)=w\\sin(ka)$、$d_z(k)=0$。体能带色散为 $E_{\\pm}(k)=\\pm\\sqrt{v^2+w^2+2vw\\cos(ka)}$，在布里渊区边界 $k=\\pi/a$ 处打开带隙 $E_g=2|v-w|$。",
+     "关键的惊奇在于：把 $v$ 和 $w$ 互换，体能带曲线 $E_{\\pm}(k)$ 完全不变，但两者的波函数拓扑截然不同！由于手性（子格）对称性 $\\sigma_z H(k)\\sigma_z = -H(k)$ 强制 $d_z(k)=0$，当 $k$ 扫过整个布里渊区 $[-\\pi/a, \\pi/a]$ 时，矢量 $\\mathbf{d}(k)$ 的末端在 $(d_x, d_y)$ 平面内画出一个以 $(v,0)$ 为圆心、半径为 $w$ 的圆。在交互动画中拖动 $v/w$ 滑块：当 $v>w$ 时，该圆不包围原点，卷绕数 $\\nu=0$（扎克相位 $\\gamma_{\\mathrm{Zak}}=0$），为平庸绝缘体；当 $v<w$ 时，该圆绕原点一周，卷绕数 $\\nu=1$（$\\gamma_{\\mathrm{Zak}}=\\pi$），为拓扑非平庸绝缘体。",
+     "两个拓扑相无法在不破坏手性对称性的前提下连续相互演变，除非经过 $v=w$ 处使圆穿过原点——即体能带隙关闭（$E_g=0$），发生拓扑相变。这一体拓扑不变量通过“体-边对应关系”（bulk-boundary correspondence）直接预言了有限长开边界链的边界行为：当 $v<w$ 且链以弱键 $v$ 结尾时，左右两端各出现一个严格处于能隙中央 $E=0$ 的局域边缘态，左边缘态仅占据 A 子格，右边缘态仅占据 B 子格，其振幅向体内按 $(-v/w)^m$ 指数衰减，局域化长度 $\\xi=a/\\ln(w/v)$。",
+     "在交互动画中给模型加入跃迁无序（保持手性对称）与加入 A/B 格点势差 $\\Delta\\sigma_z$（破坏手性对称），可以直观区分“拓扑保护”的含义：只要无序不关闭体带隙且不破坏手性对称，零能边缘态能量仍严格锁定在 $E=0$；一旦引入格点势差 $\\Delta\\sigma_z$，手性对称破缺，左、右边缘态能量立即分别偏移至 $+\\Delta$ 和 $-\\Delta$，不再受拓扑保护。此外，在有限长度 $N$ 的链中，左右边缘态的指数波尾微弱交叠，会打开极小的能级劈裂 $\\delta E\\propto e^{-Na/\\xi}$。",
+     "需明确模型的理想化假设：标准 SSH 模型为无相互作用单粒子最近邻紧束缚模型，忽略了次近邻跃迁（连接同子格会破坏手性对称）、电子-电子库仑排斥以及晶格热涨落。在真实的聚乙炔链中，反相畴壁（孤子）处也会束缚类似的零能态，导致奇特的自旋-电荷分离现象。"
+    ],
+    "equations": [
+     {
+      "name": "SSH 动量空间布洛赫哈密顿量",
+      "tex": "H(k) = \\begin{pmatrix} 0 & v + w e^{-ika} \\\\ v + w e^{ika} & 0 \\end{pmatrix} = (v + w\\cos ka)\\sigma_x + (w\\sin ka)\\sigma_y",
+      "meaning": "描述周期边界下二聚化一维链的 $2\\times 2$ 哈密顿量；缺少 $\\sigma_z$ 项体现了手性（子格）对称性 $\\sigma_z H(k)\\sigma_z = -H(k)$。假设最近邻跃迁且 A、B 格点在位能相等。",
+      "vars": [
+       [
+        "v",
+        "胞内跃迁振幅",
+        "\\mathrm{eV}"
+       ],
+       [
+        "w",
+        "胞间跃迁振幅",
+        "\\mathrm{eV}"
+       ],
+       [
+        "a",
+        "二聚化原胞长度",
+        "\\mathrm{m}"
+       ],
+       [
+        "k",
+        "一维晶格波矢",
+        "\\mathrm{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "体能带色散与带隙",
+      "tex": "E_{\\pm}(k) = \\pm\\sqrt{v^2 + w^2 + 2 v w \\cos(ka)}, \\quad E_g = 2|v - w|",
+      "meaning": "导带与价带关于 $E=0$ 对称，带隙出现在 $k=\\pi/a$；交换 $v\\leftrightarrow w$ 体能谱完全不变，且仅在相变点 $v=w$ 处闭合。",
+      "vars": [
+       [
+        "E_{\\pm}",
+        "上下两条体能带能量",
+        "\\mathrm{eV}"
+       ],
+       [
+        "E_g",
+        "体能带隙",
+        "\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "卷绕数与一维扎克（Zak）相位",
+      "tex": "\\nu = \\frac{1}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}\\frac{d\\phi(k)}{dk}\\,dk = \\begin{cases} 0, & v>w \\\\ 1, & v<w \\end{cases}, \\quad \\gamma_{\\mathrm{Zak}} = i\\int_{-\\pi/a}^{\\pi/a}\\langle u_-(k)|\\partial_k u_-(k)\\rangle\\,dk = \\pi\\nu\\pmod{2\\pi}",
+      "meaning": "卷绕数 $\\nu$ 记录矢量 $\\mathbf{d}(k)$ 绕原点的次数，并与价带扎克相位严格对应。只要保持手性对称且带隙不闭合，$\\nu$ 不能连续改变。",
+      "vars": [
+       [
+        "\\nu",
+        "拓扑卷绕数",
+        "1"
+       ],
+       [
+        "\\phi(k)",
+        "$\\arg(v+w e^{ika})$ 的辐角",
+        "\\mathrm{rad}"
+       ],
+       [
+        "\\gamma_{\\mathrm{Zak}}",
+        "一维布里渊区贝里（扎克）相位",
+        "\\mathrm{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "拓扑零能边缘态波函数与局域化长度",
+      "tex": "a_m = \\left(-\\frac{v}{w}\\right)^{m-1} a_1 \\quad (v<w), \\quad \\xi = \\frac{a}{\\ln(w/v)}",
+      "meaning": "在开边界 $v<w$ 拓扑相中，左边缘零能态仅在 A 子格上有振幅并随晶胞序号 $m$ 指数衰减；当 $v\\to w$ 接近相变点时，局域化长度 $\\xi\\to\\infty$，边缘态融入体态。",
+      "vars": [
+       [
+        "a_m",
+        "第 $m$ 晶胞 A 格点的波函数振幅",
+        "1"
+       ],
+       [
+        "\\xi",
+        "边缘态局域化长度",
+        "\\mathrm{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出实空间 SSH 哈密顿量 $H=\\sum_{m=1}^N v|m,A\\rangle\\langle m,B| + \\sum_{m=1}^{N-1} w|m+1,A\\rangle\\langle m,B| + \\mathrm{h.c.}$。",
+     "在周期边界下做傅里叶变换 $|k,\\alpha\\rangle=\\frac{1}{\\sqrt{N}}\\sum_m e^{ikma}|m,\\alpha\\rangle$（$\\alpha=A,B$），求得矩阵元 $\\langle k,A|H|k,B\\rangle = v + w e^{-ika}$，即得 $H(k)=d_x(k)\\sigma_x + d_y(k)\\sigma_y$。",
+     "令 $d_x+id_y=d(k)e^{i\\phi(k)}$，写出价带本征态 $|u_-(k)\\rangle=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}e^{-i\\phi(k)} \\\\ -1\\end{pmatrix}$，计算贝里联络 $A_-(k)=i\\langle u_-|\\partial_k u_-\\rangle=\\frac{1}{2}\\partial_k\\phi(k)$。",
+     "沿一维布里渊区积分得扎克相位 $\\gamma_{\\mathrm{Zak}}=\\frac{1}{2}\\oint d\\phi = \\pi\\nu$：若 $v>w$ 则圆心距原点大于半径，$\\nu=0$；若 $v<w$ 则圆包围原点，$\\nu=1$。",
+     "转向含 $N$ 个晶胞的开边界链，寻找仅位于 A 子格的零能解 $|\\psi_L\\rangle=\\sum_{m=1}^N a_m |m,A\\rangle$。计算 $H|\\psi_L\\rangle=\\sum_{m=1}^{N-1}(v a_m + w a_{m+1})|m,B\\rangle + v a_N|N,B\\rangle$。",
+     "令体内的每一项为零得递推关系 $a_{m+1}=-(v/w)a_m$，即 $a_m=(-v/w)^{m-1}a_1$；仅当 $v<w$ 时波函数向体内指数衰减（$\\xi=a/\\ln(w/v)$）且边界余项 $v a_N\\propto (v/w)^{N-1}\\to 0$，从而构成归一化左边缘零能态（同理在 B 子格上得到右边缘零能态）。"
+    ],
+    "example": "取接近反式聚乙炔参数的 SSH 链：胞内跃迁 $v=2.1\\,\\mathrm{eV}$、胞间跃迁 $w=2.9\\,\\mathrm{eV}$、原胞长度 $a=0.246\\,\\mathrm{nm}$。体能带隙为 $E_g=2|v-w|=1.60\\,\\mathrm{eV}$，上下能带总宽度为 $2(v+w)=10.0\\,\\mathrm{eV}$。因 $v/w=0.724<1$，系统处于卷绕数 $\\nu=1$、扎克相位 $\\gamma_{\\mathrm{Zak}}=\\pi$ 的拓扑相。边缘态局域化长度为 $\\xi=\\frac{a}{\\ln(w/v)}=\\frac{a}{\\ln(2.9/2.1)}\\approx 3.10\\,a\\approx 0.76\\,\\mathrm{nm}$；仅深入 $5$ 个原胞，边缘态概率密度就衰减至 $(0.724)^{10}\\approx 4.0\\%$。对 $N=20$ 个晶胞的有限长链，左右两边缘态杂化产生的微小零能劈裂约为 $\\delta E\\approx 2v\\left(1-\\frac{v^2}{w^2}\\right)\\left(\\frac{v}{w}\\right)^{N-1}\\approx 4.3\\,\\mathrm{meV}$，远小于 $1.60\\,\\mathrm{eV}$ 的体带隙。",
+    "numbers": "反式聚乙炔典型参数 $t_0\\approx 2.5\\,\\mathrm{eV}$、带隙 $E_g\\approx 1.4\\text{--}1.8\\,\\mathrm{eV}$、孤子/边缘态局域宽度约 $7\\text{--}14$ 个碳原子；超冷原子光晶格与光子波导阵列中可精确调节 $v/w$ 在 $0.1\\text{--}10$ 范围跨越拓扑相变。",
+    "history": "1979 年 W. P. Su、J. R. Schrieffer 与 A. J. Heeger 提出该模型以解释掺杂反式聚乙炔中异常的孤子导电与电荷-自旋分离机制（导电聚合物研究获 2000 年诺贝尔化学奖）。随着拓扑物态理论兴起，SSH 模型成为最简洁的一维手性对称拓扑绝缘体范式，并于 2013 年在超冷原子光晶格中首次直接测得扎克相位的 $\\pi$ 跃变。",
+    "applications": "SSH 链是设计一维拓扑光子晶体激光器、鲁棒声学/机械波导边缘传输器以及冷原子与超导量子比特拓扑模拟平台的核心基本单元。",
+    "misconceptions": [
+     "误区：SSH 链的拓扑相和平庸相可以通过测量体能带隙大小 $E_g$ 直接区分。纠正：体能带色散 $E_{\\pm}(k)$ 对 $v\\leftrightarrow w$ 完全对称，仅靠体能带隙无法区分拓扑相与平庸相，必须通过扎克相位、卷绕数或边界态观测来分辨。",
+     "误区：只要把原胞的划分方式平移半个周期，$v$ 和 $w$ 互换，所以 SSH 链的拓扑是“假”的。纠正：在无限长周期链中，平移原胞确实会令扎克相位改变 $\\pi$，但两个相之间的**相对差异**（$\\Delta\\gamma_{\\mathrm{Zak}}=\\pi$）绝对不变；一旦在真实空间切开边界，末端究竟是弱键还是强键便由物理边界唯一确定，体-边对应严格成立。",
+     "误区：拓扑保护意味着任何微扰都不能改变 SSH 边缘态的零能量。纠正：SSH 模型的拓扑保护依赖手性对称性（$\\sigma_z H\\sigma_z=-H$）；跃迁振幅的随机涨落保持手性对称因而无法移动零能态，但改变 A/B 格点在位势差或引入次近邻跃迁会破坏手性对称并使边缘态偏离零能。"
+    ],
+    "quiz": [
+     {
+      "q": "在标准 SSH 模型（$v>0, w>0$）中，将胞内跃迁 $v$ 与胞间跃迁 $w$ 的数值互换，以下哪项物理量保持完全不变？",
+      "options": [
+       "周期边界下的体能带色散 $E_{\\pm}(k)$ 与带隙 $E_g$",
+       "一维扎克相位 $\\gamma_{\\mathrm{Zak}}$",
+       "开边界链上是否存在零能边缘态",
+       "向量 $\\mathbf{d}(k)$ 绕原点的卷绕数 $\\nu$"
+      ],
+      "answer": 0,
+      "explain": "体能带公式 $E_{\\pm}(k)=\\pm\\sqrt{v^2+w^2+2vw\\cos(ka)}$ 对 $v$ 和 $w$ 完全对称，但互换 $v$ 与 $w$ 会使卷绕数在 $0$ 与 $1$ 之间切换，从而改变扎克相位和边界态有无。"
+     },
+     {
+      "q": "在 $v<w$ 的半无限长 SSH 拓扑链中，左端零能边缘态的波函数具有什么空间分布特征？",
+      "options": [
+       "仅在 A 子格上有非零振幅，并按 $(-v/w)^{m-1}$ 向体内指数衰减",
+       "在 A、B 两个子格上振幅大小完全相等，且呈均匀平面波分布",
+       "仅在 B 子格上有非零振幅，且只存在于第 $1$ 个晶胞中",
+       "能量位于导带顶而非能隙中央"
+      ],
+      "answer": 0,
+      "explain": "由 $H|\\psi_L\\rangle=0$ 直接推出 $a_{m+1}=-(v/w)a_m$ 而所有 B 格点振幅为零；只有当 $v=0$ 的完全二聚化极限下它才严格局限于第 $1$ 个晶胞，一般情形按局域化长度 $\\xi=a/\\ln(w/v)$ 指数衰减。"
+     },
+     {
+      "q": "若向处于拓扑相（$v<w$）的 SSH 链中加入以下哪种微扰，最先会破坏手性对称性并使原本钉扎在 $E=0$ 的边缘态能量发生偏移？",
+      "options": [
+       "在 A、B 两套子格上施加相反的在位能 $+\\Delta$ 与 $-\\Delta$（即 $\\Delta\\sigma_z$）",
+       "给每个晶胞的胞内跃迁 $v_m$ 加入微小的随机无序（仍满足 $\\bar{v}<\\bar{w}$）",
+       "给胞间跃迁 $w_m$ 加入微小的随机无序（仍保持带隙开启）",
+       "将 $v$ 稍微减小使 $v/w$ 更小"
+      ],
+      "answer": 0,
+      "explain": "$\\Delta\\sigma_z$ 与手性算符 $\\sigma_z$ 对易而非反对易，直接打破手性对称性并将 A、B 边缘态分别推至 $+\\Delta$ 和 $-\\Delta$；相反，跃迁振幅无序仍保持手性对称，只要不关闭体带隙，边缘态便保持在零能。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Su–Schrieffer–Heeger (SSH) model is a 1D dimerized chain with alternating hoppings whose identical bulk band structures hide two distinct topological phases (winding number $0$ vs. $1$), the latter hosting chiral-symmetry-protected zero-energy edge states.",
+    "analogy": "Picture a line of people holding hands in pairs: if partners clasp tightly within each household (intracell $v$) and let go between households (intercell $w$), everyone is paired up with nobody left over at either end (trivial phase). If instead neighbors clasp tightly across household boundaries and release inside, the interior is still paired up, yet one solitary person is left unpaired at the far left and one at the far right (topological edge states). Away from the extreme $v=0$ limit, the analogy breaks down because real edge states are not stranded on a single end atom—they decay exponentially into the bulk over several unit cells and stay pinned at zero energy only as long as chiral (sublattice) symmetry holds.",
+    "principle": [
+     "Originally proposed for Peierls-dimerized *trans*-polyacetylene $(\\mathrm{CH})_x$, the SSH model consists of a 1D chain of unit cells (length $a$) containing two sites A and B, coupled by intracell hopping $v$ and intercell hopping $w$. In momentum space its Bloch Hamiltonian takes the form $H(k)=\\mathbf{d}(k)\\cdot\\boldsymbol{\\sigma}$, where $d_x(k)=v+w\\cos(ka)$, $d_y(k)=w\\sin(ka)$, and $d_z(k)=0$. The bulk bands $E_{\\pm}(k)=\\pm\\sqrt{v^2+w^2+2vw\\cos(ka)}$ open a gap $E_g=2|v-w|$ at the zone boundary $k=\\pi/a$.",
+     "Remarkably, swapping $v$ and $w$ leaves the bulk dispersion $E_{\\pm}(k)$ completely unchanged, yet flips the global topology of the eigenstates. Because chiral (sublattice) symmetry $\\sigma_z H(k)\\sigma_z=-H(k)$ forces $d_z(k)=0$, the vector $\\mathbf{d}(k)$ sweeps a circle of radius $w$ centered at $(v,0)$ in the $(d_x,d_y)$ plane as $k$ crosses $[-\\pi/a,\\pi/a]$. Dragging the $v/w$ slider in the interactive animation shows the geometric transition directly: for $v>w$ the circle misses the origin (winding number $\\nu=0$, Zak phase $\\gamma_{\\mathrm{Zak}}=0$, trivial insulator); for $v<w$ the circle encloses the origin once ($\\nu=1$, $\\gamma_{\\mathrm{Zak}}=\\pi$, topological insulator).",
+     "One cannot deform $v>w$ into $v<w$ while preserving chiral symmetry without pushing the circle through the origin at $v=w$, where the bulk gap closes ($E_g=0$) at a topological phase transition. By bulk-boundary correspondence, terminating a chain in the $v<w$ phase on weak bonds $v$ guarantees a pair of mid-gap $E=0$ states localized at opposite edges: the left edge state resides strictly on sublattice A and the right edge state strictly on sublattice B, decaying into the bulk as $(-v/w)^{m-1}$ with localization length $\\xi=a/\\ln(w/v)$.",
+     "Toggling disorder knobs in the animation highlights what \"topological protection\" really means. Random fluctuations in hopping strengths $v_m, w_m$ preserve chiral symmetry, so the edge states remain strictly pinned at $E=0$ unless disorder grows strong enough to close the bulk gap. By contrast, adding a staggered on-site potential $\\Delta\\sigma_z$ breaks chiral symmetry and immediately shifts the left and right edge states to $+\\Delta$ and $-\\Delta$. On a finite chain of $N$ cells, exponentially small overlap between the two edge tails also induces a tiny hybridization splitting $\\delta E\\propto e^{-Na/\\xi}$.",
+     "The textbook SSH model is a non-interacting, nearest-neighbor single-particle model; next-nearest-neighbor hopping (which links same-sublattice sites and breaks chiral symmetry), Coulomb correlations, and lattice fluctuations are neglected. In actual *trans*-polyacetylene, domain walls (solitons) separating the two dimerization patterns bind the same mid-gap states and give rise to reversed spin-charge relations."
+    ],
+    "equations": [
+     {
+      "name": "SSH Bloch Hamiltonian",
+      "tex": "H(k) = \\begin{pmatrix} 0 & v + w e^{-ika} \\\\ v + w e^{ika} & 0 \\end{pmatrix} = (v + w\\cos ka)\\sigma_x + (w\\sin ka)\\sigma_y",
+      "meaning": "Momentum-space Hamiltonian of a periodic dimerized chain; the absence of a $\\sigma_z$ term reflects chiral symmetry $\\sigma_z H(k)\\sigma_z = -H(k)$. Assumes nearest-neighbor hopping and equal on-site energies on A and B.",
+      "vars": [
+       [
+        "v",
+        "Intracell hopping amplitude",
+        "\\mathrm{eV}"
+       ],
+       [
+        "w",
+        "Intercell hopping amplitude",
+        "\\mathrm{eV}"
+       ],
+       [
+        "a",
+        "Dimerized unit-cell length",
+        "\\mathrm{m}"
+       ],
+       [
+        "k",
+        "1D crystal wavevector",
+        "\\mathrm{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Bulk Dispersion & Band Gap",
+      "tex": "E_{\\pm}(k) = \\pm\\sqrt{v^2 + w^2 + 2 v w \\cos(ka)}, \\quad E_g = 2|v - w|",
+      "meaning": "Symmetric conduction and valence bands with minimum gap at $k=\\pi/a$. Invariant under $v\\leftrightarrow w$, closing only at the topological transition $v=w$.",
+      "vars": [
+       [
+        "E_{\\pm}",
+        "Upper and lower bulk bands",
+        "\\mathrm{eV}"
+       ],
+       [
+        "E_g",
+        "Bulk band gap",
+        "\\mathrm{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Winding Number & 1D Zak Phase",
+      "tex": "\\nu = \\frac{1}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}\\frac{d\\phi(k)}{dk}\\,dk = \\begin{cases} 0, & v>w \\\\ 1, & v<w \\end{cases}, \\quad \\gamma_{\\mathrm{Zak}} = i\\int_{-\\pi/a}^{\\pi/a}\\langle u_-(k)|\\partial_k u_-(k)\\rangle\\,dk = \\pi\\nu\\pmod{2\\pi}",
+      "meaning": "The winding number $\\nu$ counts how many times $\\mathbf{d}(k)$ encircles the origin and directly fixes the 1D Zak (Berry) phase. Quantized as long as chiral symmetry holds and the gap stays open.",
+      "vars": [
+       [
+        "\\nu",
+        "Topological winding number",
+        "1"
+       ],
+       [
+        "\\phi(k)",
+        "Phase angle $\\arg(v+w e^{ika})$",
+        "\\mathrm{rad}"
+       ],
+       [
+        "\\gamma_{\\mathrm{Zak}}",
+        "1D Brillouin-zone Zak phase",
+        "\\mathrm{rad}"
+       ]
+      ]
+     },
+     {
+      "name": "Zero-Energy Edge State & Localization Length",
+      "tex": "a_m = \\left(-\\frac{v}{w}\\right)^{m-1} a_1 \\quad (v<w), \\quad \\xi = \\frac{a}{\\ln(w/v)}",
+      "meaning": "In the open-boundary topological phase ($v<w$), the left edge mode occupies only A sites and decays exponentially into the bulk; as $v\\to w$, $\\xi\\to\\infty$ and the edge state delocalizes into the bulk.",
+      "vars": [
+       [
+        "a_m",
+        "Wavefunction amplitude on site $(m,A)$",
+        "1"
+       ],
+       [
+        "\\xi",
+        "Edge-state localization length",
+        "\\mathrm{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the real-space SSH Hamiltonian $H=\\sum_{m=1}^N v|m,A\\rangle\\langle m,B| + \\sum_{m=1}^{N-1} w|m+1,A\\rangle\\langle m,B| + \\mathrm{h.c.}$",
+     "Under periodic boundary conditions, Fourier transform via $|k,\\alpha\\rangle=\\frac{1}{\\sqrt{N}}\\sum_m e^{ikma}|m,\\alpha\\rangle$ ($\\alpha=A,B$) to obtain $\\langle k,A|H|k,B\\rangle = v + w e^{-ika}$, giving $H(k)=d_x(k)\\sigma_x + d_y(k)\\sigma_y$.",
+     "Writing $d_x+id_y=d(k)e^{i\\phi(k)}$, the valence eigenstate is $|u_-(k)\\rangle=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}e^{-i\\phi(k)} \\\\ -1\\end{pmatrix}$, whose Berry connection is $A_-(k)=i\\langle u_-|\\partial_k u_-\\rangle=\\frac{1}{2}\\partial_k\\phi(k)$.",
+     "Integrating over the Brillouin zone gives the Zak phase $\\gamma_{\\mathrm{Zak}}=\\frac{1}{2}\\oint d\\phi = \\pi\\nu$: $\\nu=0$ when $v>w$ (origin outside the circle) and $\\nu=1$ when $v<w$ (origin inside).",
+     "Now consider an open chain of $N$ unit cells and test a zero-energy ansatz supported purely on sublattice A: $|\\psi_L\\rangle=\\sum_{m=1}^N a_m|m,A\\rangle$. Acting with $H$ gives $H|\\psi_L\\rangle=\\sum_{m=1}^{N-1}(v a_m + w a_{m+1})|m,B\\rangle + v a_N|N,B\\rangle$.",
+     "Vanishing of every bulk coefficient enforces $a_{m+1}=-(v/w)a_m$, i.e., $a_m=(-v/w)^{m-1}a_1$. Only for $v<w$ is this normalizable, decaying over $\\xi=a/\\ln(w/v)$ while the residual right-edge term $v a_N\\propto (v/w)^{N-1}\\to 0$ as $N\\to\\infty$ (with an analogous right edge state supported purely on sublattice B)."
+    ],
+    "example": "Consider an SSH chain modeled on *trans*-polyacetylene with $v=2.1\\,\\mathrm{eV}$, $w=2.9\\,\\mathrm{eV}$, and unit-cell length $a=0.246\\,\\mathrm{nm}$. The bulk gap is $E_g=2|v-w|=1.60\\,\\mathrm{eV}$ and the full band span is $2(v+w)=10.0\\,\\mathrm{eV}$. Because $v/w=0.724<1$, the chain is topological ($\\nu=1$, $\\gamma_{\\mathrm{Zak}}=\\pi$). Its edge-state localization length is $\\xi=\\frac{a}{\\ln(w/v)}=\\frac{a}{\\ln(2.9/2.1)}\\approx 3.10\\,a\\approx 0.76\\,\\mathrm{nm}$; by the 6th cell ($m-1=5$), the probability density has fallen to $(0.724)^{10}\\approx 4.0\\%$. For a finite chain of $N=20$ cells, overlap between left and right edge states yields a tiny hybridization splitting $\\delta E\\approx 2v\\left(1-\\frac{v^2}{w^2}\\right)\\left(\\frac{v}{w}\\right)^{N-1}\\approx 4.3\\,\\mathrm{meV}$, nearly three orders of magnitude smaller than the $1.60\\,\\mathrm{eV}$ bulk gap.",
+    "numbers": "For *trans*-polyacetylene, average hopping $t_0\\approx 2.5\\,\\mathrm{eV}$, band gap $E_g\\approx 1.4\\text{--}1.8\\,\\mathrm{eV}$, and soliton/edge-state decay spans $\\sim 7\\text{--}14$ carbon sites; optical lattices and photonic waveguide arrays tune $v/w$ cleanly across $0.1\\text{--}10$.",
+    "history": "W. P. Su, J. R. Schrieffer, and A. J. Heeger introduced the model in 1979 to explain soliton conduction and spin-charge separation in doped *trans*-polyacetylene (part of the conductive-polymer work awarded the 2000 Nobel Prize in Chemistry). It later became the minimal textbook prototype of a 1D chiral-symmetric topological insulator, with the $\\pi$ jump in the Zak phase directly measured in ultracold-atom optical lattices in 2013.",
+    "applications": "The SSH architecture underpins 1D topological photonic lasers, disorder-tolerant acoustic and mechanical waveguides, and cold-atom or superconducting-qubit quantum simulators of topological matter.",
+    "misconceptions": [
+     "Misconception: Measuring the bulk band gap $E_g$ distinguishes the topological phase ($v<w$) from the trivial phase ($v>w$). Correction: Because $E_{\\pm}(k)$ is completely symmetric under $v\\leftrightarrow w$, the bulk spectrum alone cannot tell the two phases apart; one must probe the eigenstate winding (Zak phase) or edge states.",
+     "Misconception: Shifting the unit-cell origin by half a period swaps $v$ and $w$, so SSH topology is merely a convention. Correction: While shifting the unit cell in an infinite periodic chain shifts $\\gamma_{\\mathrm{Zak}}$ by $\\pi$, the relative difference $\\Delta\\gamma_{\\mathrm{Zak}}=\\pi$ between the two phases is invariant, and cutting an open boundary physically fixes whether the edge terminates on a weak or strong bond.",
+     "Misconception: Topological protection guarantees that no perturbation can move the SSH edge states away from $E=0$. Correction: Protection specifically requires chiral symmetry ($\\sigma_z H\\sigma_z=-H$): bond-hopping disorder preserves chiral symmetry and keeps edge modes pinned at $E=0$, whereas staggered on-site potentials or next-nearest-neighbor hoppings break chiral symmetry and shift their energies."
+    ],
+    "quiz": [
+     {
+      "q": "Swapping the intracell hopping $v$ and intercell hopping $w$ in a standard SSH chain ($v,w>0$) leaves which of the following completely unchanged?",
+      "options": [
+       "The periodic bulk dispersion $E_{\\pm}(k)$ and bulk gap $E_g$",
+       "The 1D Zak phase $\\gamma_{\\mathrm{Zak}}$",
+       "The presence of zero-energy edge states on an open chain",
+       "The winding number $\\nu$ of $\\mathbf{d}(k)$ around the origin"
+      ],
+      "answer": 0,
+      "explain": "The bulk spectrum $E_{\\pm}(k)=\\pm\\sqrt{v^2+w^2+2vw\\cos(ka)}$ is symmetric under $v\\leftrightarrow w$, whereas swapping $v$ and $w$ toggles $\\nu$ between $0$ and $1$, flipping both $\\gamma_{\\mathrm{Zak}}$ and edge-state existence."
+     },
+     {
+      "q": "What is the spatial profile of the left zero-energy edge state on a semi-infinite SSH chain in the topological phase ($v<w$)?",
+      "options": [
+       "Supported exclusively on sublattice A, decaying exponentially as $(-v/w)^{m-1}$",
+       "Equal amplitude on sublattices A and B, extending uniformly as a plane wave",
+       "Supported exclusively on sublattice B and strictly confined to the first cell",
+       "Located at the top of the conduction band rather than inside the gap"
+      ],
+      "answer": 0,
+      "explain": "Solving $H|\\psi_L\\rangle=0$ yields $a_{m+1}=-(v/w)a_m$ with zero weight on B sites; only in the fully dimerized limit $v=0$ is it confined to a single site, otherwise decaying over $\\xi=a/\\ln(w/v)$."
+     },
+     {
+      "q": "Which perturbation applied to a topological ($v<w$) SSH chain breaks chiral symmetry and immediately shifts the edge states away from $E=0$?",
+      "options": [
+       "A staggered on-site potential $+\\Delta$ on A sites and $-\\Delta$ on B sites ($\\Delta\\sigma_z$)",
+       "Small random disorder in intracell hoppings $v_m$ that keeps the bulk gap open",
+       "Small random disorder in intercell hoppings $w_m$ that keeps the bulk gap open",
+       "Slightly reducing $v$ so that $v/w$ becomes smaller"
+      ],
+      "answer": 0,
+      "explain": "$\\Delta\\sigma_z$ commutes rather than anticommutes with $\\sigma_z$, breaking chiral symmetry and pushing the A and B edge modes to $+\\Delta$ and $-\\Delta$, whereas bond-hopping disorder preserves chiral symmetry."
+     }
+    ]
+   }
+  },
+  "cat": {
+   "frontier": {
+    "zh": "当晶体的空间维度被压缩至纳米或单原子尺度，抑或当强电子关联与布洛赫波函数的整体几何拓扑成为主导时，经典三维能带论的常规图像被彻底突破。本板块带你从量子阱与量子点、石墨烯的无质量狄拉克费米子出发，深入贝里曲率与 SSH 拓扑绝缘体边缘态，领略当代凝聚态物理的核心前沿。",
+    "en": "When crystal dimensions shrink to the nanometer or atomic scale—or when strong correlations and the global geometry and topology of Bloch wavefunctions take center stage—physics moves decisively beyond classical 3D band theory. This section takes you from quantum wells and dots and graphene's massless Dirac fermions to Berry curvature and topological edge states in the SSH model, opening a window into modern condensed-matter frontiers."
+   }
+  }
+ }
+}

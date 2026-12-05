@@ -1,0 +1,1340 @@
+{
+ "topic": {
+  "drude": {
+   "zh": {
+    "summary": "德鲁德模型将金属中的传导电子视为在静止离子实间随机碰撞的经典自由电子气，以单一弛豫时间成功导出了欧姆定律、霍尔效应与高频介电响应的基本形式。",
+    "analogy": "可以把金属中的电子想象成在倾斜弹珠台（外电场提供斜坡）上不断撞击钉阵的弹珠：每次碰撞后弹珠的速度方向被随机重置，因此不会无限加速，而是以一个稳定的平均漂移速度向下滚动。但这个类比在深层物理上会失效——真实金属中的电子不是与周期排列的离子实发生“硬球碰撞”，而是作为布洛赫波在完美晶格中无散射传播，真正导致散射的是热振动声子、杂质与晶格缺陷；而且电子服从泡利不相容原理，并非经典弹珠。",
+    "principle": [
+     "1900 年保罗·德鲁德（Paul Drude）将刚建立的气体动理论直接搬进金属内部：假设价电子脱离原子形成密度为 $n$ 的均匀经典电子气，彼此之间忽略库仑相互作用（独立电子近似），也忽略离子实的周期势场（自由电子近似）。在外加电场 $\\mathbf{E}$ 或磁场 $\\mathbf{B}$ 作用下，电子遵循牛顿第二定律加速，但每隔平均时间 $\\tau$（动量弛豫时间）就会发生一次瞬时碰撞，碰撞后电子速度方向完全随机化，平均漂移速度归零，并回到局域热平衡（弛豫时间近似）。",
+     "这种“加速—重置”机制立即解释了为何稳恒电场产生稳恒电流而非无限加速：电子获得的稳态漂移速度 $\\mathbf{v}_d = -(e\\tau/m_e)\\mathbf{E}$ 正比于电场，从而给出微观形式的欧姆定律 $\\mathbf{J} = \\sigma_0 \\mathbf{E}$。在交互动画中，当你增大外电场 $E$ 时，电子轨迹的整体漂移倾角变大；当你增大无序度或升高温度以缩短弛豫时间 $\\tau$ 时，碰撞更加频繁、漂移明显变慢；若施加垂直磁场 $B$，两次碰撞之间的轨迹会弯成回旋圆弧，电荷在横向边界堆积产生霍尔电场；若切换为交变电场并提高角频率 $\\omega$，当 $\\omega\\tau \\gg 1$ 时电子的惯性使其响应滞后于电场近 $90^\\circ$，金属从耗散导体转为接近无损耗的等离子体反射体。",
+     "德鲁德模型最惊人的成就是解释了维德曼–弗朗茨定律（Wiedemann–Franz law）：金属热导率 $\\kappa$ 与电导率 $\\sigma_0$ 之比正比于绝对温度 $T$，且洛伦兹数 $L = \\kappa/(\\sigma_0 T)$ 近乎与材料无关。然而，这一吻合实际上源于经典统计中“热容偏大百倍”与“均方速度偏小百倍”两个巨大误差的意外抵消！一旦脱离电导率与热导率之比，德鲁德模型的经典本质便暴露无遗：它预言金属在室温下应有 $\\frac{3}{2} n k_B$ 的巨大电子比热（实测小约两个数量级），无法解释 $\\tau$ 为何随温度升高而迅速下降，也无法解释铝、锌、铍等金属出现正值霍尔系数，以及为何某些晶体是绝缘体或半导体。"
+    ],
+    "equations": [
+     {
+      "name": "德鲁德运动方程",
+      "tex": "\\frac{d\\mathbf{p}}{dt} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) - \\frac{\\mathbf{p}}{\\tau}",
+      "meaning": "描述传导电子平均动量在外电磁场加速与随机散射阻尼共同作用下的演化；在弱场、均匀介质及单一各向同性弛豫时间近似下有效。",
+      "vars": [
+       [
+        "\\mathbf{p}",
+        "电子平均漂移动量",
+        "\\mathrm{kg\\cdot m/s}"
+       ],
+       [
+        "e",
+        "元电荷大小",
+        "\\mathrm{C}"
+       ],
+       [
+        "\\mathbf{E}",
+        "外加电场",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{v}",
+        "电子平均漂移速度",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "\\mathbf{B}",
+        "磁感应强度",
+        "\\mathrm{T}"
+       ],
+       [
+        "\\tau",
+        "动量弛豫时间（平均碰撞间隔）",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "直流电导率（欧姆定律）",
+      "tex": "\\sigma_0 = \\frac{n e^2 \\tau}{m_e}",
+      "meaning": "将宏观电导率与载流子浓度、有效质量及散射时间联系起来；在低频稳恒弱场与线性响应区成立。",
+      "vars": [
+       [
+        "\\sigma_0",
+        "直流电导率",
+        "\\mathrm{S/m}"
+       ],
+       [
+        "n",
+        "自由电子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m_e",
+        "自由电子质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\tau",
+        "动量弛豫时间",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "交流电导率与等离子体频率",
+      "tex": "\\sigma(\\omega) = \\frac{\\sigma_0}{1 - i\\omega\\tau}, \\quad \\omega_p = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m_e}}",
+      "meaning": "给出金属对角频率为 $\\omega$ 的交变电磁场的复电导率；当 $\\omega < \\omega_p$ 时介电函数实部为负，电磁波被强烈反射（金属光泽的来源），当 $\\omega > \\omega_p$ 时金属转为透明。仅忽略带间跃迁时成立。",
+      "vars": [
+       [
+        "\\sigma(\\omega)",
+        "交流复电导率",
+        "\\mathrm{S/m}"
+       ],
+       [
+        "\\omega",
+        "电磁场角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_p",
+        "体等离子体角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "德鲁德霍尔系数",
+      "tex": "R_H = \\frac{E_y}{J_x B_z} = -\\frac{1}{n e}",
+      "meaning": "横向霍尔电场与纵向电流、垂直磁场的比值，完全消去了散射时间 $\\tau$，可直接测定单带金属的载流子浓度与电荷符号；对多带或存在空穴型费米面的金属失效。",
+      "vars": [
+       [
+        "R_H",
+        "霍尔系数",
+        "\\mathrm{m^3/C}"
+       ],
+       [
+        "E_y",
+        "横向霍尔电场",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "J_x",
+        "纵向电流密度",
+        "\\mathrm{A/m^2}"
+       ],
+       [
+        "B_z",
+        "垂直磁感应强度",
+        "\\mathrm{T}"
+       ]
+      ]
+     },
+     {
+      "name": "经典维德曼–弗朗茨定律",
+      "tex": "L_{\\text{Drude}} = \\frac{\\kappa}{\\sigma_0 T} = \\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2",
+      "meaning": "热导率与电导率之比正比于温度 $T$；经典推演得到的系数比量子索末菲结果 $\\frac{\\pi^2}{3}(k_B/e)^2$ 偏小约一半（德鲁德本人原论文因漏掉一个因子 2 而巧合地接近实验值）。",
+      "vars": [
+       [
+        "L_{\\text{Drude}}",
+        "经典洛伦兹数",
+        "\\mathrm{W\\cdot\\Omega/K^2}"
+       ],
+       [
+        "\\kappa",
+        "电子热导率",
+        "\\mathrm{W/(m\\cdot K)}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设金属中传导电子在单位时间内发生散射的概率为 $1/\\tau$，且每次散射将电子的定向漂移平均动量重置为零。",
+     "在无穷小时间 $dt$ 内，比例为 $dt/\\tau$ 的电子发生碰撞（末态平均动量为零），其余比例为 $(1 - dt/\\tau)$ 的电子未碰撞，在洛伦兹力 $\\mathbf{F} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})$ 下动量增加 $\\mathbf{F}\\,dt$。",
+     "对全体电子取平均并保留到 $dt$ 的一阶项：$\\mathbf{p}(t+dt) = (1 - dt/\\tau)[\\mathbf{p}(t) + \\mathbf{F}\\,dt] \\approx \\mathbf{p}(t) + \\mathbf{F}\\,dt - (\\mathbf{p}(t)/\\tau)\\,dt$，整理得德鲁德方程 $\\frac{d\\mathbf{p}}{dt} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) - \\frac{\\mathbf{p}}{\\tau}$。",
+     "在稳恒直流电场（$\\mathbf{B}=0, \\, d\\mathbf{p}/dt = 0$）下，求得稳态漂移速度 $\\mathbf{v}_d = \\mathbf{p}/m_e = -\\frac{e\\tau}{m_e}\\mathbf{E}$。",
+     "代入电流密度定义 $\\mathbf{J} = -n e \\mathbf{v}_d$，得到 $\\mathbf{J} = \\frac{n e^2 \\tau}{m_e}\\mathbf{E} = \\sigma_0 \\mathbf{E}$，即欧姆定律与电导率公式。",
+     "若施加简谐电场 $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$，设稳态解 $\\mathbf{p}(t) = \\mathbf{p}_0 e^{-i\\omega t}$，代入方程得 $(-i\\omega + 1/\\tau)\\mathbf{p}_0 = -e\\mathbf{E}_0$，由此解出交流复电导率 $\\sigma(\\omega) = \\frac{\\sigma_0}{1 - i\\omega\\tau}$。",
+     "在垂直磁场 $\\mathbf{B} = B_z\\hat{\\mathbf{z}}$ 中，稳态横向开路条件要求 $J_y = 0$（即 $v_{dy} = 0$），方程的 $y$ 分量简化为 $0 = -e(E_y - v_{dx} B_z)$，结合 $v_{dx} = -J_x/(ne)$ 即得霍尔系数 $R_H = \\frac{E_y}{J_x B_z} = -\\frac{1}{ne}$。"
+    ],
+    "example": "以室温（$T = 300\\text{ K}$）下的铜（Cu）导线为例：自由电子密度 $n = 8.47 \\times 10^{28}\\text{ m}^{-3}$，实测电阻率 $\\rho = 1.72 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$（$\\sigma_0 = 5.81 \\times 10^7\\text{ S/m}$）。由 $\\tau = m_e / (n e^2 \\rho)$ 代入 $m_e = 9.109 \\times 10^{-31}\\text{ kg}$ 与 $e = 1.602 \\times 10^{-19}\\text{ C}$，得 $n e^2 \\rho = (8.47 \\times 10^{28})(2.566 \\times 10^{-38})(1.72 \\times 10^{-8}) = 3.74 \\times 10^{-17}\\text{ kg/s}$，因此弛豫时间 $\\tau \\approx 2.44 \\times 10^{-14}\\text{ s} = 24.4\\text{ fs}$。若导线中通以常见工程电流密度 $J = 1.0 \\times 10^6\\text{ A/m}^2$（即 $1\\text{ A/mm}^2$），则电子平均漂移速度 $v_d = J/(ne) = 1.0 \\times 10^6 / (8.47 \\times 10^{28} \\times 1.602 \\times 10^{-19}) \\approx 7.37 \\times 10^{-5}\\text{ m/s} \\approx 0.074\\text{ mm/s}$——比蜗牛爬行还慢，远低于经典热速率 $v_{\\text{th}} = \\sqrt{3k_B T/m_e} \\approx 1.17 \\times 10^5\\text{ m/s}$！",
+    "numbers": "典型金属载流子密度 $n \\sim 10^{28}\\text{–}10^{29}\\text{ m}^{-3}$；室温弛豫时间 $\\tau \\sim 10^{-14}\\text{ s}$（低温极纯单晶可达 $10^{-9}\\text{ s}$）；典型直流电导率 $\\sigma_0 \\sim 10^7\\text{ S/m}$；等离子体频率 $\\hbar\\omega_p \\sim 5\\text{–}15\\text{ eV}$（对应紫外波段，故大多数金属反射可见光）。",
+    "history": "1897 年 J. J. 汤姆孙发现电子仅三年后，德国物理学家保罗·德鲁德（Paul Drude）于 1900 年提出了这一经典电子气模型，首次用微观粒子运动解释了金属的欧姆定律、光学反射与维德曼–弗朗茨定律。尽管此后量子力学彻底改写了电子统计与能带图像，但德鲁德的弛豫时间近似与复电导率公式至今仍是太赫兹光谱、等离激元学与输运建模的通用语言。",
+    "applications": "德鲁德介电函数被广泛用于金属光学、表面等离激元（SPR）传感器与超材料的设计，同时霍尔系数公式至今是表征金属薄膜与半导体载流子浓度的核心工具。",
+    "misconceptions": [
+     "误区：“打开电灯开关瞬间亮起，说明电子在导线里以光速奔跑。”纠正：电子的定向漂移速度只有每秒不到一毫米，真正以接近光速（导线介质中约 $0.5c\\text{–}0.9c$）传播的是建立电流的电磁场脉冲，导线各处的自由电子几乎同时开始缓慢漂移。",
+     "误区：“金属中的散射是因为电子不断撞击规则排列的晶格原子核。”纠正：德鲁德最初确实这样设想，但实验表明低温高纯铜的电子平均自由程可达微米甚至毫米级（数百万个晶格常数）。在量子力学中，完美周期晶格对电子波不产生散射，电阻真正来自热振动的声子、杂质与结构缺陷。",
+     "误区：“经典德鲁德模型完全被淘汰、毫无用处。”纠正：虽然其电子比热和统计分布完全错误，但在引入有效质量 $m^*$ 和费米面附近的弛豫时间 $\\tau(E_F)$ 后，德鲁德电导率与光学介电公式的形式在半经典输运理论中依然严格成立。"
+    ],
+    "quiz": [
+     {
+      "q": "在普通家用铜导线中，电子的定向漂移速度 $v_d$ 仅约 $0.1\\text{ mm/s}$，但开关闭合后远处电灯几乎瞬间亮起。最准确的物理解释是：",
+      "options": [
+       "电子在刚通电时以光速运动，随后才减速到 $0.1\\text{ mm/s}$",
+       "自由电子密度 $n \\sim 10^{28}\\text{ m}^{-3}$ 极大，因此很小的 $v_d = J/(ne)$ 就能形成宏观电流，而驱动它们的电磁场以接近光速传播",
+       "铜原子核之间的距离极短，碰撞使电磁波减速为 $0.1\\text{ mm/s}$",
+       "交流电中电子不需要移动，只有离子实在传播能量"
+      ],
+      "answer": 1,
+      "explain": "由 $v_d = J/(ne)$ 可知，由于金属中自由电子密度 $n$ 高达 $10^{28}\\text{ m}^{-3}$ 量级，即使几安培的电流也只需极小的漂移速度；真正快速传递信号的是以电磁波速度沿电路建立的电场。"
+     },
+     {
+      "q": "在德鲁德模型中，若通过掺入少量非磁性杂质使金属的弛豫时间 $\\tau$ 减半，而自由电子密度 $n$ 保持不变，则直流电导率 $\\sigma_0$ 与霍尔系数 $R_H$ 将如何变化？",
+      "options": [
+       "$\\sigma_0$ 减半，$R_H$ 加倍",
+       "$\\sigma_0$ 不变，$R_H$ 减半",
+       "$\\sigma_0$ 减半，$R_H$ 保持不变",
+       "$\\sigma_0$ 减为原来的四分之一，$R_H$ 保持不变"
+      ],
+      "answer": 2,
+      "explain": "$\\sigma_0 = n e^2 \\tau / m_e$ 正比于 $\\tau$，故 $\\tau$ 减半时 $\\sigma_0$ 减半；而霍尔系数 $R_H = -1/(ne)$ 与弛豫时间 $\\tau$ 无关，因此保持不变。"
+     },
+     {
+      "q": "下列哪项实验事实最直接地暴露了经典德鲁德模型的根本缺陷？",
+      "options": [
+       "室温下金属的电子比热贡献比经典预言 $\\frac{3}{2} n k_B$ 小约两个数量级，且铝、锌等金属出现正值霍尔系数",
+       "金属的直流电流密度在弱场下正比于外加电场",
+       "大多数金属对可见光具有高反射率，而在深紫外波段变得透明",
+       "室温下良导体的热导率与电导率大致成正比"
+      ],
+      "answer": 0,
+      "explain": "德鲁德模型正确描述了欧姆定律、金属紫外透明截止以及维德曼–弗朗茨定律的形式，但经典能量均分定理给出的电子比热比实验大百倍，且单一种类自由电子模型无法给出正的霍尔系数。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Drude model treats conduction electrons in a metal as a classical gas of independent particles undergoing random collisions with a single relaxation time, deriving Ohm's law, the Hall effect, and metal optical reflection.",
+    "analogy": "Picture conduction electrons as marbles rolling down a tilted pinball board (the electric field) studded with nails: every collision randomizes a marble's direction, preventing runaway acceleration and producing a steady average drift speed. The picture breaks down at the quantum level, however—real electrons are Bloch waves that propagate through a perfectly periodic crystal without scattering at all (actual scattering comes from thermal phonons, impurities, and defects), and they obey the Pauli exclusion principle rather than classical statistics.",
+    "principle": [
+     "In 1900, Paul Drude applied the kinetic theory of gases directly to metals: valence electrons detach from their parent atoms to form a uniform classical gas of density $n$, neglecting both electron–electron Coulomb repulsion (independent-electron approximation) and the periodic ion potential (free-electron approximation). Between collisions, each electron accelerates under external fields $\\mathbf{E}$ and $\\mathbf{B}$ via Newton's second law; on average once every relaxation time $\\tau$, an instantaneous collision randomizes its velocity and restores local thermal equilibrium (relaxation-time approximation).",
+     "This accelerate-and-reset cycle explains why a steady electric field produces a steady current rather than unbounded acceleration: electrons reach a terminal drift velocity $\\mathbf{v}_d = -(e\\tau/m_e)\\mathbf{E}$, yielding Ohm's law $\\mathbf{J} = \\sigma_0 \\mathbf{E}$. In the interactive simulation, increasing the electric field $E$ tilts the noisy electron trajectories further along the drift axis, while raising disorder or temperature (shortening $\\tau$) makes scattering more frequent and slashes the drift speed; turning on a perpendicular magnetic field $B$ bends free flights into cyclotron arcs and builds up a transverse Hall field; switching to an AC field with $\\omega\\tau \\gg 1$ causes electron inertia to lag the drive by nearly $90^\\circ$, turning a resistive conductor into an almost lossless reflective plasma.",
+     "Drude's biggest triumph was deriving the Wiedemann–Franz law—showing that the ratio $\\kappa/(\\sigma_0 T)$ is a universal constant, the Lorenz number $L$. Remarkably, that numerical success relied on a lucky cancellation of two huge classical errors: overestimating the electronic heat capacity by $\\sim 100\\times$ while underestimating the mean-squared electron speed by $\\sim 100\\times$. Outside that ratio, classical physics fails dramatically: Drude predicts a huge electronic heat capacity $\\frac{3}{2} n k_B$ missing in experiments, cannot explain why $\\tau$ grows enormously at low temperatures, cannot produce the positive Hall coefficients observed in Al, Zn, or Be, and offers no distinction between metals, semiconductors, and insulators."
+    ],
+    "equations": [
+     {
+      "name": "Drude equation of motion",
+      "tex": "\\frac{d\\mathbf{p}}{dt} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) - \\frac{\\mathbf{p}}{\\tau}",
+      "meaning": "Governs the average drift momentum under Lorentz forces and collisional damping; valid for weak uniform fields and an isotropic single relaxation time.",
+      "vars": [
+       [
+        "\\mathbf{p}",
+        "average electron drift momentum",
+        "\\mathrm{kg\\cdot m/s}"
+       ],
+       [
+        "e",
+        "elementary charge",
+        "\\mathrm{C}"
+       ],
+       [
+        "\\mathbf{E}",
+        "electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{v}",
+        "average drift velocity",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "\\mathbf{B}",
+        "magnetic flux density",
+        "\\mathrm{T}"
+       ],
+       [
+        "\\tau",
+        "momentum relaxation time",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "DC electrical conductivity (Ohm's law)",
+      "tex": "\\sigma_0 = \\frac{n e^2 \\tau}{m_e}",
+      "meaning": "Links macroscopic conductivity to carrier density, mass, and scattering time in the steady-state linear-response regime.",
+      "vars": [
+       [
+        "\\sigma_0",
+        "DC electrical conductivity",
+        "\\mathrm{S/m}"
+       ],
+       [
+        "n",
+        "conduction electron density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m_e",
+        "free electron mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\tau",
+        "momentum relaxation time",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "AC conductivity & plasma frequency",
+      "tex": "\\sigma(\\omega) = \\frac{\\sigma_0}{1 - i\\omega\\tau}, \\quad \\omega_p = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m_e}}",
+      "meaning": "Complex conductivity at angular frequency $\\omega$; for $\\omega < \\omega_p$ the real dielectric constant is negative and metals strongly reflect light, turning transparent above $\\omega_p$ (neglecting interband transitions).",
+      "vars": [
+       [
+        "\\sigma(\\omega)",
+        "AC complex conductivity",
+        "\\mathrm{S/m}"
+       ],
+       [
+        "\\omega",
+        "angular frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_p",
+        "bulk plasma angular frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_0",
+        "vacuum permittivity",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Drude Hall coefficient",
+      "tex": "R_H = \\frac{E_y}{J_x B_z} = -\\frac{1}{n e}",
+      "meaning": "Ratio of transverse Hall field to longitudinal current and perpendicular magnetic field; independent of $\\tau$, directly measuring carrier density and sign in simple monovalent metals, but fails for multi-band or hole-like Fermi surfaces.",
+      "vars": [
+       [
+        "R_H",
+        "Hall coefficient",
+        "\\mathrm{m^3/C}"
+       ],
+       [
+        "E_y",
+        "transverse Hall electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "J_x",
+        "longitudinal current density",
+        "\\mathrm{A/m^2}"
+       ],
+       [
+        "B_z",
+        "perpendicular magnetic field",
+        "\\mathrm{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Classical Wiedemann–Franz law",
+      "tex": "L_{\\text{Drude}} = \\frac{\\kappa}{\\sigma_0 T} = \\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2",
+      "meaning": "Ratio of thermal to electrical conductivity is linear in $T$; the exact classical derivation gives half the Sommerfeld value $\\frac{\\pi^2}{3}(k_B/e)^2$ (Drude's 1900 paper omitted a factor of 2 in $\\sigma_0$, accidentally landing close to experiment).",
+      "vars": [
+       [
+        "L_{\\text{Drude}}",
+        "classical Lorenz number",
+        "\\mathrm{W\\cdot\\Omega/K^2}"
+       ],
+       [
+        "\\kappa",
+        "electronic thermal conductivity",
+        "\\mathrm{W/(m\\cdot K)}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Assume each conduction electron has a probability $dt/\\tau$ of scattering in an infinitesimal time $dt$, with every collision resetting its average drift momentum to zero.",
+     "During $dt$, a fraction $dt/\\tau$ scatters (contributing zero average momentum) while $(1 - dt/\\tau)$ accelerates under the Lorentz force $\\mathbf{F} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})$, gaining momentum $\\mathbf{F}\\,dt$.",
+     "Averaging over the ensemble to first order in $dt$ gives $\\mathbf{p}(t+dt) = (1 - dt/\\tau)[\\mathbf{p}(t) + \\mathbf{F}\\,dt] \\approx \\mathbf{p}(t) + \\mathbf{F}\\,dt - (\\mathbf{p}(t)/\\tau)\\,dt$, which yields $\\frac{d\\mathbf{p}}{dt} = -e(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) - \\frac{\\mathbf{p}}{\\tau}$.",
+     "In a steady DC electric field ($\\mathbf{B} = 0$, $d\\mathbf{p}/dt = 0$), solving for the drift velocity yields $\\mathbf{v}_d = \\mathbf{p}/m_e = -\\frac{e\\tau}{m_e}\\mathbf{E}$.",
+     "Substituting into $\\mathbf{J} = -n e \\mathbf{v}_d$ produces Ohm's law $\\mathbf{J} = \\frac{n e^2 \\tau}{m_e}\\mathbf{E} = \\sigma_0 \\mathbf{E}$.",
+     "For a harmonic field $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$, the steady-state ansatz $\\mathbf{p}(t) = \\mathbf{p}_0 e^{-i\\omega t}$ gives $(-i\\omega + 1/\\tau)\\mathbf{p}_0 = -e\\mathbf{E}_0$, yielding the AC conductivity $\\sigma(\\omega) = \\frac{\\sigma_0}{1 - i\\omega\\tau}$.",
+     "With a perpendicular magnetic field $\\mathbf{B} = B_z\\hat{\\mathbf{z}}$ and open transverse circuit ($J_y = 0$, hence $v_{dy} = 0$), the $y$-component of the steady-state equation gives $0 = -e(E_y - v_{dx} B_z)$; substituting $v_{dx} = -J_x/(ne)$ gives $R_H = \\frac{E_y}{J_x B_z} = -\\frac{1}{n e}$."
+    ],
+    "example": "Consider copper (Cu) at $T = 300\\text{ K}$, with free-electron density $n = 8.47 \\times 10^{28}\\text{ m}^{-3}$ and measured resistivity $\\rho = 1.72 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ ($\\sigma_0 = 5.81 \\times 10^7\\text{ S/m}$). Using $\\tau = m_e / (n e^2 \\rho)$ with $m_e = 9.109 \\times 10^{-31}\\text{ kg}$ and $e = 1.602 \\times 10^{-19}\\text{ C}$, we compute $n e^2 \\rho = (8.47 \\times 10^{28})(2.566 \\times 10^{-38})(1.72 \\times 10^{-8}) = 3.74 \\times 10^{-17}\\text{ kg/s}$, giving $\\tau \\approx 2.44 \\times 10^{-14}\\text{ s} = 24.4\\text{ fs}$. For a typical wiring current density $J = 1.0 \\times 10^6\\text{ A/m}^2$ ($1\\text{ A/mm}^2$), the drift speed is $v_d = J/(ne) = 1.0 \\times 10^6 / (8.47 \\times 10^{28} \\times 1.602 \\times 10^{-19}) \\approx 7.37 \\times 10^{-5}\\text{ m/s} \\approx 0.074\\text{ mm/s}$—slower than a snail, and dwarfed by the classical thermal speed $v_{\\text{th}} = \\sqrt{3 k_B T / m_e} \\approx 1.17 \\times 10^5\\text{ m/s}$.",
+    "numbers": "Typical metal electron densities $n \\sim 10^{28}\\text{–}10^{29}\\text{ m}^{-3}$; room-temperature $\\tau \\sim 10^{-14}\\text{ s}$ (up to $10^{-9}\\text{ s}$ in ultra-pure metals at liquid-helium temperatures); $\\sigma_0 \\sim 10^7\\text{ S/m}$; plasma energies $\\hbar\\omega_p \\sim 5\\text{–}15\\text{ eV}$ (UV cutoff explaining metallic luster).",
+    "history": "In 1900, just three years after J. J. Thomson discovered the electron, Paul Drude proposed this kinetic model of metals, providing the first microscopic explanation of Ohm's law, metallic reflectance, and the Wiedemann–Franz law. Although quantum mechanics later overhauled electronic statistics and band structure, Drude's relaxation-time framework and complex conductivity remain workhorses of optics, plasmonics, and transport physics.",
+    "applications": "The Drude dielectric function underpins plasmonic biosensors, optical coatings, and terahertz spectroscopy, while the Hall coefficient formula remains a standard diagnostic for measuring carrier densities in metallic films and semiconductors.",
+    "misconceptions": [
+     "Misconception: 'Flipping a light switch turns the lamp on instantly because electrons race down the wire at nearly the speed of light.' Correction: Electron drift speed is less than a millimeter per second; it is the electromagnetic field pulse that propagates along the wire at a large fraction of $c$ ($\\sim 0.5c\\text{–}0.9c$), nudging free electrons everywhere in the wire into slow drift almost simultaneously.",
+     "Misconception: 'Electrical resistance arises from electrons bouncing off the regularly arranged lattice atoms.' Correction: Drude pictured hard-sphere ion collisions, yet ultra-pure copper at low temperature has mean free paths of micrometers to millimeters (millions of lattice spacings). Quantum mechanically, a perfectly periodic lattice produces zero scattering; resistance comes from phonons (lattice vibrations), impurities, and defects.",
+     "Misconception: 'The Drude model is completely obsolete after quantum mechanics.' Correction: While its classical heat capacity and statistics fail badly, replacing $m_e$ with the effective mass $m^*$ and $\\tau$ with the Fermi-surface relaxation time $\\tau(E_F)$ preserves the exact mathematical form of the Drude DC and AC conductivity formulas in semiclassical transport theory."
+    ],
+    "quiz": [
+     {
+      "q": "In a household copper wire, the electron drift speed $v_d$ is only about $0.1\\text{ mm/s}$, yet a lamp turns on almost instantaneously when you flip the switch. Why?",
+      "options": [
+       "Electrons initially travel near the speed of light and then decelerate to $0.1\\text{ mm/s}$",
+       "The conduction electron density $n \\sim 10^{28}\\text{ m}^{-3}$ is huge, so a tiny drift velocity $v_d = J/(ne)$ carries macroscopic current while the driving electromagnetic field propagates at a large fraction of $c$",
+       "Collisions with copper nuclei slow the electromagnetic signal down to $0.1\\text{ mm/s}$",
+       "In AC circuits, only the lattice ions move to transport energy"
+      ],
+      "answer": 1,
+      "explain": "Because $n \\sim 10^{28}\\text{ m}^{-3}$ is enormous, $v_d = J/(ne)$ is tiny even for multi-ampere currents; the electric field that sets electrons in motion everywhere along the circuit travels as an electromagnetic wave near $c$."
+     },
+     {
+      "q": "In the Drude model, if adding a small concentration of non-magnetic impurities halves the scattering time $\\tau$ while keeping electron density $n$ unchanged, how do the DC conductivity $\\sigma_0$ and Hall coefficient $R_H$ change?",
+      "options": [
+       "$\\sigma_0$ halves and $R_H$ doubles",
+       "$\\sigma_0$ stays unchanged and $R_H$ halves",
+       "$\\sigma_0$ halves and $R_H$ stays unchanged",
+       "$\\sigma_0$ drops to one quarter and $R_H$ stays unchanged"
+      ],
+      "answer": 2,
+      "explain": "Since $\\sigma_0 = n e^2 \\tau / m_e$ is linear in $\\tau$, halving $\\tau$ halves $\\sigma_0$. By contrast, $R_H = -1/(n e)$ is completely independent of $\\tau$ and remains unchanged."
+     },
+     {
+      "q": "Which experimental observation most directly reveals the breakdown of the classical Drude model?",
+      "options": [
+       "The electronic heat capacity of metals at room temperature is roughly $100$ times smaller than $\\frac{3}{2} n k_B$, and metals like Al and Zn exhibit positive Hall coefficients",
+       "Current density is proportional to electric field in weak DC fields",
+       "Most metals strongly reflect visible light and become transparent in the ultraviolet",
+       "Good electrical conductors are also good thermal conductors at room temperature"
+      ],
+      "answer": 0,
+      "explain": "The Drude model accounts for Ohm's law, the plasma reflection edge, and the form of the Wiedemann–Franz law, but classical equipartition vastly overestimates electronic heat capacity and a single classical electron species cannot yield a positive Hall coefficient."
+     }
+    ]
+   }
+  },
+  "free_electron_gas": {
+   "zh": {
+    "summary": "索末菲自由电子气模型将泡利不相容原理引入三维势箱中的量子电子气，表明即使在绝对零度，电子也会填满动量空间中的费米球，拥有数电子伏特的费米能与巨大的简并压。",
+    "analogy": "把三维动量（波矢 $\\mathbf{k}$）空间想象成一座层层升高的音乐厅：能量越低（靠近原点）的座位越便宜，而泡利不相容原理规定每个座位最多只能坐两位听众（自旋向上和向下）。即便全场“冷到绝对零度”，$10^{23}$ 位听众也无法挤进第一排，只能从内向外把所有座位坐满，形成一个边界锐利的实心球（费米球），最外排听众的能量就是费米能 $E_F$。但这个类比在真实晶体中会遇到限制：周期性晶格势场会把原本各向同性的圆形观众厅切出“禁行过道”（布里渊区边界与能隙），使高价金属的费米面偏离完美球面。",
+    "principle": [
+     "1928 年阿诺德·索末菲（Arnold Sommerfeld）保留了德鲁德模型的“自由、独立电子”近似（视离子实背景为均匀平滑的恒定势场，忽略电子间相互作用），但用薛定谔方程与费米–狄拉克量子统计取代了经典牛顿与麦克斯韦–玻尔兹曼理论。在体积为 $V = L^3$ 的三维势箱中施加玻恩–冯·卡门（Born–von Karman）周期性边界条件后，自由电子本征态为平面波 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = V^{-1/2} e^{i\\mathbf{k}\\cdot\\mathbf{r}}$，波矢 $\\mathbf{k}$ 离散分布于均匀网格上，每个 $\\mathbf{k}$ 态占据倒空间体积 $(2\\pi)^3/V$，能量呈抛物线色散 $E(\\mathbf{k}) = \\hbar^2 k^2/(2m_e)$。",
+     "根据泡利不相容原理，每个 $\\mathbf{k}$ 态最多容纳 2 个自旋相反的电子。在 $T = 0$ 时，$N$ 个电子从低能到高能依次填满半径为费米波矢 $k_F = (3\\pi^2 n)^{1/3}$ 的实心球——费米球（Fermi sphere），其表面称为费米面（Fermi surface）。由于金属电子密度极高，费米能 $E_F = \\hbar^2 k_F^2/(2m_e)$ 通常高达 $2\\text{–}12\\text{ eV}$，对应的费米温度 $T_F = E_F/k_B$ 达数万至十余万开尔文！这意味着即便在室温 $300\\text{ K}$ 乃至金属熔点，电子气仍处于极强的量子简并态（$T \\ll T_F$），费米面上的电子仍以约 $10^6\\text{ m/s}$（约 $0.5\\%$ 光速）的费米速率 $v_F$ 飞驰。",
+     "在交互动画中，当你调大电子数密度 $n$（或增大原子价数 $Z$、减小晶格常数）时，你会看到倒空间中的费米球半径按 $n^{1/3}$ 膨胀，状态密度曲线 $g(E) \\propto \\sqrt{E}$ 的填充水位 $E_F$ 按 $n^{2/3}$ 快速抬升，单位体积的零点动能和简并压 $P = \\frac{2}{5} n E_F$ 更按 $n^{5/3}$ 急剧攀升——正是这种源于泡利排斥的量子简并压赋予了碱金属等简单金属抵抗压缩的主要体弹性模量。然而，自由电子模型没有周期晶格势，因此无法解释能隙、绝缘体/半导体、过渡金属的窄 $d$ 带，也无法再现铜的“颈部”等非球形费米面。"
+    ],
+    "equations": [
+     {
+      "name": "费米波矢与费米能",
+      "tex": "k_F = (3\\pi^2 n)^{1/3}, \\quad E_F = \\frac{\\hbar^2 k_F^2}{2 m_e} = \\frac{\\hbar^2}{2 m_e}(3\\pi^2 n)^{2/3}",
+      "meaning": "将三维自由电子气在 $T=0$ 时的最大波矢与最高占据能量直接与电子数密度 $n$ 挂钩；适用于三维各向同性自由电子气。",
+      "vars": [
+       [
+        "k_F",
+        "费米波矢",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "n",
+        "传导电子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "E_F",
+        "费米能",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\mathrm{J\\cdot s}"
+       ],
+       [
+        "m_e",
+        "自由电子质量",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "费米速率与费米温度",
+      "tex": "v_F = \\frac{\\hbar k_F}{m_e}, \\quad T_F = \\frac{E_F}{k_B}",
+      "meaning": "刻画费米面上电子的量子运动速率与简并特征温度；当 $T \\ll T_F$ 时电子气处于强量子简并区。",
+      "vars": [
+       [
+        "v_F",
+        "费米速率",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "T_F",
+        "费米温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "三维自由电子态密度",
+      "tex": "g(E) = \\frac{1}{2\\pi^2}\\left(\\frac{2 m_e}{\\hbar^2}\\right)^{3/2} E^{1/2} = \\frac{3 n}{2 E_F}\\left(\\frac{E}{E_F}\\right)^{1/2}",
+      "meaning": "单位体积、单位能量区间内的量子态数（已计入自旋简并度 $2$）；在 $E_F$ 处 $g(E_F) = 3n/(2E_F)$ 直接决定电子比热与泡利顺磁磁化率。",
+      "vars": [
+       [
+        "g(E)",
+        "单位体积电子态密度",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ],
+       [
+        "E",
+        "单电子动能",
+        "\\mathrm{J}"
+       ]
+      ]
+     },
+     {
+      "name": "基态能量与量子简并压",
+      "tex": "U_0 = \\frac{3}{5} N E_F, \\quad P = \\frac{2}{5} n E_F, \\quad B = \\frac{2}{3} n E_F",
+      "meaning": "$T=0$ 时电子气的总动能（平均每电子 $\\frac{3}{5}E_F$）、泡利简并压以及对应的体弹性模量；未计入离子实库仑吸引与交换关联修正。",
+      "vars": [
+       [
+        "U_0",
+        "零温总动能",
+        "\\mathrm{J}"
+       ],
+       [
+        "N",
+        "总电子数",
+        "1"
+       ],
+       [
+        "P",
+        "电子气简并压",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "B",
+        "电子气体弹性模量",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑边长为 $L$（体积 $V = L^3$）的三维势箱中的自由电子，其定态薛定谔方程为 $-\\frac{\\hbar^2}{2m_e}\\nabla^2 \\psi(\\mathbf{r}) = E \\psi(\\mathbf{r})$。",
+     "施加玻恩–冯·卡门周期性边界条件 $\\psi(x+L, y, z) = \\psi(x, y, z)$（$y, z$ 同理），解得归一化的平面波本征态 $\\psi_{\\mathbf{k}}(\\mathbf{r}) = V^{-1/2} e^{i\\mathbf{k}\\cdot\\mathbf{r}}$，允许的波矢分量为 $k_\\alpha = \\frac{2\\pi}{L} n_\\alpha$（$n_\\alpha \\in \\mathbb{Z}$），本征能量为 $E(\\mathbf{k}) = \\frac{\\hbar^2 k^2}{2m_e}$。",
+     "在倒易（$\\mathbf{k}$）空间中，每个允许的 $\\mathbf{k}$ 点占据体积 $\\Delta^3 k = (2\\pi/L)^3 = (2\\pi)^3/V$。计入自旋简并度 $g_s = 2$，半径为 $k_F$ 的费米球内可容纳的总电子数为 $N = 2 \\cdot \\frac{\\frac{4}{3}\\pi k_F^3}{(2\\pi)^3 / V} = \\frac{V k_F^3}{3\\pi^2}$。",
+     "由电子密度 $n = N/V = k_F^3/(3\\pi^2)$ 直接解得费米波矢 $k_F = (3\\pi^2 n)^{1/3}$，代入色散关系即得费米能 $E_F = \\frac{\\hbar^2}{2m_e}(3\\pi^2 n)^{2/3}$ 与费米速率 $v_F = \\hbar k_F/m_e$。",
+     "将能量小于 $E$ 的总态数 $N(E) = \\frac{V}{3\\pi^2}(2m_e E/\\hbar^2)^{3/2}$ 对 $E$ 求导并除以体积 $V$，得到三维单位体积态密度 $g(E) = \\frac{1}{V}\\frac{dN}{dE} = \\frac{1}{2\\pi^2}\\left(\\frac{2m_e}{\\hbar^2}\\right)^{3/2} E^{1/2} = \\frac{3n}{2E_F}\\left(\\frac{E}{E_F}\\right)^{1/2}$。",
+     "对 $0$ 到 $E_F$ 积分求零温总动能：$U_0 = V \\int_0^{E_F} E g(E)\\,dE = \\frac{3 N}{2 E_F^{3/2}} \\int_0^{E_F} E^{3/2}\\,dE = \\frac{3}{5} N E_F$。",
+     "注意到 $U_0 \\propto N^{5/3} V^{-2/3}$，利用热力学关系 $P = -\\left(\\frac{\\partial U_0}{\\partial V}\\right)_N = \\frac{2}{3}\\frac{U_0}{V} = \\frac{2}{5} n E_F$，再求体模量 $B = -V\\frac{\\partial P}{\\partial V} = \\frac{5}{3} P = \\frac{2}{3} n E_F$。"
+    ],
+    "example": "金属钠（Na）是最接近理想自由电子气的真实金属（费米面偏离球形不足 $0.1\\%$），室温体心立方结构对应的价电子密度为 $n = 2.65 \\times 10^{28}\\text{ m}^{-3}$。代入计算得：$k_F = (3\\pi^2 \\times 2.65 \\times 10^{28})^{1/3} = (7.85 \\times 10^{29})^{1/3} = 9.22 \\times 10^9\\text{ m}^{-1}$；费米能 $E_F = \\frac{(1.055 \\times 10^{-34})^2 (9.22 \\times 10^9)^2}{2 \\times 9.109 \\times 10^{-31}} = 5.19 \\times 10^{-19}\\text{ J} = 3.24\\text{ eV}$；费米温度 $T_F = E_F/k_B = 3.76 \\times 10^4\\text{ K}$；费米速率 $v_F = \\hbar k_F/m_e = 1.07 \\times 10^6\\text{ m/s}$。其电子简并压 $P = \\frac{2}{5} n E_F = 0.4 \\times 2.65 \\times 10^{28} \\times 5.19 \\times 10^{-19} = 5.50\\text{ GPa}$（超过 5 万个大气压），对应的自由电子体模量 $B = \\frac{5}{3} P = 9.17\\text{ GPa}$，与实测金属钠体模量（约 $6.3\\text{–}7.3\\text{ GPa}$）同一量级。",
+    "numbers": "典型金属费米能：K $2.12\\text{ eV}$、Na $3.24\\text{ eV}$、Cu $7.00\\text{ eV}$、Al $11.7\\text{ eV}$；费米温度 $T_F \\sim 2\\times 10^4\\text{–}1.4\\times 10^5\\text{ K}$；费米速率 $v_F \\sim 1\\text{–}2 \\times 10^6\\text{ m/s}$；电子简并压 $P \\sim 5\\text{–}100\\text{ GPa}$。",
+    "history": "1927–1928 年间，阿诺德·索末菲（Arnold Sommerfeld）在泡利和费米–狄拉克统计刚刚问世后，立刻将其应用于金属电子气，一举化解了德鲁德模型困扰物理学界近三十年的电子比热和泡利顺磁难题。同年，布洛赫在此基础上引入周期势场，开启了现代固体能带理论。",
+    "applications": "索末菲模型给出了简单金属（如 Na、K、Al）的压缩率、态密度与光电发射阈值的定量基准，也是理解白矮星与中子星抵抗引力坍缩的电子/中子简并压的同一套物理框架。",
+    "misconceptions": [
+     "误区：“在绝对零度 $T = 0\\text{ K}$ 时，金属里的所有自由电子都会静止不动。”纠正：由于泡利不相容原理，电子不能全部坍缩到 $\\mathbf{k} = 0$ 基态，它们被迫填充到费米球面，费米面上的电子在 $0\\text{ K}$ 下依然以超过 $10^6\\text{ m/s}$ 的高速运动，平均动能高达 $\\frac{3}{5} E_F$。",
+     "误区：“费米球是实空间中电子聚集形成的圆球。”纠正：费米球位于波矢（动量）空间 $\\mathbf{k}$ 中，代表被占据的动量态集合；在实空间里，电子电荷密度依然是均匀分布于整个金属晶体中的。",
+     "误区：“所有金属的费米面都是完美的球面。”纠正：只有碱金属（如 Na、K）的费米面近乎完美球形；铜、银、金的费米面已触及布里渊区边界并长出“颈部”，而多价金属与过渡金属的费米面则被能带折叠成极其复杂的多片几何结构。"
+    ],
+    "quiz": [
+     {
+      "q": "若将三维自由电子气均匀压缩，使其电子数密度 $n$ 增大为原来的 $8$ 倍，则费米波矢 $k_F$ 和费米能 $E_F$ 分别变为原来的几倍？",
+      "options": [
+       "$k_F$ 变为 $8$ 倍，$E_F$ 变为 $64$ 倍",
+       "$k_F$ 变为 $4$ 倍，$E_F$ 变为 $16$ 倍",
+       "$k_F$ 变为 $2$ 倍，$E_F$ 变为 $4$ 倍",
+       "$k_F$ 变为 $2$ 倍，$E_F$ 变为 $8$ 倍"
+      ],
+      "answer": 2,
+      "explain": "在三维自由电子气中，$k_F = (3\\pi^2 n)^{1/3} \\propto n^{1/3}$，$E_F \\propto k_F^2 \\propto n^{2/3}$。当 $n$ 增大 $8$ 倍时，$k_F$ 变为 $8^{1/3} = 2$ 倍，$E_F$ 变为 $8^{2/3} = 4$ 倍。"
+     },
+     {
+      "q": "在绝对零度 $T = 0$ 时，三维索末菲自由电子气中每个电子的平均动能是多少？",
+      "options": [
+       "$\\frac{1}{2} E_F$",
+       "$\\frac{3}{5} E_F$",
+       "$\\frac{3}{2} k_B T_F$",
+       "$E_F$"
+      ],
+      "answer": 1,
+      "explain": "由于三维态密度 $g(E) \\propto E^{1/2}$ 随能量增大而增加，高能态（靠近 $E_F$）所占权重更大，积分得平均动能 $\\bar{E} = U_0/N = \\frac{3}{5} E_F$（大于 $\\frac{1}{2} E_F$）。"
+     },
+     {
+      "q": "即使在绝对零度 $T = 0\\text{ K}$，金属中的自由电子气仍产生高达数十吉帕的内部压强 $P = \\frac{2}{5} n E_F$。其根本物理来源是：",
+      "options": [
+       "泡利不相容原理迫使电子占据直至 $k_F$ 的高动量量子态，压缩体积会抬高零点动能",
+       "电子之间的经典静电排斥力在绝对零度达到最大值",
+       "金属晶格的热振动零点能完全转化为了电子压强",
+       "电子以热速度 $\\sqrt{3k_B T/m_e}$ 撞击金属表面"
+      ],
+      "answer": 0,
+      "explain": "索末菲模型忽略了电子间库仑作用，简并压纯粹来自量子力学泡利不相容原理：减小体积 $V$ 会使各 $\\mathbf{k}$ 态波长缩短、动能 $U_0 \\propto V^{-2/3}$ 上升，从而产生强大的抗压缩压强 $P = -\\partial U_0/\\partial V$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Sommerfeld free-electron model brings the Pauli exclusion principle to electrons in a 3D box, showing that even at absolute zero they fill a Fermi sphere in momentum space with multi-electron-volt Fermi energy and huge degeneracy pressure.",
+    "analogy": "Imagine 3D wavevector ($\\mathbf{k}$) space as a giant concert hall where seats closer to the origin cost less energy, and the Pauli exclusion principle allows at most two guests per seat (spin up and spin down). Even when the hall is frozen to $T = 0$, $10^{23}$ electrons cannot all pile into the front row; they fill every seat outward into a sharp-edged solid ball (the Fermi sphere), with the outermost electrons sitting at the Fermi energy $E_F$. The analogy breaks down once the real crystal's periodic potential is switched on: Bragg reflection at Brillouin zone boundaries cuts energy gaps through the hall, warping the Fermi surface away from a perfect sphere in most metals.",
+    "principle": [
+     "In 1928, Arnold Sommerfeld kept Drude's independent- and free-electron approximations (smearing the positive ions into a flat constant potential and neglecting electron–electron interactions) but replaced classical mechanics and statistics with the Schrödinger equation and Fermi–Dirac statistics. Imposing Born–von Karman periodic boundary conditions on a cubic metal of volume $V = L^3$ yields plane-wave eigenstates $\\psi_{\\mathbf{k}}(\\mathbf{r}) = V^{-1/2} e^{i\\mathbf{k}\\cdot\\mathbf{r}}$ on a uniform grid in $\\mathbf{k}$-space (each state occupying volume $(2\\pi)^3/V$) with parabolic dispersion $E(\\mathbf{k}) = \\hbar^2 k^2/(2 m_e)$.",
+     "By the Pauli exclusion principle, each $\\mathbf{k}$-state holds at most two electrons of opposite spin. At $T = 0$, $N$ electrons fill all states up to the Fermi wavevector $k_F = (3\\pi^2 n)^{1/3}$, forming the Fermi sphere bounded by the Fermi surface. Because metallic electron densities are immense, the Fermi energy $E_F = \\hbar^2 k_F^2/(2 m_e)$ typically lies in the $2\\text{–}12\\text{ eV}$ range, corresponding to a Fermi temperature $T_F = E_F/k_B$ of tens to over a hundred thousand kelvin! Consequently, metals remain deeply quantum-degenerate ($T \\ll T_F$) even at room temperature or melting, and electrons at the Fermi surface race at Fermi speeds $v_F \\sim 10^6\\text{ m/s}$ (roughly $0.5\\%$ of $c$).",
+     "In the interactive animation, raising the electron density $n$ (by increasing valence $Z$ or shrinking the lattice constant) expands the Fermi sphere radius as $n^{1/3}$, pushes the fill level $E_F$ up the $\\sqrt{E}$ density-of-states curve as $n^{2/3}$, and drives the degeneracy pressure $P = \\frac{2}{5} n E_F$ steeply upward as $n^{5/3}$—providing much of the resistance to compression (bulk modulus) of simple metals. Without a periodic lattice potential, however, the free-electron gas cannot explain band gaps, semiconductors and insulators, narrow $d$-bands in transition metals, or non-spherical Fermi surfaces like the 'necks' of copper."
+    ],
+    "equations": [
+     {
+      "name": "Fermi wavevector & Fermi energy",
+      "tex": "k_F = (3\\pi^2 n)^{1/3}, \\quad E_F = \\frac{\\hbar^2 k_F^2}{2 m_e} = \\frac{\\hbar^2}{2 m_e}(3\\pi^2 n)^{2/3}",
+      "meaning": "Relates the maximum occupied wavevector and energy at $T = 0$ directly to electron density $n$; valid for a 3D isotropic free-electron gas.",
+      "vars": [
+       [
+        "k_F",
+        "Fermi wavevector",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "n",
+        "conduction electron density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "E_F",
+        "Fermi energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "\\hbar",
+        "reduced Planck constant",
+        "\\mathrm{J\\cdot s}"
+       ],
+       [
+        "m_e",
+        "free electron mass",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Fermi velocity & Fermi temperature",
+      "tex": "v_F = \\frac{\\hbar k_F}{m_e}, \\quad T_F = \\frac{E_F}{k_B}",
+      "meaning": "Characterizes the speed of electrons at the Fermi surface and the temperature scale for quantum degeneracy ($T \\ll T_F$ is deeply degenerate).",
+      "vars": [
+       [
+        "v_F",
+        "Fermi velocity",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "T_F",
+        "Fermi temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "3D free-electron density of states",
+      "tex": "g(E) = \\frac{1}{2\\pi^2}\\left(\\frac{2 m_e}{\\hbar^2}\\right)^{3/2} E^{1/2} = \\frac{3 n}{2 E_F}\\left(\\frac{E}{E_F}\\right)^{1/2}",
+      "meaning": "Number of single-particle quantum states per unit volume and unit energy (including spin degeneracy $2$); $g(E_F) = 3n/(2E_F)$ sets both electronic heat capacity and Pauli paramagnetism.",
+      "vars": [
+       [
+        "g(E)",
+        "density of states per unit volume",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ],
+       [
+        "E",
+        "single-electron kinetic energy",
+        "\\mathrm{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Ground-state energy & degeneracy pressure",
+      "tex": "U_0 = \\frac{3}{5} N E_F, \\quad P = \\frac{2}{5} n E_F, \\quad B = \\frac{2}{3} n E_F",
+      "meaning": "Zero-temperature total kinetic energy (mean energy $\\frac{3}{5} E_F$ per electron), Pauli degeneracy pressure, and free-electron bulk modulus; omits ion-core attraction and exchange–correlation corrections.",
+      "vars": [
+       [
+        "U_0",
+        "ground-state total kinetic energy",
+        "\\mathrm{J}"
+       ],
+       [
+        "N",
+        "total number of electrons",
+        "1"
+       ],
+       [
+        "P",
+        "electron degeneracy pressure",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "B",
+        "free-electron bulk modulus",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the 3D time-independent Schrödinger equation for a free electron in a cubic box of side $L$ ($V = L^3$): $-\\frac{\\hbar^2}{2 m_e}\\nabla^2 \\psi(\\mathbf{r}) = E\\psi(\\mathbf{r})$.",
+     "Apply Born–von Karman periodic boundary conditions $\\psi(x+L, y, z) = \\psi(x, y, z)$ (and similarly along $y, z$) to obtain plane-wave eigenstates $\\psi_{\\mathbf{k}}(\\mathbf{r}) = V^{-1/2} e^{i\\mathbf{k}\\cdot\\mathbf{r}}$ with $k_\\alpha = \\frac{2\\pi}{L} n_\\alpha$ ($n_\\alpha \\in \\mathbb{Z}$) and dispersion $E(\\mathbf{k}) = \\frac{\\hbar^2 k^2}{2 m_e}$.",
+     "Each allowed $\\mathbf{k}$-point occupies reciprocal-space volume $\\Delta^3 k = (2\\pi/L)^3 = (2\\pi)^3/V$. With spin degeneracy $g_s = 2$, filling a sphere of radius $k_F$ accommodates $N = 2 \\cdot \\frac{\\frac{4}{3}\\pi k_F^3}{(2\\pi)^3/V} = \\frac{V k_F^3}{3\\pi^2}$ electrons.",
+     "Inverting $n = N/V = k_F^3/(3\\pi^2)$ gives $k_F = (3\\pi^2 n)^{1/3}$, and substituting into the dispersion yields $E_F = \\frac{\\hbar^2}{2 m_e}(3\\pi^2 n)^{2/3}$ and $v_F = \\hbar k_F/m_e$.",
+     "Differentiating the cumulative state count $N(E) = \\frac{V}{3\\pi^2}(2 m_e E/\\hbar^2)^{3/2}$ with respect to $E$ and dividing by $V$ yields the density of states $g(E) = \\frac{1}{V}\\frac{dN}{dE} = \\frac{1}{2\\pi^2}\\left(\\frac{2 m_e}{\\hbar^2}\\right)^{3/2} E^{1/2} = \\frac{3 n}{2 E_F}\\left(\\frac{E}{E_F}\\right)^{1/2}$.",
+     "Integrating up to $E_F$ gives the $T=0$ total kinetic energy $U_0 = V\\int_0^{E_F} E g(E)\\,dE = \\frac{3 N}{2 E_F^{3/2}}\\int_0^{E_F} E^{3/2}\\,dE = \\frac{3}{5} N E_F$.",
+     "Since $U_0 \\propto N^{5/3} V^{-2/3}$, differentiating gives the degeneracy pressure $P = -\\left(\\frac{\\partial U_0}{\\partial V}\\right)_N = \\frac{2}{3}\\frac{U_0}{V} = \\frac{2}{5} n E_F$ and bulk modulus $B = -V\\frac{\\partial P}{\\partial V} = \\frac{5}{3} P = \\frac{2}{3} n E_F$."
+    ],
+    "example": "Sodium (Na) is the textbook nearly-free-electron metal (its real Fermi surface is spherical to better than $0.1\\%$), with valence electron density $n = 2.65 \\times 10^{28}\\text{ m}^{-3}$. This gives $k_F = (3\\pi^2 \\times 2.65 \\times 10^{28})^{1/3} = 9.22 \\times 10^9\\text{ m}^{-1}$, Fermi energy $E_F = \\frac{(1.055 \\times 10^{-34})^2 (9.22 \\times 10^9)^2}{2 \\times 9.109 \\times 10^{-31}} = 5.19 \\times 10^{-19}\\text{ J} = 3.24\\text{ eV}$, Fermi temperature $T_F = E_F/k_B = 3.76 \\times 10^4\\text{ K}$, and Fermi speed $v_F = \\hbar k_F/m_e = 1.07 \\times 10^6\\text{ m/s}$. Its Pauli degeneracy pressure is $P = \\frac{2}{5} n E_F = 0.4 \\times 2.65 \\times 10^{28} \\times 5.19 \\times 10^{-19} = 5.50\\text{ GPa}$ ($> 50{,}000\\text{ atm}$), yielding a free-electron bulk modulus $B = \\frac{5}{3} P = 9.17\\text{ GPa}$, remarkably close to sodium's experimental bulk modulus ($\\approx 6.3\\text{–}7.3\\text{ GPa}$).",
+    "numbers": "Typical Fermi energies: K $2.12\\text{ eV}$, Na $3.24\\text{ eV}$, Cu $7.00\\text{ eV}$, Al $11.7\\text{ eV}$; $T_F \\sim 2\\times 10^4\\text{–}1.4\\times 10^5\\text{ K}$; $v_F \\sim 1\\text{–}2 \\times 10^6\\text{ m/s}$; degeneracy pressure $P \\sim 5\\text{–}100\\text{ GPa}$.",
+    "history": "In 1927–1928, Arnold Sommerfeld applied the newly formulated Pauli exclusion principle and Fermi–Dirac statistics to Drude's free-electron gas, resolving three-decade-old paradoxes in metallic heat capacity and paramagnetism. Almost simultaneously, Felix Bloch introduced the periodic crystal potential, launching modern band theory.",
+    "applications": "The Sommerfeld model supplies quantitative benchmarks for compressibility, density of states, and photoemission in simple metals (Na, K, Al), and the very same Fermi degeneracy pressure supports white dwarfs and neutron stars against gravitational collapse.",
+    "misconceptions": [
+     "Misconception: 'At absolute zero ($T = 0\\text{ K}$), all conduction electrons in a metal come to a complete stop.' Correction: The Pauli exclusion principle forbids electrons from piling into the $\\mathbf{k} = 0$ state; electrons fill states up to the Fermi surface, where they still move at over $10^6\\text{ m/s}$ with an average kinetic energy of $\\frac{3}{5} E_F$.",
+     "Misconception: 'The Fermi sphere is a physical ball of electrons clustered in real space.' Correction: The Fermi sphere lives in wavevector (momentum) space $\\mathbf{k}$ and represents occupied momentum states; in real space, the electron density remains spatially uniform throughout the metal.",
+     "Misconception: 'Every metal has a spherical Fermi surface.' Correction: Only alkali metals (like Na and K) have nearly spherical Fermi surfaces; noble metals (Cu, Ag, Au) touch the Brillouin zone faces with 'necks', and polyvalent or transition metals exhibit intricate multi-sheet Fermi surfaces."
+    ],
+    "quiz": [
+     {
+      "q": "If you compress a 3D free-electron gas so that its electron density $n$ increases by a factor of $8$, by what factors do $k_F$ and $E_F$ change?",
+      "options": [
+       "$k_F$ increases by $8\\times$ and $E_F$ by $64\\times$",
+       "$k_F$ increases by $4\\times$ and $E_F$ by $16\\times$",
+       "$k_F$ increases by $2\\times$ and $E_F$ by $4\\times$",
+       "$k_F$ increases by $2\\times$ and $E_F$ by $8\\times$"
+      ],
+      "answer": 2,
+      "explain": "Because $k_F = (3\\pi^2 n)^{1/3} \\propto n^{1/3}$ and $E_F \\propto k_F^2 \\propto n^{2/3}$, multiplying $n$ by $8$ multiplies $k_F$ by $8^{1/3} = 2$ and $E_F$ by $8^{2/3} = 4$."
+     },
+     {
+      "q": "At $T = 0$, what is the average kinetic energy per electron in a 3D Sommerfeld free-electron gas?",
+      "options": [
+       "$\\frac{1}{2} E_F$",
+       "$\\frac{3}{5} E_F$",
+       "$\\frac{3}{2} k_B T_F$",
+       "$E_F$"
+      ],
+      "answer": 1,
+      "explain": "Because the 3D density of states $g(E) \\propto E^{1/2}$ weights higher energies near $E_F$ more heavily, integrating yields $\\bar{E} = U_0/N = \\frac{3}{5} E_F$ (larger than $\\frac{1}{2} E_F$)."
+     },
+     {
+      "q": "Even at $T = 0\\text{ K}$, a metal's free-electron gas exerts an internal pressure $P = \\frac{2}{5} n E_F$ of tens of gigapascals. What causes it?",
+      "options": [
+       "The Pauli exclusion principle forces electrons into high-momentum states up to $k_F$, so shrinking the volume raises their zero-point kinetic energy",
+       "Classical electrostatic repulsion between electrons peaks at absolute zero",
+       "Zero-point lattice vibrations transfer momentum directly into electronic pressure",
+       "Electrons bombard the walls with classical thermal speed $\\sqrt{3 k_B T / m_e}$"
+      ],
+      "answer": 0,
+      "explain": "The Sommerfeld model omits Coulomb repulsion altogether; degeneracy pressure is purely quantum mechanical—compressing $V$ shortens electron wavelengths, raising $U_0 \\propto V^{-2/3}$ and creating $P = -\\partial U_0/\\partial V$."
+     }
+    ]
+   }
+  },
+  "fermi_dirac": {
+   "zh": {
+    "summary": "费米–狄拉克分布给出了处于热平衡的独立费米子占据能量为 $E$ 的量子态的平均概率，它在 $T=0$ 时为阶跃函数，在有限温度下仅于化学势 $\\mu(T)$ 附近约几个 $k_B T$ 宽度内发生平滑展宽。",
+    "analogy": "可以把能量由低到高排布的量子态想象成一座极深的水池，电子就像不可压缩的“量子水”：绝对零度时水面完全静止、界限如刀切般平整（水面高度即费米能 $E_F$）；温度升高就像池面起了波浪，只有水面上下一层薄薄的水花（厚度 $\\sim k_B T$）在翻涌飞溅，而池底深处的绝大多数水仍纹丝不动。但这个类比有一处关键局限：普通水池的水面高度随温度几乎固定，而在三维金属中，能量越高“池壁越宽”（态密度 $g(E) \\propto \\sqrt{E}$ 随能量递增），因此为了保证总水量（电子总数）不变，平均水位 $\\mu(T)$ 在升温时必须略微下移。",
+    "principle": [
+     "在热平衡下，遵守泡利不相容原理的全同半整数自旋粒子（费米子，如电子）每个量子态的占据数只能是 $0$ 或 $1$。由巨正则系综导出其平均占据数由费米–狄拉克分布 $f(E, T) = [e^{(E-\\mu)/(k_B T)} + 1]^{-1}$ 给出。其中 $\\mu(T)$ 是化学势（在半导体物理中也常被称为费米能级），由总粒子数守恒方程 $n = \\int_0^\\infty g(E) f(E, T)\\,dE$ 唯一确定，且定义为在 $T \\to 0$ 时趋近于费米能 $E_F$。",
+     "费米–狄拉克分布具有两个核心几何特征：第一，只要 $T > 0$，在 $E = \\mu(T)$ 处占据概率恒等于 $1/2$，且关于 $(\\mu, 1/2)$ 点严格中心对称，即 $f(\\mu + \\Delta E) = 1 - f(\\mu - \\Delta E)$（上方被激发的电子占据率恰好等于下方留下的空穴占据率）；第二，从 $f = 0.90$ 降到 $f = 0.10$ 的过渡窗口宽度恰好为 $2\\ln 9 \\cdot k_B T \\approx 4.39\\, k_B T$。在交互动画中，当你拖动温度滑块 $T$ 时，可以看到 $T = 0$ 时垂直的阶跃边沿逐渐圆滑成 S 形曲线；在常规金属温度（$T \\ll T_F$）下，过渡区极窄且化学势 $\\mu(T)$ 几乎钉扎在 $E_F$ 处，仅按 $-(T/T_F)^2$ 极其缓慢地左移；只有当温度被推高到接近甚至超过 $T_F$ 时，$\\mu(T)$ 才会显著下降乃至变为负值，整条曲线退化为经典的麦克斯韦–玻尔兹曼指数尾。",
+     "务必注意固体物理中的术语辨析：在金属与低温物理（如 Kittel、Ashcroft & Mermin、黄昆教材）中，“费米能 $E_F$”通常严格指 $T=0$ 时的化学势，而有限温度下随 $T$ 变化的量称为“化学势 $\\mu(T)$”；但在半导体器件领域常把 $\\mu(T)$ 直接称作费米能级。同时，费米–狄拉克分布适用于独立（或准粒子）费米子处于热平衡的情形：当系统存在强电子关联（如莫特绝缘体）、形成库珀对（超导态发生能隙重排）或处于强非平衡偏压下时，简单单粒子分布不再直接适用。"
+    ],
+    "equations": [
+     {
+      "name": "费米–狄拉克分布函数",
+      "tex": "f(E, T) = \\frac{1}{\\exp\\!\\left(\\frac{E - \\mu}{k_B T}\\right) + 1}",
+      "meaning": "给出温度 $T$、化学势 $\\mu$ 下，能量为 $E$ 的单粒子量子态被费米子占据的平均概率；适用于热平衡的独立费米子（或费米液体准粒子）。",
+      "vars": [
+       [
+        "f(E, T)",
+        "平均占据概率（$0 \\le f \\le 1$）",
+        "1"
+       ],
+       [
+        "E",
+        "单粒子态能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "\\mu",
+        "化学势",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "粒子数守恒条件",
+      "tex": "n = \\int_0^\\infty g(E) f(E, T)\\, dE",
+      "meaning": "隐式决定任意温度下的化学势 $\\mu(T)$；其中态密度 $g(E)$ 的能量依赖形状决定了 $\\mu(T)$ 随温度移动的方向与快慢。",
+      "vars": [
+       [
+        "n",
+        "电子总密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "g(E)",
+        "单位体积态密度",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "低温化学势的索末菲展开",
+      "tex": "\\mu(T) \\approx E_F - \\frac{\\pi^2}{6}(k_B T)^2 \\frac{g'(E_F)}{g(E_F)} = E_F\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{k_B T}{E_F}\\right)^2\\right]",
+      "meaning": "前式适用于任意平滑态密度 $g(E)$，后式专指三维自由电子气（$g(E) \\propto E^{1/2}$）；在 $T \\ll T_F$ 时极其精确，展示三维金属中 $\\mu(T)$ 随升温略微下降。",
+      "vars": [
+       [
+        "E_F",
+        "零温费米能（$\\mu(0)$）",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "g'(E_F)",
+        "态密度在 $E_F$ 处对能量的导数",
+        "\\mathrm{J^{-2}\\cdot m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "经典麦克斯韦–玻尔兹曼极限",
+      "tex": "f(E, T) \\approx \\exp\\!\\left(-\\frac{E - \\mu}{k_B T}\\right) \\quad (E - \\mu \\gg k_B T)",
+      "meaning": "当热激发稀疏、每态平均占据率远小于 $1$ 时（如非简并半导体导带或 $T \\gg T_F$ 的稀薄电子气），泡利排斥可忽略，费米分布退化为经典指数分布。",
+      "vars": [
+       [
+        "E - \\mu",
+        "态能量相对化学势的偏离",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "选取单个能量为 $\\varepsilon$ 的量子态作为一个与大热库和粒子库接触的开放子系统；由泡利不相容原理，其占据数只能取 $n_\\varepsilon = 0$ 或 $n_\\varepsilon = 1$。",
+     "在温度 $T$ 与化学势 $\\mu$ 的巨正则系综中，该单态的巨配分函数为 $\\mathcal{Z}_\\varepsilon = \\sum_{n_\\varepsilon=0}^{1} e^{-n_\\varepsilon(\\varepsilon - \\mu)/(k_B T)} = 1 + e^{-(\\varepsilon - \\mu)/(k_B T)}$。",
+     "该态被占据的平均概率为 $f(\\varepsilon) = \\langle n_\\varepsilon \\rangle = \\frac{0 \\cdot 1 + 1 \\cdot e^{-(\\varepsilon-\\mu)/(k_B T)}}{1 + e^{-(\\varepsilon-\\mu)/(k_B T)}} = \\frac{1}{e^{(\\varepsilon - \\mu)/(k_B T)} + 1}$。",
+     "为求低温化学势 $\\mu(T)$，利用索末菲展开公式：对在 $\\mu$ 附近平滑的函数 $H(E)$，有 $\\int_0^\\infty H(E) f(E, T)\\,dE \\approx \\int_0^\\mu H(E)\\,dE + \\frac{\\pi^2}{6}(k_B T)^2 H'(\\mu)$（误差为 $O(T^4)$）。",
+     "取 $H(E) = g(E)$ 代入粒子数守恒式 $n = \\int_0^{E_F} g(E)\\,dE$，并将 $\\int_0^\\mu g(E)\\,dE$ 在 $E_F$ 附近展开为 $\\int_0^{E_F} g(E)\\,dE + (\\mu - E_F) g(E_F)$。",
+     "两式相减消去 $n$，并保留到 $T^2$ 阶，解得 $\\mu(T) - E_F \\approx -\\frac{\\pi^2}{6}(k_B T)^2 \\frac{g'(E_F)}{g(E_F)}$。",
+     "对三维自由电子气 $g(E) \\propto E^{1/2}$，有 $g'(E_F)/g(E_F) = 1/(2E_F)$，代入即得 $\\mu(T) \\approx E_F\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{k_B T}{E_F}\\right)^2\\right]$。"
+    ],
+    "example": "考虑铜（$E_F = 7.00\\text{ eV}$）在室温 $T = 300\\text{ K}$ 与高温 $T = 1000\\text{ K}$（仍为固态，铜熔点 $1358\\text{ K}$）下的分布特征。在 $300\\text{ K}$ 时，$k_B T = 8.617 \\times 10^{-5} \\times 300 = 0.02585\\text{ eV}$，$k_B T / E_F = 3.69 \\times 10^{-3}$。化学势偏移 $\\Delta\\mu = -\\frac{\\pi^2}{12}(7.00)(3.69 \\times 10^{-3})^2 = -7.85 \\times 10^{-5}\\text{ eV} \\approx -0.079\\text{ meV}$（相对变化仅 $-0.0011\\%$！）；$f(E)$ 从 $0.90$ 降到 $0.10$ 的展宽窗口仅 $4.39\\,k_B T \\approx 0.114\\text{ eV}$；在高于 $E_F$ 仅 $0.10\\text{ eV}$ 处，占据率 $f = 1/(e^{0.10/0.02585} + 1) \\approx 0.0205$（约 $2.0\\%$）。升温至 $1000\\text{ K}$ 时，$k_B T = 0.0862\\text{ eV}$，化学势偏移仍仅 $-0.87\\text{ meV}$（$-0.012\\%$），但 $E_F + 0.10\\text{ eV}$ 处的占据率已跃升至 $1/(e^{0.10/0.0862} + 1) \\approx 23.9\\%$。",
+    "numbers": "室温热能 $k_B T \\approx 25.9\\text{ meV}$；金属中 $k_B T/E_F \\sim 0.002\\text{–}0.01$，化学势相对偏移 $|\\Delta\\mu|/E_F \\sim 10^{-5}$；过渡窗口宽度（$f: 0.9 \\to 0.1$）为 $2\\ln 9\\cdot k_B T \\approx 4.39\\,k_B T$。",
+    "history": "1926 年，恩里科·费米（Enrico Fermi）从泡利不相容原理出发、保罗·狄拉克（Paul Dirac）从多体波函数的反对称性出发，几乎同时独立导出了这一量子分布定律。它不仅确立了金属电子理论的统计基石，更成为理解半导体载流子统计、恒星演化与核物质的核心工具。",
+    "applications": "费米–狄拉克分布支配着金属热电子发射（理查森–杜什曼定律）、角分辨光电子能谱（ARPES）中费米边的精确标定，以及所有半导体 p–n 结与晶体管的载流子平衡浓度计算。",
+    "misconceptions": [
+     "误区：“温度升高时，费米能（化学势）一定跟着升高，因为电子平均能量增加了。”纠正：在三维自由电子气中恰恰相反——由于 $g(E) \\propto E^{1/2}$ 在高能端更宽广，升温时化学势 $\\mu(T)$ 必须略微降低才能维持电子总数不变；而在二维自由电子气中 $g(E)$ 为常数，$\\mu(T)$ 几乎没有 $T^2$ 项偏移。",
+     "误区：“在金属里，化学势 $\\mu$ 处一定存在可供电子占据的能级，所以那里总有大量电子。”纠正：$f(\\mu) = 1/2$ 只表示“如果该能量处存在量子态，其被占据的概率为 $1/2$”。在本征半导体或绝缘体中，$\\mu$ 位于禁带中央（$g(\\mu) = 0$），尽管 $f(\\mu) = 1/2$，但该能量处并无任何电子态。",
+     "误区：“当 $T > 0$ 时，所有能量低于 $E_F$ 的电子都会被热激发到更高的能级。”纠正：由于深处于费米海内部（$E_F - E \\gg k_B T$）的电子周围的邻近态都已被占满，泡利不相容原理阻断了它们的小能量跃迁，真正发生占据率变化的仅限于 $E_F \\pm 2k_B T$ 的极窄薄层。"
+    ],
+    "quiz": [
+     {
+      "q": "在任意有限温度 $T > 0$ 下，费米–狄拉克分布函数在能量 $E = \\mu(T)$ 处的取值是多少？",
+      "options": [
+       "随温度升高从 $1$ 逐渐下降到 $0$",
+       "恒等于 $1/2$，与温度和态密度形式无关",
+       "等于 $1/(e + 1) \\approx 0.269$",
+       "取决于电子总密度 $n$ 与有效质量 $m^*$"
+      ],
+      "answer": 1,
+      "explain": "将 $E = \\mu$ 直接代入 $f(E, T) = [e^{(E-\\mu)/(k_B T)} + 1]^{-1}$，得 $f(\\mu, T) = (e^0 + 1)^{-1} = 1/2$，对任意 $T > 0$ 恒成立。"
+     },
+     {
+      "q": "在三维自由电子气（$T \\ll T_F$）中，为什么温度升高时化学势 $\\mu(T)$ 会略微向低能方向移动？",
+      "options": [
+       "因为高温导致部分电子逃离晶体，电子总数减少",
+       "因为热膨胀使电子质量增大",
+       "因为三维态密度 $g(E) \\propto E^{1/2}$ 随能量递增，$E_F$ 上方的可用态比下方多，必须略微下移 $\\mu$ 才能保持总电子数守恒",
+       "因为电子在高温下逐渐转为玻色子"
+      ],
+      "answer": 2,
+      "explain": "$f(E)$ 关于 $\\mu$ 严格对称，若 $\\mu$ 固定在 $E_F$ 不动，由于高能侧 $g(E)$ 更大，积出的激发电子数会多于下方空出的态数，从而违背粒子数守恒；因此 $\\mu$ 必须下移 $\\Delta\\mu \\approx -\\frac{\\pi^2}{6}(k_B T)^2 g'(E_F)/g(E_F)$。"
+     },
+     {
+      "q": "对铜（$E_F \\approx 7.0\\text{ eV}$）在室温 $T = 300\\text{ K}$ 下，费米–狄拉克分布 $f(E)$ 从 $0.90$ 降到 $0.10$ 的能量过渡区宽度大约是多少？",
+      "options": [
+       "约 $0.11\\text{ eV}$（仅占 $E_F$ 的约 $1.6\\%$）",
+       "约 $7.0\\text{ eV}$（与费米能相当）",
+       "约 $1.5\\text{ eV}$",
+       "精确为零，因为铜在室温下完全简并"
+      ],
+      "answer": 0,
+      "explain": "$f(E) = 0.10$ 对应 $(E-\\mu)/(k_B T) = \\ln 9 \\approx 2.20$，故 $0.90 \\to 0.10$ 过渡宽度为 $2\\ln 9 \\cdot k_B T \\approx 4.39 \\times 0.0259\\text{ eV} \\approx 0.114\\text{ eV}$，相对于 $7.0\\text{ eV}$ 的费米能极其狭窄。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Fermi–Dirac distribution gives the thermal-equilibrium occupation probability of a quantum state of energy $E$ for independent fermions: a sharp step at $T=0$ that smears smoothly over only a few $k_B T$ around the chemical potential $\\mu(T)$.",
+    "analogy": "Picture the ladder of energy states as a deep pool filled with incompressible 'quantum water': at $T = 0$ the surface is glass-flat at the Fermi energy $E_F$, and warming the metal stirs up ripples only in a razor-thin layer of thickness $\\sim k_B T$ at the surface while the deep interior stays completely calm. The analogy misses one subtle twist: in a 3D metal the pool widens with height because the density of states $g(E) \\propto \\sqrt{E}$ grows with energy, so to conserve the total volume of water (electron number) as waves form, the mean water line $\\mu(T)$ must dip slightly downward.",
+    "principle": [
+     "In thermal equilibrium, identical half-integer-spin particles (fermions, such as electrons) obey the Pauli exclusion principle, restricting the occupation of any single quantum state to $0$ or $1$. The grand canonical ensemble yields the Fermi–Dirac distribution $f(E, T) = [e^{(E-\\mu)/(k_B T)} + 1]^{-1}$. Here $\\mu(T)$ is the chemical potential (often called the Fermi level in semiconductor physics), fixed implicitly by particle-number conservation $n = \\int_0^\\infty g(E) f(E, T)\\,dE$, and defined to approach the Fermi energy $E_F$ as $T \\to 0$.",
+     "Two geometric properties define the curve: first, for every $T > 0$, $f(\\mu, T) = 1/2$ exactly, with exact particle–hole symmetry $f(\\mu + \\Delta E) = 1 - f(\\mu - \\Delta E)$ around $(\\mu, 1/2)$; second, the transition from $f = 0.90$ to $f = 0.10$ spans $2\\ln 9 \\cdot k_B T \\approx 4.39\\, k_B T$. In the interactive plot, dragging the temperature slider $T$ upward rounds the vertical $T=0$ step into a smooth S-curve: across all ordinary solid-metal temperatures ($T \\ll T_F$), the smeared edge stays razor-thin and $\\mu(T)$ remains virtually pinned to $E_F$, drifting downward only as $-(T/T_F)^2$. Only when $T$ approaches or exceeds $T_F$ does $\\mu(T)$ drop steeply (eventually turning negative), and the curve crosses over into the classical Maxwell–Boltzmann exponential tail.",
+     "A helpful terminology note: in metal and low-temperature condensed-matter textbooks (Kittel, Ashcroft & Mermin), 'Fermi energy' $E_F$ strictly denotes $\\mu(T=0)$, whereas the temperature-dependent quantity is the chemical potential $\\mu(T)$; semiconductor texts often refer to $\\mu(T)$ itself as the Fermi level. Finally, $f(E,T)$ describes independent (or Fermi-liquid quasiparticle) fermions in thermal equilibrium—it does not directly apply to strongly correlated Mott insulators, gapped superconducting Cooper pairs, or strongly driven non-equilibrium distributions."
+    ],
+    "equations": [
+     {
+      "name": "Fermi–Dirac distribution",
+      "tex": "f(E, T) = \\frac{1}{\\exp\\!\\left(\\frac{E - \\mu}{k_B T}\\right) + 1}",
+      "meaning": "Mean occupation probability of a single-particle state of energy $E$ at temperature $T$ and chemical potential $\\mu$; valid for independent fermions (or quasiparticles) in thermal equilibrium.",
+      "vars": [
+       [
+        "f(E, T)",
+        "mean occupation probability ($0 \\le f \\le 1$)",
+        "1"
+       ],
+       [
+        "E",
+        "single-particle state energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "\\mu",
+        "chemical potential",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Particle-number conservation",
+      "tex": "n = \\int_0^\\infty g(E) f(E, T)\\, dE",
+      "meaning": "Implicitly determines $\\mu(T)$ at any temperature; the slope of the density of states $g(E)$ near $E_F$ sets the direction and rate of the shift of $\\mu(T)$.",
+      "vars": [
+       [
+        "n",
+        "total electron density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "g(E)",
+        "density of states per unit volume",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "Low-temperature Sommerfeld expansion for μ(T)",
+      "tex": "\\mu(T) \\approx E_F - \\frac{\\pi^2}{6}(k_B T)^2 \\frac{g'(E_F)}{g(E_F)} = E_F\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{k_B T}{E_F}\\right)^2\\right]",
+      "meaning": "First form holds for any smooth $g(E)$; second form specializes to a 3D free-electron gas ($g(E) \\propto E^{1/2}$). Accurate for $T \\ll T_F$, showing $\\mu(T)$ decreases quadratically with $T$.",
+      "vars": [
+       [
+        "E_F",
+        "zero-temperature Fermi energy ($\\mu(0)$)",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "g'(E_F)",
+        "energy derivative of DOS at $E_F$",
+        "\\mathrm{J^{-2}\\cdot m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "Classical Maxwell–Boltzmann limit",
+      "tex": "f(E, T) \\approx \\exp\\!\\left(-\\frac{E - \\mu}{k_B T}\\right) \\quad (E - \\mu \\gg k_B T)",
+      "meaning": "When mean occupancy per state is tiny (non-degenerate semiconductors or $T \\gg T_F$), Pauli blocking becomes negligible and Fermi–Dirac reduces to classical Boltzmann statistics.",
+      "vars": [
+       [
+        "E - \\mu",
+        "energy offset above chemical potential",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Treat a single quantum state of energy $\\varepsilon$ as an open subsystem exchanging energy and particles with a reservoir at temperature $T$ and chemical potential $\\mu$; by the Pauli exclusion principle, its occupancy is restricted to $n_\\varepsilon \\in \\{0, 1\\}$.",
+     "Write the grand partition function for this single state: $\\mathcal{Z}_\\varepsilon = \\sum_{n_\\varepsilon=0}^{1} e^{-n_\\varepsilon(\\varepsilon - \\mu)/(k_B T)} = 1 + e^{-(\\varepsilon - \\mu)/(k_B T)}$.",
+     "Compute the mean occupation number: $f(\\varepsilon) = \\langle n_\\varepsilon \\rangle = \\frac{0 \\cdot 1 + 1 \\cdot e^{-(\\varepsilon - \\mu)/(k_B T)}}{1 + e^{-(\\varepsilon - \\mu)/(k_B T)}} = \\frac{1}{e^{(\\varepsilon - \\mu)/(k_B T)} + 1}$.",
+     "To find $\\mu(T)$ at low temperature ($T \\ll T_F$), apply the Sommerfeld expansion for any smooth function $H(E)$: $\\int_0^\\infty H(E) f(E, T)\\,dE \\approx \\int_0^\\mu H(E)\\,dE + \\frac{\\pi^2}{6}(k_B T)^2 H'(\\mu)$ up to $O(T^4)$.",
+     "Set $H(E) = g(E)$ in $n = \\int_0^\\infty g(E) f(E, T)\\,dE = \\int_0^{E_F} g(E)\\,dE$, and expand $\\int_0^\\mu g(E)\\,dE \\approx \\int_0^{E_F} g(E)\\,dE + (\\mu - E_F) g(E_F)$.",
+     "Cancel the $T=0$ integral from both sides and keep terms to $O(T^2)$ to get $\\mu(T) - E_F \\approx -\\frac{\\pi^2}{6}(k_B T)^2 \\frac{g'(E_F)}{g(E_F)}$.",
+     "For a 3D free-electron gas ($g(E) \\propto E^{1/2}$), $g'(E_F)/g(E_F) = 1/(2 E_F)$, yielding $\\mu(T) \\approx E_F\\left[1 - \\frac{\\pi^2}{12}\\left(\\frac{k_B T}{E_F}\\right)^2\\right]$."
+    ],
+    "example": "Take copper ($E_F = 7.00\\text{ eV}$) at room temperature ($T = 300\\text{ K}$) and at $T = 1000\\text{ K}$ (still solid, below Cu's $1358\\text{ K}$ melting point). At $300\\text{ K}$, $k_B T = 0.02585\\text{ eV}$ and $k_B T / E_F = 3.69 \\times 10^{-3}$. The chemical potential shifts by only $\\Delta\\mu = -\\frac{\\pi^2}{12}(7.00)(3.69 \\times 10^{-3})^2 = -7.85 \\times 10^{-5}\\text{ eV} \\approx -0.079\\text{ meV}$ (a fractional change of $-0.0011\\%$), while the $0.90 \\to 0.10$ smearing window is $4.39\\, k_B T \\approx 0.114\\text{ eV}$. At $E = E_F + 0.10\\text{ eV}$, the occupancy is $f = 1/(e^{0.10/0.02585} + 1) \\approx 2.0\\%$. Heating to $1000\\text{ K}$ ($k_B T = 0.0862\\text{ eV}$) shifts $\\mu$ by just $-0.87\\text{ meV}$ ($-0.012\\%$), while raising the occupancy at $E_F + 0.10\\text{ eV}$ to $1/(e^{0.10/0.0862} + 1) \\approx 23.9\\%$.",
+    "numbers": "At $300\\text{ K}$, $k_B T \\approx 25.9\\text{ meV}$; in metals $k_B T / E_F \\sim 0.002\\text{–}0.01$ and $|\\Delta\\mu|/E_F \\sim 10^{-5}$; the $90\\%\\to 10\\%$ thermal window width is $2\\ln 9 \\cdot k_B T \\approx 4.39\\,k_B T$.",
+    "history": "In 1926, Enrico Fermi (starting from the Pauli exclusion principle) and Paul Dirac (starting from antisymmetric many-body wavefunctions) independently derived this quantum distribution law. It immediately unlocked the quantum theory of metals and remains indispensable across semiconductor physics, nuclear matter, and astrophysics.",
+    "applications": "Fermi–Dirac statistics governs thermionic emission (Richardson–Dushman law), Fermi-edge calibration in angle-resolved photoemission spectroscopy (ARPES), and equilibrium carrier densities in every semiconductor diode and transistor.",
+    "misconceptions": [
+     "Misconception: 'Heating a metal raises its chemical potential $\\mu(T)$ because electrons gain energy.' Correction: In a 3D free-electron gas, $\\mu(T)$ actually decreases slightly with $T$: because $g(E) \\propto E^{1/2}$ provides more states above $E_F$ than below, $\\mu$ must dip downward to conserve electron number. (In 2D, where $g(E)$ is constant, the $T^2$ shift vanishes.)",
+     "Misconception: 'There are always lots of electrons sitting at energy $E = \\mu$ because $f(\\mu) = 1/2$.' Correction: $f(\\mu) = 1/2$ only means that a state at $E = \\mu$ would have $50\\%$ occupancy if one existed. In an intrinsic semiconductor or insulator, $\\mu$ lies inside the band gap where $g(\\mu) = 0$, so zero electrons reside there.",
+     "Misconception: 'At $T > 0$, all electrons below $E_F$ absorb thermal energy and move to higher levels.' Correction: Electrons deep inside the Fermi sea ($E_F - E \\gg k_B T$) are surrounded by already-occupied states; Pauli blocking prevents small thermal excitations, leaving only a thin shell of width $\\sim k_B T$ around $E_F$ thermally active."
+    ],
+    "quiz": [
+     {
+      "q": "At any finite temperature $T > 0$, what is the value of the Fermi–Dirac distribution $f(E, T)$ at $E = \\mu(T)$?",
+      "options": [
+       "It decreases gradually from $1$ to $0$ as $T$ rises",
+       "It is always exactly $1/2$, independent of $T$ and the density of states",
+       "It equals $1/(e + 1) \\approx 0.269$",
+       "It depends on the electron density $n$ and effective mass $m^*$"
+      ],
+      "answer": 1,
+      "explain": "Setting $E = \\mu$ in $f(E, T) = [e^{(E-\\mu)/(k_B T)} + 1]^{-1}$ yields $(e^0 + 1)^{-1} = 1/2$ for every $T > 0$."
+     },
+     {
+      "q": "Why does the chemical potential $\\mu(T)$ of a 3D free-electron gas shift slightly downward as temperature increases (for $T \\ll T_F$)?",
+      "options": [
+       "Electrons boil out of the metal at higher temperatures, reducing $n$",
+       "Thermal expansion increases the electron mass",
+       "Because $g(E) \\propto E^{1/2}$ increases with energy, there are more states just above $E_F$ than below, so $\\mu$ must drop slightly to conserve total electron number",
+       "Electrons gradually behave like bosons at high temperature"
+      ],
+      "answer": 2,
+      "explain": "Since $f(E)$ is symmetric about $\\mu$, holding $\\mu$ fixed at $E_F$ would place more electrons into the denser states above $E_F$ than are vacated below $E_F$; shifting $\\mu$ down by $-\\frac{\\pi^2}{6}(k_B T)^2 g'(E_F)/g(E_F)$ restores particle conservation."
+     },
+     {
+      "q": "For copper ($E_F \\approx 7.0\\text{ eV}$) at room temperature ($300\\text{ K}$), roughly how wide is the energy window over which $f(E)$ drops from $0.90$ to $0.10$?",
+      "options": [
+       "About $0.11\\text{ eV}$ (only $\\sim 1.6\\%$ of $E_F$)",
+       "About $7.0\\text{ eV}$ (comparable to $E_F$)",
+       "About $1.5\\text{ eV}$",
+       "Exactly zero, since copper is fully degenerate at $300\\text{ K}$"
+      ],
+      "answer": 0,
+      "explain": "$f = 0.10$ occurs at $(E-\\mu)/(k_B T) = \\ln 9 \\approx 2.20$, so the $0.90 \\to 0.10$ window has width $2\\ln 9 \\cdot k_B T \\approx 4.39 \\times 0.0259\\text{ eV} \\approx 0.114\\text{ eV}$—a tiny fraction of $E_F$."
+     }
+    ]
+   }
+  },
+  "electronic_heat": {
+   "zh": {
+    "summary": "由于泡利不相容原理锁死了费米海深处的电子，金属中只有费米面附近比例约 $k_B T/E_F$ 的薄层电子能吸收热能，从而使电子比热与温度呈线性关系 $C_{V,\\text{el}} = \\gamma T$，在室温下远小于经典预言，但在液氦极低温下反超晶格声子成为主导。",
+    "analogy": "把装满电子的费米海想象成一座坐无虚席的百层立体停车场：底层 99 层全停满了车，热能（好比只能开上一层楼的少量汽油）根本无法把底层的车移到同样占满的邻近楼层；只有顶楼边界那不到 $1\\%$ 的车辆能开到楼顶空车位上去。因此给整座停车场“加热”所吸收的能量，比经典物理以为的“每辆车都能吸热”小了整整一百倍！不过，这个静止车库的类比会掩盖一个重要事实：在真实金属中，电子并非各自孤立，顶层电子与晶格振动（声子）及彼此间的相互作用会改变它们的“有效重量”（热有效质量 $m_{\\text{th}}^*$），在重费米子材料中甚至能把 $\\gamma$ 放大上千倍。",
+    "principle": [
+     "按照经典能均分定理，金属中每摩尔单价自由电子应贡献 $\\frac{3}{2} R \\approx 12.5\\text{ J/(mol\\cdot K)}$ 的定容热容，叠加晶格的杜隆–珀蒂值 $3R$ 后总比热应达 $\\frac{9}{2} R$。然而 19 世纪末的实验表明，室温下铜、银、铝等金属的摩尔比热与绝缘体一样都紧贴 $3R$，仿佛海量自由电子对吸热完全“隐身”——这曾是经典固体物理最尖锐的危机之一。",
+     "索末菲利用费米–狄拉克统计优雅地解开了谜团：热涨落提供的典型能量仅为 $k_B T$，深处于费米能以下（$E_F - E \\gg k_B T$）的电子被周围已占据的态彻底封堵，无法吸收微小热量跃迁；真正能参与热激发的，只是费米面上下 $\\sim k_B T$ 能量窗口内的一小撮电子，其数目约占总数的 $k_B T / E_F$（在室温下仅约 $0.3\\%\\text{–}1\\%$）。这批活跃电子每人吸收约 $k_B T$ 的热能，故总热激发能 $\\Delta U \\sim (N k_B T / E_F)\\cdot k_B T \\propto T^2$，求导即得与温度成正比的电子比热 $C_{V,\\text{el}} = \\gamma T$。严格的索末菲展开给出 $\\gamma = \\frac{\\pi^2}{3} k_B^2 g(E_F)$——它直接正比于费米面处的态密度！",
+     "结合低温晶格声子的德拜 $T^3$ 定律，金属在低温（$T \\ll \\Theta_D, T_F$）下的总定容热容为 $C_V(T) = \\gamma T + A T^3$。在交互动画中，当你把温度滑块 $T$ 从室温一路拉低到几开尔文以下时，你会看到两个直观现象：在动量空间视图中，费米球表面发光的热活跃薄壳越缩越窄；而在热容曲线中，由于 $T^3$ 衰减得比 $T$ 快得多，在特征交叉温度 $T^* = \\sqrt{\\gamma/A}$（对铜约 $3.8\\text{ K}$）以下，电子比热反而全面压倒晶格声子！将实验数据绘成 $C_V/T$ 对 $T^2$ 的直线，纵截距直接读出 $\\gamma$（从而测出费米面态密度与热有效质量 $m_{\\text{th}}^*$），斜率直接给出德拜温度 $\\Theta_D$。",
+     "需要指出，自由电子公式 $\\gamma_{\\text{free}} = \\frac{\\pi^2 R Z}{2 T_F}$ 假设电子互不作用且色散为纯抛物线。真实金属的实测值 $\\gamma_{\\text{exp}}$ 通常偏离 $\\gamma_{\\text{free}}$：比值 $m_{\\text{th}}^*/m_e = \\gamma_{\\text{exp}}/\\gamma_{\\text{free}}$ 同时吸收了周期能带结构、电子–声子耦合（使质量增强因子 $1+\\lambda$）以及电子–电子多体关联效应。在普通金属（如 Na、Cu）中该比值约 $1.2\\text{–}1.4$；在 $d$ 带态密度很高的过渡金属（如 Pd、Fe）中可达数倍；而在含 $f$ 电子的重费米子化合物（如 $\\text{CeAl}_3$、$\\text{UPt}_3$）中，$m_{\\text{th}}^*/m_e$ 可高达数百至上千，且超导相变还会使电子比热在 $T_c$ 处出现跃变并在 $T \\ll T_c$ 时呈指数衰减。"
+    ],
+    "equations": [
+     {
+      "name": "索末菲电子比热公式",
+      "tex": "C_{V,\\text{el}} = \\frac{\\pi^2}{3} k_B^2 T\\, g(E_F) = \\gamma T",
+      "meaning": "单位体积电子定容热容的一般索末菲结果，在 $T \\ll T_F$ 且费米面附近态密度平滑时成立；$\\gamma$ 直接测量 $g(E_F)$。",
+      "vars": [
+       [
+        "C_{V,\\text{el}}",
+        "单位体积电子定容热容",
+        "\\mathrm{J/(m^3\\cdot K)}"
+       ],
+       [
+        "g(E_F)",
+        "费米能处的态密度",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ],
+       [
+        "\\gamma",
+        "索末菲电子比热系数",
+        "\\mathrm{J/(m^3\\cdot K^2)}"
+       ]
+      ]
+     },
+     {
+      "name": "三维自由电子气摩尔电子比热",
+      "tex": "C_{V,\\text{el}}^{\\text{mol}} = \\frac{\\pi^2}{2} Z R \\frac{T}{T_F} = \\gamma_{\\text{free}} T",
+      "meaning": "将 $g(E_F) = 3n/(2E_F)$ 代入所得的每摩尔金属自由电子比热；相比经典值 $\\frac{3}{2} Z R$ 压低了因子 $\\frac{\\pi^2}{3}\\frac{T}{T_F} \\ll 1$。",
+      "vars": [
+       [
+        "Z",
+        "每原子贡献的价电子数",
+        "1"
+       ],
+       [
+        "R",
+        "摩尔气体常数（$8.314\\text{ J/(mol\\cdot K)}$）",
+        "\\mathrm{J/(mol\\cdot K)}"
+       ],
+       [
+        "T_F",
+        "费米温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\gamma_{\\text{free}}",
+        "自由电子摩尔索末菲系数",
+        "\\mathrm{J/(mol\\cdot K^2)}"
+       ]
+      ]
+     },
+     {
+      "name": "金属低温总比热与线性拟合形式",
+      "tex": "C_V(T) = \\gamma T + A T^3 \\;\\Longrightarrow\\; \\frac{C_V(T)}{T} = \\gamma + A T^2",
+      "meaning": "在 $T \\ll \\Theta_D$ 且非超导、无磁相变时，将 $C_V/T$ 对 $T^2$ 作图得直线：截距为电子系数 $\\gamma$，斜率 $A = \\frac{12\\pi^4 R}{5\\Theta_D^3}$ 给出德拜温度 $\\Theta_D$。",
+      "vars": [
+       [
+        "A",
+        "德拜声子比热系数",
+        "\\mathrm{J/(mol\\cdot K^4)}"
+       ],
+       [
+        "\\Theta_D",
+        "德拜温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "热有效质量比",
+      "tex": "\\frac{m_{\\text{th}}^*}{m_e} = \\frac{\\gamma_{\\text{exp}}}{\\gamma_{\\text{free}}}",
+      "meaning": "定量衡量真实金属的能带色散、电子–声子相互作用及电子关联对费米面态密度的重整化程度。",
+      "vars": [
+       [
+        "m_{\\text{th}}^*",
+        "电子热有效质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\gamma_{\\text{exp}}",
+        "实验测得的索末菲系数",
+        "\\mathrm{J/(mol\\cdot K^2)}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "电子气的单位体积内能与粒子数密度分别为 $U(T) = \\int_0^\\infty E g(E) f(E, T)\\,dE$ 和 $n = \\int_0^\\infty g(E) f(E, T)\\,dE$。",
+     "因为总电子数密度 $n$ 与温度无关，有 $\\frac{\\partial n}{\\partial T} = \\int_0^\\infty g(E) \\frac{\\partial f}{\\partial T}\\,dE = 0$。将此式乘以 $\\mu$ 后从 $C_{V,\\text{el}} = \\frac{\\partial U}{\\partial T}$ 中减去，得 $C_{V,\\text{el}} = \\int_0^\\infty (E - \\mu) g(E) \\frac{\\partial f}{\\partial T}\\,dE$。",
+     "令无量纲变量 $x = (E - \\mu)/(k_B T)$，求导得 $\\frac{\\partial f}{\\partial T} = \\frac{e^x}{(e^x+1)^2}\\left(\\frac{x}{T} + \\frac{1}{k_B T}\\frac{d\\mu}{dT}\\right)$，它在 $x = 0$（即 $E = \\mu \\approx E_F$）附近呈尖锐钟形峰，宽度仅几个 $k_B T$。",
+     "在 $T \\ll T_F$ 时，在窄峰范围内将平滑的态密度替换为常数 $g(E) \\approx g(E_F)$，并把积分下限 $-\\mu/(k_B T) \\approx -T_F/T$ 延拓至 $-\\infty$。",
+     "注意到 $(E - \\mu)\\frac{e^x}{(e^x+1)^2} \\propto \\frac{x e^x}{(e^x+1)^2}$ 是 $x$ 的奇函数，因此含 $\\frac{d\\mu}{dT}$ 的一项积分为零，剩余偶函数项给出 $C_{V,\\text{el}} \\approx k_B^2 T\\, g(E_F) \\int_{-\\infty}^{\\infty} \\frac{x^2 e^x}{(e^x+1)^2}\\,dx$。",
+     "利用标准定积分 $\\int_{-\\infty}^{\\infty} \\frac{x^2 e^x}{(e^x+1)^2}\\,dx = \\frac{\\pi^2}{3}$，得到普适的索末菲电子比热公式 $C_{V,\\text{el}} = \\frac{\\pi^2}{3} k_B^2 T\\, g(E_F) = \\gamma T$。",
+     "将三维自由电子态密度 $g(E_F) = \\frac{3n}{2E_F}$ 代入，立得 $C_{V,\\text{el}} = \\frac{\\pi^2}{2} n k_B \\frac{T}{T_F}$；乘以摩尔体积 $V_m = Z N_A / n$ 即化为摩尔形式 $C_{V,\\text{el}}^{\\text{mol}} = \\frac{\\pi^2}{2} Z R \\frac{T}{T_F}$。"
+    ],
+    "example": "以铜（Cu，$Z = 1$，$T_F = 8.16 \\times 10^4\\text{ K}$，德拜温度 $\\Theta_D = 343\\text{ K}$）为例。自由电子模型预言的摩尔索末菲系数为 $\\gamma_{\\text{free}} = \\frac{\\pi^2 R}{2 T_F} = \\frac{9.870 \\times 8.314}{2 \\times 8.16 \\times 10^4} = 0.503\\text{ mJ/(mol\\cdot K}^2)$；实测值 $\\gamma_{\\text{exp}} = 0.695\\text{ mJ/(mol\\cdot K}^2)$，说明铜的热有效质量比 $m_{\\text{th}}^*/m_e = 0.695/0.503 \\approx 1.38$。另一方面，铜的德拜声子系数为 $A = \\frac{12\\pi^4 R}{5 \\Theta_D^3} = \\frac{12 \\times 97.41 \\times 8.314}{5 \\times 343^3} = 0.0482\\text{ mJ/(mol\\cdot K}^4)$。由此可得电子与声子比热相等的交叉温度 $T^* = \\sqrt{\\gamma_{\\text{exp}}/A} = \\sqrt{0.695/0.0482} \\approx 3.80\\text{ K}$。在 $T = 1\\text{ K}$ 时，$C_{V,\\text{el}} = 0.695\\text{ mJ/(mol\\cdot K)}$ 是声子比热（$0.0482\\text{ mJ/(mol\\cdot K)}$）的 $14.4$ 倍；而在室温 $T = 300\\text{ K}$ 时，$C_{V,\\text{el}} \\approx 0.209\\text{ J/(mol\\cdot K)}$，不足晶格杜隆–珀蒂比热（$24.9\\text{ J/(mol\\cdot K)}$）的 $1\\%$！",
+    "numbers": "简单金属 $\\gamma_{\\text{exp}} \\sim 0.5\\text{–}2\\text{ mJ/(mol\\cdot K}^2)$（Cu $0.695$、Na $1.38$、Al $1.35$）；过渡金属 $\\sim 5\\text{–}10\\text{ mJ/(mol\\cdot K}^2)$（Fe $5.0$、Pd $9.4$）；重费米子材料可达 $400\\text{–}1600\\text{ mJ/(mol\\cdot K}^2)$；电子/声子比热交叉温度 $T^* \\sim 1\\text{–}5\\text{ K}$。",
+    "history": "1928 年索末菲在论文中导出电子比热线性律 $C_{V,\\text{el}} = \\gamma T$，终于解释了长达数十年的“缺失电子比热”疑案。20 世纪 30 年代中期，随着液氦低温量热技术的成熟，实验物理学家在银、铜、镍等金属的极低温数据中清晰测出了 $C_V/T$ 对 $T^2$ 的非零截距，完美验证了量子简并电子气的预言。",
+    "applications": "低温比热测量（$C_V/T$ vs $T^2$ 图）是凝聚态物理实验室测定新材料费米面态密度、识别重费米子强关联效应以及探测超导能隙（常规 s 波指数衰减 vs 节点非常规超导幂律衰减）的黄金标准手段。",
+    "misconceptions": [
+     "误区：“金属的电子比热在所有温度下都远小于晶格声子比热，可以一概忽略。”纠正：这只在室温附近成立；在几开尔文以下的极低温区，声子比热按 $T^3$ 急剧冻结，而电子比热按 $T$ 缓慢下降，因此在液氦温区电子比热反而占绝对主导。",
+     "误区：“室温下电子比热很小，是因为每个电子吸收的热量都比 $k_B T$ 小一百倍。”纠正：实际上，深处约 $99\\%$ 的电子几乎完全不能吸收热量，而费米面附近约 $1\\%$ 的活跃电子每人吸收的仍是完整的 $\\sim k_B T$ 量级热能。",
+     "误区：“$C_V/T$ 对 $T^2$ 曲线的截距只要不等于自由电子理论值，就说明索末菲理论错了。”纠正：索末菲关系 $\\gamma = \\frac{\\pi^2}{3} k_B^2 g(E_F)$ 对一般准粒子能带依然成立，实测 $\\gamma_{\\text{exp}}$ 与自由电子值 $\\gamma_{\\text{free}}$ 的比值恰恰提供了测量真实能带有效质量与多体相互作用强度的直接窗口。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么室温下金属的电子比热比经典能量均分定理预言的 $\\frac{3}{2} n k_B$ 小约两个数量级？",
+      "options": [
+       "泡利不相容原理使费米海深处的电子无法跃迁，只有费米面附近比例约 $k_B T / E_F$ 的电子能够吸收热能",
+       "室温下绝大多数价电子重新被原子核束缚，不再是自由电子",
+       "自由电子的质量太小，无法储存动能",
+       "晶格声子吸收了全部热量，使电子保持在 $0\\text{ K}$"
+      ],
+      "answer": 0,
+      "explain": "在简并电子气（$T \\ll T_F$）中，只有能量位于 $E_F \\pm k_B T$ 薄层内、比例约 $T/T_F \\sim 1\\%$ 的电子附近有空闲量子态可供热激发，因此电子比热被压低了 $O(T/T_F)$ 倍。"
+     },
+     {
+      "q": "在极低温（$T \\ll \\Theta_D$）下测量一种非超导简单金属的定容比热，将实验数据绘制成 $C_V / T$ 对 $T^2$ 的直线，则该直线的纵截距和斜率分别代表什么？",
+      "options": [
+       "纵截距代表德拜温度，斜率代表费米能",
+       "纵截距代表经典比热 $\\frac{3}{2}R$，斜率代表电子有效质量",
+       "纵截距代表声子比热系数 $A$，斜率代表电子比热系数 $\\gamma$",
+       "纵截距代表索末菲电子比热系数 $\\gamma \\propto g(E_F)$，斜率代表德拜声子比热系数 $A \\propto \\Theta_D^{-3}$"
+      ],
+      "answer": 3,
+      "explain": "由低温总比热 $C_V(T) = \\gamma T + A T^3$ 两边同除 $T$ 得 $C_V/T = \\gamma + A T^2$，故直线纵截距直接给出电子系数 $\\gamma$，斜率给出声子系数 $A$。"
+     },
+     {
+      "q": "已知铜的实测电子比热系数 $\\gamma_{\\text{exp}} \\approx 0.70\\text{ mJ/(mol\\cdot K}^2)$，德拜声子系数 $A \\approx 0.048\\text{ mJ/(mol\\cdot K}^4)$。在哪个温度区间内，电子对铜总比热的贡献大于晶格声子？",
+      "options": [
+       "高于 $300\\text{ K}$ 的高温区",
+       "低于约 $3.8\\text{ K}$ 的极低温区",
+       "在 $100\\text{ K}$ 至 $343\\text{ K}$ 之间",
+       "在所有温度下电子贡献都小于声子"
+      ],
+      "answer": 1,
+      "explain": "令 $\\gamma_{\\text{exp}} T^* = A (T^*)^3$ 解得交叉温度 $T^* = \\sqrt{\\gamma_{\\text{exp}}/A} = \\sqrt{0.70/0.048} \\approx 3.8\\text{ K}$。当 $T < 3.8\\text{ K}$ 时，线性项 $\\gamma T$ 大于三次项 $A T^3$，电子比热占主导。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Because the Pauli exclusion principle freezes electrons deep inside the Fermi sea, only a thin fraction $\\sim k_B T/E_F$ near the Fermi surface can absorb heat, giving a linear electronic heat capacity $C_{V,\\text{el}} = \\gamma T$ that is tiny at room temperature yet dominates over phonons at liquid-helium temperatures.",
+    "analogy": "Imagine the filled Fermi sea as a 100-story parking garage packed solid on the lower 99 floors: a modest burst of thermal energy (just enough fuel to drive up one level) cannot move cars buried downstairs because every neighboring spot is already taken; only the top $\\sim 1\\%$ of cars near the roof have open spaces just above them. Heating the garage therefore absorbs roughly $100\\times$ less energy than classical physics expected! Where the static-garage picture falls short is interactions: real electrons couple to lattice vibrations (phonons) and to one another, renormalizing their 'thermal effective mass' $m_{\\text{th}}^*$—by up to a thousandfold in heavy-fermion compounds.",
+    "principle": [
+     "Classical equipartition predicts that one mole of monovalent free electrons should add $\\frac{3}{2} R \\approx 12.5\\text{ J/(mol\\cdot K)}$ to a metal's heat capacity, raising the room-temperature total from the lattice Dulong–Petit value of $3R$ to $\\frac{9}{2} R$. Yet late-19th-century calorimetry showed that metals like Cu, Ag, and Al sit right at $3R$ just like insulators—as if their sea of conduction electrons were thermally invisible, a glaring crisis for classical physics.",
+     "Sommerfeld resolved the puzzle with Fermi–Dirac statistics: typical thermal fluctuations supply energy $\\sim k_B T$, so electrons buried deep below $E_F$ ($E_F - E \\gg k_B T$) are Pauli-blocked by filled neighboring states. Only the fraction $\\sim k_B T / E_F$ of electrons sitting in a thin shell around the Fermi surface has empty states within reach; each active electron absorbs energy $\\sim k_B T$, yielding thermal excitation energy $\\Delta U \\sim (N k_B T / E_F)\\cdot k_B T \\propto T^2$ and hence a linear heat capacity $C_{V,\\text{el}} = \\partial U / \\partial T = \\gamma T$. The exact Sommerfeld expansion gives $\\gamma = \\frac{\\pi^2}{3} k_B^2 g(E_F)$, directly proportional to the density of states at the Fermi level.",
+     "Combining electrons with the low-temperature Debye $T^3$ acoustic-phonon law gives a metal's total low-temperature heat capacity $C_V(T) = \\gamma T + A T^3$ (for $T \\ll \\Theta_D, T_F$). In the interactive simulation, sweeping the temperature slider $T$ down from room temperature toward a few kelvin reveals two striking sights: the glowing thermally active shell around the Fermi sphere shrinks to a razor-thin halo, and because $T^3$ drops much faster than $T$, the linear electronic contribution overtakes the lattice below the crossover temperature $T^* = \\sqrt{\\gamma/A}$ ($\\approx 3.8\\text{ K}$ in copper). Plotting $C_V/T$ against $T^2$ produces a straight line whose $y$-intercept directly measures $\\gamma$ (and hence $g(E_F)$ and $m_{\\text{th}}^*$) while its slope yields the Debye temperature $\\Theta_D$.",
+     "The free-electron formula $\\gamma_{\\text{free}} = \\frac{\\pi^2 Z R}{2 T_F}$ assumes non-interacting parabolic bands. In real metals, the thermal effective mass ratio $m_{\\text{th}}^*/m_e = \\gamma_{\\text{exp}}/\\gamma_{\\text{free}}$ absorbs band-structure dispersion, electron–phonon dressing (a factor $1+\\lambda$), and electron–electron correlations. This ratio is $\\sim 1.2\\text{–}1.4$ in simple metals (Na, Cu), several times larger in $d$-band transition metals (Fe, Pd), and reaches $10^2\\text{–}10^3$ in $f$-electron heavy-fermion metals (e.g., $\\text{CeAl}_3$, $\\text{UPt}_3$). In superconductors, the opening of a pairing gap causes a sharp jump at $T_c$ followed by exponential suppression for $T \\ll T_c$."
+    ],
+    "equations": [
+     {
+      "name": "Sommerfeld electronic heat capacity",
+      "tex": "C_{V,\\text{el}} = \\frac{\\pi^2}{3} k_B^2 T\\, g(E_F) = \\gamma T",
+      "meaning": "General low-temperature electronic heat capacity per unit volume; valid for $T \\ll T_F$ and smooth $g(E)$ near $E_F$, directly probing $g(E_F)$.",
+      "vars": [
+       [
+        "C_{V,\\text{el}}",
+        "electronic heat capacity per unit volume",
+        "\\mathrm{J/(m^3\\cdot K)}"
+       ],
+       [
+        "g(E_F)",
+        "density of states at the Fermi energy",
+        "\\mathrm{J^{-1}\\cdot m^{-3}}"
+       ],
+       [
+        "\\gamma",
+        "Sommerfeld electronic heat-capacity coefficient",
+        "\\mathrm{J/(m^3\\cdot K^2)}"
+       ]
+      ]
+     },
+     {
+      "name": "Molar free-electron heat capacity",
+      "tex": "C_{V,\\text{el}}^{\\text{mol}} = \\frac{\\pi^2}{2} Z R \\frac{T}{T_F} = \\gamma_{\\text{free}} T",
+      "meaning": "Obtained by substituting $g(E_F) = 3n/(2E_F)$ for a 3D free-electron gas of valence $Z$; suppressed below the classical value $\\frac{3}{2} Z R$ by the factor $\\frac{\\pi^2}{3}\\frac{T}{T_F} \\ll 1$.",
+      "vars": [
+       [
+        "Z",
+        "valence electrons per atom",
+        "1"
+       ],
+       [
+        "R",
+        "molar gas constant ($8.314\\text{ J/(mol\\cdot K)}$)",
+        "\\mathrm{J/(mol\\cdot K)}"
+       ],
+       [
+        "T_F",
+        "Fermi temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "\\gamma_{\\text{free}}",
+        "free-electron molar Sommerfeld coefficient",
+        "\\mathrm{J/(mol\\cdot K^2)}"
+       ]
+      ]
+     },
+     {
+      "name": "Low-temperature total heat capacity",
+      "tex": "C_V(T) = \\gamma T + A T^3 \\;\\Longrightarrow\\; \\frac{C_V(T)}{T} = \\gamma + A T^2",
+      "meaning": "Valid for non-superconducting, non-magnetic metals at $T \\ll \\Theta_D$; plotting $C_V/T$ vs $T^2$ yields intercept $\\gamma$ and slope $A = \\frac{12\\pi^4 R}{5\\Theta_D^3}$.",
+      "vars": [
+       [
+        "A",
+        "Debye phonon heat-capacity coefficient",
+        "\\mathrm{J/(mol\\cdot K^4)}"
+       ],
+       [
+        "\\Theta_D",
+        "Debye temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermal effective mass ratio",
+      "tex": "\\frac{m_{\\text{th}}^*}{m_e} = \\frac{\\gamma_{\\text{exp}}}{\\gamma_{\\text{free}}}",
+      "meaning": "Quantifies how crystal band structure, electron–phonon coupling, and electron–electron correlations renormalize the density of states at $E_F$.",
+      "vars": [
+       [
+        "m_{\\text{th}}^*",
+        "thermal effective mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\gamma_{\\text{exp}}",
+        "experimental Sommerfeld coefficient",
+        "\\mathrm{J/(mol\\cdot K^2)}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the internal energy and conserved electron density per unit volume as $U(T) = \\int_0^\\infty E g(E) f(E, T)\\,dE$ and $n = \\int_0^\\infty g(E) f(E, T)\\,dE$.",
+     "Since $n$ is constant, $\\frac{\\partial n}{\\partial T} = \\int_0^\\infty g(E) \\frac{\\partial f}{\\partial T}\\,dE = 0$. Multiply by $\\mu$ and subtract from $C_{V,\\text{el}} = \\frac{\\partial U}{\\partial T}$ to obtain $C_{V,\\text{el}} = \\int_0^\\infty (E - \\mu) g(E) \\frac{\\partial f}{\\partial T}\\,dE$.",
+     "Define $x = (E - \\mu)/(k_B T)$; differentiating gives $\\frac{\\partial f}{\\partial T} = \\frac{e^x}{(e^x+1)^2}\\left(\\frac{x}{T} + \\frac{1}{k_B T}\\frac{d\\mu}{dT}\\right)$, a sharp bell-shaped peak of width $\\sim k_B T$ centered at $E = \\mu \\approx E_F$.",
+     "For $T \\ll T_F$, pull the smoothly varying density of states outside the narrow peak as $g(E) \\approx g(E_F)$, and extend the lower integration limit $-\\mu/(k_B T) \\approx -T_F/T$ to $-\\infty$.",
+     "Because $(E - \\mu)\\frac{e^x}{(e^x+1)^2} \\propto \\frac{x e^x}{(e^x+1)^2}$ is an odd function of $x$, the $\\frac{d\\mu}{dT}$ term integrates to zero, leaving the even integral $C_{V,\\text{el}} \\approx k_B^2 T\\, g(E_F) \\int_{-\\infty}^{\\infty} \\frac{x^2 e^x}{(e^x+1)^2}\\,dx$.",
+     "Evaluating the standard integral $\\int_{-\\infty}^{\\infty} \\frac{x^2 e^x}{(e^x+1)^2}\\,dx = \\frac{\\pi^2}{3}$ yields the general Sommerfeld result $C_{V,\\text{el}} = \\frac{\\pi^2}{3} k_B^2 T\\, g(E_F) = \\gamma T$.",
+     "Substituting the 3D free-electron DOS $g(E_F) = \\frac{3 n}{2 E_F}$ gives $C_{V,\\text{el}} = \\frac{\\pi^2}{2} n k_B \\frac{T}{T_F}$, or per mole of metal ($n V_m = Z N_A$), $C_{V,\\text{el}}^{\\text{mol}} = \\frac{\\pi^2}{2} Z R \\frac{T}{T_F}$."
+    ],
+    "example": "Take copper (Cu: $Z = 1$, $T_F = 8.16 \\times 10^4\\text{ K}$, Debye temperature $\\Theta_D = 343\\text{ K}$). The free-electron molar Sommerfeld coefficient is $\\gamma_{\\text{free}} = \\frac{\\pi^2 R}{2 T_F} = \\frac{9.870 \\times 8.314}{2 \\times 8.16 \\times 10^4} = 0.503\\text{ mJ/(mol\\cdot K}^2)$, while experiment measures $\\gamma_{\\text{exp}} = 0.695\\text{ mJ/(mol\\cdot K}^2)$, yielding a thermal effective mass ratio $m_{\\text{th}}^*/m_e = 0.695 / 0.503 \\approx 1.38$. Copper's Debye phonon coefficient is $A = \\frac{12\\pi^4 R}{5 \\Theta_D^3} = \\frac{12 \\times 97.41 \\times 8.314}{5 \\times 343^3} = 0.0482\\text{ mJ/(mol\\cdot K}^4)$. Equating $\\gamma_{\\text{exp}} T^* = A (T^*)^3$ gives the crossover temperature $T^* = \\sqrt{0.695 / 0.0482} \\approx 3.80\\text{ K}$. At $T = 1\\text{ K}$, electrons ($0.695\\text{ mJ/(mol\\cdot K)}$) outweigh phonons ($0.0482\\text{ mJ/(mol\\cdot K)}$) by $14.4\\times$; at $T = 300\\text{ K}$, $C_{V,\\text{el}} \\approx 0.209\\text{ J/(mol\\cdot K)}$, less than $1\\%$ of the lattice Dulong–Petit value ($24.9\\text{ J/(mol\\cdot K)}$).",
+    "numbers": "Simple metals: $\\gamma_{\\text{exp}} \\sim 0.5\\text{–}2\\text{ mJ/(mol\\cdot K}^2)$ (Cu $0.695$, Na $1.38$, Al $1.35$); transition metals: $5\\text{–}10\\text{ mJ/(mol\\cdot K}^2)$ (Fe $5.0$, Pd $9.4$); heavy-fermion compounds: $400\\text{–}1600\\text{ mJ/(mol\\cdot K}^2)$; electron–phonon crossover $T^* \\sim 1\\text{–}5\\text{ K}$.",
+    "history": "Sommerfeld's 1928 derivation of the linear electronic heat capacity $C_{V,\\text{el}} = \\gamma T$ finally ended the decades-old puzzle of the 'missing' electronic specific heat in metals. By the mid-1930s, liquid-helium calorimetry confirmed a clean linear intercept in $C_V/T$ vs $T^2$ plots for Ag, Cu, and Ni, cementing quantum degeneracy as a cornerstone of solid-state physics.",
+    "applications": "Low-temperature specific-heat measurements ($C_V/T$ vs $T^2$) are a gold-standard condensed-matter probe for extracting Fermi-level density of states, identifying heavy-fermion correlations, and distinguishing nodeless ($s$-wave) from nodal unconventional superconducting gaps.",
+    "misconceptions": [
+     "Misconception: 'Electronic heat capacity is always negligible compared to lattice phonons at every temperature.' Correction: That is true near room temperature, but below a few kelvin the phonon $T^3$ contribution freezes out far faster than the linear $\\gamma T$ term, making electrons dominate at liquid-helium temperatures.",
+     "Misconception: 'Electronic heat capacity is tiny at $300\\text{ K}$ because every electron absorbs $100\\times$ less energy than $k_B T$.' Correction: Roughly $99\\%$ of electrons deep in the Fermi sea absorb virtually zero energy due to Pauli blocking, while the active $\\sim 1\\%$ near $E_F$ still absorb full thermal energies of order $k_B T$ each.",
+     "Misconception: 'If the measured $\\gamma_{\\text{exp}}$ differs from $\\gamma_{\\text{free}}$, Sommerfeld's theory has failed.' Correction: The relation $\\gamma = \\frac{\\pi^2}{3} k_B^2 g(E_F)$ remains exact for general quasiparticle bands; the ratio $\\gamma_{\\text{exp}}/\\gamma_{\\text{free}} = m_{\\text{th}}^*/m_e$ is actually a sensitive measurement of band structure, electron–phonon coupling, and electronic correlations."
+    ],
+    "quiz": [
+     {
+      "q": "Why is a metal's electronic heat capacity at $300\\text{ K}$ roughly $100$ times smaller than the classical equipartition prediction $\\frac{3}{2} n k_B$?",
+      "options": [
+       "The Pauli exclusion principle blocks deep Fermi-sea electrons from excitation, leaving only a fraction $\\sim k_B T / E_F$ near $E_F$ able to absorb thermal energy",
+       "Most valence electrons re-bind to their parent ions at room temperature",
+       "Electrons are too light to store thermal kinetic energy",
+       "Lattice phonons absorb all available heat and keep the electrons at $0\\text{ K}$"
+      ],
+      "answer": 0,
+      "explain": "In a degenerate Fermi gas ($T \\ll T_F$), only the fraction $\\sim T/T_F \\sim 1\\%$ of electrons within $\\sim k_B T$ of $E_F$ have unoccupied states accessible, suppressing the heat capacity by $O(T/T_F)$."
+     },
+     {
+      "q": "In a low-temperature measurement ($T \\ll \\Theta_D$) of a normal simple metal, plotting $C_V / T$ versus $T^2$ gives a straight line. What do its $y$-intercept and slope represent?",
+      "options": [
+       "The intercept is the Debye temperature and the slope is the Fermi energy",
+       "The intercept is $\\frac{3}{2} R$ and the slope is the electron effective mass",
+       "The intercept is the phonon coefficient $A$ and the slope is the electronic coefficient $\\gamma$",
+       "The intercept is the Sommerfeld electronic coefficient $\\gamma \\propto g(E_F)$ and the slope is the Debye phonon coefficient $A \\propto \\Theta_D^{-3}$"
+      ],
+      "answer": 3,
+      "explain": "Dividing $C_V(T) = \\gamma T + A T^3$ by $T$ yields $C_V/T = \\gamma + A T^2$, so the intercept directly yields $\\gamma$ and the slope gives $A$."
+     },
+     {
+      "q": "For copper ($\\gamma_{\\text{exp}} \\approx 0.70\\text{ mJ/(mol\\cdot K}^2)$, $A \\approx 0.048\\text{ mJ/(mol\\cdot K}^4)$), in which temperature regime do conduction electrons contribute more to the specific heat than lattice phonons?",
+      "options": [
+       "Above $300\\text{ K}$",
+       "Below roughly $3.8\\text{ K}$",
+       "Between $100\\text{ K}$ and $343\\text{ K}$",
+       "Never—phonons always exceed electrons at every temperature"
+      ],
+      "answer": 1,
+      "explain": "Setting $\\gamma_{\\text{exp}} T^* = A (T^*)^3$ gives $T^* = \\sqrt{0.70/0.048} \\approx 3.8\\text{ K}$. Below $3.8\\text{ K}$, the linear $\\gamma T$ term exceeds the cubic $A T^3$ phonon term."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "metals": {
+   "zh": "金属为何既导电导热、泛出镜面光泽，又在室温下把海量自由电子的比热“藏”了起来？本板块从经典的德鲁德电子气出发，引入泡利不相容原理与费米–狄拉克统计，构建索末菲自由电子气与费米球图像，并揭示为何只有费米面附近薄薄一层电子决定着金属的热力学与输运性质。",
+   "en": "Why do metals conduct electricity and heat, shine like mirrors, and yet hide the heat capacity of their vast sea of conduction electrons at room temperature? Starting from Drude's classical electron gas, this section brings in the Pauli exclusion principle and Fermi–Dirac statistics to build the Sommerfeld free-electron gas and Fermi sphere, revealing why only a razor-thin sliver of electrons at the Fermi surface governs metallic thermodynamics and transport."
+  }
+ }
+}

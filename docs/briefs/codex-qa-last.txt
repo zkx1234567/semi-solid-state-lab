@@ -1,0 +1,9 @@
+Completed the 95-lab QA and wrote [REVIEW-codex-labs.md](E:/Claude/semi-solid-state-lab/docs/REVIEW-codex-labs.md). It records 62 labs with fixes, 9 with open issues and no changes, and 24 that passed their review scope, including all 23 BandLab ports.
+
+- `node tests/anim.smoke.js` — **95/95, 0 failing**
+- `node tests/phys.test.js` — **passed**
+- Headless Chrome — **1,082 gallery visits**, covering defaults and slider endpoints in both languages, plus targeted cases. The final runs found zero console errors or unexpected blank panels.
+
+The main open issues are the Burgers circuit drawing, the Type-II critical-field approximation near the Ginzburg–Landau threshold, and several label overlaps. The report gives a suggested fix for each.
+
+No commit was made.

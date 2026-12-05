@@ -1,0 +1,1168 @@
+{
+ "topic": {
+  "elastic_waves": {
+   "zh": {
+    "summary": "在波长远大于晶格常数的长波极限下，晶体可视为连续弹性介质，支持以不同相速度传播的纵波（压缩波）与横波（剪切波）。",
+    "analogy": "把晶体想象成一块巨大的果冻：从侧面猛推一下，整块果冻会左右扭动传递剪切波（横波）；从正面轻戳一下，压缩脉冲会沿推进方向传过去（纵波）。与空气或水不同，果冻能抵抗剪切形变，因此能传播横波。但这个类比在两个地方失效：第一，真实晶体具有各向异性，不同晶向的“软硬”不同，波速依赖传播方向与偏振；第二，当波长缩短到接近原子间距时，连续介质近似崩溃，必须考虑离散晶格的色散效应。",
+    "principle": [
+     "当弹性波的波长 $\\lambda$ 远大于晶格常数 $a$（即波矢 $qa \\ll 1$）时，相邻原子的位移几乎相同，晶体的微观离散结构可以平均化为连续弹性介质。在微小形变（线性弹性）范围内，介质遵循广义胡克定律，应力张量 $\\sigma_{ij}$ 与应变张量 $e_{kl}$ 成线性关系：$\\sigma_{ij} = \\sum_{kl} C_{ijkl} e_{kl}$。将其代入牛顿第二定律，便得到描述晶体弹性波传播的波动方程。",
+     "在各向同性固体中，弹性响应完全由体积模量 $B$ 与剪切模量 $G$（或拉梅常数 $\\lambda, \\mu$）决定，波动方程自然解耦为两类模式：一种是原子位移平行于波矢 $\\mathbf{q}$ 的纵波（L波，涉及体积压缩与剪切），另一种是原子位移垂直于 $\\mathbf{q}$ 的两支简并横波（T波，纯剪切形变）。因为固体同时具备正的体积模量与剪切模量，各向同性固体恒满足 $v_L > \\sqrt{4/3}\\,v_T$；而理想流体剪切模量 $G = 0$，无法维持横波。",
+     "真实晶体通常是弹性各向异性的。对于立方晶体（仅有 $C_{11}, C_{12}, C_{44}$ 三个独立弹性常数），沿高对称晶向 $[100]$ 和 $[111]$ 传播时，波仍严格区分为纯纵波与两支简并纯横波；但沿 $[110]$ 传播时，两支偏振分别沿 $[001]$ 与 $[1\\bar{1}0]$ 的横波速度发生劈裂；而在一般低对称晶向上，偏振矢量既不严格平行也不严格垂直于波矢 $\\mathbf{q}$，形成准纵波与准横波。",
+     "在交互动画中，拖动波矢方向滑块从 $[100]$ 转到 $[110]$ 时，你可以观察到等频慢度面（或波速极图）偏离圆形，且两支横波的波速曲线分开；切换偏振模式可以看到原子沿传播方向疏密交替（纵波）或垂直于传播方向做剪切摆动（横波）。需注意，连续弹性模型仅在 $qa \\ll 1$ 且振幅足够小（忽略非谐效应）时成立，短波高能振动必须回到离散晶格动力学。"
+    ],
+    "equations": [
+     {
+      "name": "连续介质弹性动力学方程",
+      "tex": "\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j,k,l} C_{ijkl} \\frac{\\partial^2 u_k}{\\partial x_j \\partial x_l}",
+      "meaning": "给出线弹性均匀介质中位移场 $\\mathbf{u}(\\mathbf{r},t)$ 的运动方程；仅在线性小应变和长波连续近似（$\\lambda \\gg a$）下成立。",
+      "vars": [
+       [
+        "\\rho",
+        "晶体质量密度",
+        "\\text{kg/m}^3"
+       ],
+       [
+        "u_i",
+        "位移矢量的第 $i$ 分量",
+        "\\text{m}"
+       ],
+       [
+        "C_{ijkl}",
+        "四阶弹性刚度张量分量",
+        "\\text{N/m}^2\\text{ (Pa)}"
+       ]
+      ]
+     },
+     {
+      "name": "克里斯托费尔（Christoffel）本征方程",
+      "tex": "\\sum_{k} \\left( \\Gamma_{ik}(\\hat{\\mathbf{n}}) - \\rho v^2 \\delta_{ik} \\right) e_k = 0, \\quad \\Gamma_{ik} = \\sum_{j,l} C_{ijkl} n_j n_l",
+      "meaning": "确定沿任意单位波矢方向 $\\hat{\\mathbf{n}}$ 传播的三支弹性波相速度 $v$ 与相互正交的偏振矢量 $\\mathbf{e}$；非高对称方向上解为准纵波与准横波。",
+      "vars": [
+       [
+        "\\Gamma_{ik}",
+        "克里斯托费尔声学张量",
+        "\\text{N/m}^2"
+       ],
+       [
+        "\\hat{\\mathbf{n}}",
+        "波传播方向的单位矢量",
+        "1"
+       ],
+       [
+        "v",
+        "弹性波相速度（声速）",
+        "\\text{m/s}"
+       ],
+       [
+        "e_k",
+        "单位偏振矢量的第 $k$ 分量",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "立方晶体 $[100]$ 与 $[110]$ 方向声速",
+      "tex": "v_L^{[100]} = \\sqrt{\\frac{C_{11}}{\\rho}}, \\quad v_T^{[100]} = \\sqrt{\\frac{C_{44}}{\\rho}}, \\quad v_{T2}^{[110]} = \\sqrt{\\frac{C_{11}-C_{12}}{2\\rho}}",
+      "meaning": "展示立方晶体沿高对称轴的弹性波速：沿 $[100]$ 两支横波简并，而沿 $[110]$ 偏振在 $[1\\bar{1}0]$ 的横波 $v_{T2}$ 与 $[001]$ 横波 $v_{T1}=\\sqrt{C_{44}/\\rho}$ 劈裂。",
+      "vars": [
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "立方晶体福格特（Voigt）记法弹性常数",
+        "\\text{Pa}"
+       ],
+       [
+        "v_L, v_T",
+        "纵波与横波声速",
+        "\\text{m/s}"
+       ]
+      ]
+     },
+     {
+      "name": "各向同性固体声速",
+      "tex": "v_L = \\sqrt{\\frac{B + \\frac{4}{3}G}{\\rho}}, \\quad v_T = \\sqrt{\\frac{G}{\\rho}}",
+      "meaning": "各向同性极限（立方晶体满足齐纳各向异性比 $A = 2C_{44}/(C_{11}-C_{12}) = 1$）下的纵波与横波声速；恒有 $v_L > \\sqrt{4/3}\\,v_T$。",
+      "vars": [
+       [
+        "B",
+        "体积模量",
+        "\\text{Pa}"
+       ],
+       [
+        "G",
+        "剪切模量",
+        "\\text{Pa}"
+       ],
+       [
+        "\\rho",
+        "质量密度",
+        "\\text{kg/m}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从连续介质微元的牛顿第二定律出发：$\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_j \\frac{\\partial \\sigma_{ij}}{\\partial x_j}$，其中 $\\sigma_{ij}$ 为对称应力张量。",
+     "代入线弹性本构关系（广义胡克定律）$\\sigma_{ij} = \\sum_{k,l} C_{ijkl} e_{kl}$ 与小应变定义 $e_{kl} = \\frac{1}{2}\\left(\\frac{\\partial u_k}{\\partial x_l} + \\frac{\\partial u_l}{\\partial x_k}\\right)$，利用 $C_{ijkl} = C_{ijlk}$ 的对称性，化简得 $\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j,k,l} C_{ijkl} \\frac{\\partial^2 u_k}{\\partial x_j \\partial x_l}$。",
+     "将平面波试探解 $u_k(\\mathbf{r},t) = e_k \\exp[i(\\mathbf{q}\\cdot\\mathbf{r} - \\omega t)]$ 代入运动方程，其中 $\\mathbf{q} = q\\hat{\\mathbf{n}}$ 且相速度 $v = \\omega/q$，得到齐次线性方程组 $\\sum_k (\\Gamma_{ik} - \\rho v^2 \\delta_{ik}) e_k = 0$。",
+     "对于立方晶体，利用立方对称性仅保留 $C_{11}, C_{12}, C_{44}$。取 $\\hat{\\mathbf{n}} = (1,0,0)$ 时，矩阵 $\\Gamma$ 对角化为 $\\mathrm{diag}(C_{11}, C_{44}, C_{44})$，立即解得 $v_L^{[100]} = \\sqrt{C_{11}/\\rho}$ 及二重简并的 $v_T^{[100]} = \\sqrt{C_{44}/\\rho}$。",
+     "取 $\\hat{\\mathbf{n}} = \\frac{1}{\\sqrt{2}}(1,1,0)$ 时，计算得 $\\Gamma_{11}=\\Gamma_{22}=\\frac{C_{11}+C_{44}}{2}$， $\\Gamma_{12}=\\Gamma_{21}=\\frac{C_{12}+C_{44}}{2}$， $\\Gamma_{33}=C_{44}$。求该 $3\\times 3$ 实对称矩阵的本征值，得到纵波 $v_L^{[110]} = \\sqrt{\\frac{C_{11}+C_{12}+2C_{44}}{2\\rho}}$，以及两支劈裂横波 $v_{T1}^{[110]} = \\sqrt{\\frac{C_{44}}{\\rho}}$（偏振 $[001]$）和 $v_{T2}^{[110]} = \\sqrt{\\frac{C_{11}-C_{12}}{2\\rho}}$（偏振 $[1\\bar{1}0]$）。"
+    ],
+    "example": "计算室温下单晶硅（Si，立方金刚石结构）沿 $[100]$ 与 $[110]$ 方向的弹性波速。已知硅的弹性常数 $C_{11} = 1.66\\times 10^{11}\\,\\text{Pa}$、$C_{12} = 0.64\\times 10^{11}\\,\\text{Pa}$、$C_{44} = 0.80\\times 10^{11}\\,\\text{Pa}$，密度 $\\rho = 2330\\,\\text{kg/m}^3$。沿 $[100]$ 方向：$v_L^{[100]} = \\sqrt{1.66\\times 10^{11}/2330} = \\sqrt{7.124\\times 10^7} \\approx 8.44\\times 10^3\\,\\text{m/s}$；两支简并横波 $v_T^{[100]} = \\sqrt{0.80\\times 10^{11}/2330} = \\sqrt{3.433\\times 10^7} \\approx 5.86\\times 10^3\\,\\text{m/s}$。沿 $[110]$ 方向：纵波有效弹性常数为 $(166+64+160)/2 = 195\\,\\text{GPa}$，故 $v_L^{[110]} = \\sqrt{1.95\\times 10^{11}/2330} \\approx 9.15\\times 10^3\\,\\text{m/s}$；$[001]$ 偏振横波 $v_{T1}^{[110]} = 5.86\\times 10^3\\,\\text{m/s}$；$[1\\bar{1}0]$ 偏振横波有效弹性常数为 $(166-64)/2 = 51\\,\\text{GPa}$，故 $v_{T2}^{[110]} = \\sqrt{0.51\\times 10^{11}/2330} \\approx 4.68\\times 10^3\\,\\text{m/s}$。可见硅的齐纳各向异性比 $A = 2C_{44}/(C_{11}-C_{12}) = 1.57 \\neq 1$，声速明显依赖方向与偏振。",
+    "numbers": "典型固体纵波声速 $v_L \\sim 3\\text{--}12\\,\\text{km/s}$，横波声速 $v_T \\sim 1.5\\text{--}7\\,\\text{km/s}$（例如 Al：$v_L \\approx 6.4\\,\\text{km/s}, v_T \\approx 3.1\\,\\text{km/s}$；Cu：$v_L^{[100]} \\approx 4.33\\,\\text{km/s}$；金刚石高达 $v_L \\approx 18\\,\\text{km/s}$；Pb 较软，$v_L \\approx 2.2\\,\\text{km/s}$）。",
+    "history": "19世纪20年代，纳维（Navier）、柯西（Cauchy）与泊松（Poisson）建立了连续介质线弹性理论，预言了固体中存在纵波与横波两种独立声波。随后格林（Green，1839）与克里斯托费尔（Christoffel，1877）将其推广到一般各向异性晶体。这一框架不仅奠定了地震学识别地球液态外核（横波不能穿透）的物理基础，也成为超声波测量晶体弹性常数的标准方法。",
+    "applications": "超声脉冲回波法利用不同晶向与偏振的声速精确反演单晶的全部弹性常数；表面声波（SAW）和体声波（BAW）滤波器则是现代智能手机射频前端的核心器件。",
+    "misconceptions": [
+     "误区：“立方晶体在光学上是各向同性的，因此在弹性波传播上也是各向同性的。”纠正：光学介电张量是二阶张量，在立方对称下必简化为标量；而弹性刚度张量是四阶张量，立方晶体有 3 个独立常数，只有满足 $2C_{44} = C_{11}-C_{12}$ 时才弹性各向同性。",
+     "误区：“晶体中任何方向传播的弹性波都可以严格分为纯纵波和纯横波。”纠正：只有在高对称晶向（如立方晶体的 $[100], [110], [111]$）上偏振才严格平行或垂直于波矢；在一般方向上，克里斯托费尔方程给出的是相互正交的准纵波与准横波。",
+     "误区：“固体中横波可以比纵波快。”纠正：热力学稳定性要求各向同性介质 $B > 0, G > 0$，因此总有 $v_L > \\sqrt{4/3}\\,v_T$；即使在高度各向异性的晶体中，沿同一方向的纵波（或准纵波）通常仍是三支中最快的。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么液体和气体中通常只存在纵波，而固体中既存在纵波又存在横波？",
+      "options": [
+       "液体和气体的体积模量为零",
+       "固体具有非零的剪切模量，能提供剪切恢复力",
+       "固体中原子间距比液体大得多",
+       "纵波不需要介质，而横波需要介质"
+      ],
+      "answer": 1,
+      "explain": "横波依赖相邻介质层间的剪切恢复力；理想流体无法抵抗静态剪切形变（$G=0$），故 $v_T=\\sqrt{G/\\rho}=0$，不支持横波。"
+     },
+     {
+      "q": "在立方晶体硅中，沿 $[110]$ 晶向传播的两支横波声速分别是 $\\sqrt{C_{44}/\\rho}$ 和 $\\sqrt{(C_{11}-C_{12})/(2\\rho)}$。这两支横波在什么条件下简并？",
+      "options": [
+       "当 $C_{12} = 0$ 时",
+       "当 $C_{11} = C_{44}$ 时",
+       "当 $2C_{44} = C_{11} - C_{12}$（即各向同性条件）时",
+       "在任何立方晶体中总是简并的"
+      ],
+      "answer": 2,
+      "explain": "令 $C_{44} = (C_{11}-C_{12})/2$ 即得 $2C_{44} = C_{11}-C_{12}$，这正是立方晶体退化为弹性各向同性的条件（齐纳各向异性比 $A=1$）。"
+     },
+     {
+      "q": "连续介质弹性波模型 $\\omega = v q$ 在什么情况下开始显著失效？",
+      "options": [
+       "当波长 $\\lambda$ 与晶格常数 $a$ 可比拟（$qa \\sim \\pi$）时",
+       "当波的频率低于 $1\\,\\text{kHz}$ 时",
+       "当晶体处于绝对零度附近时",
+       "当晶体为单原子面心立方结构时"
+      ],
+      "answer": 0,
+      "explain": "连续介质近似要求位移在原子间距尺度上变化极缓慢（$\\lambda \\gg a$）；当波长接近晶格常数时，原子离散性引起显著色散，$\\omega(q)$ 不再与 $q$ 成正比。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In the long-wavelength limit where wavelength greatly exceeds the lattice spacing, a crystal behaves as an elastic continuum supporting longitudinal (compressional) and transverse (shear) acoustic waves with distinct speeds.",
+    "analogy": "Picture a crystal as a giant block of jelly: a sideways flick launches a shearing wiggle across the block (a transverse wave), while a straight-on poke sends a compression pulse along the push direction (a longitudinal wave). Unlike air or water, jelly resists shear, so it carries transverse waves. The analogy breaks down in two ways: real crystals are elastically anisotropic so wave speeds depend on crystallographic direction and polarization, and once the wavelength approaches the interatomic spacing the continuum picture fails and discrete lattice dispersion takes over.",
+    "principle": [
+     "When the wavelength $\\lambda$ of a lattice vibration is much larger than the interatomic spacing $a$ ($qa \\ll 1$), neighboring atoms move almost identically and the discrete crystal can be treated as a continuous elastic medium. For small deformations (linear elasticity), stress and strain obey the generalized Hooke's law $\\sigma_{ij} = \\sum_{kl} C_{ijkl} e_{kl}$; combining this with Newton's second law yields the elastic wave equation.",
+     "In an isotropic solid, elasticity is characterized solely by the bulk modulus $B$ and shear modulus $G$. The wave equation decouples cleanly into one longitudinal (L) mode with displacement parallel to the wavevector $\\mathbf{q}$ (involving both compression and shear) and two degenerate transverse (T) modes with displacement perpendicular to $\\mathbf{q}$ (pure shear). Mechanical stability requires $B > 0$ and $G > 0$, forcing $v_L > \\sqrt{4/3}\\,v_T$ in any isotropic solid, whereas ideal fluids have $G = 0$ and cannot support transverse shear waves.",
+     "Real crystals are generally elastically anisotropic. Even a cubic crystal—characterized by three independent elastic constants $C_{11}, C_{12}, C_{44}$—exhibits directional wave speeds unless the Zener ratio $A = 2C_{44}/(C_{11}-C_{12}) = 1$. Along high-symmetry axes $[100]$ and $[111]$, waves separate into one pure L and two degenerate pure T modes; along $[110]$, the two pure T modes split in speed; and along general off-symmetry directions, the eigenvectors are neither strictly parallel nor perpendicular to $\\mathbf{q}$, giving quasi-longitudinal and quasi-transverse waves.",
+     "In the interactive view, sweeping the propagation direction from $[100]$ toward $[110]$ reveals how the velocity polar plot departs from a circle and how the two transverse branches split, while toggling polarizations shows atoms oscillating along (L) or perpendicular to (T) the propagation axis. Keep in mind that the non-dispersive relation $\\omega = vq$ assumes both $qa \\ll 1$ and small-amplitude harmonic response; shorter wavelengths require a discrete lattice model."
+    ],
+    "equations": [
+     {
+      "name": "Continuum Elastodynamic Equation",
+      "tex": "\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j,k,l} C_{ijkl} \\frac{\\partial^2 u_k}{\\partial x_j \\partial x_l}",
+      "meaning": "Governs the displacement field $\\mathbf{u}(\\mathbf{r},t)$ in a homogeneous linear-elastic continuum; valid for small strains and long wavelengths ($\\lambda \\gg a$).",
+      "vars": [
+       [
+        "\\rho",
+        "Mass density of the crystal",
+        "\\text{kg/m}^3"
+       ],
+       [
+        "u_i",
+        "$i$-th component of the displacement field",
+        "\\text{m}"
+       ],
+       [
+        "C_{ijkl}",
+        "Fourth-rank elastic stiffness tensor components",
+        "\\text{N/m}^2\\text{ (Pa)}"
+       ]
+      ]
+     },
+     {
+      "name": "Christoffel Eigenvalue Equation",
+      "tex": "\\sum_{k} \\left( \\Gamma_{ik}(\\hat{\\mathbf{n}}) - \\rho v^2 \\delta_{ik} \\right) e_k = 0, \\quad \\Gamma_{ik} = \\sum_{j,l} C_{ijkl} n_j n_l",
+      "meaning": "Determines the three acoustic phase velocities $v$ and mutually orthogonal polarization vectors $\\mathbf{e}$ for any propagation unit vector $\\hat{\\mathbf{n}}$ in an anisotropic crystal.",
+      "vars": [
+       [
+        "\\Gamma_{ik}",
+        "Christoffel acoustic tensor",
+        "\\text{N/m}^2"
+       ],
+       [
+        "\\hat{\\mathbf{n}}",
+        "Unit vector along the wavevector $\\mathbf{q}$",
+        "1"
+       ],
+       [
+        "v",
+        "Elastic phase velocity (sound speed)",
+        "\\text{m/s}"
+       ],
+       [
+        "e_k",
+        "$k$-th component of unit polarization vector",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Sound Speeds in Cubic Crystals ($[100]$ and $[110]$)",
+      "tex": "v_L^{[100]} = \\sqrt{\\frac{C_{11}}{\\rho}}, \\quad v_T^{[100]} = \\sqrt{\\frac{C_{44}}{\\rho}}, \\quad v_{T2}^{[110]} = \\sqrt{\\frac{C_{11}-C_{12}}{2\\rho}}",
+      "meaning": "Along $[100]$ the two transverse modes are degenerate, while along $[110]$ the $[1\\bar{1}0]$-polarized shear mode ($v_{T2}$) splits from the $[001]$-polarized mode ($v_{T1} = \\sqrt{C_{44}/\\rho}$).",
+      "vars": [
+       [
+        "C_{11}, C_{12}, C_{44}",
+        "Cubic elastic stiffness constants (Voigt notation)",
+        "\\text{Pa}"
+       ],
+       [
+        "v_L, v_T",
+        "Longitudinal and transverse sound speeds",
+        "\\text{m/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Isotropic Solid Sound Speeds",
+      "tex": "v_L = \\sqrt{\\frac{B + \\frac{4}{3}G}{\\rho}}, \\quad v_T = \\sqrt{\\frac{G}{\\rho}}",
+      "meaning": "Sound speeds when the medium is elastically isotropic ($A = 1$); mechanical stability ($B, G > 0$) guarantees $v_L > \\sqrt{4/3}\\,v_T$.",
+      "vars": [
+       [
+        "B",
+        "Bulk modulus",
+        "\\text{Pa}"
+       ],
+       [
+        "G",
+        "Shear modulus",
+        "\\text{Pa}"
+       ],
+       [
+        "\\rho",
+        "Mass density",
+        "\\text{kg/m}^3"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from Newton's second law for an infinitesimal volume element of a continuum: $\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_j \\frac{\\partial \\sigma_{ij}}{\\partial x_j}$.",
+     "Insert generalized Hooke's law $\\sigma_{ij} = \\sum_{k,l} C_{ijkl} e_{kl}$ with linear strain $e_{kl} = \\frac{1}{2}\\left(\\frac{\\partial u_k}{\\partial x_l} + \\frac{\\partial u_l}{\\partial x_k}\\right)$. Using the symmetry $C_{ijkl} = C_{ijlk}$ gives $\\rho \\frac{\\partial^2 u_i}{\\partial t^2} = \\sum_{j,k,l} C_{ijkl} \\frac{\\partial^2 u_k}{\\partial x_j \\partial x_l}$.",
+     "Substitute a plane-wave ansatz $u_k(\\mathbf{r},t) = e_k \\exp[i(\\mathbf{q}\\cdot\\mathbf{r} - \\omega t)]$ with $\\mathbf{q} = q\\hat{\\mathbf{n}}$ and $v = \\omega/q$ to obtain the $3\\times 3$ symmetric eigenvalue problem $\\sum_k (\\Gamma_{ik} - \\rho v^2 \\delta_{ik}) e_k = 0$.",
+     "Apply cubic symmetry (leaving only $C_{11}, C_{12}, C_{44}$). For $\\hat{\\mathbf{n}} = (1,0,0)$, $\\Gamma$ is diagonal with entries $(C_{11}, C_{44}, C_{44})$, yielding $v_L^{[100]} = \\sqrt{C_{11}/\\rho}$ and doubly degenerate $v_T^{[100]} = \\sqrt{C_{44}/\\rho}$.",
+     "For $\\hat{\\mathbf{n}} = \\frac{1}{\\sqrt{2}}(1,1,0)$, $\\Gamma_{11}=\\Gamma_{22}=\\frac{C_{11}+C_{44}}{2}$, $\\Gamma_{12}=\\Gamma_{21}=\\frac{C_{12}+C_{44}}{2}$, and $\\Gamma_{33}=C_{44}$. Diagonalizing $\\Gamma$ yields $v_L^{[110]} = \\sqrt{\\frac{C_{11}+C_{12}+2C_{44}}{2\\rho}}$ plus two split transverse modes: $v_{T1}^{[110]} = \\sqrt{\\frac{C_{44}}{\\rho}}$ (polarized along $[001]$) and $v_{T2}^{[110]} = \\sqrt{\\frac{C_{11}-C_{12}}{2\\rho}}$ (polarized along $[1\\bar{1}0]$)."
+    ],
+    "example": "Compute the elastic wave speeds in single-crystal silicon (Si, cubic) along $[100]$ and $[110]$ at room temperature, given $C_{11} = 1.66\\times 10^{11}\\,\\text{Pa}$, $C_{12} = 0.64\\times 10^{11}\\,\\text{Pa}$, $C_{44} = 0.80\\times 10^{11}\\,\\text{Pa}$, and $\\rho = 2330\\,\\text{kg/m}^3$. Along $[100]$: $v_L^{[100]} = \\sqrt{1.66\\times 10^{11}/2330} = \\sqrt{7.124\\times 10^7} \\approx 8.44\\times 10^3\\,\\text{m/s}$, and the doubly degenerate shear speed is $v_T^{[100]} = \\sqrt{0.80\\times 10^{11}/2330} \\approx 5.86\\times 10^3\\,\\text{m/s}$. Along $[110]$: the effective longitudinal modulus is $(166+64+160)/2 = 195\\,\\text{GPa}$, giving $v_L^{[110]} = \\sqrt{1.95\\times 10^{11}/2330} \\approx 9.15\\times 10^3\\,\\text{m/s}$; the $[001]$-polarized shear mode has $v_{T1}^{[110]} = 5.86\\times 10^3\\,\\text{m/s}$, while the $[1\\bar{1}0]$-polarized mode has effective modulus $(166-64)/2 = 51\\,\\text{GPa}$ and $v_{T2}^{[110]} = \\sqrt{0.51\\times 10^{11}/2330} \\approx 4.68\\times 10^3\\,\\text{m/s}$. The splitting reflects silicon's Zener anisotropy ratio $A = 2C_{44}/(C_{11}-C_{12}) = 1.57 \\neq 1$.",
+    "numbers": "Typical solid sound speeds are $v_L \\sim 3\\text{--}12\\,\\text{km/s}$ and $v_T \\sim 1.5\\text{--}7\\,\\text{km/s}$ (e.g., Al: $v_L \\approx 6.4\\,\\text{km/s}, v_T \\approx 3.1\\,\\text{km/s}$; Cu: $v_L^{[100]} \\approx 4.33\\,\\text{km/s}$; diamond reaches $v_L \\approx 18\\,\\text{km/s}$; soft Pb has $v_L \\approx 2.2\\,\\text{km/s}$).",
+    "history": "In the 1820s, Navier, Cauchy, and Poisson formulated linear continuum elasticity and predicted distinct longitudinal and transverse waves in solids, later extended to anisotropic crystals by Green (1839) and Christoffel (1877). Beyond solid-state physics, this theory enabled seismologists to deduce Earth's liquid outer core from the absence of transmitted shear (S) waves.",
+    "applications": "Ultrasonic pulse-echo measurements determine the full set of single-crystal elastic constants from directional sound speeds, while surface acoustic wave (SAW) and bulk acoustic wave (BAW) resonators form key RF filters in modern smartphones.",
+    "misconceptions": [
+     "Misconception: 'Because cubic crystals are optically isotropic, their elastic wave speeds are also isotropic.' Correction: Dielectric permittivity is a second-rank tensor forced to be scalar by cubic symmetry, whereas stiffness is a fourth-rank tensor with three independent constants; elastic isotropy holds only if $2C_{44} = C_{11}-C_{12}$.",
+     "Misconception: 'Every elastic wave in a crystal is either purely longitudinal or purely transverse.' Correction: Pure L and T modes occur along high-symmetry axes (such as $[100], [110], [111]$ in cubic crystals); along generic directions the Christoffel eigenvectors are quasi-longitudinal and quasi-transverse.",
+     "Misconception: 'Transverse waves can travel faster than longitudinal waves in an isotropic solid.' Correction: Thermodynamic stability requires $B > 0$ and $G > 0$, strictly enforcing $v_L > \\sqrt{4/3}\\,v_T$."
+    ],
+    "quiz": [
+     {
+      "q": "Why can solids support transverse acoustic waves whereas ideal liquids and gases only support longitudinal sound waves?",
+      "options": [
+       "Fluids have zero bulk modulus",
+       "Solids have a non-zero shear modulus providing a restoring force against shear deformation",
+       "Atomic spacing is much larger in solids than in liquids",
+       "Longitudinal waves require no medium while transverse waves do"
+      ],
+      "answer": 1,
+      "explain": "Transverse waves rely on shear restoring forces; ideal fluids have zero static shear modulus ($G=0$), so $v_T = \\sqrt{G/\\rho} = 0$."
+     },
+     {
+      "q": "Along $[110]$ in a cubic crystal, the two transverse sound speeds are $\\sqrt{C_{44}/\\rho}$ and $\\sqrt{(C_{11}-C_{12})/(2\\rho)}$. When do these two transverse branches become degenerate?",
+      "options": [
+       "When $C_{12} = 0$",
+       "When $C_{11} = C_{44}$",
+       "When $2C_{44} = C_{11} - C_{12}$ (elastic isotropy)",
+       "They are always degenerate in every cubic crystal"
+      ],
+      "answer": 2,
+      "explain": "Setting $C_{44} = (C_{11}-C_{12})/2$ gives $2C_{44} = C_{11}-C_{12}$, corresponding to a Zener anisotropy ratio $A = 1$ (isotropic elasticity)."
+     },
+     {
+      "q": "Under what condition does the non-dispersive continuum elastic wave relation $\\omega = vq$ break down significantly?",
+      "options": [
+       "When the wavelength $\\lambda$ becomes comparable to the lattice spacing $a$ ($qa \\sim \\pi$)",
+       "When the frequency drops below $1\\,\\text{kHz}$",
+       "When the crystal is cooled close to $0\\,\\text{K}$",
+       "When the crystal has a monatomic fcc lattice"
+      ],
+      "answer": 0,
+      "explain": "Continuum elasticity assumes displacements vary slowly over atomic scales ($\\lambda \\gg a$). Once $\\lambda \\sim a$, lattice discreteness introduces strong dispersion and $\\omega(q)$ bends away from linear."
+     }
+    ]
+   }
+  },
+  "monatomic_chain": {
+   "zh": {
+    "summary": "一维单原子链在简谐与最近邻近似下呈现正弦型色散关系，揭示了第一布里渊区的周期性、色散效应以及布里渊区边界处的驻波截止。",
+    "analogy": "把晶体想象成一排用相同弹簧串起来的钢珠。当拨动幅度缓慢起伏（长波）时，钢珠链像一根均匀弹性绳一样匀速传波；但当波长缩短到相邻两颗钢珠的距离（$\\lambda = 2a$）时，相邻钢珠完全反相来回碰撞，波不再向前传播，而是形成原地振动的驻波。这个类比在物理图像上极佳，但忽略了两件真实晶体中常见的事：第一，原子间常存在次近邻甚至长程相互作用（如金属中通过传导电子传递的力），会改变正弦曲线的形状；第二，大振幅下弹簧不再线性（非谐性），导致声子相互散射与热膨胀。",
+    "principle": [
+     "考虑由 $N$ 个质量均为 $M$、平衡间距为 $a$ 的相同原子组成的一维晶格，假设仅存在最近邻谐振相互作用（恢复力常数为 $K$）。在简谐近似（势能展开截断至位移二次项）下，第 $n$ 个原子的小位移 $u_n(t)$ 仅受左右两近邻拉力支配，满足线性耦合常微分方程组 $M\\ddot{u}_n = K(u_{n+1} + u_{n-1} - 2u_n)$。",
+     "代入格波（平面波）试探解 $u_n(t) = A e^{i(qna - \\omega t)}$，得到核心色散关系 $\\omega(q) = 2\\sqrt{K/M}\\,|\\sin(qa/2)|$。在长波极限 $qa \\ll 1$ 时，$\\sin(qa/2) \\approx qa/2$，色散退化为线性关系 $\\omega \\approx v_s |q|$，其中声速 $v_s = a\\sqrt{K/M}$，无缝衔接连续介质弹性波。随着 $q$ 增大，曲线向下弯曲，群速度 $v_g = d\\omega/dq = v_s \\cos(qa/2)$ 持续减小，表现为明显的色散效应。",
+     "由于原子仅存在于离散格点 $x_n = na$ 上，将波矢平移任意倒格矢 $G = 2\\pi m/a$（$m\\in\\mathbb{Z}$）后，相位因子 $e^{i(q+G)na} = e^{iqna}$ 完全不变，描述的是完全相同的原子运动（离散采样混叠）。因此所有物理上独立的振动模式均唯一落入第一布里渊区 $-\\pi/a < q \\le \\pi/a$ 内；配合玻恩-冯·卡门周期性边界条件 $u_{n+N}=u_n$，允许的波矢为 $q = 2\\pi m/(Na)$，总数恰好等于原子自由度数 $N$。",
+     "当波矢抵达布里渊区边界 $q = \\pm \\pi/a$ 时，波长 $\\lambda = 2a$，频率达到截止上限 $\\omega_{\\max} = 2\\sqrt{K/M}$，此时群速度 $v_g = 0$。这相当于晶格波满足一维布拉格反射条件，前进波与反射波叠加为驻波，相邻原子严格反相运动（$u_{n+1} = -u_n$）。在交互动画中，拖动波矢滑块 $q$ 从 $0$ 增至 $\\pi/a$，可以看到波形从平缓行波逐渐变慢并在边界处“定住”成原地反相拍打的驻波；继续将 $q$ 拖过 $\\pi/a$ 时，虽然连续虚线包络振荡更快，但实际原子的位移序列会精确折回第一布里渊区内的等效波矢。"
+    ],
+    "equations": [
+     {
+      "name": "一维单原子链运动方程",
+      "tex": "M \\frac{d^2 u_n}{dt^2} = K(u_{n+1} + u_{n-1} - 2u_n)",
+      "meaning": "简谐近似与最近邻中心力模型下第 $n$ 个原子的牛顿运动方程；大振幅非谐效应和次近邻作用未计入。",
+      "vars": [
+       [
+        "M",
+        "单个原子质量",
+        "\\text{kg}"
+       ],
+       [
+        "u_n",
+        "第 $n$ 个原子偏离平衡位置的位移",
+        "\\text{m}"
+       ],
+       [
+        "K",
+        "最近邻等效弹簧恢复力常数",
+        "\\text{N/m}"
+       ]
+      ]
+     },
+     {
+      "name": "单原子链色散关系",
+      "tex": "\\omega(q) = 2\\sqrt{\\frac{K}{M}}\\left|\\sin\\left(\\frac{qa}{2}\\right)\\right|",
+      "meaning": "给出角频率 $\\omega$ 随波矢 $q$ 的周期性色散函数，周期为 $2\\pi/a$，独立波矢限于第一布里渊区 $(-\\pi/a, \\pi/a]$，存在最高截止频率 $\\omega_{\\max} = 2\\sqrt{K/M}$。",
+      "vars": [
+       [
+        "\\omega",
+        "格波角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "q",
+        "一维波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a",
+        "晶格常数（平衡原子间距）",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "相速度与群速度",
+      "tex": "v_p = \\frac{\\omega}{q}, \\quad v_g = \\frac{d\\omega}{dq} = a\\sqrt{\\frac{K}{M}}\\cos\\left(\\frac{qa}{2}\\right) \\quad (0 \\le q \\le \\frac{\\pi}{a})",
+      "meaning": "长波极限下 $v_p = v_g = v_s = a\\sqrt{K/M}$ 无色散；随 $q$ 增大，能量传播速度 $v_g$ 下降，在布里渊区边界 $q = \\pi/a$ 降为零（驻波）。",
+      "vars": [
+       [
+        "v_p",
+        "相速度",
+        "\\text{m/s}"
+       ],
+       [
+        "v_g",
+        "群速度（能量传播速度）",
+        "\\text{m/s}"
+       ],
+       [
+        "v_s",
+        "长波声速 $a\\sqrt{K/M}$",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出简谐近似与最近邻相互作用下第 $n$ 个原子的受力：$F_n = K(u_{n+1} - u_n) + K(u_{n-1} - u_n)$，由牛顿第二定律得 $M\\ddot{u}_n = K(u_{n+1} + u_{n-1} - 2u_n)$。",
+     "利用晶格平移对称性，设行波形式试探解 $u_n(t) = A e^{i(qna - \\omega t)}$，代入运动方程并对时间求二阶导数。",
+     "消去公共因子 $A e^{i(qna - \\omega t)}$，得 $-M\\omega^2 = K(e^{iqa} + e^{-iqa} - 2) = 2K(\\cos qa - 1)$。",
+     "应用三角半角恒等式 $1 - \\cos qa = 2\\sin^2(qa/2)$，化简为 $M\\omega^2 = 4K\\sin^2(qa/2)$。",
+     "两边开方并取正频率，得到色散关系 $\\omega(q) = 2\\sqrt{K/M}\\,|\\sin(qa/2)|$；对 $q$ 求导即得群速度 $v_g = a\\sqrt{K/M}\\cos(qa/2)$，在 $q\\to 0$ 时还原为声速 $v_s = a\\sqrt{K/M}$，在 $q=\\pi/a$ 时 $v_g=0$。",
+     "施加玻恩-冯·卡门周期性边界条件 $u_{n+N} = u_n \\implies e^{iqNa} = 1$，得离散波矢 $q = \\frac{2\\pi m}{Na}$，在 $(-\\pi/a, \\pi/a]$ 内恰好包含 $N$ 个独立简正模式。"
+    ],
+    "example": "用一维单原子链近似估算铜（Cu）沿 $[100]$ 方向的纵波色散。铜原子质量 $M = 63.55\\,\\text{u} = 1.055\\times 10^{-25}\\,\\text{kg}$，面心立方晶格常数 $a_0 = 3.61\\,\\text{Å}$，沿 $[100]$ 的 $(200)$ 晶面间距 $a = a_0/2 = 1.805\\times 10^{-10}\\,\\text{m}$，长波纵波声速 $v_s = 4330\\,\\text{m/s}$。首先由 $v_s = a\\sqrt{K/M}$ 反推出等效面间恢复力常数：$\\sqrt{K/M} = v_s/a = 4330/(1.805\\times 10^{-10}) = 2.40\\times 10^{13}\\,\\text{s}^{-1}$，故 $K = M(v_s/a)^2 = 1.055\\times 10^{-25}\\times (2.40\\times 10^{13})^2 \\approx 60.7\\,\\text{N/m}$。由此得布里渊区边界最高角频率 $\\omega_{\\max} = 2v_s/a = 4.80\\times 10^{13}\\,\\text{rad/s}$，对应最高频率 $f_{\\max} = \\omega_{\\max}/(2\\pi) \\approx 7.64\\,\\text{THz}$（实验非弹性中子散射测得的 Cu $[100]$ 纵波边界频率约为 $7.2\\,\\text{THz}$，微小差异来自次近邻相互作用）。在半布里渊区处 $q = \\pi/(2a)$，频率 $f = 7.64\\sin(\\pi/4) = 5.40\\,\\text{THz}$，群速度降至 $v_g = 4330\\cos(\\pi/4) \\approx 3.06\\times 10^3\\,\\text{m/s}$，而相速度为 $v_p = \\frac{2\\sqrt{2}}{\\pi}v_s \\approx 3.90\\times 10^3\\,\\text{m/s}$。",
+    "numbers": "典型单原子晶体的最高声学频率 $f_{\\max} \\sim 3\\text{--}15\\,\\text{THz}$（角频率 $\\omega_{\\max} \\sim 2\\text{--}10\\times 10^{13}\\,\\text{rad/s}$，对应特征温度 $\\hbar\\omega_{\\max}/k_B \\sim 100\\text{--}700\\,\\text{K}$）；等效弹簧常数 $K \\sim 10\\text{--}100\\,\\text{N/m}$。",
+    "history": "1912年，玻恩（Born）和冯·卡门（von Kármán）提出了离散晶格动力学模型与周期性边界条件，首次给出真实晶格的色散关系，弥补了同年德拜连续介质热容模型的短波近似不足。1930年布里渊（Brillouin）将周期势中波矢的独立区间系统化为布里渊区；20世纪50年代，布罗克豪斯（Brockhouse）利用非弹性中子散射直接测绘出金属的声子色散曲线并因此获1994年诺贝尔物理学奖。",
+    "applications": "该模型是理解声子热容、热导率及金属电阻率温度依赖的最小可解原型，也直接启发了人工声子晶体带隙滤波器与微机电谐振阵列的设计。",
+    "misconceptions": [
+     "误区：“$q > \\pi/a$ 对应波长更短、频率更高的物理振动模式。”纠正：晶格只在离散格点 $x_n = na$ 上有原子，任何超出第一布里渊区的波矢都等价于减去某个倒格矢 $2\\pi m/a$ 后的第一布里渊区内波矢，描述的是完全相同的原子运动。",
+     "误区：“在布里渊区边界 $q = \\pi/a$ 处群速度 $v_g = 0$，说明原子停止振动了。”纠正：$v_g = 0$ 表示波的能量净传输速度为零，原子实际上正以最高频率 $\\omega_{\\max}$ 做相邻反相的剧烈驻波振动。",
+     "误区：“最近邻单原子链的正弦色散曲线对所有金属都精确成立。”纠正：在真实金属中，自由电子屏蔽可导致次近邻及更远近邻的等效相互作用，在声子色散曲线上甚至会在 $q = 2k_F$ 附近出现科恩（Kohn）反常。"
+    ],
+    "quiz": [
+     {
+      "q": "在一维单原子链（晶格常数 $a$）中，波矢 $q_1 = \\frac{3\\pi}{2a}$ 所描述的原子位移状态与第一布里渊区内哪个波矢完全等价？",
+      "options": [
+       "$q = +\\frac{\\pi}{2a}$",
+       "$q = -\\frac{\\pi}{2a}$",
+       "$q = 0$",
+       "$q = \\frac{\\pi}{a}$"
+      ],
+      "answer": 1,
+      "explain": "相差一个倒格矢 $G = 2\\pi/a$ 的波矢物理等价：$q_1 - \\frac{2\\pi}{a} = \\frac{3\\pi}{2a} - \\frac{2\\pi}{a} = -\\frac{\\pi}{2a}$，它们在所有格点 $x_n = na$ 给出相同的相位与传播方向。"
+     },
+     {
+      "q": "若将一维单原子链的原子质量 $M$ 增大为原来的 $4$ 倍，而弹簧常数 $K$ 和晶格常数 $a$ 保持不变，最高截止频率 $\\omega_{\\max}$ 和长波声速 $v_s$ 如何变化？",
+      "options": [
+       "两者都变为原来的 $1/2$",
+       "两者都变为原来的 $1/4$",
+       "$\\omega_{\\max}$ 减半，$v_s$ 不变",
+       "两者都不变"
+      ],
+      "answer": 0,
+      "explain": "$\\omega_{\\max} = 2\\sqrt{K/M}$ 且 $v_s = a\\sqrt{K/M}$，两者都与 $M^{-1/2}$ 成正比，质量增大 $4$ 倍后两者均减半。"
+     },
+     {
+      "q": "在第一布里渊区边界 $q = \\pi/a$ 处，单原子链的振动模式具有什么物理特征？",
+      "options": [
+       "所有原子同相平动，$\\omega = 0$",
+       "相邻原子反相振动，形成群速度 $v_g = 0$ 的驻波",
+       "群速度达到最大值 $v_g = v_s$",
+       "相速度与群速度相等"
+      ],
+      "answer": 1,
+      "explain": "当 $q = \\pi/a$ 时，相邻原子相位差为 $qa = \\pi$（严格反相），$\\cos(qa/2) = 0$ 使群速度为零，对应一维布拉格反射形成的驻波。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Under harmonic nearest-neighbor coupling, a 1D monatomic chain exhibits a sinusoidal dispersion relation that introduces the first Brillouin zone, wave dispersion, and a standing-wave frequency cutoff at the zone boundary.",
+    "analogy": "Picture a row of identical steel beads linked by identical springs. Long, gentle ripples glide down the chain at a constant sound speed just like waves on a uniform elastic rope, but once the wavelength shrinks to twice the bead spacing ($\\lambda = 2a$), every bead bounces exactly out of phase with its neighbors and the wave stalls into a standing vibration. This picture is remarkably accurate, yet real crystals depart from it in two ways: longer-range couplings beyond nearest neighbors distort the pure sine curve, and large-amplitude anharmonicity causes waves to scatter off one another and drives thermal expansion.",
+    "principle": [
+     "Consider a 1D chain of $N$ identical atoms of mass $M$ spaced by $a$, coupled only to their nearest neighbors with harmonic spring constant $K$. Within the harmonic approximation (truncating the interatomic potential at quadratic order in displacements), Newton's second law for small displacements $u_n(t)$ gives the coupled linear system $M\\ddot{u}_n = K(u_{n+1} + u_{n-1} - 2u_n)$.",
+     "Inserting a plane-wave ansatz $u_n(t) = A e^{i(qna - \\omega t)}$ yields the dispersion relation $\\omega(q) = 2\\sqrt{K/M}\\,|\\sin(qa/2)|$. In the long-wavelength limit ($qa \\ll 1$), $\\sin(qa/2) \\approx qa/2$ recovers the non-dispersive acoustic relation $\\omega \\approx v_s |q|$ with sound speed $v_s = a\\sqrt{K/M}$. As $q$ increases, the curve bends downward and the group velocity $v_g = d\\omega/dq = v_s \\cos(qa/2)$ drops steadily, revealing lattice dispersion.",
+     "Because atoms reside only at discrete sites $x_n = na$, shifting $q$ by any reciprocal lattice vector $G = 2\\pi m/a$ ($m \\in \\mathbb{Z}$) leaves $e^{iqna}$ unchanged at every atom and represents the exact same physical motion (discrete aliasing). All physically distinct modes therefore lie inside the first Brillouin zone $-\\pi/a < q \\le \\pi/a$. Imposing Born–von Kármán periodic boundary conditions $u_{n+N} = u_n$ restricts $q = 2\\pi m/(Na)$, giving exactly $N$ independent normal modes—matching the $N$ degrees of freedom.",
+     "At the zone boundary $q = \\pm \\pi/a$ ($\\lambda = 2a$), the frequency reaches its maximum cutoff $\\omega_{\\max} = 2\\sqrt{K/M}$ and the group velocity vanishes ($v_g = 0$). Here the lattice wave undergoes 1D Bragg reflection, forming a standing wave with adjacent atoms oscillating $180^\\circ$ out of phase ($u_{n+1} = -u_n$). In the interactive animation, dragging the wavevector slider from $0$ to $\\pi/a$ shows the traveling wave slowing down until it locks into an alternating standing oscillation at the zone edge; pushing $q$ past $\\pi/a$ makes the dashed continuous envelope oscillate faster while the actual atomic displacements fold back identically to a wavevector inside the first Brillouin zone."
+    ],
+    "equations": [
+     {
+      "name": "Equation of Motion (1D Monatomic Chain)",
+      "tex": "M \\frac{d^2 u_n}{dt^2} = K(u_{n+1} + u_{n-1} - 2u_n)",
+      "meaning": "Newton's second law for atom $n$ under the harmonic and nearest-neighbor approximations; neglects anharmonic terms and beyond-nearest-neighbor couplings.",
+      "vars": [
+       [
+        "M",
+        "Atomic mass",
+        "\\text{kg}"
+       ],
+       [
+        "u_n",
+        "Displacement of atom $n$ from equilibrium",
+        "\\text{m}"
+       ],
+       [
+        "K",
+        "Nearest-neighbor harmonic force constant",
+        "\\text{N/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Monatomic Chain Dispersion Relation",
+      "tex": "\\omega(q) = 2\\sqrt{\\frac{K}{M}}\\left|\\sin\\left(\\frac{qa}{2}\\right)\\right|",
+      "meaning": "Periodic dispersion relation with period $2\\pi/a$; unique modes occupy the first Brillouin zone $(-\\pi/a, \\pi/a]$ and are bounded by the cutoff $\\omega_{\\max} = 2\\sqrt{K/M}$.",
+      "vars": [
+       [
+        "\\omega",
+        "Angular frequency of the lattice wave",
+        "\\text{rad/s}"
+       ],
+       [
+        "q",
+        "1D wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a",
+        "Equilibrium lattice spacing",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Phase and Group Velocities",
+      "tex": "v_p = \\frac{\\omega}{q}, \\quad v_g = \\frac{d\\omega}{dq} = a\\sqrt{\\frac{K}{M}}\\cos\\left(\\frac{qa}{2}\\right) \\quad (0 \\le q \\le \\frac{\\pi}{a})",
+      "meaning": "Both velocities equal $v_s = a\\sqrt{K/M}$ as $q \\to 0$; dispersion reduces energy transport speed $v_g$ until it vanishes at the zone boundary $q = \\pi/a$.",
+      "vars": [
+       [
+        "v_p",
+        "Phase velocity",
+        "\\text{m/s}"
+       ],
+       [
+        "v_g",
+        "Group velocity (energy transport speed)",
+        "\\text{m/s}"
+       ],
+       [
+        "v_s",
+        "Long-wavelength sound speed $a\\sqrt{K/M}$",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the harmonic nearest-neighbor restoring force on atom $n$: $F_n = K(u_{n+1} - u_n) + K(u_{n-1} - u_n)$, giving $M\\ddot{u}_n = K(u_{n+1} + u_{n-1} - 2u_n)$.",
+     "Exploit discrete translational symmetry with the traveling-wave ansatz $u_n(t) = A e^{i(qna - \\omega t)}$ and differentiate twice in time.",
+     "Cancel the common factor $A e^{i(qna - \\omega t)}$ to obtain $-M\\omega^2 = K(e^{iqa} + e^{-iqa} - 2) = 2K(\\cos qa - 1)$.",
+     "Use the half-angle identity $1 - \\cos qa = 2\\sin^2(qa/2)$ to rewrite this as $M\\omega^2 = 4K\\sin^2(qa/2)$.",
+     "Take the positive square root to get $\\omega(q) = 2\\sqrt{K/M}\\,|\\sin(qa/2)|$. Differentiating gives $v_g = a\\sqrt{K/M}\\cos(qa/2)$, recovering $v_s = a\\sqrt{K/M}$ as $q \\to 0$ and $v_g = 0$ at $q = \\pi/a$.",
+     "Apply Born–von Kármán periodic boundary conditions $u_{n+N} = u_n \\implies e^{iqNa} = 1$, which quantizes $q = \\frac{2\\pi m}{Na}$ and yields exactly $N$ independent normal modes inside $(-\\pi/a, \\pi/a]$."
+    ],
+    "example": "Model the longitudinal acoustic dispersion of copper (Cu) along $[100]$ as a 1D chain of $(200)$ atomic planes. Given atomic mass $M = 63.55\\,\\text{u} = 1.055\\times 10^{-25}\\,\\text{kg}$, interplanar spacing $a = a_0/2 = 1.805\\times 10^{-10}\\,\\text{m}$ ($a_0 = 3.61\\,\\text{Å}$), and longitudinal sound speed $v_s = 4330\\,\\text{m/s}$, we first extract $\\sqrt{K/M} = v_s/a = 4330/(1.805\\times 10^{-10}) = 2.40\\times 10^{13}\\,\\text{s}^{-1}$, giving an effective interplanar force constant $K = M(v_s/a)^2 \\approx 60.7\\,\\text{N/m}$. The zone-boundary cutoff is $\\omega_{\\max} = 2v_s/a = 4.80\\times 10^{13}\\,\\text{rad/s}$, or $f_{\\max} = \\omega_{\\max}/(2\\pi) \\approx 7.64\\,\\text{THz}$ (remarkably close to the measured Cu $[100]$ LA zone-boundary frequency of $\\approx 7.2\\,\\text{THz}$, with the slight offset coming from second-neighbor couplings). Midway to the zone boundary ($q = \\pi/(2a)$), $f = 7.64\\sin(\\pi/4) = 5.40\\,\\text{THz}$, while $v_g = 4330\\cos(\\pi/4) \\approx 3.06\\times 10^3\\,\\text{m/s}$ lags behind $v_p = \\frac{2\\sqrt{2}}{\\pi}v_s \\approx 3.90\\times 10^3\\,\\text{m/s}$.",
+    "numbers": "Typical monatomic crystal cutoff frequencies are $f_{\\max} \\sim 3\\text{--}15\\,\\text{THz}$ ($\\omega_{\\max} \\sim 2\\text{--}10\\times 10^{13}\\,\\text{rad/s}$, corresponding to characteristic temperatures $\\hbar\\omega_{\\max}/k_B \\sim 100\\text{--}700\\,\\text{K}$), with effective spring constants $K \\sim 10\\text{--}100\\,\\text{N/m}$.",
+    "history": "In 1912, Born and von Kármán formulated discrete lattice dynamics with periodic boundary conditions, overcoming the short-wavelength continuum limitation of Debye's contemporaneous specific-heat model. Brillouin (1930) formalized the zone scheme for waves in periodic structures, and in the 1950s Brockhouse directly mapped metallic phonon dispersion curves by inelastic neutron scattering (1994 Nobel Prize).",
+    "applications": "This model is the minimal solvable foundation for lattice heat capacity, thermal conductivity, and electron-phonon scattering, and directly inspires engineered phononic-crystal acoustic filters and MEMS resonator arrays.",
+    "misconceptions": [
+     "Misconception: 'Wavevectors with $q > \\pi/a$ represent shorter-wavelength, higher-frequency physical vibrations.' Correction: Displacements exist only at discrete sites $x_n = na$; any $q$ outside the first Brillouin zone is physically identical to $q - 2\\pi m/a$ inside it.",
+     "Misconception: 'Zero group velocity at $q = \\pi/a$ means the atoms stop moving.' Correction: $v_g = 0$ means net energy transport vanishes, while the atoms actually oscillate violently at the maximum frequency $\\omega_{\\max}$ in an out-of-phase standing wave.",
+     "Misconception: 'A pure sine curve exactly describes every monatomic metal.' Correction: Longer-range interatomic forces (mediated by conduction electrons) add higher Fourier harmonics $\\sin(nqa/2)$ and can even produce Kohn anomalies near $q = 2k_F$."
+    ],
+    "quiz": [
+     {
+      "q": "In a 1D monatomic chain of lattice spacing $a$, which wavevector inside the first Brillouin zone describes the exact same atomic motion as $q_1 = \\frac{3\\pi}{2a}$?",
+      "options": [
+       "$q = +\\frac{\\pi}{2a}$",
+       "$q = -\\frac{\\pi}{2a}$",
+       "$q = 0$",
+       "$q = \\frac{\\pi}{a}$"
+      ],
+      "answer": 1,
+      "explain": "Subtracting one reciprocal lattice vector $G = 2\\pi/a$ gives $q_1 - \\frac{2\\pi}{a} = -\\frac{\\pi}{2a}$, which produces identical displacements $e^{iqna}$ at every lattice site."
+     },
+     {
+      "q": "If the atomic mass $M$ in a 1D monatomic chain is quadrupled while $K$ and $a$ stay fixed, how do $\\omega_{\\max}$ and the sound speed $v_s$ change?",
+      "options": [
+       "Both decrease by a factor of $2$",
+       "Both decrease by a factor of $4$",
+       "$\\omega_{\\max}$ halves while $v_s$ stays unchanged",
+       "Neither changes"
+      ],
+      "answer": 0,
+      "explain": "Both $\\omega_{\\max} = 2\\sqrt{K/M}$ and $v_s = a\\sqrt{K/M}$ scale as $M^{-1/2}$, so quadrupling $M$ halves both quantities."
+     },
+     {
+      "q": "What characterizes the vibrational mode at the Brillouin zone boundary $q = \\pi/a$?",
+      "options": [
+       "All atoms translate together in phase with $\\omega = 0$",
+       "Adjacent atoms oscillate $180^\\circ$ out of phase in a standing wave with $v_g = 0$",
+       "The group velocity reaches its maximum value $v_s$",
+       "Phase velocity equals group velocity"
+      ],
+      "answer": 1,
+      "explain": "At $q = \\pi/a$, the inter-site phase shift is $qa = \\pi$ (strictly out of phase) and $\\cos(qa/2) = 0$, giving a Bragg-reflected standing wave with zero group velocity."
+     }
+    ]
+   }
+  },
+  "diatomic_chain": {
+   "zh": {
+    "summary": "每个原胞含两个不同原子的双原子链把色散关系分裂为低频声学支与高频光学支，并在布里渊区边界打开禁止弹性波传播的频率带隙。",
+    "analogy": "设想用相同的弹簧把保龄球和网球交替串成一长串。如果轻推整条链，相邻的保龄球和网球会步调一致地一起摆动，像普通声波一样向前传播（声学支）；但你也可以让每个保龄球和旁边的网球互相面对面“对撞”弹跳，同时质心几乎不动（光学支）——如果两种球带相反电荷，这种高频对振就能与红外光直接共振。然而一维短程弹簧类比有局限：在真实三维离子晶体（如 NaCl、GaAs）中，长程库仑偶极场会在 $q\\to 0$ 处进一步把纵光学支（LO）推高到横光学支（TO）之上。",
+    "principle": [
+     "考虑原胞长度为 $a$ 的一维复式晶格，每个原胞含质量不同的两个原子 $M_1 > M_2$（间距为 $a/2$），最近邻均由相同恢复力常数 $K$ 的简谐弹簧连接。此时系统每个原胞有 $2$ 个自由度，运动方程是一对耦合方程组，代入格波解后得到的 $2\\times 2$ 动力学矩阵本征方程给出两支截然不同的色散曲线：低频的声学支 $\\omega_-(q)$ 和高频的光学支 $\\omega_+(q)$。",
+     "在长波极限 $q \\to 0$ 下，两支模式的原子运动截然不同。声学支满足 $\\omega_-(q) \\approx v_s |q|$，且两原子振幅比 $U/V \\to +1$，即原胞内两原子同相整体运动，对应宏观弹性声波，声速 $v_s = a\\sqrt{K/[2(M_1+M_2)]}$。光学支则在 $q=0$ 处保持有限高频 $\\omega_+(0) = \\sqrt{2K(1/M_1 + 1/M_2)} = \\sqrt{2K/\\mu}$（$\\mu$ 为约化质量），振幅比满足 $M_1 U + M_2 V = 0$——两原子严格反相振动、原胞质心静止。在离子晶体中，这种反相相对位移产生振荡电偶极矩，能强烈吸收或反射红外电磁波，“光学支”由此得名。",
+     "在第一布里渊区边界 $q = \\pm \\pi/a$ 处，方程中的耦合项 $2K\\cos(qa/2)$ 恰好为零，两类原子完全解耦：声学支顶端 $\\omega_-(\\pi/a) = \\sqrt{2K/M_1}$ 中仅重原子 $M_1$ 振动、轻原子 $M_2$ 静止；光学支底端 $\\omega_+(\\pi/a) = \\sqrt{2K/M_2}$ 中仅轻原子 $M_2$ 振动、重原子 $M_1$ 静止。两频率之间形成宽度为 $\\sqrt{2K/M_2} - \\sqrt{2K/M_1}$ 的声子带隙（禁带），落入带隙内的频率对应复波矢的倏逝波，无法在无限大晶体中传播。",
+     "在交互动画中，拖动质量比滑块 $M_1/M_2$ 趋向 $1$ 时，可以看到带隙不断收窄并在 $M_1 = M_2$ 时完全闭合——此时光学支实质上只是单原子链色散曲线从 $[\\pi/a, 2\\pi/a]$ 折叠回新布里渊区的结果；增大 $M_1/M_2$ 时带隙迅速拓宽。将波矢滑块置于 $q \\approx 0$ 并切换声学支/光学支，可以直观对比“同相长波漂移”与“反相质心静止对振”；移至 $q = \\pi/a$ 时，则会看到一类原子剧烈振荡而另一类原子纹丝不动。需注意，即使质量相同但弹簧常数交替不等（$K_1 \\neq K_2$，如反式聚乙炔），同样会打开带隙。"
+    ],
+    "equations": [
+     {
+      "name": "双原子链耦合运动方程",
+      "tex": "M_1 \\ddot{u}_n = K(v_n + v_{n-1} - 2u_n), \\quad M_2 \\ddot{v}_n = K(u_{n+1} + u_n - 2v_n)",
+      "meaning": "简谐与等最近邻力常数假设下，第 $n$ 个原胞内重原子（$u_n$）与轻原子（$v_n$）的耦合运动方程。",
+      "vars": [
+       [
+        "M_1, M_2",
+        "原胞内两类原子质量（设 $M_1 > M_2$）",
+        "\\text{kg}"
+       ],
+       [
+        "u_n, v_n",
+        "第 $n$ 个原胞中两原子的位移",
+        "\\text{m}"
+       ],
+       [
+        "K",
+        "最近邻恢复力常数",
+        "\\text{N/m}"
+       ]
+      ]
+     },
+     {
+      "name": "双原子链色散关系（光学支 $+$ 与声学支 $-$）",
+      "tex": "\\omega_\\pm^2(q) = K\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right) \\pm K\\sqrt{\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right)^2 - \\frac{4}{M_1 M_2}\\sin^2\\left(\\frac{qa}{2}\\right)}",
+      "meaning": "给出第一布里渊区 $(-\\pi/a, \\pi/a]$ 内的两支色散：正号为光学支，负号为声学支；忽略次近邻作用与离子晶体中的长程库仑力。",
+      "vars": [
+       [
+        "\\omega_+(q), \\omega_-(q)",
+        "光学支与声学支角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "a",
+        "原胞晶格常数（最近邻间距的 $2$ 倍）",
+        "\\text{m}"
+       ],
+       [
+        "q",
+        "一维波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "特征频率与频率带隙",
+      "tex": "\\omega_+(0) = \\sqrt{2K\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right)}, \\quad \\omega_+\\!\\left(\\frac{\\pi}{a}\\right) = \\sqrt{\\frac{2K}{M_2}}, \\quad \\omega_-\\!\\left(\\frac{\\pi}{a}\\right) = \\sqrt{\\frac{2K}{M_1}}",
+      "meaning": "刻画光学支最高点与带隙上下沿；仅当 $M_1 \\neq M_2$ 时存在禁带，带隙内无实波矢传播解。",
+      "vars": [
+       [
+        "\\omega_+(0)",
+        "布里渊区中心光学支频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\omega_\\pm(\\pi/a)",
+        "布里渊区边界的光学支底与声学支顶频率",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "$q=0$ 处光学支振幅比与长波声速",
+      "tex": "\\left.\\frac{U}{V}\\right|_{\\text{opt}, q=0} = -\\frac{M_2}{M_1}, \\quad v_s = a\\sqrt{\\frac{K}{2(M_1+M_2)}}",
+      "meaning": "光学支在 $q=0$ 时保持原胞质心静止（$M_1 U + M_2 V = 0$）；声学支在 $q\\to 0$ 时以总原胞质量 $M_1+M_2$ 决定声速。",
+      "vars": [
+       [
+        "U, V",
+        "两类原子的复振幅",
+        "\\text{m}"
+       ],
+       [
+        "v_s",
+        "声学支长波声速",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "令第 $n$ 个原胞中的原子 $1$ 位于 $na$、原子 $2$ 位于 $na+a/2$，代入带物理相位的平面波解 $u_n = U e^{i(qna - \\omega t)}$ 与 $v_n = V e^{i[q(na+a/2) - \\omega t]}$。",
+     "计算近邻和：$v_n + v_{n-1} = 2V\\cos(qa/2)e^{i(qna-\\omega t)}$，$u_{n+1} + u_n = 2U\\cos(qa/2)e^{i[q(na+a/2)-\\omega t]}$。",
+     "将结果代回耦合运动方程，得到关于 $(U, V)$ 的齐次线性方程组：$(2K - M_1\\omega^2)U - 2K\\cos(qa/2)\\,V = 0$ 与 $-2K\\cos(qa/2)\\,U + (2K - M_2\\omega^2)V = 0$。",
+     "令系数行列式为零以存在非零解：$(2K - M_1\\omega^2)(2K - M_2\\omega^2) - 4K^2\\cos^2(qa/2) = 0$，利用 $1 - \\cos^2(qa/2) = \\sin^2(qa/2)$ 整理得 $M_1 M_2 \\omega^4 - 2K(M_1+M_2)\\omega^2 + 4K^2\\sin^2(qa/2) = 0$。",
+     "用一元二次方程求根公式解出 $\\omega_\\pm^2(q)$，正号得光学支，负号得声学支。",
+     "分别代回 $q=0$（$\\cos=1, \\sin=0$）与 $q=\\pi/a$（$\\cos=0, \\sin=1$）到齐次方程组中，即可验证 $q=0$ 时声学支 $U=V$、光学支 $M_1 U + M_2 V = 0$，以及 $q=\\pi/a$ 时两原子彻底解耦（声学支 $V=0$，光学支 $U=0$）。"
+    ],
+    "example": "用一维双原子链模型分析氯化钠（NaCl）的晶格振动。取氯原子质量 $M_1 = 35.45\\,\\text{u} = 5.89\\times 10^{-26}\\,\\text{kg}$，钠原子质量 $M_2 = 22.99\\,\\text{u} = 3.82\\times 10^{-26}\\,\\text{kg}$，原胞常数 $a = 5.64\\,\\text{Å}$（Na–Cl 最近邻间距 $a/2 = 2.82\\,\\text{Å}$），等效恢复力常数 $K = 11.1\\,\\text{N/m}$。约化质量 $\\mu = \\frac{M_1 M_2}{M_1+M_2} = 2.32\\times 10^{-26}\\,\\text{kg}$。由此算得：$q=0$ 处光学支频率 $\\omega_+(0) = \\sqrt{2K/\\mu} = \\sqrt{22.2/(2.32\\times 10^{-26})} \\approx 3.10\\times 10^{13}\\,\\text{rad/s}$（$f_+(0) \\approx 4.93\\,\\text{THz}$，对应远红外吸收波长 $\\lambda = c/f \\approx 60.9\\,\\mu\\text{m}$，与 NaCl 实测剩余射线横光学吸收峰 $61\\,\\mu\\text{m}$ 高度吻合），振幅比 $U_{\\text{Cl}}/V_{\\text{Na}} = -M_2/M_1 = -0.649$。布里渊区边界处，声学支顶 $\\omega_-(\\pi/a) = \\sqrt{2K/M_1} \\approx 1.94\\times 10^{13}\\,\\text{rad/s}$（$3.09\\,\\text{THz}$），光学支底 $\\omega_+(\\pi/a) = \\sqrt{2K/M_2} \\approx 2.41\\times 10^{13}\\,\\text{rad/s}$（$3.84\\,\\text{THz}$），带隙宽度 $\\Delta f \\approx 0.75\\,\\text{THz}$。长波声速 $v_s = a\\sqrt{K/[2(M_1+M_2)]} \\approx 4.27\\times 10^3\\,\\text{m/s}$，与 NaCl 实际声速（约 $4.5\\text{--}4.8\\,\\text{km/s}$）量级一致。",
+    "numbers": "常见离子与半导体晶体的光学支频率 $f_O \\sim 4\\text{--}40\\,\\text{THz}$（对应红外波长 $7\\text{--}75\\,\\mu\\text{m}$；例如 NaCl 约 $4.9\\,\\text{THz}$，GaAs 约 $8.0\\text{--}8.8\\,\\text{THz}$，Si 约 $15.6\\,\\text{THz}$，金刚石高达 $40\\,\\text{THz}$）。",
+    "history": "1912年玻恩与冯·卡门将晶格动力学推广到复式晶格，从理论上解释了鲁本斯（Rubens）和尼科尔斯（Nichols）早在1897年于碱金属卤化物中发现的远红外“剩余射线”（Reststrahlen）强反射带。1941年利丹（Lyddane）、萨克斯（Sachs）和泰勒（Teller）进一步建立了极性晶体中纵、横光学声子频率与介电常数的 LST 关系。",
+    "applications": "红外吸收光谱（FTIR）与拉曼散射直接利用光学声子的特征频率鉴定晶体化学键、组分与内应力；带隙原理也是声子晶体隔振与热声调控的基础。",
+    "misconceptions": [
+     "误区：“只有离子晶体才有光学支，像硅或金刚石这样的单元素共价晶体没有光学支。”纠正：是否出现光学支取决于每个原胞内的原子数 $p \\ge 2$，而非原子种类不同；硅和金刚石的原胞含 $2$ 个等价但非平移等价的碳/硅原子，因此有 3 支光学支（只是它们不带净电荷，为红外非活性但拉曼活性）。",
+     "误区：“在双原子链的频率带隙中，晶体完全不能受迫振动。”纠正：在无限长晶体中带隙内没有无衰减行波解，但在有限晶体表面或杂质缺陷处，可存在幅度指数衰减的表面局域模或缺陷局域模。",
+     "误区：“光学支就是光波在晶体里的传播。”纠正：光学支本质上仍是原子核的机械晶格振动，只是其 $q\\approx 0$ 频率落在红外光波段且在极性晶体中伴随振荡电偶极矩，易于与电磁波耦合（强耦合时才形成声子极化激元）。"
+    ],
+    "quiz": [
+     {
+      "q": "在双原子链（$M_1 > M_2$）中，当波矢位于第一布里渊区边界 $q = \\pi/a$ 且模式处于声学支顶端时，两类原子如何运动？",
+      "options": [
+       "两类原子等幅同相振动",
+       "仅轻原子 $M_2$ 振动，重原子 $M_1$ 静止",
+       "仅重原子 $M_1$ 振动，轻原子 $M_2$ 静止",
+       "所有原子都静止不动"
+      ],
+      "answer": 2,
+      "explain": "在 $q = \\pi/a$ 处耦合项 $\\cos(qa/2)=0$；声学支顶端频率 $\\omega_- = \\sqrt{2K/M_1}$ 使方程中 $V=0$，因此只有重原子 $M_1$ 振动而轻原子 $M_2$ 静止。"
+     },
+     {
+      "q": "在 $q = 0$ 处的光学支模式中，原胞内两个原子的位移振幅 $U$ 和 $V$ 满足什么关系？",
+      "options": [
+       "$U = V$（同相）",
+       "$U = -V$（无论质量如何总是等幅反相）",
+       "$M_1 U + M_2 V = 0$（反相且原胞质心静止）",
+       "$M_2 U + M_1 V = 0$"
+      ],
+      "answer": 2,
+      "explain": "代入 $\\omega_+(0)^2 = 2K(1/M_1 + 1/M_2)$ 得 $U/V = -M_2/M_1$，即 $M_1 U + M_2 V = 0$，保证 $q=0$ 光学振动时不产生宏观质心漂移。"
+     },
+     {
+      "q": "如果把双原子链中两原子质量调成相等（$M_1 = M_2 = M$）且弹簧常数全相等，色散曲线会发生什么变化？",
+      "options": [
+       "光学支完全消失，自由度减少一半",
+       "布里渊区边界处带隙闭合，两支相连还原为间距 $a/2$ 的单原子链折叠色散",
+       "带隙宽度变为无穷大",
+       "声学支声速降为零"
+      ],
+      "answer": 1,
+      "explain": "当 $M_1 = M_2$ 时 $\\sqrt{2K/M_1} = \\sqrt{2K/M_2}$，带隙闭合；原胞缩小一半后，原光学支正是单原子链色散在 $[\\pi/a, 2\\pi/a]$ 段的布里渊区折叠。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A diatomic chain with two distinct atoms per primitive cell splits the dispersion into a low-frequency acoustic branch and a high-frequency optical branch separated by a forbidden frequency gap at the zone boundary.",
+    "analogy": "Imagine stringing bowling balls and tennis balls alternately along a row of identical springs. A gentle long-wavelength push makes neighboring bowling and tennis balls sway together in step like an ordinary sound wave (the acoustic branch). Alternatively, each bowling ball and neighboring tennis ball can bounce toward and away from each other in rapid opposition while their shared center of mass stays put (the optical branch)—and if the balls carry opposite electric charges, that rapid dipole oscillation resonates directly with infrared light. This 1D short-range spring picture misses one crucial 3D effect in ionic crystals like NaCl or GaAs: long-range electrostatic dipole fields push the longitudinal optical (LO) mode above the transverse optical (TO) mode even as $q \\to 0$.",
+    "principle": [
+     "Consider a 1D crystal with primitive cell length $a$ containing two atoms of unequal masses $M_1 > M_2$ separated by $a/2$, linked by identical nearest-neighbor harmonic springs of force constant $K$. With two degrees of freedom per primitive cell, the coupled equations of motion yield a $2\\times 2$ dynamical eigenvalue problem whose two solutions form two distinct dispersion curves: the lower acoustic branch $\\omega_-(q)$ and the upper optical branch $\\omega_+(q)$.",
+     "Near the zone center ($q \\to 0$), the two branches behave completely differently. The acoustic branch vanishes linearly as $\\omega_-(q) \\approx v_s |q|$ with $U/V \\to +1$: both atoms in the cell move together in phase as a macroscopic sound wave with speed $v_s = a\\sqrt{K/[2(M_1+M_2)]}$. The optical branch remains at a finite high frequency $\\omega_+(0) = \\sqrt{2K(1/M_1 + 1/M_2)} = \\sqrt{2K/\\mu}$ (where $\\mu$ is the reduced mass), with amplitude ratio $M_1 U + M_2 V = 0$ so the two atoms oscillate out of phase around a stationary center of mass. In ionic crystals, this generates an oscillating electric dipole that couples strongly to infrared radiation—hence the name 'optical branch'.",
+     "At the first Brillouin zone boundary $q = \\pm \\pi/a$, the inter-sublattice coupling $2K\\cos(qa/2)$ vanishes and the two sublattices decouple completely. At the top of the acoustic branch, $\\omega_-(\\pi/a) = \\sqrt{2K/M_1}$, only the heavy atoms $M_1$ vibrate while the light atoms $M_2$ remain stationary; at the bottom of the optical branch, $\\omega_+(\\pi/a) = \\sqrt{2K/M_2}$, only the light atoms vibrate while the heavy atoms stay still. Between $\\sqrt{2K/M_1}$ and $\\sqrt{2K/M_2}$ lies a phononic band gap: frequencies inside this gap have complex $q$ (evanescent waves) and cannot propagate through an infinite chain.",
+     "In the interactive animation, sliding the mass ratio $M_1/M_2$ toward $1$ shrinks the gap until it closes completely—revealing the optical branch as the zone-folded upper half of a monatomic chain's dispersion—whereas increasing $M_1/M_2$ widens the gap dramatically. Setting $q \\approx 0$ and toggling between branches contrasts in-phase acoustic ripples against out-of-phase optical counter-oscillations, while moving to $q = \\pi/a$ freezes one sublattice entirely. Note that alternating force constants ($K_1 \\neq K_2$, as in trans-polyacetylene) also open a gap even when $M_1 = M_2$."
+    ],
+    "equations": [
+     {
+      "name": "Coupled Equations of Motion (Diatomic Chain)",
+      "tex": "M_1 \\ddot{u}_n = K(v_n + v_{n-1} - 2u_n), \\quad M_2 \\ddot{v}_n = K(u_{n+1} + u_n - 2v_n)",
+      "meaning": "Harmonic nearest-neighbor equations of motion for the heavy ($u_n$) and light ($v_n$) atoms in primitive cell $n$ with equal spring constants $K$.",
+      "vars": [
+       [
+        "M_1, M_2",
+        "Atomic masses in the primitive cell ($M_1 > M_2$)",
+        "\\text{kg}"
+       ],
+       [
+        "u_n, v_n",
+        "Displacements of the two basis atoms in cell $n$",
+        "\\text{m}"
+       ],
+       [
+        "K",
+        "Nearest-neighbor harmonic force constant",
+        "\\text{N/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Diatomic Chain Dispersion Relation",
+      "tex": "\\omega_\\pm^2(q) = K\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right) \\pm K\\sqrt{\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right)^2 - \\frac{4}{M_1 M_2}\\sin^2\\left(\\frac{qa}{2}\\right)}",
+      "meaning": "Gives the optical ($+$) and acoustic ($-$) dispersion branches across the first Brillouin zone $(-\\pi/a, \\pi/a]$ under short-range harmonic coupling.",
+      "vars": [
+       [
+        "\\omega_+(q), \\omega_-(q)",
+        "Optical and acoustic angular frequencies",
+        "\\text{rad/s}"
+       ],
+       [
+        "a",
+        "Primitive cell lattice constant (twice the bond length)",
+        "\\text{m}"
+       ],
+       [
+        "q",
+        "1D wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Key Frequencies and Phonon Band Gap",
+      "tex": "\\omega_+(0) = \\sqrt{2K\\left(\\frac{1}{M_1}+\\frac{1}{M_2}\\right)}, \\quad \\omega_+\\!\\left(\\frac{\\pi}{a}\\right) = \\sqrt{\\frac{2K}{M_2}}, \\quad \\omega_-\\!\\left(\\frac{\\pi}{a}\\right) = \\sqrt{\\frac{2K}{M_1}}",
+      "meaning": "Sets the $q=0$ optical frequency and the upper and lower edges of the forbidden gap; no real-$q$ propagating wave exists between $\\omega_-(\\pi/a)$ and $\\omega_+(\\pi/a)$.",
+      "vars": [
+       [
+        "\\omega_+(0)",
+        "Zone-center optical angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\omega_\\pm(\\pi/a)",
+        "Zone-boundary optical-min and acoustic-max frequencies",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Optical Amplitude Ratio ($q=0$) and Sound Speed",
+      "tex": "\\left.\\frac{U}{V}\\right|_{\\text{opt}, q=0} = -\\frac{M_2}{M_1}, \\quad v_s = a\\sqrt{\\frac{K}{2(M_1+M_2)}}",
+      "meaning": "At $q=0$, the optical mode keeps the cell's center of mass stationary ($M_1 U + M_2 V = 0$), while the acoustic speed is governed by the total cell mass $M_1 + M_2$.",
+      "vars": [
+       [
+        "U, V",
+        "Complex displacement amplitudes of atoms $1$ and $2$",
+        "\\text{m}"
+       ],
+       [
+        "v_s",
+        "Long-wavelength acoustic sound speed",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Place atom $1$ at $na$ and atom $2$ at $na + a/2$, and substitute traveling-wave solutions $u_n = U e^{i(qna - \\omega t)}$ and $v_n = V e^{i[q(na+a/2) - \\omega t]}$.",
+     "Evaluate the neighbor sums: $v_n + v_{n-1} = 2V\\cos(qa/2)e^{i(qna-\\omega t)}$ and $u_{n+1} + u_n = 2U\\cos(qa/2)e^{i[q(na+a/2)-\\omega t]}$.",
+     "Substitute into the equations of motion to obtain the symmetric linear system $(2K - M_1\\omega^2)U - 2K\\cos(qa/2)\\,V = 0$ and $-2K\\cos(qa/2)\\,U + (2K - M_2\\omega^2)V = 0$.",
+     "Set the $2\\times 2$ determinant to zero: $(2K - M_1\\omega^2)(2K - M_2\\omega^2) - 4K^2\\cos^2(qa/2) = 0$. Using $1 - \\cos^2(qa/2) = \\sin^2(qa/2)$ gives $M_1 M_2 \\omega^4 - 2K(M_1+M_2)\\omega^2 + 4K^2\\sin^2(qa/2) = 0$.",
+     "Apply the quadratic formula to solve for $\\omega_\\pm^2(q)$, yielding the optical ($+$) and acoustic ($-$) branches.",
+     "Evaluate the eigenvectors at $q = 0$ (giving $U = V$ for acoustic and $M_1 U + M_2 V = 0$ for optical) and at $q = \\pi/a$ where $\\cos(qa/2) = 0$ decouples the sublattices ($V = 0$ on the acoustic top, $U = 0$ on the optical bottom)."
+    ],
+    "example": "Model rocksalt NaCl as a 1D diatomic chain with $M_1 = M_{\\text{Cl}} = 35.45\\,\\text{u} = 5.89\\times 10^{-26}\\,\\text{kg}$, $M_2 = M_{\\text{Na}} = 22.99\\,\\text{u} = 3.82\\times 10^{-26}\\,\\text{kg}$, primitive cell length $a = 5.64\\,\\text{Å}$ (Na–Cl bond length $a/2 = 2.82\\,\\text{Å}$), and effective force constant $K = 11.1\\,\\text{N/m}$. The reduced mass is $\\mu = \\frac{M_1 M_2}{M_1+M_2} = 2.32\\times 10^{-26}\\,\\text{kg}$. At $q = 0$, the optical frequency is $\\omega_+(0) = \\sqrt{2K/\\mu} = \\sqrt{22.2/(2.32\\times 10^{-26})} \\approx 3.10\\times 10^{13}\\,\\text{rad/s}$ ($f_+(0) \\approx 4.93\\,\\text{THz}$, corresponding to a far-IR wavelength $\\lambda = c/f \\approx 60.9\\,\\mu\\text{m}$, closely matching NaCl's measured $61\\,\\mu\\text{m}$ TO Reststrahlen absorption), with amplitude ratio $U_{\\text{Cl}}/V_{\\text{Na}} = -M_2/M_1 = -0.649$. At the zone boundary, $\\omega_-(\\pi/a) = \\sqrt{2K/M_1} \\approx 1.94\\times 10^{13}\\,\\text{rad/s}$ ($3.09\\,\\text{THz}$) and $\\omega_+(\\pi/a) = \\sqrt{2K/M_2} \\approx 2.41\\times 10^{13}\\,\\text{rad/s}$ ($3.84\\,\\text{THz}$), opening a $0.75\\,\\text{THz}$ band gap. The long-wavelength sound speed is $v_s = a\\sqrt{K/[2(M_1+M_2)]} \\approx 4.27\\times 10^3\\,\\text{m/s}$, comparable to NaCl's actual acoustic speed ($\\sim 4.5\\text{--}4.8\\,\\text{km/s}$).",
+    "numbers": "Typical optical phonon frequencies span $f_O \\sim 4\\text{--}40\\,\\text{THz}$ (infrared wavelengths $7\\text{--}75\\,\\mu\\text{m}$: e.g., NaCl $\\approx 4.9\\,\\text{THz}$, GaAs $\\approx 8.0\\text{--}8.8\\,\\text{THz}$, Si $\\approx 15.6\\,\\text{THz}$, diamond $\\approx 40\\,\\text{THz}$).",
+    "history": "In 1912, Born and von Kármán extended lattice dynamics to polyatomic bases, explaining the strong far-infrared 'Reststrahlen' (residual ray) reflection bands observed in alkali halides by Rubens and Nichols (1897). In 1941, Lyddane, Sachs, and Teller connected the longitudinal and transverse optical frequencies of polar crystals to their static and high-frequency dielectric constants.",
+    "applications": "Infrared spectroscopy (FTIR) and Raman scattering use optical-branch frequencies as fingerprints of crystal bonding, composition, and mechanical strain, while phononic band gaps guide vibration isolation and acoustic metamaterials.",
+    "misconceptions": [
+     "Misconception: 'Only ionic crystals with different chemical elements have optical branches; elemental crystals like silicon or diamond do not.' Correction: Optical branches arise whenever the primitive cell contains $p \\ge 2$ atoms; Si and diamond have a two-atom basis and possess three optical branches (Raman-active though IR-inactive due to zero dipole moment).",
+     "Misconception: 'No atomic vibration of any kind can occur at frequencies inside the band gap.' Correction: Extended propagating waves are forbidden in an infinite perfect crystal, but exponentially decaying localized modes can exist at surfaces or point defects.",
+     "Misconception: 'The optical branch is a light wave propagating inside the crystal.' Correction: Optical phonons are purely mechanical oscillations of the atomic lattice; they earn the name because their $q \\approx 0$ frequencies lie in the infrared and couple strongly to light in polar solids (forming hybrid phonon-polaritons at strong coupling)."
+    ],
+    "quiz": [
+     {
+      "q": "In a diatomic chain ($M_1 > M_2$) at the zone boundary $q = \\pi/a$, how do the atoms move at the top of the acoustic branch?",
+      "options": [
+       "Both atoms oscillate in phase with equal amplitude",
+       "Only the lighter atoms $M_2$ vibrate while $M_1$ stays at rest",
+       "Only the heavier atoms $M_1$ vibrate while $M_2$ stays at rest",
+       "All atoms remain stationary"
+      ],
+      "answer": 2,
+      "explain": "At $q = \\pi/a$, $\\cos(qa/2) = 0$ decouples the sublattices; the acoustic-branch maximum $\\omega_- = \\sqrt{2K/M_1}$ gives $V = 0$, so only the heavier atoms $M_1$ oscillate."
+     },
+     {
+      "q": "At $q = 0$ on the optical branch, what relation holds between the atomic displacement amplitudes $U$ and $V$?",
+      "options": [
+       "$U = V$ (in phase)",
+       "$U = -V$ (equal and opposite regardless of mass)",
+       "$M_1 U + M_2 V = 0$ (out of phase with stationary center of mass)",
+       "$M_2 U + M_1 V = 0$"
+      ],
+      "answer": 2,
+      "explain": "Substituting $\\omega_+(0)^2 = 2K(1/M_1 + 1/M_2)$ yields $U/V = -M_2/M_1$, i.e., $M_1 U + M_2 V = 0$, ensuring zero center-of-mass motion at $q=0$."
+     },
+     {
+      "q": "What happens to the dispersion curves of a diatomic chain when $M_1$ approaches $M_2$ (with equal spring constants)?",
+      "options": [
+       "The optical branch disappears and half the degrees of freedom are lost",
+       "The band gap closes at $q = \\pi/a$, recovering the zone-folded dispersion of a monatomic chain with spacing $a/2$",
+       "The band gap diverges to infinity",
+       "The acoustic sound speed drops to zero"
+      ],
+      "answer": 1,
+      "explain": "When $M_1 = M_2 = M$, $\\sqrt{2K/M_1} = \\sqrt{2K/M_2}$ closes the gap; the optical branch becomes simply the continuation of the monatomic chain's dispersion folded from $[\\pi/a, 2\\pi/a]$ into the smaller zone."
+     }
+    ]
+   }
+  },
+  "phonon_3d": {
+   "zh": {
+    "summary": "每个原胞含 $p$ 个原子的三维晶体具有 $3p$ 支色散曲线（$3$ 支声学支与 $3p-3$ 支光学支），将简正模式量子化即得携带能量 $\\hbar\\omega$ 与准动量 $\\hbar\\mathbf{q}$ 的声子。",
+    "analogy": "如果一维原子链是一根吉他弦，那么三维晶体就像一整座由无数弹簧在前后、左右、上下三个方向立体交织而成的弹簧雕塑：同一个波矢方向上，原子不仅能前后伸缩，还能在两个垂直方向上横着摇摆；若每个原胞包含多颗原子，原胞内部还有各种相对扭动与呼吸模式。这个经典弹簧网类比在两个层面需要升级：首先，在量子力学下，每个简正振动的能量只能一份份地增减（声子）；其次，在低温与强电子-声子耦合或高温强非谐条件下，独立简正模式本身会相互碰撞衰变。",
+    "principle": [
+     "在三维晶体中，若每个原胞包含 $p$ 个原子、整个晶体共有 $N$ 个原胞，则总振动自由度为 $3pN$。在绝热（玻恩-奥本海默）近似与简谐近似下，将晶体总势能按原子位移展开到二次项，引入三维力常数矩阵 $\\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa, \\mathbf{R}'\\kappa')$ 并做晶格傅里叶变换，即可得到 $3p\\times 3p$ 厄米动力学矩阵 $D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})$。对第一布里渊区内任意波矢 $\\mathbf{q}$，求解该矩阵的本征方程即给出 $3p$ 支色散关系 $\\omega_s(\\mathbf{q})$ 及其偏振本征矢 $\\boldsymbol{\\epsilon}(\\kappa|\\mathbf{q}s)$。",
+     "受三维空间整体平移不变性保护（声学求和规则），无论原胞结构多复杂，总有且仅有 $3$ 支声学支在 $\\mathbf{q}\\to\\mathbf{0}$ 时频率线性趋于零（类似于戈德斯通模）；其余 $3p-3$ 支为光学支。例如单原子金属（Cu、Al，$p=1$）仅有 3 支声学支；金刚石结构的硅（Si）、闪锌矿砷化镓（GaAs）和岩盐氯化钠（NaCl）均为 $p=2$，具有 3 支声学支（1 LA + 2 TA）与 3 支光学支（1 LO + 2 TO）。",
+     "因为三维色散 $\\omega_s(q_x, q_y, q_z)$ 无法直接画在平面纸上，固体物理习惯沿不可约布里渊区的高对称路径（如面心立方/金刚石的 $\\Gamma\\to X\\to W\\to K\\to \\Gamma\\to L$）绘制色散曲线。沿高对称轴（如 $[100]$ 的 $\\Gamma\\text{--}X$ 或 $[111]$ 的 $\\Gamma\\text{--}L$），对称性使模式严格分离为纯纵波（L）和二重简并的纯横波（T）；而沿 $[110]$（$\\Gamma\\text{--}K$）对称性降低，两支横波发生劈裂；在布里渊区内部一般方向上，偏振则呈准纵与准横混合态。在色散曲面平缓处（$\\nabla_{\\mathbf{q}}\\omega_s = \\mathbf{0}$），声子态密度会出现范霍夫（van Hove）奇点。",
+     "将每个独立简正模式 $(\\mathbf{q}, s)$ 量子化为谐振子，其能量本征值为 $E_{\\mathbf{q}s} = (n_{\\mathbf{q}s} + \\frac{1}{2})\\hbar\\omega_s(\\mathbf{q})$，激发数 $n_{\\mathbf{q}s}$ 个量子即称为声子——一种遵循玻色-爱因斯坦统计、携带准动量 $\\hbar\\mathbf{q}$ 的准粒子。在交互动画中，沿高对称路径 $\\Gamma\\text{--}X\\text{--}K\\text{--}\\Gamma\\text{--}L$ 拖动波矢点，你可以实时观察三维晶格中原子如何从同相声学波切换为反相光学波，并在 $\\Gamma\\text{--}X$ 与 $\\Gamma\\text{--}K$ 之间看到两支横波由简并变为劈裂。注意，极性离子晶体在 $\\Gamma$ 点因长程宏观电场会出现 LO–TO 劈裂，高温下的非谐项还会引起声子频率软化与有限寿命。"
+    ],
+    "equations": [
+     {
+      "name": "三维动力学矩阵与本征方程",
+      "tex": "\\sum_{\\kappa',\\beta} D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})\\,\\epsilon_\\beta(\\kappa'|\\mathbf{q}s) = \\omega_s^2(\\mathbf{q})\\,\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)",
+      "meaning": "$3p\\times 3p$ 厄米矩阵本征方程，确定每一波矢 $\\mathbf{q}$ 处的 $3p$ 支声子频率 $\\omega_s(\\mathbf{q})$ 及偏振矢量；基于绝热与简谐近似。",
+      "vars": [
+       [
+        "D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})",
+        "动力学矩阵元（$\\alpha,\\beta\\in\\{x,y,z\\}$）",
+        "\\text{s}^{-2}"
+       ],
+       [
+        "\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)",
+        "原子 $\\kappa$ 在模式 $(\\mathbf{q},s)$ 下的单位偏振分量",
+        "1"
+       ],
+       [
+        "\\omega_s(\\mathbf{q})",
+        "第 $s$ 支声子的角频率（$s=1,\\dots,3p$）",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "动力学矩阵的晶格傅里叶定义",
+      "tex": "D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q}) = \\frac{1}{\\sqrt{M_\\kappa M_{\\kappa'}}} \\sum_{\\mathbf{R}'} \\Phi_{\\alpha\\beta}(\\mathbf{0}\\kappa, \\mathbf{R}'\\kappa')\\,e^{i\\mathbf{q}\\cdot\\mathbf{R}'}",
+      "meaning": "由实空间二阶力常数张量 $\\Phi_{\\alpha\\beta} = \\partial^2 U / (\\partial u_\\alpha \\partial u_\\beta)|_0$ 构造动力学矩阵；极性晶体长程库仑项需用埃瓦尔德（Ewald）求和单独处理。",
+      "vars": [
+       [
+        "M_\\kappa",
+        "原胞内第 $\\kappa$ 个原子的质量",
+        "\\text{kg}"
+       ],
+       [
+        "\\Phi_{\\alpha\\beta}",
+        "实空间原子间二阶力常数矩阵元",
+        "\\text{N/m}"
+       ],
+       [
+        "\\mathbf{R}'",
+        "布拉维格矢",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "声子能量量子化",
+      "tex": "E_{\\mathbf{q}s} = \\left(n_{\\mathbf{q}s} + \\frac{1}{2}\\right)\\hbar\\omega_s(\\mathbf{q}), \\quad \\langle n_{\\mathbf{q}s}\\rangle = \\frac{1}{e^{\\hbar\\omega_s(\\mathbf{q})/(k_B T)} - 1}",
+      "meaning": "简正模式量子化为玻色型准粒子（声子），热平衡平均占有数遵循零化学势的玻色-爱因斯坦分布；$\\frac{1}{2}\\hbar\\omega$ 为零点振动能。",
+      "vars": [
+       [
+        "n_{\\mathbf{q}s}",
+        "模式 $(\\mathbf{q},s)$ 中的声子占有数",
+        "1"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "非弹性中子散射的能量与准动量守恒",
+      "tex": "E_i - E_f = \\pm \\hbar\\omega_s(\\mathbf{q}), \\quad \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{q} + \\mathbf{G}",
+      "meaning": "测定整个布里渊区三维声子色散曲线的核心实验关系：正号对应产生一个声子，负号对应吸收一个声子，$\\mathbf{G}$ 为倒格矢。",
+      "vars": [
+       [
+        "E_i, E_f",
+        "入射与散射中子能量",
+        "\\text{J}\\text{ (或 meV)}"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "入射与散射中子波矢",
+        "\\text{m}^{-1}\\text{ (或 Å}^{-1}\\text{)}"
+       ],
+       [
+        "\\mathbf{G}",
+        "任意倒格矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在绝热（玻恩-奥本海默）近似下，电子快速跟随原子核，核运动受有效势能面 $U(\\{\\mathbf{R}\\kappa\\})$ 支配；将其在平衡位置附近展开至位移二次项（简谐近似）：$U = U_0 + \\frac{1}{2}\\sum u_\\alpha(\\mathbf{R}\\kappa)\\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa,\\mathbf{R}'\\kappa')u_\\beta(\\mathbf{R}'\\kappa')$。",
+     "由牛顿第二定律写出三维耦合运动方程：$M_\\kappa \\ddot{u}_\\alpha(\\mathbf{R}\\kappa) = -\\sum_{\\mathbf{R}',\\kappa',\\beta} \\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa, \\mathbf{R}'\\kappa') u_\\beta(\\mathbf{R}'\\kappa')$。",
+     "利用布拉维晶格平移对称性（$\\Phi$ 仅依赖 $\\mathbf{R}'-\\mathbf{R}$），代入质量加权布洛赫平面波解 $u_\\alpha(\\mathbf{R}\\kappa,t) = M_\\kappa^{-1/2}\\epsilon_\\alpha(\\kappa|\\mathbf{q}s) e^{i(\\mathbf{q}\\cdot\\mathbf{R} - \\omega t)}$。",
+     "消去公共相位因子，运动方程化简为 $3p\\times 3p$ 厄米矩阵本征方程 $\\sum_{\\kappa',\\beta} D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})\\epsilon_\\beta(\\kappa'|\\mathbf{q}s) = \\omega_s^2(\\mathbf{q})\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)$，对每个 $\\mathbf{q}$ 必存在 $3p$ 个实数本征值 $\\omega_s^2(\\mathbf{q})$（稳定晶格均非负）。",
+     "利用整体刚性平移不改变势能的声学求和规则 $\\sum_{\\mathbf{R}',\\kappa'} \\Phi_{\\alpha\\beta}(\\mathbf{0}\\kappa, \\mathbf{R}'\\kappa') = 0$，可证明 $\\mathbf{q}=\\mathbf{0}$ 时存在 3 个零频率均匀平移本征态（3 支声学支），其余 $3p-3$ 支具有有限频率（光学支）。",
+     "引入正则坐标将总哈密顿量对角化为 $3pN$ 个独立一维谐振子之和 $H = \\sum_{\\mathbf{q},s} \\hbar\\omega_s(\\mathbf{q})(a_{\\mathbf{q}s}^\\dagger a_{\\mathbf{q}s} + \\frac{1}{2})$，从而完成声子量子化。"
+    ],
+    "example": "分析硅单晶（金刚石结构，原胞含 $p=2$ 个 Si 原子，晶格常数 $a = 5.43\\,\\text{Å}$）的声子支数与非弹性中子散射运动学。因 $p=2$，硅共有 $3p=6$ 支声子（3 支声学、3 支光学）；沿 $\\Gamma\\text{--}X$（$[100]$）和 $\\Gamma\\text{--}L$（$[111]$），两支横声学（TA）与两支横光学（TO）分别简并，故图上只见 4 条曲线，而沿 $\\Gamma\\text{--}K$（$[110]$）简并解除最多可见 6 条。在 $\\Gamma$ 点，硅光学声子拉曼频移为 $520\\,\\text{cm}^{-1}$，对应频率 $f_O = c\\tilde{\\nu} = 15.6\\,\\text{THz}$，单个光学声子能量 $\\hbar\\omega_O = h f_O = 64.5\\,\\text{meV}$。再看布里渊区边界 $X = (2\\pi/a, 0, 0)$，其波矢大小 $q_X = 2\\pi/(5.43\\,\\text{Å}) = 1.16\\,\\text{Å}^{-1}$，该处 TA 声子频率为 $4.50\\,\\text{THz}$（能量 $\\hbar\\omega = 18.6\\,\\text{meV}$）。若用入射能量 $E_i = 40.0\\,\\text{meV}$ 的热中子探测此声子（利用 $\\hbar^2/(2m_n) = 2.072\\,\\text{meV}\\cdot\\text{Å}^2$），入射波矢 $k_i = \\sqrt{40.0/2.072} = 4.39\\,\\text{Å}^{-1}$；激发一个 $18.6\\,\\text{meV}$ 声子后，末态中子能量 $E_f = 40.0 - 18.6 = 21.4\\,\\text{meV}$，波矢 $k_f = \\sqrt{21.4/2.072} = 3.21\\,\\text{Å}^{-1}$。可见 $k_i - k_f = 1.18\\,\\text{Å}^{-1} \\approx q_X$，热中子一次散射即可跨越整个布里渊区；相比之下，$532\\,\\text{nm}$ 绿光激光的光子波矢仅 $k_{\\text{ph}} = 2\\pi/5320\\,\\text{Å} = 1.18\\times 10^{-3}\\,\\text{Å}^{-1} \\approx 10^{-3} q_X$，拉曼光谱只能探测 $\\Gamma$ 点附近声子。",
+    "numbers": "晶体声子能量典型量级为 $1\\text{--}160\\,\\text{meV}$（对应 $0.25\\text{--}40\\,\\text{THz}$）；热中子能量 $\\sim 10\\text{--}80\\,\\text{meV}$、波长 $\\sim 1\\text{--}3\\,\\text{Å}$，与三维声子的能量和布里渊区波矢（$\\sim 1\\,\\text{Å}^{-1}$）完美匹配。",
+    "history": "1912年玻恩与冯·卡门奠定了三维晶格动力学理论，1932年塔姆（Tamm）和弗伦克尔（Frenkel）引入“声子”（phonon）概念将晶格振动量子化。20世纪50年代，布罗克豪斯（Brockhouse）发明三轴中子谱仪，首次直接绘出铝、铅、硅等晶体的三维声子色散曲线；如今密度泛函微扰理论（DFPT）已能从第一性原理精确预言复杂材料的全布里渊区声子谱。",
+    "applications": "声子色散谱是判断晶体动力学稳定性（是否存在虚频软模从而诱发铁电或结构相变）、评估半导体热导率及常规 BCS 超导电子-声子耦合强度的关键依据。",
+    "misconceptions": [
+     "误区：“声子像电子一样具有真实动量 $\\hbar\\mathbf{q}$，声子总动量永远守恒。”纠正：$\\hbar\\mathbf{q}$ 是晶格离散平移对称性决定的准动量（晶格动量），声子本身不携带净质量输运；在倒格矢参与的反转过程（Umklapp 过程）中，准动量仅在模 $\\hbar\\mathbf{G}$ 意义下守恒，这正是晶体具有有限热阻的根源。",
+     "误区：“可见光拉曼散射可以测出整个布里渊区的声子色散曲线。”纠正：可见光波长（$\\sim 500\\,\\text{nm}$）比晶格常数大三个数量级，单声子拉曼/红外过程只能探测 $\\mathbf{q} \\approx \\mathbf{0}$（$\\Gamma$ 点附近）的光学声子；测绘全布里渊区色散需要非弹性中子散射（INS）或高分辨非弹性 X 射线散射（IXS）。",
+     "误区：“每个三维原胞有 $p$ 个原子，晶体里就一定会出现 $3p$ 条彼此分开的色散曲线。”纠正：虽然总有 $3p$ 支模式，但在高对称路径或高对称点（如立方晶体的 $\\Gamma\\text{--}X$ 和 $\\Gamma\\text{--}L$），晶体点群对称性会使横波等模式发生简并，导致视觉上重合的曲线少于 $3p$ 条。"
+    ],
+    "quiz": [
+     {
+      "q": "面心立方结构的单质铝（Al，原胞含 $1$ 个原子）与闪锌矿结构的砷化镓（GaAs，原胞含 $2$ 个原子）分别共有多少支声学支和多少支光学支？",
+      "options": [
+       "Al：3 声学、0 光学；GaAs：3 声学、3 光学",
+       "Al：1 声学、2 光学；GaAs：3 声学、3 光学",
+       "Al：3 声学、3 光学；GaAs：6 声学、6 光学",
+       "Al：3 声学、0 光学；GaAs：6 声学、0 光学"
+      ],
+      "answer": 0,
+      "explain": "三维晶体每个原胞含 $p$ 个原子时，恒有 $3$ 支声学支和 $3p-3$ 支光学支：Al ($p=1$) 为 3 声学、0 光学；GaAs ($p=2$) 为 3 声学、3 光学。"
+     },
+     {
+      "q": "为什么非弹性中子散射（INS）特别适合测绘整个布里渊区的三维声子色散，而可见光拉曼散射通常只测 $\\Gamma$ 点附近？",
+      "options": [
+       "中子带电而光子不带电",
+       "热中子的能量（数十 meV）与波矢（$\\sim 1\\,\\text{Å}^{-1}$）同时与声子能量和布里渊区尺寸匹配，而可见光光子波矢远小于布里渊区尺寸",
+       "光子不能与声学声子发生任何相互作用",
+       "中子质量极小，不会改变能量"
+      ],
+      "answer": 1,
+      "explain": "可见光波矢 $k_{\\text{ph}} \\sim 10^{-3}\\,\\text{Å}^{-1} \\ll \\pi/a$，受准动量守恒限制只能探测 $q \\approx 0$；热中子波长约 $1\\text{--}2\\,\\text{Å}$ 且能量为数十 meV，可同时满足整个布里渊区的能量和动量匹配。"
+     },
+     {
+      "q": "在第一性原理声子谱计算中，如果某晶体结构在布里渊区某波矢处出现虚频（即 $\\omega_s^2(\\mathbf{q}) < 0$），物理上意味着什么？",
+      "options": [
+       "该模式下声子传播速度超过光速",
+       "简谐近似给出的频率太高需要相对论修正",
+       "该高对称晶体结构处于势能鞍点或极大值，具有动力学不稳定性，可能发生结构相变",
+       "该晶体是理想超导体"
+      ],
+      "answer": 2,
+      "explain": "$\\omega_s^2 < 0$ 表明沿该简正模式位移时回复力反向、势能降低，说明当前晶格结构并非能量极小值，存在软模不稳定性并倾向于畸变到更低对称相。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A 3D crystal with $p$ atoms per primitive cell supports $3p$ phonon branches ($3$ acoustic and $3p-3$ optical), whose quantized normal modes are bosonic quasiparticles carrying energy $\\hbar\\omega$ and crystal momentum $\\hbar\\mathbf{q}$.",
+    "analogy": "If a 1D chain is a guitar string, a 3D crystal is a vast sculptural lattice of springs running forward-back, left-right, and up-down: for any wave direction, atoms can stretch along the wave or shear in two perpendicular directions, and multi-atom unit cells add internal twisting and breathing motions. This classical spring-network picture needs two quantum and many-body upgrades: first, each normal mode can gain or lose energy only in discrete quanta (phonons); second, anharmonicity and strong electron-phonon coupling eventually cause phonons to scatter and decay rather than live forever.",
+    "principle": [
+     "In a 3D crystal with $N$ primitive cells and $p$ atoms per primitive cell, there are $3pN$ vibrational degrees of freedom. Under the adiabatic (Born–Oppenheimer) and harmonic approximations, expanding the potential energy to quadratic order in displacements defines the real-space force-constant matrix $\\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa, \\mathbf{R}'\\kappa')$. Lattice Fourier transformation converts Newton's equations into a $3p\\times 3p$ Hermitian eigenvalue problem for the dynamical matrix $D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})$, yielding $3p$ dispersion branches $\\omega_s(\\mathbf{q})$ and polarization eigenvectors $\\boldsymbol{\\epsilon}(\\kappa|\\mathbf{q}s)$ at every wavevector $\\mathbf{q}$ in the 3D first Brillouin zone.",
+     "Continuous 3D translational invariance (enforced by the acoustic sum rule) guarantees that—regardless of how complex the unit cell is—there are always exactly $3$ acoustic branches whose frequencies vanish linearly as $\\mathbf{q}\\to\\mathbf{0}$ (the crystalline analogue of Goldstone modes), leaving $3p-3$ optical branches. Thus monatomic metals like Cu and Al ($p=1$) have only 3 acoustic branches, while diamond-structure Si, zincblende GaAs, and rocksalt NaCl ($p=2$) have 3 acoustic (1 LA + 2 TA) and 3 optical (1 LO + 2 TO) branches.",
+     "Because a 3D function $\\omega_s(q_x, q_y, q_z)$ cannot be plotted directly in 2D, dispersion curves are traced along high-symmetry paths around the irreducible Brillouin zone (e.g., $\\Gamma\\to X\\to W\\to K\\to \\Gamma\\to L$ in fcc/diamond crystals). Along high-symmetry axes such as $[100]$ ($\\Gamma\\text{--}X$) and $[111]$ ($\\Gamma\\text{--}L$), rotational symmetry separates pure longitudinal (L) modes from doubly degenerate pure transverse (T) modes; along lower-symmetry $[110]$ ($\\Gamma\\text{--}K$), the two transverse modes split, and at generic interior $\\mathbf{q}$ points modes have mixed quasi-L/quasi-T polarizations. Flat regions where $\\nabla_{\\mathbf{q}}\\omega_s = \\mathbf{0}$ create van Hove singularities in the phonon density of states.",
+     "Quantizing each independent normal mode $(\\mathbf{q}, s)$ as a harmonic oscillator gives discrete energy levels $E_{\\mathbf{q}s} = (n_{\\mathbf{q}s} + \\frac{1}{2})\\hbar\\omega_s(\\mathbf{q})$, where $n_{\\mathbf{q}s}$ counts the number of phonons—bosonic quasiparticles carrying crystal momentum $\\hbar\\mathbf{q}$. In the interactive animation, scrubbing $\\mathbf{q}$ along $\\Gamma\\text{--}X\\text{--}K\\text{--}\\Gamma\\text{--}L$ lets you watch the 3D atomic motion switch from in-phase acoustic waves to out-of-phase optical vibrations and see the two transverse branches split as you move from $\\Gamma\\text{--}X$ to $\\Gamma\\text{--}K$. Beyond the harmonic model, polar crystals display LO–TO splitting at $\\Gamma$ from macroscopic electric fields, and anharmonicity at finite temperature shifts frequencies and produces finite phonon lifetimes."
+    ],
+    "equations": [
+     {
+      "name": "3D Dynamical Matrix Eigenvalue Equation",
+      "tex": "\\sum_{\\kappa',\\beta} D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})\\,\\epsilon_\\beta(\\kappa'|\\mathbf{q}s) = \\omega_s^2(\\mathbf{q})\\,\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)",
+      "meaning": "$3p\\times 3p$ Hermitian eigenvalue problem giving the $3p$ phonon frequencies $\\omega_s(\\mathbf{q})$ and polarization eigenvectors at wavevector $\\mathbf{q}$ within the adiabatic and harmonic approximations.",
+      "vars": [
+       [
+        "D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})",
+        "Dynamical matrix element ($\\alpha,\\beta \\in \\{x,y,z\\}$)",
+        "\\text{s}^{-2}"
+       ],
+       [
+        "\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)",
+        "Component of unit polarization vector for atom $\\kappa$ in branch $s$",
+        "1"
+       ],
+       [
+        "\\omega_s(\\mathbf{q})",
+        "Angular frequency of branch $s$ ($s = 1,\\dots,3p$)",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Lattice Fourier Definition of the Dynamical Matrix",
+      "tex": "D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q}) = \\frac{1}{\\sqrt{M_\\kappa M_{\\kappa'}}} \\sum_{\\mathbf{R}'} \\Phi_{\\alpha\\beta}(\\mathbf{0}\\kappa, \\mathbf{R}'\\kappa')\\,e^{i\\mathbf{q}\\cdot\\mathbf{R}'}",
+      "meaning": "Builds $D(\\mathbf{q})$ from real-space second-order force constants $\\Phi_{\\alpha\\beta} = \\partial^2 U / (\\partial u_\\alpha \\partial u_\\beta)|_0$; long-range dipole forces in polar crystals require special non-analytic treatment as $\\mathbf{q}\\to\\mathbf{0}$.",
+      "vars": [
+       [
+        "M_\\kappa",
+        "Mass of basis atom $\\kappa$",
+        "\\text{kg}"
+       ],
+       [
+        "\\Phi_{\\alpha\\beta}",
+        "Real-space interatomic force-constant tensor",
+        "\\text{N/m}"
+       ],
+       [
+        "\\mathbf{R}'",
+        "Bravais lattice translation vector",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Phonon Energy Quantization & Thermal Occupancy",
+      "tex": "E_{\\mathbf{q}s} = \\left(n_{\\mathbf{q}s} + \\frac{1}{2}\\right)\\hbar\\omega_s(\\mathbf{q}), \\quad \\langle n_{\\mathbf{q}s}\\rangle = \\frac{1}{e^{\\hbar\\omega_s(\\mathbf{q})/(k_B T)} - 1}",
+      "meaning": "Normal modes quantize into bosonic phonons with zero chemical potential and zero-point energy $\\frac{1}{2}\\hbar\\omega_s(\\mathbf{q})$.",
+      "vars": [
+       [
+        "n_{\\mathbf{q}s}",
+        "Phonon occupation number in mode $(\\mathbf{q},s)$",
+        "1"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Inelastic Neutron Scattering Conservation Laws",
+      "tex": "E_i - E_f = \\pm \\hbar\\omega_s(\\mathbf{q}), \\quad \\mathbf{k}_i - \\mathbf{k}_f = \\mathbf{q} + \\mathbf{G}",
+      "meaning": "Governs full-Brillouin-zone mapping of $\\omega_s(\\mathbf{q})$ by neutron scattering: $+$ ($-$) denotes phonon creation (annihilation), and $\\mathbf{G}$ is any reciprocal lattice vector.",
+      "vars": [
+       [
+        "E_i, E_f",
+        "Incident and scattered neutron energies",
+        "\\text{J}\\text{ (or meV)}"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "Incident and scattered neutron wavevectors",
+        "\\text{m}^{-1}\\text{ (or Å}^{-1}\\text{)}"
+       ],
+       [
+        "\\mathbf{G}",
+        "Reciprocal lattice vector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Invoke the Born–Oppenheimer adiabatic approximation so electrons follow nuclear positions instantaneously, and expand the nuclear potential energy to quadratic order (harmonic approximation): $U = U_0 + \\frac{1}{2}\\sum u_\\alpha(\\mathbf{R}\\kappa)\\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa,\\mathbf{R}'\\kappa')u_\\beta(\\mathbf{R}'\\kappa')$.",
+     "Write Newton's second law for every atom in 3D: $M_\\kappa \\ddot{u}_\\alpha(\\mathbf{R}\\kappa) = -\\sum_{\\mathbf{R}',\\kappa',\\beta} \\Phi_{\\alpha\\beta}(\\mathbf{R}\\kappa, \\mathbf{R}'\\kappa') u_\\beta(\\mathbf{R}'\\kappa')$.",
+     "Use Bravais lattice periodicity ($\\Phi$ depends only on $\\mathbf{R}'-\\mathbf{R}$) to insert the mass-weighted Bloch wave ansatz $u_\\alpha(\\mathbf{R}\\kappa,t) = M_\\kappa^{-1/2}\\epsilon_\\alpha(\\kappa|\\mathbf{q}s) e^{i(\\mathbf{q}\\cdot\\mathbf{R} - \\omega t)}$.",
+     "Cancel the phase factor to obtain the $3p\\times 3p$ Hermitian eigenvalue equation $\\sum_{\\kappa',\\beta} D_{\\alpha\\beta}(\\kappa\\kappa'|\\mathbf{q})\\epsilon_\\beta(\\kappa'|\\mathbf{q}s) = \\omega_s^2(\\mathbf{q})\\epsilon_\\alpha(\\kappa|\\mathbf{q}s)$, guaranteeing $3p$ real eigenvalues $\\omega_s^2(\\mathbf{q})$ (non-negative for a dynamically stable crystal).",
+     "Apply the acoustic sum rule $\\sum_{\\mathbf{R}',\\kappa'} \\Phi_{\\alpha\\beta}(\\mathbf{0}\\kappa, \\mathbf{R}'\\kappa') = 0$ (invariance under rigid 3D translations) to prove that $\\mathbf{q} = \\mathbf{0}$ always possesses three zero-frequency uniform-translation modes (3 acoustic branches) and $3p-3$ finite-frequency optical branches.",
+     "Transform to normal coordinates to diagonalize the Hamiltonian into $3pN$ decoupled quantum harmonic oscillators, $H = \\sum_{\\mathbf{q},s} \\hbar\\omega_s(\\mathbf{q})(a_{\\mathbf{q}s}^\\dagger a_{\\mathbf{q}s} + \\frac{1}{2})$, defining the phonon quasiparticle."
+    ],
+    "example": "Analyze the phonon branches and inelastic neutron scattering kinematics of silicon (Si, diamond structure with $p = 2$ atoms per primitive cell and $a = 5.43\\,\\text{Å}$). With $p = 2$, Si has $3p = 6$ branches (3 acoustic, 3 optical); along $\\Gamma\\text{--}X$ ($[100]$) and $\\Gamma\\text{--}L$ ($[111]$), the 2 TA and 2 TO branches are each doubly degenerate (showing 4 distinct curves), whereas along $\\Gamma\\text{--}K$ ($[110]$) the degeneracy lifts to reveal up to 6 branches. At $\\Gamma$, the optical phonon Raman shift is $520\\,\\text{cm}^{-1}$, corresponding to $f_O = c\\tilde{\\nu} = 15.6\\,\\text{THz}$ and phonon energy $\\hbar\\omega_O = h f_O = 64.5\\,\\text{meV}$. At the zone boundary $X = (2\\pi/a, 0, 0)$, the wavevector is $q_X = 2\\pi/(5.43\\,\\text{Å}) = 1.16\\,\\text{Å}^{-1}$ and the TA mode lies at $4.50\\,\\text{THz}$ ($\\hbar\\omega = 18.6\\,\\text{meV}$). Probing this mode with $E_i = 40.0\\,\\text{meV}$ thermal neutrons (using $\\hbar^2/(2m_n) = 2.072\\,\\text{meV}\\cdot\\text{Å}^2$) gives $k_i = \\sqrt{40.0/2.072} = 4.39\\,\\text{Å}^{-1}$; creating one $18.6\\,\\text{meV}$ phonon leaves $E_f = 21.4\\,\\text{meV}$ and $k_f = \\sqrt{21.4/2.072} = 3.21\\,\\text{Å}^{-1}$. Since $k_i - k_f = 1.18\\,\\text{Å}^{-1} \\approx q_X$, thermal neutrons readily span the entire Brillouin zone, whereas a $532\\,\\text{nm}$ Raman laser photon carries only $k_{\\text{ph}} = 2\\pi/5320\\,\\text{Å} = 1.18\\times 10^{-3}\\,\\text{Å}^{-1} \\approx 10^{-3} q_X$ and can only probe modes near $\\Gamma$.",
+    "numbers": "Typical phonon energies span $1\\text{--}160\\,\\text{meV}$ ($0.25\\text{--}40\\,\\text{THz}$). Thermal neutrons ($E \\sim 10\\text{--}80\\,\\text{meV}$, $\\lambda \\sim 1\\text{--}3\\,\\text{Å}$) simultaneously match both phonon energies and Brillouin-zone wavevectors ($\\sim 1\\,\\text{Å}^{-1}$).",
+    "history": "Born and von Kármán laid the foundations of 3D lattice dynamics in 1912, and Tamm and Frenkel introduced the 'phonon' quantum in 1932. In the 1950s, Brockhouse invented the triple-axis neutron spectrometer to map full 3D phonon dispersions in Al, Pb, and Si; today, density functional perturbation theory (DFPT) predicts full-zone phonon spectra accurately from first principles.",
+    "applications": "3D phonon dispersions diagnose dynamical stability (identifying imaginary-frequency soft modes that trigger ferroelectric or structural phase transitions), determine lattice thermal conductivity in semiconductors, and quantify electron-phonon coupling in conventional BCS superconductors.",
+    "misconceptions": [
+     "Misconception: 'Phonons carry true mechanical momentum $\\hbar\\mathbf{q}$ that is strictly conserved in collisions.' Correction: $\\hbar\\mathbf{q}$ is crystal momentum arising from discrete lattice periodicity and carries no net mass flow; in Umklapp scattering, crystal momentum is conserved only modulo $\\hbar\\mathbf{G}$, which is why pure crystals have finite thermal resistance.",
+     "Misconception: 'Visible Raman scattering can map the entire Brillouin-zone phonon dispersion.' Correction: Because visible photon wavelengths ($\\sim 500\\,\\text{nm}$) are three orders of magnitude larger than lattice spacings, first-order Raman and IR probes access only optical phonons near $\\mathbf{q} \\approx \\mathbf{0}$; full-zone mapping requires inelastic neutron scattering (INS) or meV-resolution inelastic X-ray scattering (IXS).",
+     "Misconception: 'A crystal with $p$ atoms per primitive cell always displays $3p$ separated curves along every plot segment.' Correction: Although $3p$ modes exist at every $\\mathbf{q}$, crystal point-group symmetries enforce degeneracies (such as the two TA and two TO branches along $\\Gamma\\text{--}X$ and $\\Gamma\\text{--}L$ in cubic crystals), making fewer than $3p$ visually distinct lines appear."
+    ],
+    "quiz": [
+     {
+      "q": "How many acoustic and optical phonon branches exist in fcc aluminum ($p = 1$ atom per primitive cell) versus zincblende GaAs ($p = 2$ atoms per primitive cell)?",
+      "options": [
+       "Al: 3 acoustic, 0 optical; GaAs: 3 acoustic, 3 optical",
+       "Al: 1 acoustic, 2 optical; GaAs: 3 acoustic, 3 optical",
+       "Al: 3 acoustic, 3 optical; GaAs: 6 acoustic, 6 optical",
+       "Al: 3 acoustic, 0 optical; GaAs: 6 acoustic, 0 optical"
+      ],
+      "answer": 0,
+      "explain": "Any 3D crystal with $p$ atoms per primitive cell always has exactly $3$ acoustic branches and $3p-3$ optical branches: Al ($p=1$) has 3 acoustic and 0 optical; GaAs ($p=2$) has 3 acoustic and 3 optical."
+     },
+     {
+      "q": "Why is inelastic neutron scattering (INS) ideally suited for mapping 3D phonon dispersions across the full Brillouin zone, whereas visible Raman scattering probes only near $\\Gamma$?",
+      "options": [
+       "Neutrons are electrically charged while photons are neutral",
+       "Thermal neutrons have both energies (tens of meV) and wavevectors ($\\sim 1\\,\\text{Å}^{-1}$) matching phonons across the Brillouin zone, whereas visible photons have $k \\ll \\pi/a$",
+       "Photons cannot interact with acoustic modes under any circumstances",
+       "Neutrons are massless so energy is automatically conserved"
+      ],
+      "answer": 1,
+      "explain": "A visible photon carries $k_{\\text{ph}} \\sim 10^{-3}\\,\\text{Å}^{-1} \\ll \\pi/a$, restricting first-order scattering to $q \\approx 0$; thermal neutrons simultaneously match both meV phonon energies and $\\sim 1\\,\\text{Å}^{-1}$ zone-boundary wavevectors."
+     },
+     {
+      "q": "In a first-principles phonon dispersion calculation, what does an imaginary frequency ($\\omega_s^2(\\mathbf{q}) < 0$) at some wavevector signify physically?",
+      "options": [
+       "The phonon travels faster than the speed of light",
+       "The harmonic frequency is so high that relativistic corrections are needed",
+       "The assumed crystal structure sits at a potential-energy saddle point or maximum and is dynamically unstable toward a structural phase transition",
+       "The material is an ideal superconductor"
+      ],
+      "answer": 2,
+      "explain": "$\\omega_s^2 < 0$ means displacing atoms along that mode lowers the potential energy (negative restoring force), indicating a soft-mode dynamical instability that drives a distortion to a lower-symmetry structure."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "phonons": {
+   "zh": "晶体中的原子并非静止在格点上，而是在平衡位置附近做集体耦合振动。从长波连续弹性波出发，经由一维单原子链与双原子链的离散色散，一直推广到三维布里渊区中的声学支与光学支，将这些简正振动模式量子化便得到玻色型准粒子——声子，它们主导着固体的热容、热导、声传播与电子-声子相互作用。",
+   "en": "Atoms in a crystal are never static at their lattice sites; they execute coupled collective vibrations around equilibrium. Starting from continuum elastic waves, progressing through the discrete dispersion of monatomic and diatomic chains, and extending to 3D Brillouin-zone acoustic and optical branches, quantizing these normal modes yields bosonic quasiparticles—phonons—that govern heat capacity, thermal conductivity, sound propagation, and electron–phonon interactions."
+  }
+ }
+}

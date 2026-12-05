@@ -1,0 +1,1182 @@
+{
+ "topic": {
+  "dielectric_polarization": {
+   "zh": {
+    "summary": "电介质在外场中通过电子位移、离子位移与固有偶极矩取向产生宏观极化，而在致密固体中决定单个微观粒子响应的是叠加了周围偶极子贡献的洛伦兹局域场，由此导出连接微观极化率与宏观介电常数的克劳修斯–莫索提方程。",
+    "analogy": "可以把固体中的每个原子想象成拥挤观众席里的人：当舞台上响起口令（外加宏观电场）时，每个人都往同一方向倾身，但你实际感受到的推力不只是口令本身，还加上身旁邻居倾身时挤过来的力（局域场）。邻居越密、越容易被推动，集体倾身的放大效应就越强。不过这个类比在深层物理上有两个破绽：第一，邻近偶极子的电磁相互作用是长程偶极场，必须通过洛伦兹球面精确求和而非仅靠最近邻接触；第二，在共价晶体（如 Si）中价电子云跨越整个化学键共享，根本不能拆成彼此独立的“单人座位”。",
+    "principle": [
+     "固体电介质在电场 $\\mathbf{E}$ 中产生单位体积的电偶极矩——极化强度 $\\mathbf{P} = \\varepsilon_0 \\chi \\mathbf{E}$，宏观相对介电常数满足 $\\varepsilon_r = 1 + \\chi$。从微观上看，总极化由三类主要机制叠加而成：电子位移极化（原子核与电子云相对偏移，惯性极小，可响应至紫外光学频率 $\\sim 10^{15}\\,\\mathrm{Hz}$）、离子位移极化（如 NaCl 中正负离子亚晶格反向位移，响应至红外频率 $\\sim 10^{13}\\,\\mathrm{Hz}$），以及取向极化（极性分子或缺陷的固有电偶极矩 $\\mathbf{p}_0$ 在电场力矩与热无序的竞争中择优排列，响应在微波以下 $\\sim 10^{9}\\text{--}10^{11}\\,\\mathrm{Hz}$ 且服从朗之万–德拜定律 $\\alpha_{\\text{dip}} = p_0^2/(3k_B T)$）。在动画中拖动频率滑块从静电场扫向紫外区，你会看到三类机制按惯性从大到小依次“掉队”，$\\varepsilon_r(\\omega)$ 呈现阶梯状下降；调高温度滑块时，电子与离子极化几乎不变，而取向极化贡献因热扰动加剧按 $1/T$ 明显衰减。",
+     "在稀薄气体中，分子感受到的电场近似等于宏观平均场 $\\mathbf{E}$；但在致密晶体中，每个原子坐落在其余所有被极化原子的近场之中，必须区分宏观场 $\\mathbf{E}$ 与真实作用于微观粒子的局域场 $\\mathbf{E}_{\\text{loc}}$。洛伦兹采用“虚拟空腔法”：以目标原子为中心挖去一个半径远大于晶格常数但远小于样品尺度的球腔，将局域场分解为 $\\mathbf{E}_{\\text{loc}} = \\mathbf{E}_0 + \\mathbf{E}_1 + \\mathbf{E}_2 + \\mathbf{E}_3$。其中 $\\mathbf{E}_0 + \\mathbf{E}_1 = \\mathbf{E}$ 是外场与样品外表面退极化场之和，即宏观电场；$\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$ 是球腔内表面极化面电荷 $\\sigma_p = -P\\cos\\theta$ 产生的均匀增强场；$\\mathbf{E}_3$ 则是球腔内部所有离散原子偶极子在球心处的精确叠加场。",
+     "若晶体具有立方对称性（如简单立方、BCC、FCC、NaCl、CsCl 结构）或呈各向同性无序分布，球腔内偶极子按对称性两两抵消，严格有 $\\mathbf{E}_3 = 0$，于是得到洛伦兹局域场 $\\mathbf{E}_{\\text{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$。将微观线性响应 $\\mathbf{P} = (\\sum_j n_j \\alpha_j)\\mathbf{E}_{\\text{loc}}$ 代入即可消去 $\\mathbf{E}_{\\text{loc}}$，导出克劳修斯–莫索提方程。当外场处于光频段、仅有电子极化跟得上时，利用麦克斯韦关系 $\\varepsilon_r = n_{\\text{opt}}^2$，方程化为洛伦兹–洛伦茨公式。拖动动画中的原子密度或极化率滑块，可以直观看到局域场 $\\mathbf{E}_{\\text{loc}}$ 比宏观场 $\\mathbf{E}$ 更强，且当无量纲因子 $\\sum_j n_j \\alpha_j / (3\\varepsilon_0) \\to 1$ 时，$\\varepsilon_r$ 迅速发散——这就是预示铁电相变的“极化灾变”。",
+     "克劳修斯–莫索提关系依赖四个关键近似：点偶极子假设（原子电子云互不重叠）、线性响应、各向同性或立方对称（$\\mathbf{E}_3 = 0$）以及静电/长波极限。对于离子晶体（NaCl、KBr）和惰性气体固体（Ar、Kr），该公式与实验吻合极佳；但在共价半导体（如 Si、Ge）中价电子高度离域，在强极性氢键液体（如液态水）中近邻取向存在强关联（需改用昂萨格–柯克伍德理论），在非立方钙钛矿铁电体（如 $\\mathrm{BaTiO}_3$）中 $\\mathbf{E}_3 \\neq 0$ 且恰好因局部畸变大幅增强了局域场，因而标准形式不再严格适用。"
+    ],
+    "equations": [
+     {
+      "name": "洛伦兹局域场",
+      "tex": "\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\frac{\\mathbf{P}}{3\\varepsilon_0}",
+      "meaning": "立方对称或各向同性电介质中，微观粒子所受真实局域场等于宏观电场加上洛伦兹球腔面电荷贡献。仅在球腔内离散偶极场 $\\mathbf{E}_3 = 0$ 时成立。",
+      "vars": [
+       [
+        "\\mathbf{E}_{\\mathrm{loc}}",
+        "局域电场",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{E}",
+        "宏观平均电场",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{P}",
+        "电极化强度",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "克劳修斯–莫索提方程",
+      "tex": "\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{1}{3\\varepsilon_0} \\sum_j n_j \\alpha_j",
+      "meaning": "将宏观相对介电常数与微观粒子数密度及极化率联系起来。适用于立方对称、非重叠点偶极子的线性电介质；光频下以 $\\varepsilon_r = n_{\\mathrm{opt}}^2$ 代入即为洛伦兹–洛伦茨公式。",
+      "vars": [
+       [
+        "\\varepsilon_r",
+        "相对介电常数",
+        "1"
+       ],
+       [
+        "n_j",
+        "第 j 种粒子的数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "\\alpha_j",
+        "第 j 种粒子的微观极化率",
+        "\\mathrm{F\\cdot m^2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "取向极化率（德拜公式）",
+      "tex": "\\alpha_{\\mathrm{dip}} = \\frac{p_0^2}{3 k_B T}",
+      "meaning": "永久电偶极矩在弱场与热平衡下的统计平均极化率，表现为居里型 $1/T$ 温度依赖。有效条件为弱场近似 $p_0 E_{\\mathrm{loc}} \\ll k_B T$ 且偶极子间无强关联。",
+      "vars": [
+       [
+        "\\alpha_{\\mathrm{dip}}",
+        "取向极化率",
+        "\\mathrm{F\\cdot m^2}"
+       ],
+       [
+        "p_0",
+        "单个分子的永久电偶极矩",
+        "\\mathrm{C\\cdot m}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从宏观电磁学定义出发，线性各向同性电介质满足 $\\mathbf{P} = \\varepsilon_0(\\varepsilon_r - 1)\\mathbf{E}$。",
+     "围绕晶格中某一选定原子作一宏观上很小、微观上包含大量晶胞的虚拟洛伦兹球，球外视为连续极化介质，球内保留离散偶极子，则球心局域场为 $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{E}_2 + \\mathbf{E}_3$。",
+     "球腔内壁因极化终止而带有面电荷密度 $\\sigma_p = -\\mathbf{P}\\cdot\\hat{\\mathbf{n}} = -P\\cos\\theta$（$\\hat{\\mathbf{n}}$ 由球心指向球壁）。由库仑定律对球面积分，沿 $\\mathbf{P}$ 方向的场分量为 $E_2 = \\int_0^{\\pi} \\frac{(P\\cos\\theta)(2\\pi R^2\\sin\\theta\\,d\\theta)}{4\\pi\\varepsilon_0 R^2}\\cos\\theta = \\frac{P}{2\\varepsilon_0}\\int_{-1}^{1} u^2\\,du = \\frac{P}{3\\varepsilon_0}$。",
+     "对于立方晶系，球内坐标 $(x,y,z)$ 轮换对称，任意点偶极子 $\\mathbf{p} \\parallel \\hat{\\mathbf{z}}$ 在原点产生的 $z$ 场 $\\sum_i \\frac{p(3z_i^2 - r_i^2)}{4\\pi\\varepsilon_0 r_i^5}$ 因 $\\sum x_i^2/r_i^5 = \\sum y_i^2/r_i^5 = \\sum z_i^2/r_i^5 = \\frac{1}{3}\\sum r_i^2/r_i^5$ 而严格为零，故 $\\mathbf{E}_3 = 0$，得到 $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$。",
+     "将微观极化定义 $\\mathbf{P} = \\left(\\sum_j n_j \\alpha_j\\right)\\mathbf{E}_{\\mathrm{loc}} = \\left(\\sum_j n_j \\alpha_j\\right)\\left(\\mathbf{E} + \\frac{\\mathbf{P}}{3\\varepsilon_0}\\right)$ 整理，解出 $\\mathbf{P}$ 与 $\\mathbf{E}$ 之比：$\\varepsilon_0(\\varepsilon_r - 1) = \\frac{\\sum_j n_j \\alpha_j}{1 - \\frac{1}{3\\varepsilon_0}\\sum_j n_j \\alpha_j}$。",
+     "两边代数化简，将 $\\varepsilon_r$ 归到左侧，即得克劳修斯–莫索提方程：$\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{1}{3\\varepsilon_0}\\sum_j n_j \\alpha_j$。"
+    ],
+    "example": "用克劳修斯–莫索提方程计算 NaCl 晶体在光频下的相对介电常数 $\\varepsilon_\\infty$ 与折射率 $n_{\\mathrm{opt}}$。NaCl 为面心立方晶格，晶格常数 $a = 5.64 \\times 10^{-10}\\,\\mathrm{m}$，每个常规晶胞含 4 个 NaCl 分子式，故离子对数密度 $n = 4/a^3 = 4/(1.794 \\times 10^{-28}\\,\\mathrm{m}^3) = 2.23 \\times 10^{28}\\,\\mathrm{m}^{-3}$。已知 $\\mathrm{Na}^+$ 与 $\\mathrm{Cl}^-$ 的电子极化率分别为 $\\alpha_{\\mathrm{Na}^+}^{\\mathrm{el}} = 0.46 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$ 和 $\\alpha_{\\mathrm{Cl}^-}^{\\mathrm{el}} = 3.30 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$，合计 $\\alpha_{\\mathrm{tot}}^{\\mathrm{el}} = 3.76 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$。计算无量纲因子 $x = \\frac{n\\alpha_{\\mathrm{tot}}^{\\mathrm{el}}}{3\\varepsilon_0} = \\frac{(2.23 \\times 10^{28})(3.76 \\times 10^{-40})}{3 \\times 8.854 \\times 10^{-12}} = \\frac{8.385 \\times 10^{-12}}{2.656 \\times 10^{-11}} = 0.3157$。由此解得 $\\varepsilon_\\infty = \\frac{1 + 2x}{1 - x} = \\frac{1.6314}{0.6843} = 2.38$，折射率 $n_{\\mathrm{opt}} = \\sqrt{2.38} = 1.54$，与钠黄光下 NaCl 的实验值 $1.544$ 高度一致；若忽略局域场修正而误用 $\\varepsilon_\\infty = 1 + 3x$，则仅得 $1.95$（$n_{\\mathrm{opt}} = 1.40$），误差接近 10%。此外，NaCl 的静态介电常数 $\\varepsilon_r(0) = 5.90$ 对应 $x_{\\mathrm{tot}} = 0.620$，表明低频下离子位移极化贡献了几乎与电子极化相当的份额。",
+    "numbers": "原子电子极化率 $\\alpha_{\\mathrm{el}} \\sim 10^{-40}\\,\\mathrm{F\\cdot m^2}$（高斯制约 $0.1\\text{--}5\\,\\text{Å}^3$）；典型静态 $\\varepsilon_r$：固体 Ar $\\approx 1.6$，NaCl $\\approx 5.9$，Si $\\approx 11.7$，液态水 $\\approx 80$，铁电体 $\\mathrm{BaTiO}_3$ 在居里点附近可达 $10^3\\text{--}10^4$。",
+    "history": "奥托·莫索提（O. F. Mossotti）于 1850 年、鲁道夫·克劳修斯（R. Clausius）于 1879 年基于导电微球模型分别建立了介电常数与分子体积分数的关系；同期 H. A. 洛伦兹与 L. 洛伦茨（1880）将其严格推广至光频折射率。这一工作首次在定量层面打通了宏观麦克斯韦电磁学与微观原子论之间的桥梁，也是后来理解铁电体极化灾变与软模理论的出发点。",
+    "applications": "用于设计集成电路低介电常数（low-$k$，如多孔 $\\mathrm{SiO}_2$）层间绝缘材料和高 $k$ 栅介质（如 $\\mathrm{HfO}_2$），以及通过密度–折射率关系在线监测玻璃组分与薄膜孔隙率。",
+    "misconceptions": [
+     "误区：晶体里原子感受到的电场就是宏观电场 $\\mathbf{E}$。纠正：宏观场是对许多晶胞取空间平均的结果，它包含的退极化效应会掩盖原子位置处的近场增强；在立方电介质中，原子实际感受到的局域场 $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$ 始终大于宏观场。",
+     "误区：洛伦兹球腔半径会影响局域场 $\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$ 的大小。纠正：球面积按 $R^2$ 增长，库仑场按 $1/R^2$ 衰减，二者精确抵消，因此只要球腔远大于晶格常数且远小于样品尺寸，$\\mathbf{E}_2$ 与 $R$ 无关。",
+     "误区：克劳修斯–莫索提方程对所有绝缘体和液体都普遍准确。纠正：对非立方晶体 $\\mathbf{E}_3 \\neq 0$，对共价晶体电子云高度共享，对强极性液体（如水）分子间氢键导致强烈取向关联，都会使标准公式产生显著偏差。"
+    ],
+    "quiz": [
+     {
+      "q": "在具有立方对称性的离子晶体（如 NaCl）中，若用洛伦兹球腔法计算局域场 $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{E}_2 + \\mathbf{E}_3$，球内离散偶极子在球心处的叠加场 $\\mathbf{E}_3$ 等于多少？",
+      "options": [
+       "$\\mathbf{E}_3 = \\mathbf{P}/(3\\varepsilon_0)$",
+       "$\\mathbf{E}_3 = 0$",
+       "$\\mathbf{E}_3 = -\\mathbf{P}/(3\\varepsilon_0)$",
+       "$\\mathbf{E}_3 = \\mathbf{P}/\\varepsilon_0$"
+      ],
+      "answer": 1,
+      "explain": "由于立方晶格在 $x,y,z$ 方向完全对称，球腔内离散偶极子在原点产生的偶极场之和严格抵消为零，仅余球腔面电荷项 $\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$。"
+     },
+     {
+      "q": "某种固体同时含有电子位移极化、离子位移极化与永久偶极矩取向极化。当外加交流电场的频率从 $10^3\\,\\mathrm{Hz}$ 升高至可见光频段（$\\sim 10^{15}\\,\\mathrm{Hz}$）时，仍能有效响应的极化机制是：",
+      "options": [
+       "仅电子位移极化",
+       "电子位移极化与离子位移极化",
+       "仅取向极化",
+       "三类机制全部有效"
+      ],
+      "answer": 0,
+      "explain": "永久偶极矩转向在微波频段以上即跟不上外场，离子位移因原子核质量大在红外频段（$\\sim 10^{13}\\,\\mathrm{Hz}$）以上失效，只有电子质量极轻，可响应至可见与紫外频段。"
+     },
+     {
+      "q": "根据克劳修斯–莫索提方程 $\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{n\\alpha}{3\\varepsilon_0}$，当无量纲参数 $\\frac{n\\alpha}{3\\varepsilon_0}$ 从下方趋近于 $1$ 时，静态相对介电常数 $\\varepsilon_r$ 会如何变化？",
+      "options": [
+       "趋近于 $0$",
+       "趋近于 $1$",
+       "趋近于 $3$",
+       "发散至 $+\\infty$（极化灾变）"
+      ],
+      "answer": 3,
+      "explain": "由 $\\varepsilon_r = \\frac{1 + 2x}{1 - x}$（其中 $x = n\\alpha/(3\\varepsilon_0)$）可见，当 $x \\to 1^-$ 时分母趋于零，$\\varepsilon_r \\to +\\infty$，意味着无需外场即可出现自发极化，即极化灾变。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Dielectrics polarise via electronic, ionic, and orientational mechanisms, and in dense solids each microscopic entity responds to the enhanced Lorentz local field rather than the macroscopic field, yielding the Clausius–Mossotti relation between microscopic polarisability and macroscopic permittivity.",
+    "analogy": "Picture each atom in a crystal as a spectator packed into a crowded stadium: when an announcement (the macroscopic electric field) tells everyone to lean forward, the push you actually feel is not just the announcement itself, but also the elbowing from neighbours leaning around you (the local field). The tighter the crowd and the more compliant each person, the larger the collective amplification. The analogy breaks down in two crucial ways: first, dipolar interactions are long-range and directional, requiring an exact Lorentz-sphere sum rather than nearest-neighbour contact; second, in covalent crystals like Si, shared bonding electrons are delocalised across bonds and cannot be carved into separate individual seats.",
+    "principle": [
+     "In an electric field $\\mathbf{E}$, a dielectric develops a dipole moment per unit volume $\\mathbf{P} = \\varepsilon_0 \\chi \\mathbf{E}$, with relative permittivity $\\varepsilon_r = 1 + \\chi$. Microscopically, three principal mechanisms contribute: electronic polarisability (displacement of the electron cloud relative to the nucleus, active up to UV frequencies $\\sim 10^{15}\\,\\mathrm{Hz}$), ionic polarisability (opposite displacement of cation and anion sublattices in ionic solids like NaCl, active up to IR frequencies $\\sim 10^{13}\\,\\mathrm{Hz}$), and orientational polarisability (partial alignment of permanent molecular dipoles $\\mathbf{p}_0$ against thermal agitation, active below microwave frequencies $\\sim 10^{9}\\text{--}10^{11}\\,\\mathrm{Hz}$ and following the Langevin–Debye law $\\alpha_{\\text{dip}} = p_0^2/(3k_B T)$). Sweeping the frequency slider in the interactive animation from DC to UV drops each mechanism out in order of decreasing inertia, producing step-like drops in $\\varepsilon_r(\\omega)$; raising the temperature slider leaves electronic and ionic parts nearly untouched while suppressing the orientational contribution as $1/T$.",
+     "In a dilute gas, each molecule experiences essentially the macroscopic average field $\\mathbf{E}$. In a dense solid, however, an atom sits inside the intense near-fields of surrounding polarised atoms, so we must distinguish $\\mathbf{E}$ from the local field $\\mathbf{E}_{\\text{loc}}$ acting on a site. In Lorentz's cavity method, we carve an imaginary sphere around a target atom—large compared to the lattice spacing yet small compared to the specimen—and write $\\mathbf{E}_{\\text{loc}} = \\mathbf{E}_0 + \\mathbf{E}_1 + \\mathbf{E}_2 + \\mathbf{E}_3$. Here $\\mathbf{E}_0 + \\mathbf{E}_1 = \\mathbf{E}$ combines the external field and the outer-surface depolarisation field into the macroscopic field, $\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$ is the uniform field from bound surface charges $\\sigma_p = -P\\cos\\theta$ on the cavity wall, and $\\mathbf{E}_3$ is the discrete sum of dipoles inside the sphere.",
+     "For sites with cubic symmetry (simple cubic, BCC, FCC, NaCl, CsCl) or an isotropic random distribution, dipole contributions inside the sphere cancel identically by symmetry, giving $\\mathbf{E}_3 = 0$ and the Lorentz local field $\\mathbf{E}_{\\text{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$. Combining this with the linear microscopic response $\\mathbf{P} = (\\sum_j n_j \\alpha_j)\\mathbf{E}_{\\text{loc}}$ eliminates $\\mathbf{E}_{\\text{loc}}$ and yields the Clausius–Mossotti relation. At optical frequencies—where only electronic polarisability responds and $\\varepsilon_r = n_{\\text{opt}}^2$—this becomes the Lorentz–Lorenz formula. Moving the density or polarisability slider shows $\\mathbf{E}_{\\text{loc}}$ outgrowing $\\mathbf{E}$, and as $\\sum_j n_j \\alpha_j / (3\\varepsilon_0) \\to 1$, $\\varepsilon_r$ diverges in a 'polarisation catastrophe' that foreshadows ferroelectricity.",
+     "The Clausius–Mossotti relation rests on four approximations: non-overlapping point dipoles, linear response, cubic or isotropic symmetry ($\\mathbf{E}_3 = 0$), and the electrostatic/long-wavelength limit. It works remarkably well for ionic halides (NaCl, KBr) and noble-gas solids (Ar, Kr), but breaks down for covalent semiconductors (Si, Ge) where bonding electrons are delocalised, for strongly hydrogen-bonded polar liquids like water (requiring Onsager–Kirkwood theory), and for non-cubic perovskites like $\\mathrm{BaTiO}_3$ where a non-zero $\\mathbf{E}_3$ actually boosts the local field and helps trigger ferroelectricity."
+    ],
+    "equations": [
+     {
+      "name": "Lorentz local field",
+      "tex": "\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\frac{\\mathbf{P}}{3\\varepsilon_0}",
+      "meaning": "Effective electric field acting on an atom in a cubic or isotropic dielectric, equal to the macroscopic field plus the Lorentz cavity-wall contribution. Valid when the discrete dipole sum inside the cavity vanishes ($\\mathbf{E}_3 = 0$).",
+      "vars": [
+       [
+        "\\mathbf{E}_{\\mathrm{loc}}",
+        "local electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{E}",
+        "macroscopic average electric field",
+        "\\mathrm{V/m}"
+       ],
+       [
+        "\\mathbf{P}",
+        "electric polarisation",
+        "\\mathrm{C/m^2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "vacuum permittivity",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Clausius–Mossotti relation",
+      "tex": "\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{1}{3\\varepsilon_0} \\sum_j n_j \\alpha_j",
+      "meaning": "Connects the macroscopic relative permittivity to atomic number densities and polarisabilities. Valid for linear, cubic/isotropic media of localised dipoles; replacing $\\varepsilon_r$ with $n_{\\mathrm{opt}}^2$ gives the optical Lorentz–Lorenz formula.",
+      "vars": [
+       [
+        "\\varepsilon_r",
+        "relative permittivity",
+        "1"
+       ],
+       [
+        "n_j",
+        "number density of species j",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "\\alpha_j",
+        "microscopic polarisability of species j",
+        "\\mathrm{F\\cdot m^2}"
+       ],
+       [
+        "\\varepsilon_0",
+        "vacuum permittivity",
+        "\\mathrm{F/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Debye orientational polarisability",
+      "tex": "\\alpha_{\\mathrm{dip}} = \\frac{p_0^2}{3 k_B T}",
+      "meaning": "Thermally averaged polarisability of permanent dipoles, showing a Curie-like $1/T$ dependence. Valid in the weak-field regime $p_0 E_{\\mathrm{loc}} \\ll k_B T$ for uncorrelated dipoles.",
+      "vars": [
+       [
+        "\\alpha_{\\mathrm{dip}}",
+        "orientational polarisability",
+        "\\mathrm{F\\cdot m^2}"
+       ],
+       [
+        "p_0",
+        "permanent dipole moment",
+        "\\mathrm{C\\cdot m}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the macroscopic constitutive relation for a linear isotropic dielectric: $\\mathbf{P} = \\varepsilon_0(\\varepsilon_r - 1)\\mathbf{E}$.",
+     "Carve an imaginary Lorentz sphere around a chosen site, treating the region outside as a continuum of polarisation $\\mathbf{P}$ and the region inside as discrete point dipoles, so $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{E}_2 + \\mathbf{E}_3$.",
+     "The inner surface of the cavity carries bound charge density $\\sigma_p = -\\mathbf{P}\\cdot\\hat{\\mathbf{n}} = -P\\cos\\theta$ (with $\\hat{\\mathbf{n}}$ pointing radially outward). Integrating Coulomb's law over the sphere gives the field parallel to $\\mathbf{P}$: $E_2 = \\int_0^{\\pi} \\frac{(P\\cos\\theta)(2\\pi R^2\\sin\\theta\\,d\\theta)}{4\\pi\\varepsilon_0 R^2}\\cos\\theta = \\frac{P}{2\\varepsilon_0}\\int_{-1}^{1} u^2\\,du = \\frac{P}{3\\varepsilon_0}$.",
+     "For cubic symmetry, the discrete sum along $\\mathbf{p} \\parallel \\hat{\\mathbf{z}}$, $E_3 = \\sum_i \\frac{p(3z_i^2 - r_i^2)}{4\\pi\\varepsilon_0 r_i^5}$, vanishes identically because $\\sum x_i^2/r_i^5 = \\sum y_i^2/r_i^5 = \\sum z_i^2/r_i^5 = \\frac{1}{3}\\sum r_i^2/r_i^5$, yielding $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$.",
+     "Insert this into $\\mathbf{P} = \\left(\\sum_j n_j \\alpha_j\\right)\\mathbf{E}_{\\mathrm{loc}} = \\left(\\sum_j n_j \\alpha_j\\right)\\left(\\mathbf{E} + \\frac{\\mathbf{P}}{3\\varepsilon_0}\\right)$ and solve for $\\mathbf{P}/\\mathbf{E}$: $\\varepsilon_0(\\varepsilon_r - 1) = \\frac{\\sum_j n_j \\alpha_j}{1 - \\frac{1}{3\\varepsilon_0}\\sum_j n_j \\alpha_j}$.",
+     "Rearrange algebraically to isolate $\\varepsilon_r$ on the left-hand side, obtaining the Clausius–Mossotti relation: $\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{1}{3\\varepsilon_0}\\sum_j n_j \\alpha_j$."
+    ],
+    "example": "Use the Clausius–Mossotti relation to compute the optical relative permittivity $\\varepsilon_\\infty$ and refractive index $n_{\\mathrm{opt}}$ of NaCl. NaCl is FCC with lattice constant $a = 5.64 \\times 10^{-10}\\,\\mathrm{m}$ and 4 formula units per conventional cell, so the ion-pair density is $n = 4/a^3 = 4/(1.794 \\times 10^{-28}\\,\\mathrm{m}^3) = 2.23 \\times 10^{28}\\,\\mathrm{m}^{-3}$. Using the electronic polarisabilities $\\alpha_{\\mathrm{Na}^+}^{\\mathrm{el}} = 0.46 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$ and $\\alpha_{\\mathrm{Cl}^-}^{\\mathrm{el}} = 3.30 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$ (total $\\alpha_{\\mathrm{tot}}^{\\mathrm{el}} = 3.76 \\times 10^{-40}\\,\\mathrm{F\\cdot m^2}$), the dimensionless factor is $x = \\frac{n\\alpha_{\\mathrm{tot}}^{\\mathrm{el}}}{3\\varepsilon_0} = \\frac{(2.23 \\times 10^{28})(3.76 \\times 10^{-40})}{3 \\times 8.854 \\times 10^{-12}} = 0.3157$. Solving $\\varepsilon_\\infty = \\frac{1 + 2x}{1 - x} = \\frac{1.6314}{0.6843} = 2.38$ yields $n_{\\mathrm{opt}} = \\sqrt{2.38} = 1.54$, closely matching the experimental value $1.544$ at the sodium D-line; omitting the local-field correction ($\\varepsilon_\\infty = 1 + 3x$) would give only $1.95$ ($n_{\\mathrm{opt}} = 1.40$), nearly 10% too low. At DC, $\\varepsilon_r(0) = 5.90$ gives $x_{\\mathrm{tot}} = 0.620$, showing that ionic displacement contributes nearly as much as electronic polarisation.",
+    "numbers": "Electronic polarisabilities $\\alpha_{\\mathrm{el}} \\sim 10^{-40}\\,\\mathrm{F\\cdot m^2}$ ($0.1\\text{--}5\\,\\text{Å}^3$ in CGS); typical static $\\varepsilon_r$: solid Ar $\\approx 1.6$, NaCl $\\approx 5.9$, Si $\\approx 11.7$, liquid water $\\approx 80$, and ferroelectric $\\mathrm{BaTiO}_3$ up to $10^3\\text{--}10^4$ near $T_C$.",
+    "history": "Ottaviano Fabrizio Mossotti (1850) and Rudolf Clausius (1879) derived the link between permittivity and molecular volume fraction using a conducting-sphere model, while H. A. Lorentz and L. Lorenz (1880) independently established the optical-frequency form. Their work bridged macroscopic Maxwell electromagnetism with atomic matter and later provided the conceptual template for ferroelectric instabilities.",
+    "applications": "Guides the engineering of low-$k$ interlayer dielectrics (such as porous $\\mathrm{SiO}_2$) and high-$k$ gate oxides (such as $\\mathrm{HfO}_2$) in microelectronics, as well as optical refractometry for measuring glass composition and thin-film porosity.",
+    "misconceptions": [
+     "Misconception: An atom inside a crystal feels the macroscopic electric field $\\mathbf{E}$. Correction: $\\mathbf{E}$ is a spatial average over many unit cells; in a cubic dielectric, the true field at an atomic site is enhanced to $\\mathbf{E}_{\\mathrm{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$.",
+     "Misconception: The Lorentz cavity field $\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$ depends on the chosen cavity radius $R$. Correction: Surface area scales as $R^2$ while Coulomb's law decays as $1/R^2$, so $R$ cancels exactly as long as $a \\ll R \\ll L$.",
+     "Misconception: Clausius–Mossotti is exact for every insulator and liquid. Correction: It fails when $\\mathbf{E}_3 \\neq 0$ (non-cubic crystals), when valence electrons are delocalised (covalent Si/Ge), or when dipolar molecules form strongly correlated hydrogen-bond networks (water)."
+    ],
+    "quiz": [
+     {
+      "q": "In a cubic ionic crystal such as NaCl, what is the discrete dipole field $\\mathbf{E}_3$ from atoms inside the Lorentz sphere at the central site?",
+      "options": [
+       "$\\mathbf{E}_3 = \\mathbf{P}/(3\\varepsilon_0)$",
+       "$\\mathbf{E}_3 = 0$",
+       "$\\mathbf{E}_3 = -\\mathbf{P}/(3\\varepsilon_0)$",
+       "$\\mathbf{E}_3 = \\mathbf{P}/\\varepsilon_0$"
+      ],
+      "answer": 1,
+      "explain": "By cubic symmetry, the $x, y, z$ components of the dipole sum inside the sphere are equal, forcing $\\sum (3z_i^2 - r_i^2)/r_i^5 = 0$; only the cavity-wall term $\\mathbf{E}_2 = \\mathbf{P}/(3\\varepsilon_0)$ remains."
+     },
+     {
+      "q": "A solid possesses electronic, ionic, and orientational polarisation mechanisms. When an AC electric field frequency rises from $10^3\\,\\mathrm{Hz}$ into the visible optical range ($\\sim 10^{15}\\,\\mathrm{Hz}$), which mechanism still responds effectively?",
+      "options": [
+       "Electronic polarisation only",
+       "Both electronic and ionic polarisation",
+       "Orientational polarisation only",
+       "All three mechanisms"
+      ],
+      "answer": 0,
+      "explain": "Permanent dipoles lag above microwave frequencies and heavy ions lag above infrared frequencies ($\\sim 10^{13}\\,\\mathrm{Hz}$); only light electrons can follow visible and UV fields."
+     },
+     {
+      "q": "According to the Clausius–Mossotti relation $\\frac{\\varepsilon_r - 1}{\\varepsilon_r + 2} = \\frac{n\\alpha}{3\\varepsilon_0}$, what happens to $\\varepsilon_r$ as $\\frac{n\\alpha}{3\\varepsilon_0}$ approaches $1$ from below?",
+      "options": [
+       "It approaches $0$",
+       "It approaches $1$",
+       "It approaches $3$",
+       "It diverges to $+\\infty$ (polarisation catastrophe)"
+      ],
+      "answer": 3,
+      "explain": "Solving gives $\\varepsilon_r = (1 + 2x)/(1 - x)$ with $x = n\\alpha/(3\\varepsilon_0)$; as $x \\to 1^-$, the denominator vanishes and $\\varepsilon_r \\to +\\infty$, signalling spontaneous polarisation."
+     }
+    ]
+   }
+  },
+  "lorentz_oscillator": {
+   "zh": {
+    "summary": "洛伦兹振子模型将固体中的束缚电子（或离子）视为受简谐恢复力与阻尼作用的受迫振子，由此给出复介电函数 $\\varepsilon(\\omega) = \\varepsilon_1(\\omega) + i\\varepsilon_2(\\omega)$，统一刻画了正常色散、反常色散、共振吸收与高反射禁带。",
+    "analogy": "把束缚在原子上的电子想象成挂在轻弹簧上的小球，泡在略带黏滞阻力的油里，而光波的电场则是周期性上下摇动弹簧顶端的马达。摇得远比弹簧固有频率慢时，小球紧跟马达同相运动；摇到恰好等于固有频率时，小球剧烈共振、把大量机械能消耗在油的阻力里（吸收）；摇得远比固有频率快时，小球因惯性干脆“反向”微弱颤动。这个经典图景虽然极其传神，但真实的电子并非被机械弹簧拴住——共振频率 $\\omega_0$ 实际上对应量子力学中两个能级之间的跃迁能量 $\\hbar\\omega_0 = E_f - E_i$，且低于带隙时量子吸收严格为零，而经典洛伦兹线型仍会留下非零的吸收拖尾。",
+    "principle": [
+     "在交变光场 $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$ 驱动下，洛伦兹将每个束缚电子近似为质量为 $m$、固有角频率为 $\\omega_0$、阻尼系数为 $\\gamma$ 的经典谐振子，运动方程为 $m\\ddot{\\mathbf{r}} + m\\gamma\\dot{\\mathbf{r}} + m\\omega_0^2\\mathbf{r} = -e\\mathbf{E}(t)$（忽略磁洛伦兹力，因 $v \\ll c$）。稳态位移 $\\mathbf{r}(\\omega)$ 与电场之间存在频率依赖的相位差，由此导出的宏观极化强度 $\\mathbf{P} = -ne\\mathbf{r}$ 决定复相对介电函数 $\\varepsilon(\\omega) = \\varepsilon_1(\\omega) + i\\varepsilon_2(\\omega)$。若进一步计入克劳修斯–莫索提局域场修正 $\\mathbf{E}_{\\text{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$，函数形式保持不变，仅使共振频率向下发生洛伦兹红移：$\\omega_0^2 \\to \\omega_0^2 - \\omega_p^2/3$。",
+     "复介电函数与复折射率 $\\tilde{n}(\\omega) = n(\\omega) + i\\kappa(\\omega)$ 满足 $\\varepsilon = \\tilde{n}^2$（非磁性介质 $\\mu_r = 1$），即 $\\varepsilon_1 = n^2 - \\kappa^2$、$\\varepsilon_2 = 2n\\kappa$。实部 $\\varepsilon_1$ 主导光波相速度与色散，虚部 $\\varepsilon_2 \\ge 0$ 主导能量耗散与吸收系数 $\\alpha_{\\text{abs}} = 2\\omega\\kappa/c$。随着驱动频率 $\\omega$ 扫过全频段，系统呈现四个清晰区域：在 $\\omega \\ll \\omega_0$ 的透明区，$\\varepsilon_1 > 1$ 且随 $\\omega$ 单调上升（正常色散，$dn/d\\omega > 0$）；在 $\\omega \\approx \\omega_0$ 附近，$\\varepsilon_2(\\omega)$ 出现半高宽约为 $\\gamma$ 的尖锐吸收峰，同时 $\\varepsilon_1(\\omega)$ 剧烈下拉（反常色散，$d\\varepsilon_1/d\\omega < 0$）；在 $\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$ 且阻尼较小时，$\\varepsilon_1(\\omega) < 0$，电磁波成为倏逝波，正入射反射率 $R$ 接近 1；在 $\\omega \\gg \\sqrt{\\omega_0^2 + \\omega_p^2}$ 的高频区（如 X 射线），电子来不及响应恢复力，$\\varepsilon_1 \\approx 1 - \\omega_p^2/\\omega^2 \\to 1^-$，固体再次透明。",
+     "在交互动画中拖动频率 $\\omega$ 滑块，可以同步观察电子振动与电场的相位关系从 $0$（低频同相）经 $\\pi/2$（共振吸收最大）翻转至 $\\pi$（高频反相），并看到 $\\varepsilon_1(\\omega)$、$\\varepsilon_2(\\omega)$ 与反射率 $R(\\omega)$ 曲线上的对应点；增大阻尼 $\\gamma$ 滑块时，吸收峰变宽变矮，反常色散斜率变缓，负 $\\varepsilon_1$ 反射带被迅速抹平；而将固有频率 $\\omega_0$ 拖到 $0$，模型便无缝退化为金属自由电子的德鲁德（Drude）模型。",
+     "洛伦兹模型的严格前提是线性弱场、长波偶极近似（波长 $\\lambda \\gg a$）与唯象阻尼。在量子力学的一阶微扰理论中，多能级带间跃迁的介电函数竟具有完全相同的分式结构 $\\varepsilon(\\omega) = 1 + \\sum_j \\frac{f_j \\omega_p^2}{\\omega_{0j}^2 - \\omega^2 - i\\gamma_j\\omega}$，只需将经典振子数替换为满足 $f$ 求和定则（$\\sum_j f_j = 1$）的量子振子强度 $f_j$。不过真实晶体中连续能带的联合态密度具有范霍夫奇点，光学吸收边陡峭截断于带隙 $E_g$ 处，远非单个经典洛伦兹峰所能精确描述。"
+    ],
+    "equations": [
+     {
+      "name": "洛伦兹复介电函数",
+      "tex": "\\varepsilon(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}, \\quad \\omega_p^2 = \\frac{n e^2}{\\varepsilon_0 m}",
+      "meaning": "单振子电介质在线性、长波近似下的频率响应（采用 $e^{-i\\omega t}$ 时间因子）。取 $\\omega_0 \\to 0$ 退化为德鲁德金属模型；多跃迁固体需按振子强度 $f_j$ 求和。",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "复相对介电函数",
+        "1"
+       ],
+       [
+        "\\omega_p",
+        "等离子体角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_0",
+        "束缚振子固有角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "阻尼率（谱线半高宽）",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "n",
+        "束缚电子数密度",
+        "\\mathrm{m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "实部与虚部拆分",
+      "tex": "\\varepsilon_1(\\omega) = 1 + \\frac{\\omega_p^2(\\omega_0^2 - \\omega^2)}{(\\omega_0^2 - \\omega^2)^2 + \\gamma^2\\omega^2}, \\quad \\varepsilon_2(\\omega) = \\frac{\\omega_p^2\\gamma\\omega}{(\\omega_0^2 - \\omega^2)^2 + \\gamma^2\\omega^2}",
+      "meaning": "明确给出色散（$\\varepsilon_1$）与吸收（$\\varepsilon_2$）随频率的解析行为。仅在 $\\omega_0 - \\gamma/2 \\lesssim \\omega \\lesssim \\omega_0 + \\gamma/2$ 区间内出现反常色散 $d\\varepsilon_1/d\\omega < 0$。",
+      "vars": [
+       [
+        "\\varepsilon_1(\\omega)",
+        "介电函数实部",
+        "1"
+       ],
+       [
+        "\\varepsilon_2(\\omega)",
+        "介电函数虚部",
+        "1"
+       ],
+       [
+        "\\omega",
+        "光波角频率",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "复折射率与正入射反射率",
+      "tex": "\\varepsilon_1 = n^2 - \\kappa^2, \\quad \\varepsilon_2 = 2n\\kappa, \\quad R = \\frac{(n - 1)^2 + \\kappa^2}{(n + 1)^2 + \\kappa^2}",
+      "meaning": "连接介电函数与可测光学常数（折射率 $n$、消光系数 $\\kappa$ 及真空–介质界面正入射反射率 $R$）。适用于非磁性（$\\mu_r = 1$）均匀各向同性介质。",
+      "vars": [
+       [
+        "n",
+        "折射率",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "消光系数",
+        "1"
+       ],
+       [
+        "R",
+        "正入射功率反射率",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出束缚电子在简谐电场 $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$ 中的牛顿运动方程：$m\\frac{d^2\\mathbf{r}}{dt^2} + m\\gamma\\frac{d\\mathbf{r}}{dt} + m\\omega_0^2\\mathbf{r} = -e\\mathbf{E}_0 e^{-i\\omega t}$。",
+     "设稳态解与外场同频，即 $\\mathbf{r}(t) = \\mathbf{r}_0 e^{-i\\omega t}$，代入运动方程将微分算符替换为 $-i\\omega$：$(-m\\omega^2 - im\\gamma\\omega + m\\omega_0^2)\\mathbf{r}_0 = -e\\mathbf{E}_0$。",
+     "解出复振幅：$\\mathbf{r}_0 = \\frac{-e/m}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}\\mathbf{E}_0$。",
+     "计算宏观极化强度 $\\mathbf{P}(\\omega) = -ne\\mathbf{r}_0 = \\frac{ne^2/m}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}\\mathbf{E}_0$。",
+     "利用定义 $\\mathbf{P}(\\omega) = \\varepsilon_0[\\varepsilon(\\omega) - 1]\\mathbf{E}_0$ 并引入等离子体频率 $\\omega_p^2 = ne^2/(\\varepsilon_0 m)$，得到 $\\varepsilon(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}$。",
+     "分子分母同乘共轭因子 $(\\omega_0^2 - \\omega^2) + i\\gamma\\omega$，分离出实部 $\\varepsilon_1(\\omega)$ 与虚部 $\\varepsilon_2(\\omega)$，再由 $\\tilde{n}^2 = (n + i\\kappa)^2 = \\varepsilon_1 + i\\varepsilon_2$ 导出 $n$ 与 $\\kappa$。"
+    ],
+    "example": "考虑一个简化紫外单振子绝缘体模型，取 $\\hbar\\omega_0 = 10.0\\,\\mathrm{eV}$、$\\hbar\\omega_p = 12.0\\,\\mathrm{eV}$、$\\hbar\\gamma = 1.0\\,\\mathrm{eV}$。（由于式中仅出现频率比，可直接用能量 $\\hbar\\omega$ 代入。）（1）静频极限 $\\omega = 0$：$\\varepsilon_1(0) = 1 + 12^2/10^2 = 2.44$，折射率 $n(0) = \\sqrt{2.44} = 1.56$。（2）红光处 $\\hbar\\omega = 2.0\\,\\mathrm{eV}$（$\\lambda = 620\\,\\mathrm{nm}$）：$\\omega_0^2 - \\omega^2 = 96\\,\\mathrm{eV}^2$，$\\gamma\\omega = 2.0\\,\\mathrm{eV}^2$，分母 $D = 96^2 + 2^2 = 9220\\,\\mathrm{eV}^4$，得 $\\varepsilon_1 = 1 + 144 \\times 96/9220 = 2.50$、$\\varepsilon_2 = 144 \\times 2/9220 = 0.031$，折射率升至 $n \\approx \\sqrt{2.50} = 1.58$（正常色散）。（3）共振处 $\\hbar\\omega = 10.0\\,\\mathrm{eV}$：$\\varepsilon_1 = 1.00$，而 $\\varepsilon_2 = \\omega_p^2/(\\gamma\\omega_0) = 144/10 = 14.4$；由此 $|\\varepsilon| = \\sqrt{1 + 14.4^2} = 14.44$，$n = \\sqrt{(14.44 + 1)/2} = 2.78$，$\\kappa = \\sqrt{(14.44 - 1)/2} = 2.59$，正入射反射率跃升至 $R = \\frac{(2.78-1)^2 + 2.59^2}{(2.78+1)^2 + 2.59^2} = 0.470$（$47.0\\%$）。（4）进入高频反射带 $\\hbar\\omega = 12.0\\,\\mathrm{eV}$：$\\omega_0^2 - \\omega^2 = -44$，$\\gamma\\omega = 12$，$D = 2080$，得 $\\varepsilon_1 = 1 - 6336/2080 = -2.05 < 0$、$\\varepsilon_2 = 0.83$，表现出类金属强反射。",
+    "numbers": "绝缘体电子共振 $\\hbar\\omega_0 \\sim 5\\text{--}15\\,\\mathrm{eV}$（紫外）；离子晶格共振 $\\hbar\\omega_0 \\sim 0.01\\text{--}0.1\\,\\mathrm{eV}$（远红外）；价电子等离子体能量 $\\hbar\\omega_p \\sim 10\\text{--}20\\,\\mathrm{eV}$；阻尼 $\\gamma/\\omega_0$ 可从 $10^{-3}$（低温晶体）至 $10^{-1}$（室温玻璃）。",
+    "history": "亨德里克·洛伦兹（H. A. Lorentz）于 1878 年在其博士论文基础上提出束缚电子振子色散理论，成功解释了玻璃的折射色散与共振反常色散。1920 年代量子力学建立后，克拉默斯与海森堡证明量子微扰色散公式与洛伦兹形式一致，赋予经典模型以现代微观基础。",
+    "applications": "广泛用于光谱椭偏仪拟合薄膜厚度与光学常数（$\\mathrm{SiO}_2$、$\\mathrm{Si}_3\\mathrm{N}_4$、半导体外延层），以及设计光学镀膜、宽带色散补偿镜与超材料谐振器。",
+    "misconceptions": [
+     "误区：在反常色散区 $n(\\omega) < 1$（相速度 $v_p = c/n > c$）违反狭义相对论。纠正：相对论限制的是信号前锋速度而非单色波相速度；在强吸收反常色散区，群速度与信号速度并不等同，严格计算表明信号前锋始终严格以真空光速 $c$ 传播。",
+     "误区：只要 $\\varepsilon_1(\\omega) < 0$，材料就是金属。纠正：绝缘体在强共振上方（$\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$）也会出现 $\\varepsilon_1 < 0$ 的类金属高反射带（如离子晶体的剩余射线带），但它在直流下依然不导电。",
+     "误区：介电函数虚部 $\\varepsilon_2$ 只影响吸收，对折射率 $n$ 没有影响。纠正：在共振区 $\\varepsilon_2$ 极大时，$n = \\sqrt{(|\\varepsilon| + \\varepsilon_1)/2}$ 同时取决于 $\\varepsilon_1$ 和 $\\varepsilon_2$；如上例共振处尽管 $\\varepsilon_1 = 1$，$n$ 却高达 $2.78$。"
+    ],
+    "quiz": [
+     {
+      "q": "在单振子洛伦兹模型中，当驱动光频恰好等于固有频率 $\\omega = \\omega_0$ 时，电子位移 $\\mathbf{r}(t)$ 相对于驱动力 $-e\\mathbf{E}(t)$ 的相位滞后以及 $\\varepsilon_1(\\omega_0)$ 分别是：",
+      "options": [
+       "相位滞后 $0$，$\\varepsilon_1(\\omega_0) = 1 + \\omega_p^2/\\omega_0^2$",
+       "相位滞后 $\\pi/2$，$\\varepsilon_1(\\omega_0) = 1$",
+       "相位滞后 $\\pi$，$\\varepsilon_1(\\omega_0) = 0$",
+       "相位滞后 $\\pi/2$，$\\varepsilon_1(\\omega_0) = 0$"
+      ],
+      "answer": 1,
+      "explain": "当 $\\omega = \\omega_0$ 时，分母 $\\omega_0^2 - \\omega^2 - i\\gamma\\omega = -i\\gamma\\omega_0$ 为纯虚数，因此位移滞后驱动力 $\\pi/2$（速度与力同相、吸收功率最大），且 $\\varepsilon_1(\\omega_0) = 1 + 0 = 1$。"
+     },
+     {
+      "q": "在洛伦兹振子模型中，令束缚恢复力消失（$\\omega_0 \\to 0$）会得到下列哪种著名固体物理模型？",
+      "options": [
+       "爱因斯坦声子模型",
+       "德鲁德自由电子金属介电模型",
+       "BCS 超导能隙模型",
+       "伊辛铁磁模型"
+      ],
+      "answer": 1,
+      "explain": "令 $\\omega_0 = 0$，立刻得到 $\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$，正是描述金属中自由传导电子光学响应的德鲁德公式。"
+     },
+     {
+      "q": "对于阻尼很小（$\\gamma \\ll \\omega_0$）的洛伦兹介质，在下列哪个频率区间内实部 $\\varepsilon_1(\\omega) < 0$ 并导致极高的光学反射率？",
+      "options": [
+       "$0 < \\omega < \\omega_0$",
+       "$\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$",
+       "$\\omega > \\sqrt{\\omega_0^2 + \\omega_p^2}$",
+       "所有频率下 $\\varepsilon_1(\\omega)$ 均大于 $0$"
+      ],
+      "answer": 1,
+      "explain": "忽略阻尼时 $\\varepsilon_1(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2}$，仅在 $\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$ 区间内为负值，电磁波无法在体内传播而被强烈反射。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Lorentz oscillator model treats bound electrons (or ions) in a solid as damped, harmonically driven oscillators, yielding the complex dielectric function $\\varepsilon(\\omega) = \\varepsilon_1(\\omega) + i\\varepsilon_2(\\omega)$ that unifies normal dispersion, anomalous dispersion, resonant absorption, and high-reflectivity stop bands.",
+    "analogy": "Imagine a bound electron as a bead on a light spring immersed in slightly viscous oil, shaken up and down by a motor representing the light's electric field. Driven far below its natural frequency, the bead tracks the motor in phase; driven right at resonance, it swings violently and dumps energy into the viscous drag (absorption); driven far above resonance, inertia leaves it quivering weakly and completely out of phase. The picture is remarkably faithful, yet real electrons are not tied to mechanical springs: $\\omega_0$ corresponds to a quantum transition energy $\\hbar\\omega_0 = E_f - E_i$, and real insulators have strictly zero interband absorption below the band gap rather than the non-zero Lorentzian tail predicted classically.",
+    "principle": [
+     "Driven by an oscillating electric field $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$, a bound electron of mass $m$, natural frequency $\\omega_0$, and damping rate $\\gamma$ obeys $m\\ddot{\\mathbf{r}} + m\\gamma\\dot{\\mathbf{r}} + m\\omega_0^2\\mathbf{r} = -e\\mathbf{E}(t)$ (neglecting the magnetic Lorentz force since $v \\ll c$). The steady-state displacement $\\mathbf{r}(\\omega)$ carries a frequency-dependent phase lag, and the resulting polarisation $\\mathbf{P} = -ne\\mathbf{r}$ defines the complex relative dielectric function $\\varepsilon(\\omega) = \\varepsilon_1(\\omega) + i\\varepsilon_2(\\omega)$. Including the Clausius–Mossotti local field $\\mathbf{E}_{\\text{loc}} = \\mathbf{E} + \\mathbf{P}/(3\\varepsilon_0)$ preserves the exact Lorentzian lineshape while red-shifting the resonance to $\\omega_0^2 - \\omega_p^2/3$.",
+     "For non-magnetic media ($\\mu_r = 1$), $\\varepsilon(\\omega)$ equals the square of the complex refractive index $\\tilde{n}(\\omega) = n(\\omega) + i\\kappa(\\omega)$, so $\\varepsilon_1 = n^2 - \\kappa^2$ and $\\varepsilon_2 = 2n\\kappa$. Here $\\varepsilon_1$ governs phase velocity and dispersion while $\\varepsilon_2 \\ge 0$ controls dissipation and the absorption coefficient $\\alpha_{\\text{abs}} = 2\\omega\\kappa/c$. Sweeping $\\omega$ reveals four distinct regimes: transparent normal dispersion ($\\omega \\ll \\omega_0$, $\\varepsilon_1 > 1$, $dn/d\\omega > 0$); resonant absorption near $\\omega \\approx \\omega_0$, where $\\varepsilon_2(\\omega)$ peaks with FWHM $\\approx \\gamma$ and $\\varepsilon_1$ drops sharply (anomalous dispersion, $d\\varepsilon_1/d\\omega < 0$); a metallic-like stop band for $\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$ (for small $\\gamma$) where $\\varepsilon_1 < 0$, waves are evanescent, and reflectivity $R \\to 1$; and high-frequency transparency ($\\omega \\gg \\sqrt{\\omega_0^2 + \\omega_p^2}$, X-ray regime) where $\\varepsilon_1 \\approx 1 - \\omega_p^2/\\omega^2 \\to 1^-$.",
+     "Dragging the frequency slider $\\omega$ in the interactive animation lets you watch the electron's phase lag sweep from $0$ (in phase) through $\\pi/2$ (peak absorption at resonance) to $\\pi$ (out of phase) while tracking the live marker on $\\varepsilon_1(\\omega)$, $\\varepsilon_2(\\omega)$, and $R(\\omega)$. Increasing the damping slider $\\gamma$ broadens and lowers the absorption peak, softens the anomalous slope, and washes out the negative-$\\varepsilon_1$ stop band; setting $\\omega_0 \\to 0$ smoothly recovers the Drude model of free conduction electrons in metals.",
+     "The model assumes linear weak-field response, the long-wavelength dipole approximation ($\\lambda \\gg a$), and phenomenological damping. Remarkably, first-order quantum perturbation theory for interband transitions produces the same rational sum $\\varepsilon(\\omega) = 1 + \\sum_j \\frac{f_j \\omega_p^2}{\\omega_{0j}^2 - \\omega^2 - i\\gamma_j\\omega}$, with classical oscillator counts replaced by quantum oscillator strengths $f_j$ obeying the $f$-sum rule ($\\sum_j f_j = 1$). Still, real crystalline bands exhibit sharp absorption edges at $E_g$ and Van Hove singularities in the joint density of states that a single classical oscillator cannot reproduce."
+    ],
+    "equations": [
+     {
+      "name": "Lorentz dielectric function",
+      "tex": "\\varepsilon(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}, \\quad \\omega_p^2 = \\frac{n e^2}{\\varepsilon_0 m}",
+      "meaning": "Frequency-dependent complex permittivity of a single-oscillator linear dielectric (using the $e^{-i\\omega t}$ convention). Reduces to the Drude metal model as $\\omega_0 \\to 0$; real solids sum over transitions weighted by oscillator strengths $f_j$.",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "complex relative dielectric function",
+        "1"
+       ],
+       [
+        "\\omega_p",
+        "plasma angular frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_0",
+        "natural resonant angular frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "damping rate (linewidth FWHM)",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "n",
+        "bound electron number density",
+        "\\mathrm{m^{-3}}"
+       ]
+      ]
+     },
+     {
+      "name": "Real and imaginary parts",
+      "tex": "\\varepsilon_1(\\omega) = 1 + \\frac{\\omega_p^2(\\omega_0^2 - \\omega^2)}{(\\omega_0^2 - \\omega^2)^2 + \\gamma^2\\omega^2}, \\quad \\varepsilon_2(\\omega) = \\frac{\\omega_p^2\\gamma\\omega}{(\\omega_0^2 - \\omega^2)^2 + \\gamma^2\\omega^2}",
+      "meaning": "Explicit separation into dispersive ($\\varepsilon_1$) and absorptive ($\\varepsilon_2$) response. Anomalous dispersion ($d\\varepsilon_1/d\\omega < 0$) occurs only within $\\omega_0 - \\gamma/2 \\lesssim \\omega \\lesssim \\omega_0 + \\gamma/2$.",
+      "vars": [
+       [
+        "\\varepsilon_1(\\omega)",
+        "real part of permittivity",
+        "1"
+       ],
+       [
+        "\\varepsilon_2(\\omega)",
+        "imaginary part of permittivity",
+        "1"
+       ],
+       [
+        "\\omega",
+        "optical angular frequency",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Complex refractive index and reflectivity",
+      "tex": "\\varepsilon_1 = n^2 - \\kappa^2, \\quad \\varepsilon_2 = 2n\\kappa, \\quad R = \\frac{(n - 1)^2 + \\kappa^2}{(n + 1)^2 + \\kappa^2}",
+      "meaning": "Relates the dielectric function to measurable optical constants (refractive index $n$, extinction coefficient $\\kappa$, and normal-incidence reflectivity $R$ from vacuum). Valid for non-magnetic ($\\mu_r = 1$) isotropic media.",
+      "vars": [
+       [
+        "n",
+        "refractive index",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "extinction coefficient",
+        "1"
+       ],
+       [
+        "R",
+        "normal-incidence power reflectivity",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write Newton's second law for a damped bound electron driven by $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$: $m\\frac{d^2\\mathbf{r}}{dt^2} + m\\gamma\\frac{d\\mathbf{r}}{dt} + m\\omega_0^2\\mathbf{r} = -e\\mathbf{E}_0 e^{-i\\omega t}$.",
+     "Seek a harmonic steady-state solution $\\mathbf{r}(t) = \\mathbf{r}_0 e^{-i\\omega t}$, replacing $d/dt \\to -i\\omega$: $(-m\\omega^2 - im\\gamma\\omega + m\\omega_0^2)\\mathbf{r}_0 = -e\\mathbf{E}_0$.",
+     "Solve for the complex displacement amplitude: $\\mathbf{r}_0 = \\frac{-e/m}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}\\mathbf{E}_0$.",
+     "Compute the macroscopic polarisation $\\mathbf{P}(\\omega) = -ne\\mathbf{r}_0 = \\frac{ne^2/m}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}\\mathbf{E}_0$.",
+     "Compare with $\\mathbf{P}(\\omega) = \\varepsilon_0[\\varepsilon(\\omega) - 1]\\mathbf{E}_0$ and define $\\omega_p^2 = ne^2/(\\varepsilon_0 m)$ to obtain $\\varepsilon(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2 - i\\gamma\\omega}$.",
+     "Multiply numerator and denominator by $(\\omega_0^2 - \\omega^2) + i\\gamma\\omega$ to separate $\\varepsilon_1(\\omega)$ and $\\varepsilon_2(\\omega)$, then match $(n + i\\kappa)^2 = \\varepsilon_1 + i\\varepsilon_2$ to extract $n$ and $\\kappa$."
+    ],
+    "example": "Consider a single-oscillator UV insulator model with $\\hbar\\omega_0 = 10.0\\,\\mathrm{eV}$, $\\hbar\\omega_p = 12.0\\,\\mathrm{eV}$, and $\\hbar\\gamma = 1.0\\,\\mathrm{eV}$ (since only frequency ratios enter, energies in eV can be used directly). (1) Static limit ($\\omega = 0$): $\\varepsilon_1(0) = 1 + 12^2/10^2 = 2.44$, giving $n(0) = \\sqrt{2.44} = 1.56$. (2) Red visible light at $\\hbar\\omega = 2.0\\,\\mathrm{eV}$ ($\\lambda = 620\\,\\mathrm{nm}$): $\\omega_0^2 - \\omega^2 = 96\\,\\mathrm{eV}^2$, $\\gamma\\omega = 2.0\\,\\mathrm{eV}^2$, denominator $D = 96^2 + 2^2 = 9220\\,\\mathrm{eV}^4$, so $\\varepsilon_1 = 1 + 144 \\times 96/9220 = 2.50$ and $\\varepsilon_2 = 144 \\times 2/9220 = 0.031$, giving $n \\approx \\sqrt{2.50} = 1.58$ (normal dispersion). (3) At resonance ($\\hbar\\omega = 10.0\\,\\mathrm{eV}$): $\\varepsilon_1 = 1.00$ and $\\varepsilon_2 = \\omega_p^2/(\\gamma\\omega_0) = 144/10 = 14.4$, so $|\\varepsilon| = \\sqrt{1 + 14.4^2} = 14.44$, $n = \\sqrt{(14.44 + 1)/2} = 2.78$, $\\kappa = \\sqrt{(14.44 - 1)/2} = 2.59$, and normal reflectivity jumps to $R = \\frac{(2.78-1)^2 + 2.59^2}{(2.78+1)^2 + 2.59^2} = 0.470$ (47.0%). (4) Inside the stop band at $\\hbar\\omega = 12.0\\,\\mathrm{eV}$: $\\omega_0^2 - \\omega^2 = -44$, $\\gamma\\omega = 12$, $D = 2080$, giving $\\varepsilon_1 = 1 - 6336/2080 = -2.05 < 0$ and $\\varepsilon_2 = 0.83$ (metallic-like reflection).",
+    "numbers": "Electronic UV resonances $\\hbar\\omega_0 \\sim 5\\text{--}15\\,\\mathrm{eV}$; ionic IR resonances $\\hbar\\omega_0 \\sim 0.01\\text{--}0.1\\,\\mathrm{eV}$; valence plasma energy $\\hbar\\omega_p \\sim 10\\text{--}20\\,\\mathrm{eV}$; damping ratios $\\gamma/\\omega_0 \\sim 10^{-3}$ (cold crystals) to $10^{-1}$ (glasses).",
+    "history": "Hendrik Lorentz formulated the bound-oscillator dispersion theory in 1878, explaining both ordinary refractive dispersion in glass and anomalous dispersion across absorption bands. In the 1920s, Kramers and Heisenberg showed that quantum perturbation theory yields the same dispersion structure, securing the model's lasting relevance.",
+    "applications": "Routine tool in spectroscopic ellipsometry for fitting thin-film thickness and optical constants ($\\mathrm{SiO}_2$, $\\mathrm{Si}_3\\mathrm{N}_4$, semiconductor epilayers), as well as in optical coating design and metamaterial resonators.",
+    "misconceptions": [
+     "Misconception: Having $n(\\omega) < 1$ (phase velocity $v_p = c/n > c$) in an anomalous dispersion region violates special relativity. Correction: Relativity bounds the wavefront/signal velocity, not the monochromatic phase velocity; the earliest signal front always travels strictly at $c$.",
+     "Misconception: Any material with $\\varepsilon_1(\\omega) < 0$ must be a metal. Correction: Insulators also exhibit $\\varepsilon_1 < 0$ in a high-reflectivity band just above a strong resonance ($\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$, such as the Reststrahlen band) while remaining DC insulators.",
+     "Misconception: The imaginary part $\\varepsilon_2$ affects only absorption and not the refractive index $n$. Correction: Near resonance where $\\varepsilon_2$ is large, $n = \\sqrt{(|\\varepsilon| + \\varepsilon_1)/2}$ depends strongly on $\\varepsilon_2$ as well—in the example above, $n = 2.78$ even though $\\varepsilon_1 = 1$."
+    ],
+    "quiz": [
+     {
+      "q": "At exact resonance ($\\omega = \\omega_0$) in the single-oscillator Lorentz model, what are the phase lag of the displacement relative to the driving force $-e\\mathbf{E}(t)$ and the value of $\\varepsilon_1(\\omega_0)$?",
+      "options": [
+       "Phase lag $0$, $\\varepsilon_1(\\omega_0) = 1 + \\omega_p^2/\\omega_0^2$",
+       "Phase lag $\\pi/2$, $\\varepsilon_1(\\omega_0) = 1$",
+       "Phase lag $\\pi$, $\\varepsilon_1(\\omega_0) = 0$",
+       "Phase lag $\\pi/2$, $\\varepsilon_1(\\omega_0) = 0$"
+      ],
+      "answer": 1,
+      "explain": "At $\\omega = \\omega_0$, the denominator reduces to $-i\\gamma\\omega_0$ (purely imaginary), giving a $\\pi/2$ displacement lag (velocity in phase with force for peak absorption) and $\\varepsilon_1(\\omega_0) = 1$."
+     },
+     {
+      "q": "Which famous solid-state model is recovered from the Lorentz oscillator by taking the zero-restoring-force limit $\\omega_0 \\to 0$?",
+      "options": [
+       "The Einstein phonon model",
+       "The Drude free-electron model of metals",
+       "The BCS superconductor gap model",
+       "The Ising model of ferromagnetism"
+      ],
+      "answer": 1,
+      "explain": "Setting $\\omega_0 = 0$ directly yields $\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$, the Drude dielectric function of free electrons in a metal."
+     },
+     {
+      "q": "For a lightly damped Lorentz oscillator ($\\gamma \\ll \\omega_0$), in which frequency interval is $\\varepsilon_1(\\omega) < 0$, causing high optical reflectivity?",
+      "options": [
+       "$0 < \\omega < \\omega_0$",
+       "$\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$",
+       "$\\omega > \\sqrt{\\omega_0^2 + \\omega_p^2}$",
+       "$\\varepsilon_1(\\omega)$ is positive at all frequencies"
+      ],
+      "answer": 1,
+      "explain": "In the low-damping limit $\\varepsilon_1(\\omega) = 1 + \\frac{\\omega_p^2}{\\omega_0^2 - \\omega^2}$, which is negative strictly for $\\omega_0 < \\omega < \\sqrt{\\omega_0^2 + \\omega_p^2}$."
+     }
+    ]
+   }
+  },
+  "kramers_kronig": {
+   "zh": {
+    "summary": "克拉默斯–克勒尼希关系完全由物理因果性导出，指出任意线性响应函数（如复介电函数 $\\varepsilon(\\omega)$）的实部与虚部互为希尔伯特积分变换——材料的吸收谱唯一决定其在所有频率下的折射与色散。",
+    "analogy": "设想你敲响一口钟：在钟槌落下之前，空气中绝不可能提前响起钟声（因果性）。把钟声分解成不同频率的正弦波叠加时，为了让所有频率成分在敲击前的每一瞬间都严丝合缝地相消为零，各频率波的振幅（类似吸收 $\\varepsilon_2$）与相位偏移（类似色散 $\\varepsilon_1$）就必须被死死锁在一起，不能独立任选。不过这个类比有两个局限：一是它仅对应线性叠加，若敲得太重使钟体产生非线性失真，频域锁链就会断裂；二是积分要求知道从零到无穷大的全部吸收谱，现实实验永远只能测到有限频段，因而总需要合理的高低频外推。",
+    "principle": [
+     "在洛伦兹振子中，我们曾看到每当 $\\varepsilon_2(\\omega)$ 出现一个吸收峰，$\\varepsilon_1(\\omega)$ 就在附近伴随一个先升后降的色散结构。克拉默斯–克勒尼希（Kramers–Kronig, KK）关系证明，这并非洛伦兹模型的巧合，而是任何满足线性、时间平移不变与因果性的物理系统都必须遵守的普适定理。在线性介质中，时刻 $t$ 的极化强度由历史电场卷积给出：$P(t) = \\varepsilon_0 \\int_{-\\infty}^{\\infty} \\chi(t - t') E(t')\\,dt'$。因果性要求响应函数在 $\\tau < 0$ 时严格满足 $\\chi(\\tau) = 0$——果不能先于因出现。",
+     "按物理常用的 $e^{-i\\omega t}$ 约定作傅里叶变换，$\\chi(\\omega) = \\int_0^{\\infty} \\chi(\\tau) e^{i\\omega\\tau}\\,d\\tau$。将频率延拓到复平面 $\\omega = \\omega_r + i\\omega_i$ 时，只要 $\\omega_i > 0$（上半复平面），指数因子 $e^{-\\omega_i \\tau}$ 在积分区间 $\\tau > 0$ 上指数衰减，保证了 $\\chi(\\omega)$ 在整个上半复平面解析且无极点（例如洛伦兹振子的两个极点 $\\omega = \\pm\\sqrt{\\omega_0^2 - \\gamma^2/4} - i\\gamma/2$ 均位于下半复平面）。对围道 $\\oint \\frac{\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega' = 0$ 应用柯西积分定理，并结合实数响应函数的共轭对称性 $\\varepsilon(-\\omega) = \\varepsilon^*(\\omega)$（即 $\\varepsilon_1$ 偶、$\\varepsilon_2$ 奇），便将实部与虚部互锁为两个主值积分关系。",
+     "在交互动画中尝试拖动吸收峰的位置 $\\omega_0$、宽度 $\\gamma$ 或直接手动“画”出一个新的吸收峰，你会立刻看到 $\\varepsilon_1(\\omega)$ 在全频段同步重塑：即便在远离吸收峰、完全透明的零频处，$\\varepsilon_1(0) - 1 = \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\varepsilon_2(\\omega')}{\\omega'}\\,d\\omega'$ 也必然大于零——玻璃之所以在可见光下有大于 $1$ 的折射率，根本原因正是它在紫外区和红外区存在强烈吸收！若在动画中把 $\\varepsilon_2$ 清零却强行设置 $\\varepsilon_1(\\omega) \\neq 1$，时域脉冲预览会立刻出现“先于入射波到达的幽灵前驱波”，直观暴露因果性破缺。",
+     "利用 KK 关系在高频极限（$\\omega \\to \\infty$）展开并与自由电子渐近式 $\\varepsilon_1(\\omega) \\to 1 - \\omega_p^2/\\omega^2$ 比对，还能导出不依赖任何微观模型细节的光学 $f$ 求和定则：$\\int_0^{\\infty} \\omega\\varepsilon_2(\\omega)\\,d\\omega = \\frac{\\pi}{2}\\omega_p^2$，意味着固体中总吸收“谱权重”守恒，由总电子数密度唯一锁定。需要特别留意两点适用边界：第一，对直流电导率 $\\sigma_0 > 0$ 的导体，$\\varepsilon(\\omega)$ 在 $\\omega = 0$ 处存在一阶极点 $i\\sigma_0/(\\varepsilon_0\\omega)$，必须在第二个 KK 关系中额外补上 $+\\sigma_0/(\\varepsilon_0\\omega)$ 项；第二，在强激光非线性光学或存在光学增益（极点进入上半平面导致不稳定放大）的激活介质中，标准 KK 关系不再直接成立。"
+    ],
+    "equations": [
+     {
+      "name": "KK 关系（由吸收求色散）",
+      "tex": "\\varepsilon_1(\\omega) - 1 = \\frac{2}{\\pi} \\mathcal{P} \\int_0^{\\infty} \\frac{\\omega' \\varepsilon_2(\\omega')}{\\omega'^2 - \\omega^2}\\, d\\omega'",
+      "meaning": "由全频段吸收谱 $\\varepsilon_2(\\omega')$ 唯一确定任意频率 $\\omega$ 处的介电实部。要求系统线性、因果、无源且 $|\\varepsilon(\\omega) - 1| \\to 0$（$|\\omega| \\to \\infty$）。",
+      "vars": [
+       [
+        "\\varepsilon_1(\\omega)",
+        "介电函数实部",
+        "1"
+       ],
+       [
+        "\\varepsilon_2(\\omega')",
+        "介电函数虚部",
+        "1"
+       ],
+       [
+        "\\mathcal{P}",
+        "柯西主值积分",
+        "1"
+       ],
+       [
+        "\\omega, \\omega'",
+        "角频率",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "KK 关系（由色散求吸收）",
+      "tex": "\\varepsilon_2(\\omega) = -\\frac{2\\omega}{\\pi} \\mathcal{P} \\int_0^{\\infty} \\frac{\\varepsilon_1(\\omega') - 1}{\\omega'^2 - \\omega^2}\\, d\\omega'",
+      "meaning": "由全频段色散谱反推吸收谱（绝缘体形式）。对直流电导率为 $\\sigma_0$ 的金属，右侧须加上奇点贡献 $+\\frac{\\sigma_0}{\\varepsilon_0\\omega}$。",
+      "vars": [
+       [
+        "\\varepsilon_2(\\omega)",
+        "介电函数虚部",
+        "1"
+       ],
+       [
+        "\\varepsilon_1(\\omega')",
+        "介电函数实部",
+        "1"
+       ],
+       [
+        "\\mathcal{P}",
+        "柯西主值积分",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "光学 f 求和定则",
+      "tex": "\\int_0^{\\infty} \\omega \\varepsilon_2(\\omega)\\, d\\omega = \\frac{\\pi}{2} \\omega_p^2 = \\frac{\\pi n e^2}{2 \\varepsilon_0 m}",
+      "meaning": "全频段光学吸收的谱权重守恒定律：无论能带结构、晶格散射或电子关联如何改变吸收峰的形状，积分总量只取决于总电子数密度 $n$。",
+      "vars": [
+       [
+        "\\omega_p",
+        "总电子等离子体角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "n",
+        "总电子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m",
+        "自由电子质量",
+        "\\mathrm{kg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "由线性、时间平移不变与因果性写出极化卷积：$P(t) = \\varepsilon_0 \\int_0^{\\infty} \\chi(\\tau) E(t - \\tau)\\,d\\tau$，其傅里叶变换 $\\chi(\\omega) = \\varepsilon(\\omega) - 1 = \\int_0^{\\infty} \\chi(\\tau) e^{i\\omega\\tau}\\,d\\tau$ 在上半复平面 $\\mathrm{Im}\\,\\omega > 0$ 内处处解析。",
+     "考虑复平面上的闭合积分 $\\oint_C \\frac{\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega' = 0$，围道 $C$ 沿实轴从 $-\\infty$ 走到 $+\\infty$，在奇点 $\\omega' = \\omega$ 处沿上半平面作半径 $\\delta \\to 0$ 的顺时针小半圆绕过，再以无限大上半圆弧闭合。",
+     "因为高频下电子来不及响应，$|\\chi(\\omega')| \\sim |\\omega'|^{-2} \\to 0$，无限大半圆弧积分为零；顺时针绕过奇点 $\\omega$ 的小半圆贡献 $-i\\pi\\chi(\\omega)$，实轴其余部分构成柯西主值积分，故 $\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega' - i\\pi\\chi(\\omega) = 0$。",
+     "两边同除以 $i\\pi$ 并分离实部与虚部，得到全实轴形式：$\\mathrm{Re}\\,\\chi(\\omega) = \\frac{1}{\\pi}\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\mathrm{Im}\\,\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega'$ 与 $\\mathrm{Im}\\,\\chi(\\omega) = -\\frac{1}{\\pi}\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\mathrm{Re}\\,\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega'$。",
+     "因为时域 $\\chi(\\tau)$ 是实函数，故 $\\chi(-\\omega') = \\chi^*(\\omega')$，即 $\\varepsilon_1(\\omega')$ 为偶函数、$\\varepsilon_2(\\omega')$ 为奇函数。将 $(-\\infty, 0)$ 段积分换元 $\\omega' \\to -\\omega'$ 并与 $(0, \\infty)$ 合并，即得单边正频率 KK 关系。",
+     "在第一个 KK 关系中令 $\\omega \\to \\infty$，展开 $\\frac{1}{\\omega'^2 - \\omega^2} \\approx -\\frac{1}{\\omega^2}$，得 $\\varepsilon_1(\\omega) - 1 \\approx -\\frac{2}{\\pi\\omega^2}\\int_0^{\\infty} \\omega'\\varepsilon_2(\\omega')\\,d\\omega'$；与高频自由电子极限 $-\\omega_p^2/\\omega^2$ 对比，立得光学 $f$ 求和定则。"
+    ],
+    "example": "假设某宽带隙绝缘体仅在 $\\hbar\\omega_1 = 4.0\\,\\mathrm{eV}$ 至 $\\hbar\\omega_2 = 8.0\\,\\mathrm{eV}$ 区间存在平坦的带间吸收带 $\\varepsilon_2(\\omega) = A = 4.0$，其余频段 $\\varepsilon_2 = 0$。用 KK 关系计算其透明区的折射率：（1）零频静态值：$\\varepsilon_1(0) - 1 = \\frac{2A}{\\pi}\\int_{\\omega_1}^{\\omega_2} \\frac{d\\omega'}{\\omega'} = \\frac{8.0}{\\pi}\\ln\\left(\\frac{8.0}{4.0}\\right) = 2.546 \\times 0.6931 = 1.765$，故 $\\varepsilon_1(0) = 2.77$，$n(0) = \\sqrt{2.77} = 1.66$。（2）可见红光处 $\\hbar\\omega = 2.0\\,\\mathrm{eV}$（处于带隙内，无奇点）：$\\varepsilon_1(\\omega) - 1 = \\frac{2A}{\\pi}\\int_{\\omega_1}^{\\omega_2} \\frac{\\omega'\\,d\\omega'}{\\omega'^2 - \\omega^2} = \\frac{A}{\\pi}\\ln\\left(\\frac{\\omega_2^2 - \\omega^2}{\\omega_1^2 - \\omega^2}\\right) = \\frac{4.0}{\\pi}\\ln\\left(\\frac{64 - 4}{16 - 4}\\right) = 1.273 \\times \\ln(5) = 2.049$，于是 $\\varepsilon_1(2\\,\\mathrm{eV}) = 3.05$，$n(2\\,\\mathrm{eV}) = \\sqrt{3.05} = 1.75$。尽管材料在 $2\\,\\mathrm{eV}$ 处完全透明，高能紫外吸收依然决定了其折射率与正常色散！由 $f$ 求和定则还可算出该吸收带对应的等效等离子体能量：$\\frac{\\pi}{2}(\\hbar\\omega_p)^2 = A\\frac{8^2 - 4^2}{2} = 96\\,\\mathrm{eV}^2 \\Rightarrow \\hbar\\omega_p = \\sqrt{192/\\pi} = 7.82\\,\\mathrm{eV}$。",
+    "numbers": "典型固体光学反射谱的 KK 分析覆盖 $10^{-3}\\,\\mathrm{eV}$（远红外）至 $30\\text{--}100\\,\\mathrm{eV}$（深紫外/软 X 射线）；铜酸盐超导体（如 YBCO）相变时低频失去的吸收谱权重严格转移至 $\\omega = 0$ 超导 $\\delta$ 峰（Ferrell–Glover–Tinkham 求和定则）。",
+    "history": "拉尔夫·克勒尼希（R. de L. Kronig, 1926）在研究 X 射线色散时首次提出实部与虚部的积分联系，汉斯·克拉默斯（H. A. Kramers, 1927）独立给出了一般光学色散形式并点明其与因果性的深层关联。后来该方法被推广到声学、磁化率、电子自能（格林函数）与粒子散射振幅，成为整个多体物理的基石工具。",
+    "applications": "在凝聚态实验光学谱学中，仅需测量宽频段正入射反射率 $R(\\omega)$，即可通过对 $\\ln\\sqrt{R(\\omega)}$ 作 KK 变换反演反射相位 $\\theta(\\omega)$，从而提取出完整的复介电函数 $\\varepsilon(\\omega)$ 与复光电导率 $\\sigma(\\omega)$（广泛用于高温超导体、拓扑绝缘体与强关联氧化物研究）。",
+    "misconceptions": [
+     "误区：材料在可见光完全透明（$\\varepsilon_2 = 0$），根据 KK 关系其可见光折射率就应该等于 $1$。纠正：KK 关系是对全频段 $(0, \\infty)$ 的积分，可见光透明只是局部 $\\varepsilon_2 = 0$，紫外带间吸收与红外声子吸收通过积分在可见光区贡献了显著的 $\\varepsilon_1 > 1$。",
+     "误区：可以直接把实验测得的功率反射率 $R(\\omega)$ 代入 KK 积分求出另一半光学常数。纠正：$R(\\omega) = |r(\\omega)|^2$ 只是复反射振幅 $r = \\sqrt{R}e^{i\\theta}$ 的模平方，本身并非线性因果响应函数；正确做法是对解析函数 $\\ln r(\\omega) = \\ln\\sqrt{R(\\omega)} + i\\theta(\\omega)$ 应用 KK 关系。",
+     "误区：KK 关系要求知道材料具体的微观哈密顿量或振子模型。纠正：KK 关系是完全模型无关的定理，只依赖线性、因果性与高频渐近行为，因此常被用作检验实验数据或理论近似是否自洽的硬标准。"
+    ],
+    "quiz": [
+     {
+      "q": "克拉默斯–克勒尼希关系在复频率平面上的数学根源——复极化率 $\\chi(\\omega)$ 在上半平面（$e^{-i\\omega t}$ 约定下）处处解析无极点——直接源于哪条物理原理？",
+      "options": [
+       "泡利不相容原理",
+       "能量守恒定律",
+       "因果性（响应不能先于激励发生）",
+       "晶格周期性布洛赫定理"
+      ],
+      "answer": 2,
+      "explain": "因果性要求时域响应函数在 $\\tau < 0$ 时恒为零，使得傅里叶积分仅在 $[0, \\infty)$ 上进行，从而 $e^{i(\\omega_r + i\\omega_i)\\tau}$ 在 $\\omega_i > 0$ 时指数收敛，保证 $\\chi(\\omega)$ 在上半复平面解析。"
+     },
+     {
+      "q": "某种透明晶体在可见光波段完全不吸收（$\\varepsilon_2 = 0$），却测得其静态相对介电常数 $\\varepsilon_1(0) = 5.9$。根据 KK 关系 $\\varepsilon_1(0) - 1 = \\frac{2}{\\pi}\\int_0^{\\infty} \\frac{\\varepsilon_2(\\omega')}{\\omega'}\\,d\\omega'$，这说明：",
+      "options": [
+       "该晶体一定在可见光之外的频段（如红外或紫外）存在非零吸收",
+       "该晶体一定违反了因果性",
+       "KK 关系只适用于金属而不适用于绝缘体",
+       "该晶体在所有频率下的 $\\varepsilon_2(\\omega)$ 都恒等于零"
+      ],
+      "answer": 0,
+      "explain": "若全频段 $\\varepsilon_2(\\omega') \\equiv 0$，则必然有 $\\varepsilon_1(0) = 1$；静态介电常数大于 $1$ 严格证明该材料在其他频段（如离子晶体的红外声子吸收和紫外电子吸收）必定存在吸收。"
+     },
+     {
+      "q": "在分析直流电导率为 $\\sigma_0 > 0$ 的金属的复介电函数时，相比绝缘体的标准 KK 关系，需要做出哪项关键修正？",
+      "options": [
+       "将所有积分上限改为等离子体频率 $\\omega_p$",
+       "因 $\\varepsilon(\\omega)$ 在 $\\omega = 0$ 处存在 $i\\sigma_0/(\\varepsilon_0\\omega)$ 极点，在求 $\\varepsilon_2(\\omega)$ 的 KK 式中需补加 $+\\sigma_0/(\\varepsilon_0\\omega)$ 项",
+       "必须把 $\\varepsilon_1$ 与 $\\varepsilon_2$ 的符号全部取反",
+       "金属完全不满足因果性，因而不存在任何 KK 关系"
+      ],
+      "answer": 1,
+      "explain": "导体中的自由载流子使 $\\varepsilon(\\omega) = \\varepsilon_{\\mathrm{bound}}(\\omega) + i\\sigma_0/(\\varepsilon_0\\omega)$ 在原点处有一阶极点，围道积分绕过该极点后在 $\\varepsilon_2(\\omega)$ 表达式中引入精确的 $+\\sigma_0/(\\varepsilon_0\\omega)$ 项。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Derived purely from physical causality, the Kramers–Kronig relations lock the real and imaginary parts of any linear response function—such as $\\varepsilon(\\omega)$—together via Hilbert transforms, meaning a solid's absorption spectrum uniquely determines its refractive dispersion at every frequency.",
+    "analogy": "Think of striking a bronze bell: no sound can possibly emerge before the hammer hits (causality). When you decompose the ringing into pure sine waves of every frequency, all those sinusoids must cancel out to exact zero at every instant before impact—which rigidly locks their amplitudes (absorption $\\varepsilon_2$) to their phase shifts (dispersion $\\varepsilon_1$). The analogy has two limits: hitting the bell too hard introduces nonlinear distortion that breaks the linear frequency lock, and computing the exact dispersion requires knowing the absorption from zero to infinite frequency, so real measurements always need physically guided extrapolations outside the experimental window.",
+    "principle": [
+     "In the Lorentz oscillator, every absorption peak in $\\varepsilon_2(\\omega)$ was shadowed by a distinctive rise-and-fall dispersion feature in $\\varepsilon_1(\\omega)$. The Kramers–Kronig (KK) relations prove this is no accident of a specific model, but an inescapable consequence of linearity, time-translation invariance, and causality. In a linear dielectric, the polarisation at time $t$ is a convolution over past fields, $P(t) = \\varepsilon_0 \\int_{-\\infty}^{\\infty} \\chi(t - t') E(t')\\,dt'$, and causality forbids any response before the stimulus: $\\chi(\\tau) = 0$ for $\\tau < 0$.",
+     "Taking the Fourier transform with the physics $e^{-i\\omega t}$ convention gives $\\chi(\\omega) = \\int_0^{\\infty} \\chi(\\tau) e^{i\\omega\\tau}\\,d\\tau$. Extending $\\omega = \\omega_r + i\\omega_i$ into the upper half of the complex plane ($\\omega_i > 0$) inserts an exponentially decaying factor $e^{-\\omega_i \\tau}$ for $\\tau > 0$, guaranteeing that $\\chi(\\omega)$ is analytic throughout the upper half-plane (indeed, the Lorentz poles $\\omega = \\pm\\sqrt{\\omega_0^2 - \\gamma^2/4} - i\\gamma/2$ sit strictly in the lower half-plane). Applying Cauchy's integral theorem around an upper-half-plane contour indented past $\\omega' = \\omega$, together with the reality condition $\\varepsilon(-\\omega) = \\varepsilon^*(\\omega)$ ($\\varepsilon_1$ even, $\\varepsilon_2$ odd), folds the relation into two coupled principal-value integrals over positive frequencies.",
+     "In the interactive animation, shifting an absorption peak's position $\\omega_0$, changing its width $\\gamma$, or sketching a new absorption band immediately reshapes $\\varepsilon_1(\\omega)$ across the entire spectrum. Even at $\\omega = 0$—far from any absorption—$\\varepsilon_1(0) - 1 = \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\varepsilon_2(\\omega')}{\\omega'}\\,d\\omega' > 0$: glass refracts visible light precisely because it absorbs strongly in the UV and IR! If you toggle off $\\varepsilon_2$ while forcing $\\varepsilon_1(\\omega) \\neq 1$, the time-domain pulse preview immediately reveals an unphysical precursor arriving before the incident wavefront.",
+     "Expanding the first KK integral as $\\omega \\to \\infty$ and matching the universal free-electron asymptote $\\varepsilon_1(\\omega) \\to 1 - \\omega_p^2/\\omega^2$ yields the model-independent optical $f$-sum rule $\\int_0^{\\infty} \\omega\\varepsilon_2(\\omega)\\,d\\omega = \\frac{\\pi}{2}\\omega_p^2$, conserving total spectral weight regardless of band structure or scattering. Two key caveats apply: first, in a conductor with DC conductivity $\\sigma_0 > 0$, $\\varepsilon(\\omega)$ has a simple pole $i\\sigma_0/(\\varepsilon_0\\omega)$ at $\\omega = 0$, adding $+\\sigma_0/(\\varepsilon_0\\omega)$ to the second KK relation; second, standard KK relations break down in nonlinear optics and in active gain media whose poles cross into the upper half-plane."
+    ],
+    "equations": [
+     {
+      "name": "KK relation (absorption to dispersion)",
+      "tex": "\\varepsilon_1(\\omega) - 1 = \\frac{2}{\\pi} \\mathcal{P} \\int_0^{\\infty} \\frac{\\omega' \\varepsilon_2(\\omega')}{\\omega'^2 - \\omega^2}\\, d\\omega'",
+      "meaning": "Uniquely determines the dispersive real part $\\varepsilon_1(\\omega)$ from the full-spectrum absorption $\\varepsilon_2(\\omega')$. Requires linearity, causality, passivity, and $|\\varepsilon(\\omega) - 1| \\to 0$ as $|\\omega| \\to \\infty$.",
+      "vars": [
+       [
+        "\\varepsilon_1(\\omega)",
+        "real part of permittivity",
+        "1"
+       ],
+       [
+        "\\varepsilon_2(\\omega')",
+        "imaginary part of permittivity",
+        "1"
+       ],
+       [
+        "\\mathcal{P}",
+        "Cauchy principal value",
+        "1"
+       ],
+       [
+        "\\omega, \\omega'",
+        "angular frequencies",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "KK relation (dispersion to absorption)",
+      "tex": "\\varepsilon_2(\\omega) = -\\frac{2\\omega}{\\pi} \\mathcal{P} \\int_0^{\\infty} \\frac{\\varepsilon_1(\\omega') - 1}{\\omega'^2 - \\omega^2}\\, d\\omega'",
+      "meaning": "Recovers absorption from dispersion across all frequencies (insulator form). For metals with DC conductivity $\\sigma_0$, add the zero-frequency pole term $+\\frac{\\sigma_0}{\\varepsilon_0\\omega}$ to the right-hand side.",
+      "vars": [
+       [
+        "\\varepsilon_2(\\omega)",
+        "imaginary part of permittivity",
+        "1"
+       ],
+       [
+        "\\varepsilon_1(\\omega')",
+        "real part of permittivity",
+        "1"
+       ],
+       [
+        "\\mathcal{P}",
+        "Cauchy principal value",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Optical f-sum rule",
+      "tex": "\\int_0^{\\infty} \\omega \\varepsilon_2(\\omega)\\, d\\omega = \\frac{\\pi}{2} \\omega_p^2 = \\frac{\\pi n e^2}{2 \\varepsilon_0 m}",
+      "meaning": "Conservation of total optical spectral weight: interactions, band folding, or phase transitions may redistribute absorption in frequency, but the weighted integral depends solely on the total electron density $n$.",
+      "vars": [
+       [
+        "\\omega_p",
+        "total-electron plasma frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "n",
+        "total electron number density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m",
+        "bare electron mass",
+        "\\mathrm{kg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "From linearity, time-invariance, and causality, write $P(t) = \\varepsilon_0 \\int_0^{\\infty} \\chi(\\tau) E(t - \\tau)\\,d\\tau$; its Fourier transform $\\chi(\\omega) = \\varepsilon(\\omega) - 1 = \\int_0^{\\infty} \\chi(\\tau) e^{i\\omega\\tau}\\,d\\tau$ is analytic throughout the upper half-plane $\\mathrm{Im}\\,\\omega > 0$.",
+     "Apply Cauchy's theorem to $\\oint_C \\frac{\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega' = 0$ on a contour $C$ along the real axis indented clockwise above $\\omega' = \\omega$ by a small semicircle of radius $\\delta \\to 0$, closed by an infinite semicircle in the upper half-plane.",
+     "Because electrons cannot follow infinitely fast fields, $|\\chi(\\omega')| \\sim |\\omega'|^{-2} \\to 0$, so the large arc vanishes; the small clockwise semicircle yields $-i\\pi\\chi(\\omega)$ while the rest of the real axis gives the principal value: $\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega' - i\\pi\\chi(\\omega) = 0$.",
+     "Divide by $i\\pi$ and separate real and imaginary parts to obtain the two-sided Hilbert transforms: $\\mathrm{Re}\\,\\chi(\\omega) = \\frac{1}{\\pi}\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\mathrm{Im}\\,\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega'$ and $\\mathrm{Im}\\,\\chi(\\omega) = -\\frac{1}{\\pi}\\mathcal{P}\\int_{-\\infty}^{\\infty} \\frac{\\mathrm{Re}\\,\\chi(\\omega')}{\\omega' - \\omega}\\,d\\omega'$.",
+     "Since $\\chi(\\tau)$ is real, $\\chi(-\\omega') = \\chi^*(\\omega')$, making $\\varepsilon_1$ even and $\\varepsilon_2$ odd. Substituting $\\omega' \\to -\\omega'$ on $(-\\infty, 0)$ and combining with $(0, \\infty)$ produces the standard positive-frequency KK relations.",
+     "Expanding the first KK relation as $\\omega \\to \\infty$ via $(\\omega'^2 - \\omega^2)^{-1} \\approx -\\omega^{-2}$ gives $\\varepsilon_1(\\omega) - 1 \\approx -\\frac{2}{\\pi\\omega^2}\\int_0^{\\infty} \\omega'\\varepsilon_2(\\omega')\\,d\\omega'$; equating this to the free-electron limit $-\\omega_p^2/\\omega^2$ yields the optical $f$-sum rule."
+    ],
+    "example": "Model a wide-gap insulator by a flat interband absorption box $\\varepsilon_2(\\omega) = A = 4.0$ from $\\hbar\\omega_1 = 4.0\\,\\mathrm{eV}$ to $\\hbar\\omega_2 = 8.0\\,\\mathrm{eV}$, with $\\varepsilon_2 = 0$ elsewhere. (1) Static permittivity via KK: $\\varepsilon_1(0) - 1 = \\frac{2A}{\\pi}\\int_{\\omega_1}^{\\omega_2} \\frac{d\\omega'}{\\omega'} = \\frac{8.0}{\\pi}\\ln(8.0/4.0) = 2.546 \\times 0.6931 = 1.765$, so $\\varepsilon_1(0) = 2.77$ and $n(0) = \\sqrt{2.77} = 1.66$. (2) In the transparent visible region at $\\hbar\\omega = 2.0\\,\\mathrm{eV}$ (no pole in the range): $\\varepsilon_1(\\omega) - 1 = \\frac{2A}{\\pi}\\int_{\\omega_1}^{\\omega_2} \\frac{\\omega'\\,d\\omega'}{\\omega'^2 - \\omega^2} = \\frac{A}{\\pi}\\ln\\left(\\frac{\\omega_2^2 - \\omega^2}{\\omega_1^2 - \\omega^2}\\right) = \\frac{4.0}{\\pi}\\ln\\left(\\frac{64 - 4}{16 - 4}\\right) = 1.273 \\times \\ln(5) = 2.049$, yielding $\\varepsilon_1(2\\,\\mathrm{eV}) = 3.05$ and $n(2\\,\\mathrm{eV}) = \\sqrt{3.05} = 1.75$. Even though the crystal is lossless at $2\\,\\mathrm{eV}$, UV absorption dictates both its refractive index and normal dispersion. From the $f$-sum rule, this band carries effective plasma energy $\\frac{\\pi}{2}(\\hbar\\omega_p)^2 = A(8^2 - 4^2)/2 = 96\\,\\mathrm{eV}^2 \\Rightarrow \\hbar\\omega_p = \\sqrt{192/\\pi} = 7.82\\,\\mathrm{eV}$.",
+    "numbers": "Experimental optical KK analyses typically span $10^{-3}\\,\\mathrm{eV}$ (far-IR) to $30\\text{--}100\\,\\mathrm{eV}$ (VUV/soft X-ray); in superconductors like YBCO, low-frequency spectral weight removed below $2\\Delta$ transfers quantitatively into the $\\omega = 0$ condensate delta function (Ferrell–Glover–Tinkham sum rule).",
+    "history": "Ralph de Laer Kronig (1926) first linked real and imaginary refractive indices in X-ray dispersion, and Hendrik Kramers (1927) independently formulated the general optical relations and identified causality as their foundation. The framework later expanded into acoustics, magnetic susceptibility, electronic self-energies, and high-energy scattering amplitudes.",
+    "applications": "Backbone of condensed-matter optical spectroscopy: measuring broadband normal-incidence reflectivity $R(\\omega)$ alone suffices to recover the reflection phase $\\theta(\\omega)$ via a KK transform of $\\ln\\sqrt{R(\\omega)}$, yielding full complex $\\varepsilon(\\omega)$ and $\\sigma(\\omega)$ in cuprates, topological insulators, and correlated oxides.",
+    "misconceptions": [
+     "Misconception: If a crystal is completely transparent in the visible ($\\varepsilon_2 = 0$), KK implies its visible refractive index must be $1$. Correction: The KK integral runs over all frequencies $(0, \\infty)$, so UV interband and IR phonon absorption generate $\\varepsilon_1 > 1$ across the transparent visible window.",
+     "Misconception: One can apply the KK integral directly to the measured power reflectance $R(\\omega)$. Correction: $R(\\omega) = |r(\\omega)|^2$ is not a causal linear response function; one must transform the analytic logarithm $\\ln r(\\omega) = \\ln\\sqrt{R(\\omega)} + i\\theta(\\omega)$ to extract the phase $\\theta(\\omega)$.",
+     "Misconception: KK relations depend on assuming a Lorentz or Drude microscopic model. Correction: They are strictly model-independent theorems of linearity and causality, serving as a consistency benchmark for any experimental spectrum or theoretical approximation."
+    ],
+    "quiz": [
+     {
+      "q": "The analyticity of $\\chi(\\omega)$ in the upper half of the complex frequency plane (under the $e^{-i\\omega t}$ convention)—the mathematical engine of the Kramers–Kronig relations—follows directly from which physical principle?",
+      "options": [
+       "The Pauli exclusion principle",
+       "Conservation of energy",
+       "Causality (no response precedes the stimulus)",
+       "Bloch's theorem for periodic lattices"
+      ],
+      "answer": 2,
+      "explain": "Causality sets $\\chi(\\tau) = 0$ for $\\tau < 0$, restricting the Fourier integral to $[0, \\infty)$ where $e^{i(\\omega_r + i\\omega_i)\\tau}$ decays exponentially for $\\omega_i > 0$, ensuring analyticity in the upper half-plane."
+     },
+     {
+      "q": "A crystal is completely transparent in the visible range ($\\varepsilon_2 = 0$), yet its static relative permittivity is $\\varepsilon_1(0) = 5.9$. By $\\varepsilon_1(0) - 1 = \\frac{2}{\\pi}\\int_0^{\\infty} \\frac{\\varepsilon_2(\\omega')}{\\omega'}\\,d\\omega'$, this guarantees that:",
+      "options": [
+       "The crystal must absorb strongly in other frequency bands (such as the IR or UV)",
+       "The crystal violates causality",
+       "KK relations apply only to metals, not insulators",
+       "The crystal has $\\varepsilon_2(\\omega) = 0$ at all frequencies"
+      ],
+      "answer": 0,
+      "explain": "If $\\varepsilon_2(\\omega')$ vanished at all frequencies, the KK integral would force $\\varepsilon_1(0) = 1$; a static permittivity above $1$ proves absorption exists elsewhere in the spectrum."
+     },
+     {
+      "q": "What modification is required in the Kramers–Kronig relation for $\\varepsilon_2(\\omega)$ in a metal with non-zero DC conductivity $\\sigma_0 > 0$?",
+      "options": [
+       "Truncate the integral at the plasma frequency $\\omega_p$",
+       "Add the zero-frequency pole term $+\\sigma_0/(\\varepsilon_0\\omega)$ arising from $i\\sigma_0/(\\varepsilon_0\\omega)$ in $\\varepsilon(\\omega)$",
+       "Flip the signs of both $\\varepsilon_1$ and $\\varepsilon_2$",
+       "None, because metals violate causality and have no KK relations"
+      ],
+      "answer": 1,
+      "explain": "Free carriers give $\\varepsilon(\\omega)$ a simple pole $i\\sigma_0/(\\varepsilon_0\\omega)$ at $\\omega = 0$; indenting the contour around this pole adds $+\\sigma_0/(\\varepsilon_0\\omega)$ to the KK expression for $\\varepsilon_2(\\omega)$."
+     }
+    ]
+   }
+  },
+  "phonon_polariton": {
+   "zh": {
+    "summary": "在极性离子晶体中，长波横向光学（TO）声子携带的振荡电偶极矩与红外光子发生强耦合，形成避免交叉的声子极化激元杂化准粒子，并在 $\\omega_{\\mathrm{TO}}$ 与满足 LST 关系的 $\\omega_{\\mathrm{LO}}$ 之间打开近乎全反射的剩余射线带。",
+    "analogy": "把红外光子想象成一条高速直行车道，把晶体中的横向光学声子想象成一条水平横穿的高架桥。如果它们互不认识（如非极性硅晶体），两条色散线会直接相交；但在极性离子晶体（如 NaCl）里，两者的交汇处建成了一座大型互通立交——光子和声子在交叉点附近剧烈混合、彼此“避让”而裂开为上下两条弯曲匝道（极化激元），中间甚至留出一片任何车都不能通行的禁区（剩余射线带）。这个类比的局限在于：它把混合写成几何修路，而真实的耦合来自麦克斯韦方程与晶格极化电流的双向自洽反馈，且仅发生在布里渊区中心附近极小的波矢范围（$k \\sim 10^{-5}\\pi/a$）。",
+    "principle": [
+     "在极性双原子离子晶体（如 NaCl、GaAs、SiC）中，长波光学声子使正负离子亚晶格做反相振动，从而伴随宏观振荡极化强度 $\\mathbf{P}$。对于纵光学声子（LO，$\\mathbf{P} \\parallel \\mathbf{k}$），电荷积聚产生退极化静电场 $\\mathbf{E} = -\\mathbf{P}/\\varepsilon_0$（由 $\\nabla\\cdot\\mathbf{D} = 0$ 得 $\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P} = 0$），这一额外电磁恢复力使纵波变“硬”，导致 $\\omega_{\\mathrm{LO}} > \\omega_{\\mathrm{TO}}$。黄昆（1951）建立了一对简洁而精确的长波宏观耦合方程（黄昆方程），将离子相对位移 $\\mathbf{w}$、宏观电场 $\\mathbf{E}$ 与极化 $\\mathbf{P}$ 联立，直接导出离子晶体的红外介电函数 $\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$。",
+     "令纵向振荡条件 $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$（对应 $\\mathbf{D} = 0$ 而 $\\mathbf{E} \\neq 0$），立刻得到著名的利丹–萨克斯–特勒（Lyddane–Sachs–Teller, LST）关系：$\\omega_{\\mathrm{LO}}^2/\\omega_{\\mathrm{TO}}^2 = \\varepsilon_s/\\varepsilon_\\infty$，其中 $\\varepsilon_s = \\varepsilon(0)$ 是静态相对介电常数，$\\varepsilon_\\infty$ 是高于声子频率但低于电子带隙的高频介电常数。LST 关系美妙地将纯力学量（光学声子劈裂）与纯电学量（介电常数比）严格捆绑，也是理解位移型铁电体“软模理论”（当 $\\omega_{\\mathrm{TO}} \\to 0$ 时 $\\varepsilon_s \\to \\infty$）的核心桥梁。",
+     "横向光学声子（TO，$\\mathbf{P} \\perp \\mathbf{k}$）虽不产生静电退极化场，却会辐射并吸收横向电磁波。将 $\\varepsilon(\\omega)$ 代入麦克斯韦横波色散关系 $c^2 k^2 = \\omega^2 \\varepsilon(\\omega)$，在光锥与 TO 声子线交汇处（$k \\sim \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_\\infty}/c \\sim 10^5\\,\\mathrm{m}^{-1}$，远小于布里渊区边界 $\\pi/a \\sim 10^{10}\\,\\mathrm{m}^{-1}$）发生强烈避免交叉，形成两支声子极化激元（phonon polariton）：下支在 $k \\to 0$ 时呈低速光子性（$\\omega \\approx ck/\\sqrt{\\varepsilon_s}$），大 $k$ 时转为纯 TO 声子（$\\omega \\to \\omega_{\\mathrm{TO}}$）；上支始于 $k = 0$ 处的 $\\omega_{\\mathrm{LO}}$，随 $k$ 增大逐渐变为高频光子（$\\omega \\approx ck/\\sqrt{\\varepsilon_\\infty}$）。",
+     "在 $\\omega_{\\mathrm{TO}} < \\omega < \\omega_{\\mathrm{LO}}$ 频段内，无阻尼时 $\\varepsilon(\\omega) < 0$，极化激元色散出现频率禁带，波矢 $k$ 为纯虚数，电磁波无法在晶体内传播而几乎被 100% 反射，形成著名的“剩余射线带”（Reststrahlen band，德语意为“残余射线”，因红外光经晶体多次反射后仅剩该波段）。在动画中拖动波矢 $k$ 滑块，可以看到混合粒子的“光子成分”与“晶格振动成分”平滑转换；增大离子有效电荷（或 $\\varepsilon_s/\\varepsilon_\\infty$），LO–TO 劈裂拉宽、剩余射线带变宽；增大声子阻尼 $\\gamma$，则禁带内 $100\\%$ 平顶反射率回落至现实晶体的 $80\\%\\text{--}99\\%$。注意：上述理论基于长波连续介质、谐振近似与单对光学声子（立方二元极性晶体）；像 Si、Ge、金刚石这类非极性共价晶体无动态偶极矩，故 $\\varepsilon_s = \\varepsilon_\\infty$、$\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}$，不形成声子极化激元禁带与剩余射线带。"
+    ],
+    "equations": [
+     {
+      "name": "黄昆耦合方程",
+      "tex": "\\ddot{\\mathbf{w}} = -\\omega_{\\mathrm{TO}}^2 \\mathbf{w} + \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}} \\mathbf{E}, \\quad \\mathbf{P} = \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}} \\mathbf{w} + \\varepsilon_0(\\varepsilon_\\infty - 1)\\mathbf{E}",
+      "meaning": "描述长波（$k \\ll \\pi/a$）极性光学晶格振动与宏观电磁场耦合的基本动力学方程。适用于各向同性/立方二元极性晶体（忽略阻尼与非谐项）。",
+      "vars": [
+       [
+        "\\mathbf{w}",
+        "约化离子相对位移 $\\sqrt{\\rho_{\\mathrm{red}}}(\\mathbf{u}_+ - \\mathbf{u}_-)$",
+        "\\mathrm{kg^{1/2}\\cdot m^{-1/2}}"
+       ],
+       [
+        "\\omega_{\\mathrm{TO}}",
+        "横向光学声子角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "静态相对介电常数 $\\varepsilon(0)$",
+        "1"
+       ],
+       [
+        "\\varepsilon_\\infty",
+        "高频（光频）相对介电常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "离子晶体红外介电函数",
+      "tex": "\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2 - i\\gamma\\omega} \\xrightarrow{\\gamma \\to 0} \\varepsilon_\\infty \\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}",
+      "meaning": "刻画单模极性晶体在红外声子区的介电响应：在 $\\omega_{\\mathrm{TO}}$ 处发散，在 $\\omega_{\\mathrm{LO}}$ 处过零，在二者之间为负值（剩余射线带）。",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "红外相对介电函数",
+        "1"
+       ],
+       [
+        "\\omega_{\\mathrm{LO}}",
+        "纵向光学声子角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "声子阻尼率",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "利丹–萨克斯–特勒（LST）关系",
+      "tex": "\\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2} = \\frac{\\varepsilon_s}{\\varepsilon_\\infty}",
+      "meaning": "严格联系立方极性晶体中 LO/TO 声子频率比与静态/高频介电常数比。多光学模晶体推广为 Cochran 乘积式 $\\varepsilon_s/\\varepsilon_\\infty = \\prod_j (\\omega_{\\mathrm{LO},j}^2/\\omega_{\\mathrm{TO},j}^2)$。",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{LO}}",
+        "纵光学声子角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_{\\mathrm{TO}}",
+        "横光学声子角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "静态相对介电常数",
+        "1"
+       ],
+       [
+        "\\varepsilon_\\infty",
+        "高频相对介电常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "声子极化激元色散方程",
+      "tex": "\\frac{c^2 k^2}{\\omega^2} = \\varepsilon(\\omega) = \\varepsilon_\\infty \\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}",
+      "meaning": "关于 $\\omega^2$ 的二次方程，给出上下两支避免交叉的横波极化激元色散关系。在 $\\omega_{\\mathrm{TO}} < \\omega < \\omega_{\\mathrm{LO}}$ 无实数 $k$ 解。",
+      "vars": [
+       [
+        "c",
+        "真空光速",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "k",
+        "极化激元波数",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "\\omega",
+        "角频率",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从黄昆第一方程出发，设简谐解 $\\mathbf{w}, \\mathbf{E} \\propto e^{i(\\mathbf{k}\\cdot\\mathbf{r} - \\omega t)}$，得 $(\\omega_{\\mathrm{TO}}^2 - \\omega^2)\\mathbf{w} = \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}}\\mathbf{E}$。",
+     "将解出的 $\\mathbf{w}$ 代入黄昆第二方程，得 $\\mathbf{P} = \\varepsilon_0\\left[(\\varepsilon_\\infty - 1) + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}\\right]\\mathbf{E}$，从而读出 $\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$。",
+     "对无自由电荷的纵波，$\\nabla\\cdot\\mathbf{D} = i\\mathbf{k}\\cdot\\mathbf{D} = 0$ 与 $\\mathbf{D} \\parallel \\mathbf{k}$ 要求 $\\mathbf{D} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E} = 0$。令 $\\mathbf{E} \\neq 0$，必有 $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$，即 $\\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega_{\\mathrm{LO}}^2} = 0$。",
+     "化简上式立刻得到 LST 关系 $\\omega_{\\mathrm{LO}}^2/\\omega_{\\mathrm{TO}}^2 = \\varepsilon_s/\\varepsilon_\\infty$，并将其回代进 $\\varepsilon(\\omega)$，改写为紧凑形式 $\\varepsilon(\\omega) = \\varepsilon_\\infty\\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$。",
+     "对横波（$\\mathbf{k}\\perp\\mathbf{E}, \\mathbf{B}$），联立麦克斯韦旋度方程 $\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t$ 与 $\\nabla\\times\\mathbf{H} = \\partial\\mathbf{D}/\\partial t$（$\\mu_r = 1$），得到波动方程 $c^2 k^2 = \\omega^2 \\varepsilon(\\omega)$。",
+     "将 $\\varepsilon(\\omega)$ 代入波动方程，整理为 $\\omega^4 - (\\omega_{\\mathrm{LO}}^2 + c^2 k^2/\\varepsilon_\\infty)\\omega^2 + (c^2 k^2/\\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2 = 0$，其两个正根即为下支与上支声子极化激元色散曲线，两支之间严格留出 $(\\omega_{\\mathrm{TO}}, \\omega_{\\mathrm{LO}})$ 禁带。"
+    ],
+    "example": "以典型强离子晶体 NaCl 为例，已知 $\\varepsilon_s = 5.90$、$\\varepsilon_\\infty = 2.34$，红外测得 $\\omega_{\\mathrm{TO}} = 3.09 \\times 10^{13}\\,\\mathrm{rad/s}$（对应波数 $164\\,\\mathrm{cm}^{-1}$、波长 $\\lambda_{\\mathrm{TO}} = 61.0\\,\\mu\\mathrm{m}$）。（1）由 LST 关系得 $\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_s/\\varepsilon_\\infty} = 3.09 \\times 10^{13} \\times \\sqrt{5.90/2.34} = 3.09 \\times 10^{13} \\times 1.588 = 4.91 \\times 10^{13}\\,\\mathrm{rad/s}$（波数 $260\\,\\mathrm{cm}^{-1}$、波长 $\\lambda_{\\mathrm{LO}} = 38.4\\,\\mu\\mathrm{m}$），与中子散射实验值吻合；故 NaCl 的剩余射线高反射带位于 $38.4\\text{--}61.0\\,\\mu\\mathrm{m}$ 远红外区。（2）光–声子最强耦合发生在未耦合高频光锥与 TO 线交叉处：$k_0 = \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_\\infty}/c = (3.09 \\times 10^{13} \\times 1.530)/(3.00 \\times 10^8) = 1.58 \\times 10^5\\,\\mathrm{m}^{-1}$，仅为布里渊区边界 $\\pi/a = 5.57 \\times 10^9\\,\\mathrm{m}^{-1}$ 的 $2.8 \\times 10^{-5}$。（3）在 $k = k_0$ 处，色散方程化为 $(\\omega/\\omega_{\\mathrm{TO}})^4 - (1 + 2.521)(\\omega/\\omega_{\\mathrm{TO}})^2 + 1 = 0$，解得下支 $\\omega_- = 0.558\\,\\omega_{\\mathrm{TO}} = 1.72 \\times 10^{13}\\,\\mathrm{rad/s}$、上支 $\\omega_+ = 1.792\\,\\omega_{\\mathrm{TO}} = 5.54 \\times 10^{13}\\,\\mathrm{rad/s}$，可见巨大的避免交叉劈裂。",
+    "numbers": "剩余射线带典型波段：NaCl $38\\text{--}61\\,\\mu\\mathrm{m}$（远红外）、GaAs $34\\text{--}37\\,\\mu\\mathrm{m}$、SiC $10.3\\text{--}12.6\\,\\mu\\mathrm{m}$（中红外）、六方氮化硼 h-BN $6.2\\text{--}7.3\\,\\mu\\mathrm{m}$；极化激元耦合波矢 $k_0 \\sim 10^5\\text{--}10^6\\,\\mathrm{m}^{-1}$。",
+    "history": "利丹、萨克斯与特勒（R. H. Lyddane, R. G. Sachs & E. Teller）于 1941 年首次推导出 LST 关系；1951 年，中国物理学家黄昆发表经典论文建立宏观耦合方程并首次预言了横光学声子与电磁波的杂化色散，随后霍普菲尔德（J. J. Hopfield, 1958）将这类光–物质杂化准粒子正式命名为“极化激元”（polariton），并于 1965 年由亨利与霍普菲尔德在 GaP 拉曼散射实验中直接观测证实。",
+    "applications": "用于制造远/中红外窄带反射滤光片（剩余射线滤光器），以及在 SiC 和二维材料 h-BN 中激发表面声子极化激元（SPhP），实现超越衍射极限的纳米红外成像与亚波长热辐射调控。",
+    "misconceptions": [
+     "误区：极化激元中的“声子”可以与任何波矢的光子强烈耦合。纠正：受能量与动量同时守恒限制，声子与光子仅在极靠近布里渊区中心的交汇区（$k \\sim 10^5\\,\\mathrm{m}^{-1} \\ll \\pi/a$）发生强杂化，大波矢处两支几乎恢复为纯声子和纯光子。",
+     "误区：在剩余射线带内晶体把红外光几乎完全吸收掉了。纠正：理想无阻尼晶体在 $\\omega_{\\mathrm{TO}} < \\omega < \\omega_{\\mathrm{LO}}$ 区间内 $\\varepsilon_2 = 0$ 而 $\\varepsilon_1 < 0$，光并非被吸收，而是因体内不存在传播态而被几乎 100% 反射回去（有限阻尼仅在 $\\omega_{\\mathrm{TO}}$ 附近带来一定吸收）。",
+     "误区：所有双原子晶体（包括硅和金刚石）都存在 LO–TO 劈裂与剩余射线带。纠正：Si、Ge 和金刚石虽每个原胞有两个原子且存在光学声子，但两个相同原子反相运动不产生电偶极矩（非极性晶体），因此没有宏观退极化场，$\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}$ 且无剩余射线带。"
+    ],
+    "quiz": [
+     {
+      "q": "在立方极性晶体 GaAs 中，已知 $\\varepsilon_s = 12.9$、$\\varepsilon_\\infty = 10.9$，横光学声子波数 $\\tilde{\\nu}_{\\mathrm{TO}} = 268\\,\\mathrm{cm}^{-1}$。由 LST 关系估算纵光学声子波数 $\\tilde{\\nu}_{\\mathrm{LO}}$ 约为：",
+      "options": [
+       "$246\\,\\mathrm{cm}^{-1}$",
+       "$268\\,\\mathrm{cm}^{-1}$",
+       "$292\\,\\mathrm{cm}^{-1}$",
+       "$317\\,\\mathrm{cm}^{-1}$"
+      ],
+      "answer": 2,
+      "explain": "由 $\\omega_{\\mathrm{LO}}/\\omega_{\\mathrm{TO}} = \\sqrt{\\varepsilon_s/\\varepsilon_\\infty} = \\sqrt{12.9/10.9} \\approx 1.088$，得 $\\tilde{\\nu}_{\\mathrm{LO}} = 268 \\times 1.088 \\approx 292\\,\\mathrm{cm}^{-1}$，与实验精确吻合。"
+     },
+     {
+      "q": "在极性晶体的纵光学（LO）声子频率 $\\omega_{\\mathrm{LO}}$ 处，无阻尼红外介电函数 $\\varepsilon(\\omega)$ 满足什么条件，从而允许没有外加自由电荷的纵向电场振荡存在？",
+      "options": [
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = \\infty$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = 1$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = \\varepsilon_\\infty$"
+      ],
+      "answer": 0,
+      "explain": "无自由电荷时 $\\nabla\\cdot\\mathbf{D} = 0$；对纵波 $\\mathbf{D} \\parallel \\mathbf{k}$，必须有 $\\mathbf{D} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E} = 0$，因此非零纵向场 $\\mathbf{E} \\neq 0$ 存在的充要条件是 $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$。"
+     },
+     {
+      "q": "为什么像硅（Si）和金刚石这样的共价晶体在布里渊区中心不会出现 LO–TO 劈裂和剩余射线带？",
+      "options": [
+       "它们没有光学声子分支",
+       "相同原子反相振动不产生振荡电偶极矩，因此不存在宏观退极化电场与光–声子偶极耦合",
+       "它们的折射率太高，光无法进入晶体",
+       "它们的声子频率高到进入 X 射线波段"
+      ],
+      "answer": 1,
+      "explain": "Si 和金刚石的每个原胞含两个相同的中性原子，光学模反相振动不携带电偶极矩，因而 $\\varepsilon_s = \\varepsilon_\\infty$、无退极化场 stiffening，LO 与 TO 在 $k = 0$ 处简并。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In polar ionic crystals, long-wavelength transverse optical (TO) phonons carry oscillating electric dipoles that hybridise strongly with infrared photons into anticrossing phonon polaritons, opening a high-reflectivity Reststrahlen stop band between $\\omega_{\\mathrm{TO}}$ and the LST-linked $\\omega_{\\mathrm{LO}}$.",
+    "analogy": "Picture the infrared photon dispersion as a steep expressway and the transverse optical phonon as a flat overpass crossing it. In a non-polar crystal like silicon they ignore each other and simply intersect; in a polar ionic crystal like NaCl, the intersection is rebuilt into a sweeping interchange where light and lattice vibrations mix and swerve apart into lower and upper curved ramps (polaritons), leaving a forbidden frequency gap (the Reststrahlen band) where no wave can travel through. Where the picture falls short is that the coupling is not static geometry—it arises from self-consistent Maxwell feedback between oscillating ionic currents and transverse fields—and occurs only in a tiny sliver near the Brillouin-zone centre ($k \\sim 10^{-5}\\pi/a$).",
+    "principle": [
+     "In a polar diatomic ionic crystal (such as NaCl, GaAs, or SiC), long-wavelength optical phonons move the cation and anion sublattices out of phase, creating a macroscopic oscillating polarisation $\\mathbf{P}$. For longitudinal optical (LO) phonons ($\\mathbf{P} \\parallel \\mathbf{k}$), space-charge buildup generates a depolarising electrostatic field $\\mathbf{E} = -\\mathbf{P}/\\varepsilon_0$ (since $\\nabla\\cdot\\mathbf{D} = 0 \\Rightarrow \\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P} = 0$), stiffening the restoring force so that $\\omega_{\\mathrm{LO}} > \\omega_{\\mathrm{TO}}$. Kun Huang (1951) wrote a compact pair of macroscopic equations coupling the reduced ionic displacement $\\mathbf{w}$, electric field $\\mathbf{E}$, and polarisation $\\mathbf{P}$, directly yielding the infrared dielectric function $\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$.",
+     "Setting the longitudinal oscillation condition $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$ (allowing $\\mathbf{E} \\neq 0$ while $\\mathbf{D} = 0$) immediately produces the Lyddane–Sachs–Teller (LST) relation, $\\omega_{\\mathrm{LO}}^2/\\omega_{\\mathrm{TO}}^2 = \\varepsilon_s/\\varepsilon_\\infty$, where $\\varepsilon_s = \\varepsilon(0)$ is the static relative permittivity and $\\varepsilon_\\infty$ is the high-frequency (optical, below-gap) permittivity. The LST relation rigidly ties a lattice-dynamical splitting to a dielectric ratio and underpins Cochran's soft-mode theory of displacive ferroelectrics (as $\\omega_{\\mathrm{TO}} \\to 0$, $\\varepsilon_s \\to \\infty$).",
+     "Transverse optical (TO) phonons ($\\mathbf{P} \\perp \\mathbf{k}$) carry no electrostatic depolarisation field, yet they couple strongly to transverse electromagnetic waves. Inserting $\\varepsilon(\\omega)$ into Maxwell's transverse wave equation $c^2 k^2 = \\omega^2 \\varepsilon(\\omega)$ yields strong anticrossing near $k \\sim \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_\\infty}/c \\sim 10^5\\,\\mathrm{m}^{-1}$ (tiny compared to the zone boundary $\\pi/a \\sim 10^{10}\\,\\mathrm{m}^{-1}$), splitting into two phonon-polariton branches: the lower branch starts photon-like ($\\omega \\approx ck/\\sqrt{\\varepsilon_s}$) as $k \\to 0$ and flattens into a pure TO phonon ($\\omega \\to \\omega_{\\mathrm{TO}}$) at large $k$, while the upper branch starts at $\\omega_{\\mathrm{LO}}$ for $k = 0$ and bends into the high-frequency light line ($\\omega \\approx ck/\\sqrt{\\varepsilon_\\infty}$).",
+     "Between $\\omega_{\\mathrm{TO}}$ and $\\omega_{\\mathrm{LO}}$, undamped $\\varepsilon(\\omega) < 0$, so $k$ is purely imaginary and no bulk polariton can propagate—creating a stop band where infrared light is nearly 100% reflected, the Reststrahlen ('residual rays') band. Dragging the wavevector slider $k$ in the interactive animation shows the continuous swap between photon and phonon character across the anticrossing; increasing the ionic effective charge (or $\\varepsilon_s/\\varepsilon_\\infty$) widens the LO–TO splitting and Reststrahlen window, while adding phonon damping $\\gamma$ rounds the ideal 100% reflectivity plateau down to the realistic 80%–99% seen in crystals. These equations assume the long-wavelength continuum limit, harmonic ions, and a single IR-active optical pair (cubic binary polar crystals); non-polar covalent crystals like Si, Ge, and diamond carry no dynamic dipole moment, so $\\varepsilon_s = \\varepsilon_\\infty$, $\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}$, and no Reststrahlen band forms."
+    ],
+    "equations": [
+     {
+      "name": "Huang's coupled equations",
+      "tex": "\\ddot{\\mathbf{w}} = -\\omega_{\\mathrm{TO}}^2 \\mathbf{w} + \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}} \\mathbf{E}, \\quad \\mathbf{P} = \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}} \\mathbf{w} + \\varepsilon_0(\\varepsilon_\\infty - 1)\\mathbf{E}",
+      "meaning": "Macroscopic equations of motion coupling long-wavelength ($k \\ll \\pi/a$) polar optical vibrations to the electromagnetic field. Valid for harmonic, isotropic/cubic binary polar crystals without damping.",
+      "vars": [
+       [
+        "\\mathbf{w}",
+        "reduced ionic displacement $\\sqrt{\\rho_{\\mathrm{red}}}(\\mathbf{u}_+ - \\mathbf{u}_-)$",
+        "\\mathrm{kg^{1/2}\\cdot m^{-1/2}}"
+       ],
+       [
+        "\\omega_{\\mathrm{TO}}",
+        "transverse optical phonon frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "static relative permittivity $\\varepsilon(0)$",
+        "1"
+       ],
+       [
+        "\\varepsilon_\\infty",
+        "high-frequency (optical) permittivity",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Ionic infrared dielectric function",
+      "tex": "\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2 - i\\gamma\\omega} \\xrightarrow{\\gamma \\to 0} \\varepsilon_\\infty \\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}",
+      "meaning": "Infrared dielectric response of a single-mode polar crystal: diverges at $\\omega_{\\mathrm{TO}}$, crosses zero at $\\omega_{\\mathrm{LO}}$, and is negative throughout the Reststrahlen band between them.",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "infrared relative dielectric function",
+        "1"
+       ],
+       [
+        "\\omega_{\\mathrm{LO}}",
+        "longitudinal optical phonon frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\gamma",
+        "phonon damping rate",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Lyddane–Sachs–Teller (LST) relation",
+      "tex": "\\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2} = \\frac{\\varepsilon_s}{\\varepsilon_\\infty}",
+      "meaning": "Links the LO/TO phonon frequency ratio to the static/high-frequency permittivity ratio in cubic polar crystals. Generalises to Cochran's product rule $\\varepsilon_s/\\varepsilon_\\infty = \\prod_j (\\omega_{\\mathrm{LO},j}^2/\\omega_{\\mathrm{TO},j}^2)$ for multi-mode lattices.",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{LO}}",
+        "longitudinal optical frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\omega_{\\mathrm{TO}}",
+        "transverse optical frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "static relative permittivity",
+        "1"
+       ],
+       [
+        "\\varepsilon_\\infty",
+        "high-frequency relative permittivity",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Phonon-polariton dispersion",
+      "tex": "\\frac{c^2 k^2}{\\omega^2} = \\varepsilon(\\omega) = \\varepsilon_\\infty \\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}",
+      "meaning": "Quadratic in $\\omega^2$, yielding the lower and upper anticrossing transverse polariton branches, with no real-$k$ propagating solutions inside the gap $\\omega_{\\mathrm{TO}} < \\omega < \\omega_{\\mathrm{LO}}$.",
+      "vars": [
+       [
+        "c",
+        "speed of light in vacuum",
+        "\\mathrm{m/s}"
+       ],
+       [
+        "k",
+        "polariton wavevector",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "\\omega",
+        "angular frequency",
+        "\\mathrm{rad/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Substitute harmonic plane waves $\\mathbf{w}, \\mathbf{E} \\propto e^{i(\\mathbf{k}\\cdot\\mathbf{r} - \\omega t)}$ into Huang's first equation to obtain $(\\omega_{\\mathrm{TO}}^2 - \\omega^2)\\mathbf{w} = \\sqrt{\\varepsilon_0(\\varepsilon_s - \\varepsilon_\\infty)}\\,\\omega_{\\mathrm{TO}}\\mathbf{E}$.",
+     "Insert $\\mathbf{w}$ into Huang's second equation to get $\\mathbf{P} = \\varepsilon_0\\left[(\\varepsilon_\\infty - 1) + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}\\right]\\mathbf{E}$, identifying $\\varepsilon(\\omega) = \\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$.",
+     "For a longitudinal wave with no free charges, $\\nabla\\cdot\\mathbf{D} = i\\mathbf{k}\\cdot\\mathbf{D} = 0$ and $\\mathbf{D} \\parallel \\mathbf{k}$ force $\\mathbf{D} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E} = 0$. A non-zero $\\mathbf{E}$ therefore requires $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$, i.e. $\\varepsilon_\\infty + \\frac{(\\varepsilon_s - \\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2}{\\omega_{\\mathrm{TO}}^2 - \\omega_{\\mathrm{LO}}^2} = 0$.",
+     "Solving gives the LST relation $\\omega_{\\mathrm{LO}}^2/\\omega_{\\mathrm{TO}}^2 = \\varepsilon_s/\\varepsilon_\\infty$; substituting this back rewrites $\\varepsilon(\\omega)$ concisely as $\\varepsilon(\\omega) = \\varepsilon_\\infty\\frac{\\omega_{\\mathrm{LO}}^2 - \\omega^2}{\\omega_{\\mathrm{TO}}^2 - \\omega^2}$.",
+     "For transverse waves ($\\mathbf{k} \\perp \\mathbf{E}, \\mathbf{B}$), combine Maxwell's curl equations $\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t$ and $\\nabla\\times\\mathbf{H} = \\partial\\mathbf{D}/\\partial t$ ($\\mu_r = 1$) to get $c^2 k^2 = \\omega^2\\varepsilon(\\omega)$.",
+     "Insert $\\varepsilon(\\omega)$ and rearrange into $\\omega^4 - (\\omega_{\\mathrm{LO}}^2 + c^2 k^2/\\varepsilon_\\infty)\\omega^2 + (c^2 k^2/\\varepsilon_\\infty)\\omega_{\\mathrm{TO}}^2 = 0$, whose two positive roots trace the lower and upper phonon-polariton branches separated by the Reststrahlen gap $(\\omega_{\\mathrm{TO}}, \\omega_{\\mathrm{LO}})$."
+    ],
+    "example": "Take strongly ionic NaCl, with $\\varepsilon_s = 5.90$, $\\varepsilon_\\infty = 2.34$, and $\\omega_{\\mathrm{TO}} = 3.09 \\times 10^{13}\\,\\mathrm{rad/s}$ (wavenumber $164\\,\\mathrm{cm}^{-1}$, wavelength $\\lambda_{\\mathrm{TO}} = 61.0\\,\\mu\\mathrm{m}$). (1) By the LST relation, $\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_s/\\varepsilon_\\infty} = 3.09 \\times 10^{13} \\times \\sqrt{5.90/2.34} = 3.09 \\times 10^{13} \\times 1.588 = 4.91 \\times 10^{13}\\,\\mathrm{rad/s}$ ($260\\,\\mathrm{cm}^{-1}$, $\\lambda_{\\mathrm{LO}} = 38.4\\,\\mu\\mathrm{m}$), matching neutron scattering and placing the NaCl Reststrahlen high-reflectivity band across $38.4\\text{--}61.0\\,\\mu\\mathrm{m}$. (2) Peak light–phonon hybridisation occurs where the uncoupled high-frequency light line meets $\\omega_{\\mathrm{TO}}$: $k_0 = \\omega_{\\mathrm{TO}}\\sqrt{\\varepsilon_\\infty}/c = (3.09 \\times 10^{13} \\times 1.530)/(3.00 \\times 10^8) = 1.58 \\times 10^5\\,\\mathrm{m}^{-1}$, just $2.8 \\times 10^{-5}$ of the Brillouin-zone boundary $\\pi/a = 5.57 \\times 10^9\\,\\mathrm{m}^{-1}$. (3) At $k = k_0$, the dispersion reduces to $(\\omega/\\omega_{\\mathrm{TO}})^4 - (1 + 2.521)(\\omega/\\omega_{\\mathrm{TO}})^2 + 1 = 0$, giving the wide anticrossing split $\\omega_- = 0.558\\,\\omega_{\\mathrm{TO}} = 1.72 \\times 10^{13}\\,\\mathrm{rad/s}$ and $\\omega_+ = 1.792\\,\\omega_{\\mathrm{TO}} = 5.54 \\times 10^{13}\\,\\mathrm{rad/s}$.",
+    "numbers": "Typical Reststrahlen bands: NaCl $38\\text{--}61\\,\\mu\\mathrm{m}$ (far-IR), GaAs $34\\text{--}37\\,\\mu\\mathrm{m}$, SiC $10.3\\text{--}12.6\\,\\mu\\mathrm{m}$ (mid-IR), hexagonal BN $6.2\\text{--}7.3\\,\\mu\\mathrm{m}$; anticrossing wavevectors $k_0 \\sim 10^5\\text{--}10^6\\,\\mathrm{m}^{-1}$.",
+    "history": "R. H. Lyddane, R. G. Sachs, and E. Teller derived the LST relation in 1941; a decade later, Kun Huang (1951) formulated his coupled macroscopic equations and first predicted the hybridised transverse phonon–photon dispersion. J. J. Hopfield (1958) coined the term 'polariton' for such coupled light–matter quasiparticles, and C. H. Henry and Hopfield observed phonon polaritons directly in GaP via forward Raman scattering in 1965.",
+    "applications": "Used to build narrowband far- and mid-infrared Reststrahlen reflection filters, and to launch surface phonon polaritons (SPhPs) in SiC and van der Waals hexagonal BN for sub-diffraction nano-IR imaging and nanoscale thermal emission engineering.",
+    "misconceptions": [
+     "Misconception: Optical phonons hybridise strongly with photons across the entire Brillouin zone. Correction: Energy–momentum matching restricts strong mixing to a tiny region near the zone centre ($k \\sim 10^5\\,\\mathrm{m}^{-1} \\ll \\pi/a$); at larger $k$, the branches revert to almost pure phonons and photons.",
+     "Misconception: Infrared light in the Reststrahlen band is completely absorbed by the crystal. Correction: In the ideal undamped limit, $\\varepsilon_2 = 0$ and $\\varepsilon_1 < 0$ across $(\\omega_{\\mathrm{TO}}, \\omega_{\\mathrm{LO}})$—there are no bulk propagating modes, so light is nearly 100% reflected rather than absorbed (finite damping causes modest absorption mainly near $\\omega_{\\mathrm{TO}}$).",
+     "Misconception: Every diatomic crystal, including silicon and diamond, exhibits LO–TO splitting and a Reststrahlen band. Correction: Although Si and diamond have optical phonon branches, opposite motion of two identical neutral atoms creates zero dipole moment, so there is no macroscopic depolarisation field, $\\omega_{\\mathrm{LO}} = \\omega_{\\mathrm{TO}}$, and no Reststrahlen band."
+    ],
+    "quiz": [
+     {
+      "q": "For cubic polar GaAs, $\\varepsilon_s = 12.9$, $\\varepsilon_\\infty = 10.9$, and $\\tilde{\\nu}_{\\mathrm{TO}} = 268\\,\\mathrm{cm}^{-1}$. What LO phonon wavenumber $\\tilde{\\nu}_{\\mathrm{LO}}$ does the LST relation predict?",
+      "options": [
+       "$246\\,\\mathrm{cm}^{-1}$",
+       "$268\\,\\mathrm{cm}^{-1}$",
+       "$292\\,\\mathrm{cm}^{-1}$",
+       "$317\\,\\mathrm{cm}^{-1}$"
+      ],
+      "answer": 2,
+      "explain": "By the LST relation, $\\tilde{\\nu}_{\\mathrm{LO}} = \\tilde{\\nu}_{\\mathrm{TO}}\\sqrt{\\varepsilon_s/\\varepsilon_\\infty} = 268\\sqrt{12.9/10.9} = 268 \\times 1.088 \\approx 292\\,\\mathrm{cm}^{-1}$, matching experiment."
+     },
+     {
+      "q": "At the longitudinal optical phonon frequency $\\omega_{\\mathrm{LO}}$ of an undamped polar crystal, what value does the infrared dielectric function $\\varepsilon(\\omega)$ take so that a self-sustaining longitudinal electric field can exist without free charges?",
+      "options": [
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = \\infty$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = 1$",
+       "$\\varepsilon(\\omega_{\\mathrm{LO}}) = \\varepsilon_\\infty$"
+      ],
+      "answer": 0,
+      "explain": "With no free charges, $\\nabla\\cdot\\mathbf{D} = 0$ forces $\\mathbf{D} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E} = 0$ for a longitudinal wave ($\\mathbf{D} \\parallel \\mathbf{k}$), so a non-zero $\\mathbf{E}$ requires $\\varepsilon(\\omega_{\\mathrm{LO}}) = 0$."
+     },
+     {
+      "q": "Why do covalent crystals such as silicon and diamond show no LO–TO splitting at $k = 0$ and no Reststrahlen band?",
+      "options": [
+       "They have no optical phonon branches",
+       "Opposite motion of identical atoms produces no oscillating electric dipole moment, hence no depolarising field or photon coupling",
+       "Their refractive index is too large for light to enter",
+       "Their optical phonons lie in the X-ray region"
+      ],
+      "answer": 1,
+      "explain": "Si and diamond have two identical neutral atoms per primitive cell; their optical vibrations carry no dipole moment, so $\\varepsilon_s = \\varepsilon_\\infty$ and LO and TO remain degenerate at $k = 0$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "dielectric": {
+   "zh": "本专题系统剖析固体中束缚电荷与静电场及交变电磁波的相互作用：从电子、离子与固有偶极矩的微观极化机制及洛伦兹局域场出发，深入共振色散与吸收的洛伦兹振子模型、由因果性锁定的克拉默斯–克勒尼希关系，进而探讨光与极性晶格振动强耦合形成的声子极化激元、剩余射线带以及铁电自发极化。这一套语言统一了绝缘体介电工程、红外与可见光谱学以及纳米光子学的核心物理基础。",
+   "en": "This module explores how bound charges in solids respond to static and oscillating electromagnetic fields—starting from electronic, ionic, and dipolar polarisability and the Lorentz local field, advancing through resonant Lorentz dispersion and causality-enforced Kramers–Kronig relations, and culminating in coupled light–lattice phonon polaritons, Reststrahlen reflection bands, and spontaneous ferroelectric order. Together these concepts form the unified foundation of dielectric engineering, solid-state optics, and nanophotonics."
+  }
+ }
+}

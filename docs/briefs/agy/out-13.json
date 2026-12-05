@@ -1,0 +1,1260 @@
+{
+ "topic": {
+  "band_filling": {
+   "zh": {
+    "summary": "能带填充依据泡利不相容原理与单原胞价电子数决定费米能级落于能带内部还是带隙之中，从而在单电子能带论框架下区分金属、半导体与绝缘体。",
+    "analogy": "可以把每条能带想象成一座多层停车场的某一楼层，每个波矢态对应两个车位（自旋向上与向下），楼层之间的高台阶相当于禁带。若某一层只停了一半车，轻推就能让车流整体移动（金属）；若某层已停满且下一层台阶极高，车根本动弹不得（绝缘体）；若台阶不高，偶尔有车能冲上空层并留下空位，上下两层就都能流动（半导体）。这个类比在强关联电子体系中会失效：现实里的电子带电且彼此强烈排斥，即使楼层只停了一半，电子也可能因“谁也不愿和别人挤在同一个原子格点上”而被锁死成莫特绝缘体。",
+    "principle": [
+     "在包含 $N$ 个原胞的三维晶体中，采用玻恩-冯·卡门周期性边界条件（Born–von Karman boundary conditions），第一布里渊区（BZ）内恰好有 $N$ 个分立的允许波矢 $\\mathbf{k}$。计入电子自旋简并度 $g_s = 2$ 后，每一条能带最多能容纳 $2N$ 个电子。这一计数仅取决于晶体的周期性（布洛赫定理）与原胞数目，而与具体晶格势的细节无关。",
+     "电子遵从费米-狄拉克统计与泡利不相容原理，在绝对零度 $T = 0$ 时从低到高依次填满各条能带，直至费米能级 $E_F$。设每个原胞贡献 $Z$ 个价电子（总价电子数为 $ZN$）。若 $Z$ 为奇数（如 Na、Cu 的 $Z=1$，Al 的 $Z=3$），则总价电子数无法恰好填满整数条能带，必然至少有一条能带处于部分填充状态，存在紧邻已占态的空态，外加任意微弱电场都能产生净电流，因此单电子理论预言其必为金属。",
+     "若 $Z$ 为偶数（如金刚石结构的 Si、Ge 每个面心立方原胞含 2 个原子，共 $Z = 8$ 个价电子；NaCl 原胞共 $Z = 8$ 个价电子），电子恰好可填满 $Z/2$ 条能带。由时间反演对称性可知 $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$，从而群速度满足 $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$，一条完全填满的能带对净电流的贡献严格为零。因此，当最高满带（价带）与最低空带（导带）之间存在禁带 $E_g$ 时，体系在 $T = 0$ 时不导电：通常习惯上将 $E_g \\gtrsim 3\\text{--}4\\text{ eV}$（如金刚石 $5.47\\text{ eV}$、NaCl $8.5\\text{ eV}$）归为绝缘体，而将 $E_g \\approx 0.1\\text{--}3\\text{ eV}$（如 Si $1.12\\text{ eV}$、GaAs $1.42\\text{ eV}$）归为半导体——两者本质相同，区别在于室温热激发载流子浓度 $n_i \\propto \\exp[-E_g/(2k_B T)]$ 及掺杂调控能力存在数十个数量级的差异。",
+     "偶数价电子并不必然导致绝缘体。在三维晶体中，不同波矢方向上的相邻能带在能量上可以发生交叠（band overlap）：例如二价碱土金属 Mg、Ca、Be（$Z=2$），其第一能带顶部高于第二能带底部，结果两条能带同时处于部分填充状态，体系呈现金属性；当交叠极小时（如 Bi、Sb、石墨），载流子浓度远低于典型金属，称为半金属（semimetal）。",
+     "在互动动画中，拖动单原胞价电子数 $Z$ 滑块可以看到费米能级在导带、价带与带隙间移动，奇数 $Z$ 始终对应未满带；调节带隙 $E_g$ 至负值（能带交叠）可直观看到偶数 $Z$ 如何从绝缘体转变为半金属或金属；升高温度 $T$ 则会展宽化学势 $\\mu$ 附近宽约 $k_B T$ 的费米-狄拉克分布拖尾，在半导体中将少量电子热激发至导带并同时在价带留下空穴。必须牢记，上述结论建立在独立电子近似（忽略电子-电子强关联）与完美周期晶格前提下；在 NiO、$\\text{La}_2\\text{CuO}_4$ 等过渡金属氧化物中，强烈的在位库仑排斥 $U$ 会使半满 $d$ 带劈裂为莫特绝缘体，而强无序亦可诱发安德森局域化绝缘态。"
+    ],
+    "equations": [
+     {
+      "name": "单条能带的态数目",
+      "tex": "N_{\\text{states}} = 2N = \\frac{2V}{\\Omega_c}",
+      "meaning": "计入自旋简并度后，每条非简并能带恰好容纳 $2N$ 个电子，决定 $Z$ 个价电子/原胞占据 $Z/2$ 条能带。适用于满足周期性边界条件的理想三维晶体与单电子能带近似。",
+      "vars": [
+       [
+        "N_{\\text{states}}",
+        "单条能带可容纳的电子态总数",
+        "无量纲"
+       ],
+       [
+        "N",
+        "晶体中的原胞总数",
+        "无量纲"
+       ],
+       [
+        "V",
+        "晶体总体积",
+        "\\text{m}^3"
+       ],
+       [
+        "\\Omega_c",
+        "单个原胞的体积",
+        "\\text{m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "费米-狄拉克分布",
+      "tex": "f(\\varepsilon, T) = \\frac{1}{\\exp\\!\\left(\\frac{\\varepsilon - \\mu}{k_B T}\\right) + 1}",
+      "meaning": "给出热平衡下能量为 $\\varepsilon$ 的单电子态被占据的平均概率；$T \\to 0$ 时退化为在 $\\mu = E_F$ 处突变的阶跃函数。适用于独立费米子热平衡体系。",
+      "vars": [
+       [
+        "f(\\varepsilon, T)",
+        "电子占据概率",
+        "无量纲"
+       ],
+       [
+        "\\varepsilon",
+        "单电子本征能量",
+        "\\text{eV}"
+       ],
+       [
+        "\\mu",
+        "化学势（$T=0$ 时为费米能 $E_F$）",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "热力学温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "满带零电流定理",
+      "tex": "\\mathbf{J}_{\\text{full}} = -\\frac{e}{V}\\sum_{\\mathbf{k}\\in\\text{BZ}} 2\\,\\mathbf{v}_n(\\mathbf{k}) = \\mathbf{0}",
+      "meaning": "由于时间反演对称性保证 $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$，故 $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$，完全填满的能带在无带间跃迁时净电流恒为零。适用于单带近似且电场不足以引发齐纳击穿的情形。",
+      "vars": [
+       [
+        "\\mathbf{J}_{\\text{full}}",
+        "满带贡献的电流密度",
+        "\\text{A/m}^2"
+       ],
+       [
+        "e",
+        "元电荷大小",
+        "\\text{C}"
+       ],
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "第 $n$ 条能带在波矢 $\\mathbf{k}$ 处的群速度",
+        "\\text{m/s}"
+       ]
+      ]
+     },
+     {
+      "name": "本征载流子浓度",
+      "tex": "n_i(T) = \\sqrt{N_c N_v}\\,\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "表征非简并本征半导体或绝缘体在有限温度下热激发的电子与空穴浓度，指数因子 $E_g/(2k_B T)$ 决定了半导体与绝缘体电导率的悬殊差别。成立条件为非简并极限 $E_g \\gg k_B T$ 且化学势远离带边。",
+      "vars": [
+       [
+        "n_i(T)",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_c, N_v",
+        "导带与价带的有效状态密度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "禁带宽度（带隙）",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在边长包含 $N_1 \\times N_2 \\times N_3 = N$ 个原胞的晶体中施加玻恩-冯·卡门边界条件，倒空间中相邻允许波矢 $\\mathbf{k}$ 所占的体积元为 $\\Delta^3 k = \\frac{(2\\pi)^3}{V}$。",
+     "第一布里渊区的体积等于倒格原胞体积 $\\Omega_{\\text{BZ}} = \\frac{(2\\pi)^3}{\\Omega_c}$，其中原胞体积 $\\Omega_c = V / N$。因此每条能带中的允许 $\\mathbf{k}$ 点总数为 $N_{\\mathbf{k}} = \\frac{\\Omega_{\\text{BZ}}}{\\Delta^3 k} = \\frac{V}{\\Omega_c} = N$。",
+     "计入自旋向上与自旋向下两种状态，单条能带总容量为 $2N$。若每原胞有 $Z$ 个价电子，总电子数为 $ZN$，在 $T=0$ 且无能带交叠时恰占据 $Z/2$ 条能带：奇数 $Z$ 必产生半满带（金属），偶数 $Z$ 才可能形成全满价带与全空导带。",
+     "对全满能带，由无磁场时的时间反演对称性得 $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$，两边对 $\\mathbf{k}$ 求梯度有 $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$。对布里渊区求和时 $+\\mathbf{k}$ 与 $-\\mathbf{k}$ 两两抵消，故 $\\mathbf{J}_{\\text{full}} = \\mathbf{0}$；即使施加弱外场，电子只是在满带内整体平移并周期循环，占据分布不变，仍无净电流。",
+     "在 $T > 0$ 且 $E_g \\gg k_B T$ 时，导带底附近 $f(\\varepsilon) \\approx e^{-(\\varepsilon - \\mu)/(k_B T)}$，价带顶附近空穴占据率 $1 - f(\\varepsilon) \\approx e^{-(\\mu - \\varepsilon)/(k_B T)}$。对导带与价带状态密度积分得 $n = N_c e^{-(E_c - \\mu)/(k_B T)}$ 与 $p = N_v e^{-(\\mu - E_v)/(k_B T)}$；由本征电中性条件 $n = p = n_i$ 相乘消去 $\\mu$，即得 $n_i = \\sqrt{N_c N_v}\\,e^{-E_g/(2 k_B T)}$。"
+    ],
+    "example": "比较室温 $T = 300\\text{ K}$（$k_B T = 0.02585\\text{ eV}$）下硅（Si，$E_g = 1.12\\text{ eV}$）与金刚石（C，$E_g = 5.47\\text{ eV}$）的能带填充与本征载流子浓度。两者均为金刚石结构（面心立方原胞含 2 个四价原子），故 $Z = 2 \\times 4 = 8$ 为偶数，价电子恰好填满 4 条价带，上方由带隙与空导带隔开。对 Si：$\\frac{E_g}{2 k_B T} = \\frac{1.12}{2 \\times 0.02585} = 21.66$，故 $\\exp(-21.66) = 3.91 \\times 10^{-10}$；取 $N_c = 2.8 \\times 10^{19}\\text{ cm}^{-3}$、$N_v = 1.8 \\times 10^{19}\\text{ cm}^{-3}$（$\\sqrt{N_c N_v} = 2.25 \\times 10^{19}\\text{ cm}^{-3}$），得 $n_i(\\text{Si}) = 2.25 \\times 10^{19} \\times 3.91 \\times 10^{-10} \\approx 8.8 \\times 10^9\\text{ cm}^{-3}$（实测约 $1.0 \\times 10^{10}\\text{ cm}^{-3}$）。对金刚石：$\\frac{E_g}{2 k_B T} = \\frac{5.47}{0.05170} = 105.8$，$\\exp(-105.8) \\approx 1.1 \\times 10^{-46}$；取 $\\sqrt{N_c N_v} \\sim 2.5 \\times 10^{19}\\text{ cm}^{-3}$，得 $n_i(\\text{C}) \\sim 2.8 \\times 10^{-27}\\text{ cm}^{-3}$——即便在一立方公里的纯金刚石中，室温下也几乎找不到一个热激发自由电子，而金属铜的导电电子密度高达 $8.5 \\times 10^{22}\\text{ cm}^{-3}$。",
+    "numbers": "室温 $k_B T \\approx 25.9\\text{ meV}$；典型金属自由电子密度 $n \\sim 10^{22}\\text{--}10^{23}\\text{ cm}^{-3}$（Cu 为 $8.5 \\times 10^{22}\\text{ cm}^{-3}$）；半导体带隙 $E_g \\approx 0.17\\text{ eV}$（InSb）至 $3.4\\text{ eV}$（GaN），本征 Si 在 $300\\text{ K}$ 下 $n_i \\approx 1.0 \\times 10^{10}\\text{ cm}^{-3}$；绝缘体带隙 $E_g \\approx 5.5\\text{ eV}$（金刚石）至 $8.5\\text{--}9\\text{ eV}$（NaCl、$\\text{SiO}_2$），室温电阻率跨度超过 $20$ 个数量级。",
+    "history": "在布洛赫（1928）与派尔斯（1929）奠定晶体能带理论后，英国物理学家艾伦·威尔逊（Alan H. Wilson）于 1931 年发表奠基性论文，首次用满带零电流、部分填充带导电以及带隙热激发的统一图像，定量区分了金属、半导体与绝缘体。这一“威尔逊模型”解开了经典德鲁德模型无法解释为何价电子数相近的固体电导率相差逾二十个数量级的谜题，并直接催生了现代半导体物理学。",
+    "applications": "能带填充判据是材料设计与电子器件工程的基石，指导着通过合金化（如 $\\text{Al}_x\\text{Ga}_{1-x}\\text{As}$）、掺杂或外加栅压调控费米能级位置，从而制造晶体管、发光二极管（LED）、太阳能电池与透明导电氧化物（如 ITO）。",
+    "misconceptions": [
+     "误区：“每原子价电子数为偶数就一定是绝缘体或半导体。” 纠正：计数必须针对“原胞”而非单个原子，而且二维或三维晶体中相邻能带可以发生交叠——例如 Mg、Ca 等二价金属虽有偶数 $Z=2$，却因第一、二能带交叠而成为优良导体。",
+     "误区：“绝缘体里没有电子，或者电子全都被牢牢绑死在单个原子上不能移动。” 纠正：满带中的每个布洛赫电子其实都是遍布整块晶体的扩展波，具有非零群速度；绝缘体不导电是因为 $+\\mathbf{k}$ 与 $-\\mathbf{k}$ 态成对占满、电流精确抵消，且上方缺乏邻近空态供电子重新分布。",
+     "误区：“半满能带在自然界中绝对是金属。” 纠正：这只在单电子近似下成立。当电子间库仑排斥能 $U$ 远大于能带宽度 $W$ 时（如 NiO、CoO），电子为避免双占据而局域在格点上，形成莫特绝缘体；这是多体强关联效应导致能带论失效的经典例证。"
+    ],
+    "quiz": [
+     {
+      "q": "面心立方（fcc）金属镁（或钙，每个原胞含 1 个原子，价电子数 $Z=2$）为何表现出良好的金属性？",
+      "options": [
+       "其第一能带最多只能容纳 $N$ 个电子，因此必定有电子进入第二能带",
+       "在三维晶体中第一与第二能带在能量上发生交叠，导致两条能带均处于部分填充状态",
+       "室温热能量 $k_B T$ 大于其带隙，将大量电子热激发至导带",
+       "强库仑排斥把原本填满的能带压成了金属态"
+      ],
+      "answer": 1,
+      "explain": "每个原胞 $Z=2$ 个价电子在容量上恰好等于一条能带的 $2N$ 个态，但在三维碱土金属中第一能带顶高于第二能带底（能带交叠），因此两条能带都未填满，体系呈金属性。"
+     },
+     {
+      "q": "根据单电子能带理论，以下关于完全填满的价带在弱外电场下不产生净电流的原因，哪一项最准确？",
+      "options": [
+       "满带中所有电子的群速度都严格等于零",
+       "泡利不相容原理使满带电子无法在倒空间移动，但每个波矢态的动量都为零",
+       "满带中电子群速度成对抵消（$\\mathbf{v}(-\\mathbf{k})=-\\mathbf{v}(\\mathbf{k})$），且外电场只能使布里渊区内的占据态整体循环而无法改变总占据分布",
+       "满带中的电子质量趋于无穷大，因而完全不受电场力作用"
+      ],
+      "answer": 2,
+      "explain": "满带中单个布洛赫态的群速度并不为零，但由于 $\\varepsilon(-\\mathbf{k})=\\varepsilon(\\mathbf{k})$ 导致 $+\\mathbf{k}$ 与 $-\\mathbf{k}$ 速度严格抵消，且无邻近空态可发生净不对称占据，因此总电流恒为零。"
+     },
+     {
+      "q": "在 $T = 300\\text{ K}$ 下，若将本征半导体的带隙 $E_g$ 从 $1.1\\text{ eV}$ 增大到 $2.2\\text{ eV}$（假设 $N_c, N_v$ 不变），其本征载流子浓度 $n_i$ 大约缩小为原来的多少倍？",
+      "options": [
+       "约 $1/2$",
+       "约 $10^{-3}$",
+       "约 $10^{-9}$",
+       "约 $10^{-19}$"
+      ],
+      "answer": 2,
+      "explain": "由 $n_i \\propto \\exp[-E_g/(2k_B T)]$，带隙增加 $\\Delta E_g = 1.1\\text{ eV}$ 使指数减少 $\\Delta E_g/(2k_B T) \\approx 1.1 / 0.0517 \\approx 21.3$，而 $e^{-21.3} \\approx 5.6 \\times 10^{-10} \\sim 10^{-9}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Band filling applies the Pauli exclusion principle to the valence electrons per primitive cell, determining whether the Fermi level cuts through a band or sits inside a gap and thereby classifying solids into metals, semiconductors, and insulators within independent-electron band theory.",
+    "analogy": "Picture each energy band as one floor of a multi-story parking garage, where every wavevector holds two spaces (spin up and spin down) and high ramps between floors act as band gaps. A half-full floor lets cars shift effortlessly when pushed (a metal); a completely packed floor separated by a towering ramp leaves traffic gridlocked (an insulator); and a modest ramp allows a few cars to climb to the empty floor above while leaving open spaces behind so both floors can flow (a semiconductor). This picture breaks down in strongly correlated solids: real electrons repel one another strongly, so even a half-filled floor can lock into a Mott insulator because electrons refuse to share the same atomic site.",
+    "principle": [
+     "In a 3D crystal of $N$ primitive cells with Born–von Karman periodic boundary conditions, the first Brillouin zone (BZ) contains exactly $N$ discrete allowed wavevectors $\\mathbf{k}$. Accounting for spin degeneracy $g_s = 2$, every single band holds exactly $2N$ electronic states—a purely geometric count fixed by lattice periodicity and independent of the detailed crystal potential.",
+     "Obeying Fermi–Dirac statistics and the Pauli exclusion principle, electrons fill states from lowest energy upward up to the Fermi energy $E_F$ at $T = 0$. If each primitive cell supplies $Z$ valence electrons ($ZN$ total), an odd $Z$ (e.g. Na and Cu with $Z=1$, Al with $Z=3$) cannot fill an integer number of bands. At least one band remains partially filled, placing empty states infinitesimally above occupied ones so any tiny electric field drives a current; independent-electron band theory therefore predicts a metal.",
+     "When $Z$ is even (e.g. diamond-structure Si or Ge with 2 atoms per fcc primitive cell and $Z = 8$, or NaCl with $Z = 8$), the electrons can exactly fill $Z/2$ bands. Time-reversal symmetry guarantees $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$, hence $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$, so a completely filled band carries strictly zero net current. If a band gap $E_g$ separates the highest filled (valence) band from the lowest empty (conduction) band, the solid is insulating at $T = 0$. Conventionally, wide gaps ($E_g \\gtrsim 3\\text{--}4\\text{ eV}$, such as diamond $5.47\\text{ eV}$ or NaCl $8.5\\text{ eV}$) are called insulators and moderate gaps ($E_g \\approx 0.1\\text{--}3\\text{ eV}$, such as Si $1.12\\text{ eV}$ or GaAs $1.42\\text{ eV}$) are called semiconductors—the distinction is quantitative, rooted in the exponential thermal factor $\\exp[-E_g/(2k_B T)]$ and practical dopability.",
+     "Even $Z$ does not guarantee an insulator. In 2D and 3D crystals, adjacent bands can overlap in energy at different $\\mathbf{k}$-points: divalent alkaline-earth metals such as Mg, Ca, and Be ($Z = 2$) have the top of band 1 lying above the bottom of band 2, leaving both bands partially filled and metallic. When the overlap is very small (e.g. Bi, Sb, graphite), the low carrier density yields a semimetal.",
+     "In the interactive animation, sweeping the valence electron count $Z$ per primitive cell shifts the Fermi level across bands and gaps (with odd $Z$ always landing inside a band); dialing the band gap $E_g$ negative demonstrates band overlap turning an even-$Z$ insulator into a semimetal or metal; and raising temperature $T$ smears the Fermi–Dirac occupation over $\\sim k_B T$ around the chemical potential $\\mu$, thermally promoting electrons across $E_g$ and leaving holes behind. Keep in mind that this classification relies on the independent-electron approximation and crystalline order: strong on-site Coulomb repulsion $U$ turns half-filled $d$-band oxides like NiO and $\\text{La}_2\\text{CuO}_4$ into Mott insulators, while strong disorder produces Anderson insulators."
+    ],
+    "equations": [
+     {
+      "name": "State Capacity per Band",
+      "tex": "N_{\\text{states}} = 2N = \\frac{2V}{\\Omega_c}",
+      "meaning": "Including spin degeneracy, each non-degenerate band holds exactly $2N$ electrons, so $Z$ valence electrons per primitive cell fill $Z/2$ bands. Valid for a periodic crystal under independent-electron band theory.",
+      "vars": [
+       [
+        "N_{\\text{states}}",
+        "Total electron states in one band",
+        "dimensionless"
+       ],
+       [
+        "N",
+        "Number of primitive cells in the crystal",
+        "dimensionless"
+       ],
+       [
+        "V",
+        "Total crystal volume",
+        "\\text{m}^3"
+       ],
+       [
+        "\\Omega_c",
+        "Primitive cell volume",
+        "\\text{m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Fermi–Dirac Distribution",
+      "tex": "f(\\varepsilon, T) = \\frac{1}{\\exp\\!\\left(\\frac{\\varepsilon - \\mu}{k_B T}\\right) + 1}",
+      "meaning": "Gives the mean thermal occupation of a single-electron state of energy $\\varepsilon$, sharpening into a step function at $\\mu = E_F$ as $T \\to 0$. Valid for non-interacting fermions in thermal equilibrium.",
+      "vars": [
+       [
+        "f(\\varepsilon, T)",
+        "Mean occupation probability",
+        "dimensionless"
+       ],
+       [
+        "\\varepsilon",
+        "Single-electron energy eigenvalue",
+        "\\text{eV}"
+       ],
+       [
+        "\\mu",
+        "Chemical potential ($E_F$ at $T=0$)",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Zero Current of a Filled Band",
+      "tex": "\\mathbf{J}_{\\text{full}} = -\\frac{e}{V}\\sum_{\\mathbf{k}\\in\\text{BZ}} 2\\,\\mathbf{v}_n(\\mathbf{k}) = \\mathbf{0}",
+      "meaning": "Time-reversal symmetry implies $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$ and hence $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$, so pairs of states cancel identically across a full Brillouin zone. Holds in the single-band regime below dielectric/Zener breakdown.",
+      "vars": [
+       [
+        "\\mathbf{J}_{\\text{full}}",
+        "Current density of a completely filled band",
+        "\\text{A/m}^2"
+       ],
+       [
+        "e",
+        "Elementary charge magnitude",
+        "\\text{C}"
+       ],
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "Group velocity in band $n$ at wavevector $\\mathbf{k}$",
+        "\\text{m/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Intrinsic Carrier Concentration",
+      "tex": "n_i(T) = \\sqrt{N_c N_v}\\,\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "Thermal equilibrium electron (and hole) density excited across a band gap $E_g$, explaining why a few eV difference in $E_g$ changes conductivity by tens of orders of magnitude. Valid in the non-degenerate limit $E_g \\gg k_B T$.",
+      "vars": [
+       [
+        "n_i(T)",
+        "Intrinsic carrier density",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_c, N_v",
+        "Effective densities of states of conduction and valence bands",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "Band gap energy",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Impose Born–von Karman periodic boundary conditions on a crystal of $N = N_1 N_2 N_3$ primitive cells and volume $V = N\\Omega_c$; each allowed $\\mathbf{k}$-state occupies reciprocal volume $\\Delta^3 k = (2\\pi)^3 / V$.",
+     "The first Brillouin zone has volume $\\Omega_{\\text{BZ}} = (2\\pi)^3 / \\Omega_c$, so the number of allowed wavevectors per band is $N_{\\mathbf{k}} = \\Omega_{\\text{BZ}} / \\Delta^3 k = V / \\Omega_c = N$.",
+     "Multiplying by spin degeneracy $g_s = 2$ gives $2N$ states per band. Thus $ZN$ valence electrons occupy $Z/2$ bands at $T = 0$ in the absence of band overlap: odd $Z$ forces a partially filled band (metal), whereas even $Z$ allows completely filled bands.",
+     "In a completely filled band without magnetic fields, time-reversal symmetry gives $\\varepsilon_n(-\\mathbf{k}) = \\varepsilon_n(\\mathbf{k})$, whose gradient yields $\\mathbf{v}_n(-\\mathbf{k}) = -\\mathbf{v}_n(\\mathbf{k})$. Summing over all $\\mathbf{k} \\in \\text{BZ}$ cancels $+\\mathbf{k}$ against $-\\mathbf{k}$, giving $\\mathbf{J}_{\\text{full}} = \\mathbf{0}$; a weak field only shifts states cyclically within the full zone without altering the occupation.",
+     "At $T > 0$ with $E_g \\gg k_B T$, the Boltzmann tails $f(\\varepsilon) \\approx e^{-(\\varepsilon-\\mu)/(k_B T)}$ in the conduction band and $1-f(\\varepsilon) \\approx e^{-(\\mu-\\varepsilon)/(k_B T)}$ in the valence band integrate to $n = N_c e^{-(E_c - \\mu)/(k_B T)}$ and $p = N_v e^{-(\\mu - E_v)/(k_B T)}$. Setting $n = p = n_i$ and multiplying eliminates $\\mu$, yielding $n_i = \\sqrt{N_c N_v}\\,e^{-E_g/(2k_B T)}$."
+    ],
+    "example": "Compare band filling and intrinsic carrier density at $T = 300\\text{ K}$ ($k_B T = 0.02585\\text{ eV}$) in silicon ($E_g = 1.12\\text{ eV}$) and diamond ($E_g = 5.47\\text{ eV}$). Both share the diamond structure with 2 four-valent atoms per fcc primitive cell, so $Z = 8$ is even and exactly fills 4 valence bands separated from the conduction band by $E_g$. For Si, $\\frac{E_g}{2 k_B T} = \\frac{1.12}{0.05170} = 21.66$, giving $\\exp(-21.66) = 3.91 \\times 10^{-10}$. With $N_c = 2.8 \\times 10^{19}\\text{ cm}^{-3}$ and $N_v = 1.8 \\times 10^{19}\\text{ cm}^{-3}$ ($\\sqrt{N_c N_v} = 2.25 \\times 10^{19}\\text{ cm}^{-3}$), we get $n_i(\\text{Si}) = 2.25 \\times 10^{19} \\times 3.91 \\times 10^{-10} \\approx 8.8 \\times 10^9\\text{ cm}^{-3}$ (experimental $\\approx 1.0 \\times 10^{10}\\text{ cm}^{-3}$). For diamond, $\\frac{E_g}{2 k_B T} = \\frac{5.47}{0.05170} = 105.8$, so $\\exp(-105.8) \\approx 1.1 \\times 10^{-46}$; taking $\\sqrt{N_c N_v} \\sim 2.5 \\times 10^{19}\\text{ cm}^{-3}$ yields $n_i(\\text{C}) \\sim 2.8 \\times 10^{-27}\\text{ cm}^{-3}$—not even a single thermally excited electron in a $1\\text{ km}^3$ crystal at room temperature, compared with $8.5 \\times 10^{22}\\text{ cm}^{-3}$ conduction electrons in Cu.",
+    "numbers": "Room-temperature $k_B T \\approx 25.9\\text{ meV}$; typical metal electron density $n \\sim 10^{22}\\text{--}10^{23}\\text{ cm}^{-3}$ (Cu: $8.5 \\times 10^{22}\\text{ cm}^{-3}$); semiconductor gaps $E_g \\approx 0.17\\text{ eV}$ (InSb) to $3.4\\text{ eV}$ (GaN), with Si $n_i(300\\text{ K}) \\approx 1.0 \\times 10^{10}\\text{ cm}^{-3}$; insulator gaps $E_g \\approx 5.5\\text{ eV}$ (diamond) to $8.5\\text{--}9\\text{ eV}$ (NaCl, $\\text{SiO}_2$), spanning $> 20$ decades in room-temperature resistivity.",
+    "history": "Building on Bloch's theorem (1928) and Peierls's band analysis (1929), Alan H. Wilson published the landmark 1931 theory classifying metals, semiconductors, and insulators by band filling, filled-band cancellation, and thermal excitation across a band gap. Wilson's framework resolved the glaring puzzle of classical Drude theory—why solids with similar atomic densities differ in conductivity by over twenty orders of magnitude—and launched modern semiconductor physics.",
+    "applications": "Band-filling principles underpin virtually all electronic and optoelectronic engineering, from doping Si and alloying $\\text{Al}_x\\text{Ga}_{1-x}\\text{As}$ to tuning the Fermi level with gate voltages in MOSFETs, LEDs, solar cells, and transparent conducting oxides such as ITO.",
+    "misconceptions": [
+     "Misconception: \"Any element with an even number of valence electrons per atom must be an insulator or semiconductor.\" Correction: State counting applies per primitive cell, not per atom, and in 2D/3D crystals adjacent bands can overlap in energy—divalent metals like Mg and Ca ($Z=2$) conduct precisely because band 1 and band 2 overlap.",
+     "Misconception: \"Electrons in an insulator are glued stationary to individual atoms.\" Correction: Every Bloch state in a filled valence band is a delocalized wave with nonzero velocity; the band carries no current because $+\\mathbf{k}$ and $-\\mathbf{k}$ velocities cancel identically and no adjacent empty states exist to break that symmetry.",
+     "Misconception: \"A half-filled band is guaranteed to be metallic in reality.\" Correction: That holds only for weakly interacting electrons; when on-site Coulomb repulsion $U$ overwhelms the bandwidth $W$ (as in NiO or CoO), electrons localize one per site into a Mott insulator, where independent-electron band theory fails."
+    ],
+    "quiz": [
+     {
+      "q": "Why is a divalent alkaline-earth element like Mg or Ca ($Z = 2$ valence electrons per primitive cell) a good metal rather than an insulator?",
+      "options": [
+       "Its first band holds only $N$ electrons, forcing the remaining $N$ electrons into the second band",
+       "In 3D, the top of the first band overlaps in energy with the bottom of the second band, leaving both partially filled",
+       "Room-temperature thermal energy $k_B T$ exceeds its band gap",
+       "Strong Coulomb repulsion forces its filled band to become metallic"
+      ],
+      "answer": 1,
+      "explain": "Two valence electrons per primitive cell match the $2N$ capacity of one band, but in 3D alkaline-earth metals the first and second bands overlap in energy at different $\\mathbf{k}$-points, leaving both bands partially filled."
+     },
+     {
+      "q": "Within independent-electron band theory, why does a completely filled valence band carry zero net current under a weak electric field?",
+      "options": [
+       "Every Bloch electron in a filled band has zero group velocity",
+       "The Pauli principle freezes each electron at its initial $\\mathbf{k}$-point",
+       "Velocities cancel pairwise across the Brillouin zone ($\\mathbf{v}(-\\mathbf{k}) = -\\mathbf{v}(\\mathbf{k})$), and a weak field only shifts states cyclically without creating an asymmetric occupation",
+       "Electrons in a filled band acquire infinite effective mass everywhere"
+      ],
+      "answer": 2,
+      "explain": "Individual states in a filled band have nonzero velocity, but time-reversal symmetry guarantees pairwise cancellation across the full BZ, and with no empty states available the total distribution remains symmetric under a weak field."
+     },
+     {
+      "q": "If the band gap $E_g$ of an intrinsic semiconductor at $300\\text{ K}$ increases from $1.1\\text{ eV}$ to $2.2\\text{ eV}$ (at fixed $N_c, N_v$), by roughly what factor does $n_i$ decrease?",
+      "options": [
+       "About $1/2$",
+       "About $10^{-3}$",
+       "About $10^{-9}$",
+       "About $10^{-19}$"
+      ],
+      "answer": 2,
+      "explain": "Since $n_i \\propto \\exp[-E_g/(2k_B T)]$, increasing $E_g$ by $1.1\\text{ eV}$ reduces the exponent by $1.1 / (2 \\times 0.02585) \\approx 21.3$, and $e^{-21.3} \\approx 5.6 \\times 10^{-10} \\sim 10^{-9}$."
+     }
+    ]
+   }
+  },
+  "fermi_surface": {
+   "zh": {
+    "summary": "费米面是倒空间中在 $T=0$ 时分隔已占电子态与未占电子态的等能面 $\\varepsilon_n(\\mathbf{k})=E_F$，而哈里森作图通过在空晶格自由电子球上叠加布里渊区边界并引入弱赝势微扰，可以系统地构造出多价金属复杂的费米面几何拓扑。",
+    "analogy": "想象把一个大肥皂泡（自由电子费米球）吹进由透明蜂巢隔板（布里渊区布拉格平面）搭成的立体网格中：泡泡越吹越大，穿破一层又一层隔板，被切成的不同碎片分别对应第一、第二、第三能带；接着把所有碎片按网格周期平移回中心那格，再用“弱晶格势”把尖锐的切口磨圆，让肥皂膜垂直贴合隔板，就得到了金属真正的费米面。这个几何类比对 Na、Al、Pb 等简单 $s$-$p$ 金属非常传神，但对过渡金属（如 Fe、Ni）和重费米子材料会失效，因为强局域 $d$/$f$ 轨道杂化与强电子关联使能带远远偏离自由电子抛物线。",
+    "principle": [
+     "在低温下（$T \\ll T_F$），金属中只有费米面 $\\varepsilon_n(\\mathbf{k}) = E_F$ 附近宽度约为 $k_B T$ 的薄壳层内的电子才能参与热容、电导、霍尔效应与磁振荡等物理过程。因此，费米面的形状与连通性（拓扑结构）几乎决定了金属的全部低温输运性质。对自由电子气，费米面是半径为 $k_F = (3\\pi^2 Z / \\Omega_c)^{1/3}$ 的完美球面；进入周期晶格后，布拉格反射将其切割并重塑。",
+     "哈里森作图（Harrison construction）以空晶格（empty-lattice）近似为出发点。首先依据价电子密度确定自由电子费米半径 $k_F$，并在倒空间中画出布里渊区界面——即所有倒格矢 $\\mathbf{G}$ 的垂直平分面（布拉格平面 $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$）。将半径为 $k_F$ 的自由电子球放在原点（扩展布里渊区图式）：落在第 $m$ 布里渊区内的球体部分属于第 $m$ 条能带。",
+     "为了把各能带统一放回第一布里渊区（简约布里渊区图式），只需将第 $m$ 布里渊区内的碎片平移相应的倒格矢 $-\\mathbf{G}$。等价且更直观的哈里森叠加法是：以每一个倒格点 $\\mathbf{G}$ 为球心各画一个半径为 $k_F$ 的球；第一布里渊区中某个波矢 $\\mathbf{k}$ 若被至少 $m$ 个球同时覆盖，则它在第 $m$ 能带中已被占据！再把简约区内的曲面按所有 $\\mathbf{G}$ 周期平铺（周期布里渊区图式），就能分辨闭合的电子口袋（electron pocket）、空穴口袋（hole pocket）以及贯穿倒空间的开放轨道（open orbit）。",
+     "最后引入弱晶体赝势（pseudopotential）$U_{\\mathbf{G}}$ 进行微扰修正：布拉格平面处打开宽度为 $2|U_{\\mathbf{G}}|$ 的带隙，产生三个显著几何后果——第一，自由电子球碎片相交处的尖锐棱角被抹圆；第二，靠近布拉格平面的费米面发生弯曲，以垂直角度与非简并布拉格平面相交（因为该面上垂直于 $\\mathbf{G}$ 方向的群速度分量 $\\mathbf{v}\\cdot\\hat{\\mathbf{G}} = 0$）；第三，原先极小的电子或空穴口袋可能彻底消失，而接近区面的球面可能被“拉出脖颈”接触区面（如贵金属 Cu 在 $\\{111\\}$ 六边形区面上形成的著名“颈部”结构）。",
+     "在互动动画中，逐步增大价电子数 $Z$（即扩大 $k_F$），学习者可以看到费米圆/球依次越过第一、第二、第三布里渊区边界，在高阶能带中“生长”出空穴星形或电子细管；切换扩展/简约/周期三种图式可看清碎片的折叠与连通性；增大晶格势 $|U_{\\mathbf{G}}|$ 滑块则会实时展示尖角如何圆滑、费米面如何垂直抵靠区界，以及微小口袋如何收缩湮灭。需要指出，哈里森作图依赖弱赝势（近自由电子近似）与单电子图像，对强关联体系或窄 $d$/$f$ 带金属只能作定性参考，不能定量适用。"
+    ],
+    "equations": [
+     {
+      "name": "费米面定义",
+      "tex": "\\varepsilon_n(\\mathbf{k}) = E_F",
+      "meaning": "在倒空间中定义第 $n$ 条能带的等能面，在 $T=0$ 时把占据态（$\\varepsilon_n < E_F$）与未占态（$\\varepsilon_n > E_F$）严格分开。适用于具有明晰准粒子能带的费米液体金属。",
+      "vars": [
+       [
+        "\\varepsilon_n(\\mathbf{k})",
+        "第 $n$ 条能带的色散关系",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{k}",
+        "布洛赫波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "E_F",
+        "费米能",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "三维自由电子费米波矢",
+      "tex": "k_F = \\left(\\frac{3\\pi^2 Z}{\\Omega_c}\\right)^{1/3}",
+      "meaning": "决定哈里森作图中自由电子球的半径，仅依赖于每原胞价电子数 $Z$ 与原胞体积 $\\Omega_c$。这是空晶格零级近似的结果，弱赝势会对其体积以外的局部形状产生微扰（卢廷格定理保证总占据体积守恒）。",
+      "vars": [
+       [
+        "k_F",
+        "自由电子费米波矢半径",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "Z",
+        "单原胞价电子数",
+        "无量纲"
+       ],
+       [
+        "\\Omega_c",
+        "原胞体积",
+        "\\text{m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "布拉格平面方程",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} = G^2",
+      "meaning": "给出倒格矢 $\\mathbf{G}$ 的垂直平分面，即布里渊区边界的位置；自由电子球跨越此面时将发生布拉格反射并切分出更高能带。适用于任意布拉菲晶格的倒易空间。",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "布拉格平面上的波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "非零倒格矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "区界垂直相交条件",
+      "tex": "\\mathbf{v}_n(\\mathbf{k})\\cdot\\hat{\\mathbf{G}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})\\cdot\\hat{\\mathbf{G}} = 0",
+      "meaning": "在无额外对称简并的布拉格平面上，能量梯度沿 $\\hat{\\mathbf{G}}$ 方向的分量为零，迫使费米面垂直地与布里渊区界面相交。成立条件为弱势打开带隙且该处不存在偶然简并。",
+      "vars": [
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "群速度",
+        "\\text{m/s}"
+       ],
+       [
+        "\\hat{\\mathbf{G}}",
+        "布拉格平面法向单位矢量",
+        "无量纲"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "由三维自旋简并自由电子态密度，费米球内态总数等于价电子数 $2\\cdot\\frac{V}{(2\\pi)^3}\\cdot\\frac{4}{3}\\pi k_F^3 = ZN = Z\\frac{V}{\\Omega_c}$，解得自由电子球半径 $k_F = (3\\pi^2 Z/\\Omega_c)^{1/3}$。",
+     "构造晶体对应的倒易点阵 $\\{\\mathbf{G}\\}$，并作出各倒格矢的垂直平分面 $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$，围成第 1、第 2、第 3 等各阶布里渊区。",
+     "在空晶格极限（$U_{\\mathbf{G}} \\to 0$）下，倒空间任一点 $\\mathbf{k}$ 对应一系列折叠支 $\\varepsilon_{\\mathbf{G}}^{(0)}(\\mathbf{k}) = \\frac{\\hbar^2}{2m_0}|\\mathbf{k} - \\mathbf{G}|^2$。该支被占据当且仅当 $|\\mathbf{k} - \\mathbf{G}| < k_F$，即 $\\mathbf{k}$ 落于以 $\\mathbf{G}$ 为中心、半径为 $k_F$ 的球内。",
+     "对第一布里渊区内的每个 $\\mathbf{k}$，将各折叠能量由低到高排序：若共有 $M$ 个球覆盖该点，则前 $M$ 条能带在此处均被占据，其余更高能带为空。于是第 $m$ 条能带的费米面即“恰好被 $m$ 个球覆盖区域”的边界。",
+     "引入弱赝势分量 $U_{\\mathbf{G}}$ 后，在布拉格平面 $k_{\\parallel}$ 附近采用二波近似：$\\varepsilon_{\\pm}(\\mathbf{k}) = \\frac{\\hbar^2}{2m_0}\\left(k_{\\perp}^2 + \\frac{G^2}{4} + \\delta k_{\\parallel}^2\\right) \\pm \\sqrt{\\left(\\frac{\\hbar^2 G}{2m_0}\\delta k_{\\parallel}\\right)^2 + |U_{\\mathbf{G}}|^2}$，其中 $\\delta k_{\\parallel} = (\\mathbf{k} - \\mathbf{G}/2)\\cdot\\hat{\\mathbf{G}}$。对 $\\delta k_{\\parallel}$ 求偏导并在 $\\delta k_{\\parallel}=0$ 处取值，得 $\\partial\\varepsilon_{\\pm}/\\partial k_{\\parallel} = 0$，证明带隙 $2|U_{\\mathbf{G}}|$ 使费米面圆角化并垂直相交于布拉格平面。"
+    ],
+    "example": "比较体心立方（bcc）一价金属钠（Na，$Z=1$，$a = 4.23\\text{ Å}$）与面心立方（fcc）三价金属铝（Al，$Z=3$，$a = 4.05\\text{ Å}$）的自由电子费米球与第一布里渊区尺寸。对 Na：原胞体积 $\\Omega_c = a^3/2$，故 $k_F = (6\\pi^2)^{1/3}/a = 3.898/4.23 = 0.921\\text{ Å}^{-1}$；bcc 的倒格为 fcc，最近布拉格平面位于 $N$ 点，距离 $k_N = \\frac{\\sqrt{2}\\pi}{a} = 4.443/4.23 = 1.050\\text{ Å}^{-1}$。比值 $k_F/k_N = 0.877 < 1$，费米球完全位于第一布里渊区内部，因此 Na 的费米面几乎是完美球面（偏离 $< 0.1\\%$）。对 Al：原胞体积 $\\Omega_c = a^3/4$，故 $k_F = (36\\pi^2)^{1/3}/a = 7.083/4.05 = 1.749\\text{ Å}^{-1}$；fcc 第一布里渊区到六边形 $\\{111\\}$ 面中心 $L$ 点距离 $k_L = \\frac{\\sqrt{3}\\pi}{a} = 1.344\\text{ Å}^{-1}$，到正方形 $\\{200\\}$ 面中心 $X$ 点距离 $k_X = \\frac{2\\pi}{a} = 1.551\\text{ Å}^{-1}$，甚至到最远顶点 $W$ 点距离 $k_W = \\frac{\\sqrt{5}\\pi}{a} = 1.735\\text{ Å}^{-1}$。可见 $k_F > k_W > k_X > k_L$，Al 的费米球完全包住第一布里渊区并溢出至第二、第三和微小的第四能带；计入弱赝势后，第一能带全满，第二能带形成大型闭合空穴面，第三能带沿区棱形成著名的环管状电子“怪兽”（monster），第四能带的极小电子口袋则彻底消失。",
+    "numbers": "典型金属费米波矢 $k_F \\approx 0.7\\text{--}1.8\\text{ Å}^{-1}$（K 为 $0.75\\text{ Å}^{-1}$，Cu 为 $1.36\\text{ Å}^{-1}$，Al 为 $1.75\\text{ Å}^{-1}$）；Na 费米球半径仅占最近区界距离的 $87.7\\%$，Cu 自由电子球占 $90.3\\%$ 并因 $s$-$d$ 杂化触及 $\\{111\\}$ 区面形成颈部；简单金属赝势傅里叶分量 $|U_{\\mathbf{G}}| \\sim 0.2\\text{--}1.5\\text{ eV}$。",
+    "history": "1957 年，布莱恩·皮帕德（A. B. Pippard）利用反常趋肤效应首次实验测绘出金属铜的非球形费米面，揭示了接触 $\\{111\\}$ 布里渊区面的“颈部”结构，开创了“费米面学”（fermiology）。紧接着在 1959–1960 年，沃尔特·哈里森（W. A. Harrison）提出基于空晶格球叠合与弱赝势的哈里森作图法，用极其简洁的几何步骤成功预测了 Al、Pb、Zn 等多价金属的复杂多带费米面，并与德哈斯-范阿尔芬效应（dHvA）实验高度吻合。",
+    "applications": "费米面拓扑直接控制金属在强磁场下的磁阻行为（开放轨道导致高场磁阻不饱和）、超导配对对称性、电荷密度波（费米面嵌套 nesting）以及热电性能，现今广泛通过角分辨光电子能谱（ARPES）与量子振荡实验加以精确测定。",
+    "misconceptions": [
+     "误区：“费米面只存在于第一布里渊区内，而且必须是闭合的球或椭球。” 纠正：简约图式把费米面折叠进第一布里渊区，但按倒格矢周期延拓后，穿过区界的费米面往往连成无限延伸的管状网络，支持贯穿倒空间的开放电子轨道（如 Cu 的“狗骨”与开放轨道）。",
+     "误区：“高阶能带（如第二、第三能带）里只能是电子口袋。” 纠正：只要某条能带接近填满、未占区域被已占区域包围，其费米面围成的就是空穴口袋——例如三价金属 Al 的第二能带主要是一个巨大的闭合空穴面，而第三能带才是电子管网。",
+     "误区：“铜、银、金作为一价金属（$Z=1$），自由电子球没碰到布里渊区界面，所以费米面应该和钠一样是球形。” 纠正：Cu 的自由电子球已达 $L$ 点距离的 $90.3\\%$，且能量较低的 $3d$ 能带与 $4s$ 导带发生显著杂化，将费米面沿 $\\langle 111\\rangle$ 方向拉长直至接触 $\\{111\\}$ 面形成颈部，彻底改变了其磁阻拓扑。"
+    ],
+    "quiz": [
+     {
+      "q": "在哈里森作图（以所有倒格点为球心画出半径为 $k_F$ 的自由电子球）中，第一布里渊区内的某个波矢 $\\mathbf{k}$ 同时被 3 个球覆盖，这意味着什么？",
+      "options": [
+       "该点在第一、第二、第三条能带中均被电子占据，而在第四能带为空",
+       "该点仅在第三条能带中被占据，前两条能带为空",
+       "该点一定位于布里渊区边界上",
+       "该点在所有能带中都是空穴态"
+      ],
+      "answer": 0,
+      "explain": "以 $\\mathbf{G}$ 为球心的球代表折叠后的自由电子支 $\\frac{\\hbar^2}{2m_0}|\\mathbf{k}-\\mathbf{G}|^2 < E_F$；被 3 个球覆盖说明有 3 个最低能量支满足 $\\varepsilon < E_F$，因此前 3 条能带在该 $\\mathbf{k}$ 点全被占据。"
+     },
+     {
+      "q": "在哈里森作图的基础上打开微弱的周期晶格赝势 $U_{\\mathbf{G}}$，费米面在非简并布拉格平面附近最典型的变化是什么？",
+      "options": [
+       "费米面被排斥远离布拉格平面并形成尖锐拐角",
+       "费米面上的尖锐交角变圆，且费米面弯曲并以垂直方向与布拉格平面相交",
+       "费米面包围的总倒空间体积发生大幅缩小",
+       "费米面变成与布拉格平面平行的平面"
+      ],
+      "answer": 1,
+      "explain": "弱赝势在布拉格平面处打开带隙 $2|U_{\\mathbf{G}}|$，使垂直于区面的群速度分量归零（$\\nabla_{\\mathbf{k}}\\varepsilon\\cdot\\hat{\\mathbf{G}} = 0$），从而抹平尖角并迫使等能面垂直相交于布拉格平面；同时总占据体积守恒。"
+     },
+     {
+      "q": "已知面心立方金属铝（Al，$Z=3$）的自由电子费米半径 $k_F = 1.75\\text{ Å}^{-1}$，而其第一布里渊区最远顶点 $W$ 到原点的距离为 $k_W = 1.735\\text{ Å}^{-1}$。由此可直接推断在空晶格近似下：",
+      "options": [
+       "Al 的费米面完全包含在第一布里渊区内",
+       "Al 的第一能带完全填满，电子溢出到第二、第三甚至第四能带",
+       "Al 是绝缘体，因为第一布里渊区已填满",
+       "Al 只在第二能带有载流子，第三能带为空"
+      ],
+      "answer": 1,
+      "explain": "$k_F > k_W$ 说明自由电子球完全包住了整个第一布里渊区（第一能带全满），并进一步穿过相邻多个布拉格平面进入第二、第三和（微弱地）第四布里渊区。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Fermi surface is the constant-energy surface $\\varepsilon_n(\\mathbf{k}) = E_F$ separating occupied from empty states in reciprocal space at $T = 0$, and the Harrison construction systematically builds the intricate multi-band Fermi surfaces of polyvalent metals by folding a free-electron sphere across Brillouin zone boundaries and perturbing it with a weak pseudopotential.",
+    "analogy": "Imagine blowing a large soap bubble (the free-electron Fermi sphere) inside a 3D honeycomb of transparent glass partitions (the Bragg planes of the Brillouin zones). As the bubble expands past successive walls, the slices trapped in the 1st, 2nd, and 3rd zones belong to bands 1, 2, and 3; shifting every slice back into the central cell and letting a weak crystal potential round off sharp seams so the soap film meets each glass wall at $90^\\circ$ yields the real Fermi surface. This geometric picture excels for simple $s$-$p$ metals like Na, Al, and Pb, but breaks down in transition metals (Fe, Ni) and heavy-fermion compounds where localized $d$/$f$ hybridization and strong correlations deform the bands far from free-electron parabolas.",
+    "principle": [
+     "At low temperatures ($T \\ll T_F$), only electrons within a thin shell of width $\\sim k_B T$ around the Fermi surface $\\varepsilon_n(\\mathbf{k}) = E_F$ can be excited or scattered. Consequently, the geometry and connectivity (topology) of the Fermi surface dictate heat capacity, electrical conductivity, Hall response, and magnetic quantum oscillations. For free electrons the surface is a sphere of radius $k_F = (3\\pi^2 Z / \\Omega_c)^{1/3}$; in a crystal, Bragg diffraction slices and reshapes it.",
+     "The Harrison construction starts from the empty-lattice limit. First, compute the free-electron radius $k_F$ from the valence electron density and draw the Bragg planes $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$ (perpendicular bisectors of reciprocal lattice vectors $\\mathbf{G}$) that bound the Brillouin zones. In the extended zone scheme, a single sphere of radius $k_F$ at the origin is partitioned by these planes: the portion lying inside the $m$-th Brillouin zone belongs to the $m$-th band.",
+     "To gather all bands into the first Brillouin zone (reduced zone scheme), translate each $m$-th-zone fragment back by the appropriate $-\\mathbf{G}$. An equivalent, highly visual recipe is to center a sphere of radius $k_F$ on every reciprocal lattice point $\\mathbf{G}$: any wavevector $\\mathbf{k}$ in the first BZ covered by at least $m$ spheres is occupied in band $m$. Tiling the reduced-zone pieces periodically across all $\\mathbf{G}$ (repeated/periodic zone scheme) immediately reveals closed electron pockets, closed hole pockets, and open orbits spanning reciprocal space.",
+     "Turning on a weak crystal pseudopotential $U_{\\mathbf{G}}$ opens band gaps of $2|U_{\\mathbf{G}}|$ at the Bragg planes with three major geometric effects: (1) sharp cusps where free-electron sheets intersect are rounded smooth; (2) sheets approaching a non-degenerate Bragg plane bend to strike it orthogonally because the normal velocity component vanishes ($\\mathbf{v}_n\\cdot\\hat{\\mathbf{G}} = 0$); and (3) tiny pockets can vanish entirely while spheres passing close to a zone face can bulge out to touch it—forming the famous necks on the hexagonal $\\{111\\}$ faces of Cu, Ag, and Au.",
+     "In the interactive animation, increasing the valence electron count $Z$ (expanding $k_F$) pushes the Fermi circle or sphere past successive zone boundaries, spawning hole stars and electron tubes in higher bands; toggling extended, reduced, and repeated zone views reveals how pieces fold and connect; and dialing up the lattice potential $|U_{\\mathbf{G}}|$ visibly rounds cusps, bends sheets perpendicular to Bragg planes, and shrinks tiny pockets away. Remember that the Harrison construction assumes a weak pseudopotential (nearly-free-electron regime) and independent electrons, so it is only qualitative for narrow $d$/$f$-band or strongly correlated metals."
+    ],
+    "equations": [
+     {
+      "name": "Fermi Surface Definition",
+      "tex": "\\varepsilon_n(\\mathbf{k}) = E_F",
+      "meaning": "Defines the constant-energy sheet(s) in reciprocal space separating occupied states ($\\varepsilon_n < E_F$) from unoccupied states ($\\varepsilon_n > E_F$) at $T = 0$. Valid for Fermi-liquid metals with well-defined quasiparticle bands.",
+      "vars": [
+       [
+        "\\varepsilon_n(\\mathbf{k})",
+        "Dispersion relation of band $n$",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{k}",
+        "Bloch wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "E_F",
+        "Fermi energy",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Free-Electron Fermi Radius",
+      "tex": "k_F = \\left(\\frac{3\\pi^2 Z}{\\Omega_c}\\right)^{1/3}",
+      "meaning": "Sets the radius of the starting sphere in the 3D Harrison construction from the valence count $Z$ per primitive cell volume $\\Omega_c$. Zeroth-order empty-lattice result; a weak potential distorts the shape while Luttinger's theorem preserves the total enclosed volume.",
+      "vars": [
+       [
+        "k_F",
+        "Free-electron Fermi wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "Z",
+        "Valence electrons per primitive cell",
+        "dimensionless"
+       ],
+       [
+        "\\Omega_c",
+        "Primitive cell volume",
+        "\\text{m}^3"
+       ]
+      ]
+     },
+     {
+      "name": "Bragg Plane Condition",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} = G^2",
+      "meaning": "Equation of the perpendicular bisector of reciprocal lattice vector $\\mathbf{G}$, locating the Brillouin zone boundaries where Bragg reflection splits the free-electron sphere into higher bands. Valid for any Bravais lattice.",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "Wavevector on the Bragg plane",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "Nonzero reciprocal lattice vector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Orthogonal Zone-Boundary Intersection",
+      "tex": "\\mathbf{v}_n(\\mathbf{k})\\cdot\\hat{\\mathbf{G}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})\\cdot\\hat{\\mathbf{G}} = 0",
+      "meaning": "On a non-degenerate Bragg plane, the gradient component normal to the plane vanishes, forcing Fermi surface sheets to meet the zone face at right angles. Holds when a finite gap $2|U_{\\mathbf{G}}|$ lifts the degeneracy.",
+      "vars": [
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "Electron group velocity",
+        "\\text{m/s}"
+       ],
+       [
+        "\\hat{\\mathbf{G}}",
+        "Unit normal to the Bragg plane",
+        "dimensionless"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Equate the number of spin-degenerate states inside a 3D Fermi sphere to the valence electron count: $2\\cdot\\frac{V}{(2\\pi)^3}\\cdot\\frac{4}{3}\\pi k_F^3 = ZN = Z\\frac{V}{\\Omega_c}$, yielding $k_F = (3\\pi^2 Z / \\Omega_c)^{1/3}$.",
+     "Construct the reciprocal lattice $\\{\\mathbf{G}\\}$ and draw the Bragg planes $2\\mathbf{k}\\cdot\\mathbf{G} = G^2$, which partition $\\mathbf{k}$-space into the 1st, 2nd, 3rd, ... Brillouin zones.",
+     "In the empty-lattice limit ($U_{\\mathbf{G}} \\to 0$), the folded branches at any $\\mathbf{k}$ in the first BZ have energies $\\varepsilon_{\\mathbf{G}}^{(0)}(\\mathbf{k}) = \\frac{\\hbar^2}{2m_0}|\\mathbf{k}-\\mathbf{G}|^2$. Branch $\\mathbf{G}$ is occupied iff $|\\mathbf{k}-\\mathbf{G}| < k_F$, meaning $\\mathbf{k}$ lies inside the sphere of radius $k_F$ centered at $\\mathbf{G}$.",
+     "Sorting the branch energies upward at each $\\mathbf{k}$, a point covered by $M$ spheres has its lowest $M$ bands occupied and all higher bands empty; thus the $m$-th-band Fermi surface is the boundary of the region covered by at least $m$ spheres.",
+     "Switching on a weak Fourier component $U_{\\mathbf{G}}$ near a Bragg plane gives the two-band dispersion $\\varepsilon_{\\pm}(\\mathbf{k}) = \\frac{\\hbar^2}{2m_0}\\left(k_{\\perp}^2 + \\frac{G^2}{4} + \\delta k_{\\parallel}^2\\right) \\pm \\sqrt{\\left(\\frac{\\hbar^2 G}{2m_0}\\delta k_{\\parallel}\\right)^2 + |U_{\\mathbf{G}}|^2}$, where $\\delta k_{\\parallel} = (\\mathbf{k} - \\mathbf{G}/2)\\cdot\\hat{\\mathbf{G}}$. Differentiating at $\\delta k_{\\parallel}=0$ gives $\\partial\\varepsilon_{\\pm}/\\partial k_{\\parallel} = 0$, proving that the gap $2|U_{\\mathbf{G}}|$ rounds corners and bends the Fermi surface perpendicular to the Bragg plane."
+    ],
+    "example": "Compare monovalent bcc sodium (Na, $Z=1$, $a = 4.23\\text{ Å}$) and trivalent fcc aluminum (Al, $Z=3$, $a = 4.05\\text{ Å}$) against their first Brillouin zones. For Na, $\\Omega_c = a^3/2$, so $k_F = (6\\pi^2)^{1/3}/a = 3.898/4.23 = 0.921\\text{ Å}^{-1}$. The reciprocal lattice of bcc is fcc, whose closest Bragg plane lies at the $N$ point at distance $k_N = \\frac{\\sqrt{2}\\pi}{a} = 4.443/4.23 = 1.050\\text{ Å}^{-1}$. Since $k_F/k_N = 0.877 < 1$, the sphere sits comfortably inside the first BZ and Na's Fermi surface deviates from a sphere by $< 0.1\\%$. For Al, $\\Omega_c = a^3/4$, giving $k_F = (36\\pi^2)^{1/3}/a = 7.083/4.05 = 1.749\\text{ Å}^{-1}$. Distances from $\\Gamma$ to the hexagonal $\\{111\\}$ face ($L$), square $\\{200\\}$ face ($X$), and farthest corner ($W$) of the fcc first BZ are $k_L = \\frac{\\sqrt{3}\\pi}{a} = 1.344\\text{ Å}^{-1}$, $k_X = \\frac{2\\pi}{a} = 1.551\\text{ Å}^{-1}$, and $k_W = \\frac{\\sqrt{5}\\pi}{a} = 1.735\\text{ Å}^{-1}$. Because $k_F > k_W > k_X > k_L$, Al's sphere completely encloses the first BZ and spills into zones 2, 3, and barely 4; with the weak Al pseudopotential, band 1 is full, band 2 forms a large closed hole surface, band 3 forms connected ring-like electron tubes along the zone edges (the \"monster\"), and the tiny 4th-zone pockets disappear.",
+    "numbers": "Typical metallic Fermi radii $k_F \\approx 0.7\\text{--}1.8\\text{ Å}^{-1}$ (K: $0.75\\text{ Å}^{-1}$, Cu: $1.36\\text{ Å}^{-1}$, Al: $1.75\\text{ Å}^{-1}$); Na's sphere reaches $87.7\\%$ of the nearest zone face, while Cu's free-electron sphere reaches $90.3\\%$ and $s$-$d$ hybridization pulls it into contact with the $\\{111\\}$ faces; simple-metal pseudopotential components $|U_{\\mathbf{G}}| \\sim 0.2\\text{--}1.5\\text{ eV}$.",
+    "history": "In 1957, A. B. Pippard mapped the first experimental Fermi surface—that of copper—using the anomalous skin effect, revealing necks touching the $\\{111\\}$ Brillouin zone faces and launching \"fermiology.\" Shortly after (1959–1960), Walter A. Harrison formalized the empty-lattice plus weak-pseudopotential construction, remarkably predicting the intricate multi-band Fermi surfaces of polyvalent metals like Al, Pb, and Zn later confirmed by de Haas–van Alphen quantum oscillations.",
+    "applications": "Fermi surface topology governs high-field magnetoresistance (open orbits prevent saturation), superconducting pairing symmetry, charge-density-wave instabilities (Fermi surface nesting), and thermoelectric power, and is routinely mapped today via ARPES and quantum oscillation measurements.",
+    "misconceptions": [
+     "Misconception: \"Fermi surfaces live solely inside the first Brillouin zone as closed spheres or ellipsoids.\" Correction: While the reduced zone scheme folds everything into the first BZ, repeating it periodically often connects sheets across zone faces into extended tubular networks supporting open orbits (such as in Cu).",
+     "Misconception: \"Higher bands (2nd, 3rd) only contain electron pockets.\" Correction: Whenever a band is mostly full with unoccupied regions surrounded by occupied ones, those voids form hole pockets—for example, the 2nd band of trivalent Al contains a large closed hole surface, while the 3rd band holds electron tubes.",
+     "Misconception: \"Because monovalent Cu ($Z=1$) has a free-electron sphere smaller than the distance to the first BZ boundary, its Fermi surface must be nearly spherical like Na.\" Correction: Cu's free-electron sphere already reaches $90.3\\%$ of the $L$-point distance, and hybridization with the nearby $3d$ bands pulls it out along $\\langle 111\\rangle$ until it touches the $\\{111\\}$ faces and forms necks."
+    ],
+    "quiz": [
+     {
+      "q": "In the Harrison construction (drawing spheres of radius $k_F$ centered on every reciprocal lattice point $\\mathbf{G}$), what does it mean if a wavevector $\\mathbf{k}$ in the first BZ lies inside 3 spheres?",
+      "options": [
+       "Bands 1, 2, and 3 are all occupied at $\\mathbf{k}$, while band 4 is empty",
+       "Only band 3 is occupied at $\\mathbf{k}$, while bands 1 and 2 are empty",
+       "The point $\\mathbf{k}$ must lie on a Brillouin zone boundary",
+       "All bands at $\\mathbf{k}$ contain holes"
+      ],
+      "answer": 0,
+      "explain": "Each sphere centered at $\\mathbf{G}$ marks where the folded free-electron branch $\\frac{\\hbar^2}{2m_0}|\\mathbf{k}-\\mathbf{G}|^2$ lies below $E_F$; overlap of 3 spheres means the lowest 3 bands are all occupied at that $\\mathbf{k}$."
+     },
+     {
+      "q": "When a weak periodic pseudopotential $U_{\\mathbf{G}}$ is switched on in the Harrison construction, how does the Fermi surface behave near a non-degenerate Bragg plane?",
+      "options": [
+       "It is pushed away from the plane and develops sharper cusps",
+       "Sharp intersections are rounded off and the Fermi surface bends to meet the Bragg plane perpendicularly",
+       "The total $\\mathbf{k}$-space volume enclosed by the Fermi surface drops sharply",
+       "The Fermi surface flattens parallel to the Bragg plane"
+      ],
+      "answer": 1,
+      "explain": "Opening the gap $2|U_{\\mathbf{G}}|$ forces the normal velocity $\\mathbf{v}\\cdot\\hat{\\mathbf{G}} = 0$ on the Bragg plane, rounding sharp cusps and making constant-energy sheets intersect the zone face at right angles while conserving total occupied volume."
+     },
+     {
+      "q": "For fcc aluminum ($Z=3$), $k_F = 1.75\\text{ Å}^{-1}$ exceeds even the distance $k_W = 1.735\\text{ Å}^{-1}$ to the farthest corner $W$ of the first Brillouin zone. What does this immediately imply in the empty-lattice model?",
+      "options": [
+       "Al's Fermi surface fits entirely inside the first Brillouin zone",
+       "The first band of Al is completely full, and electrons spill into the 2nd, 3rd, and (barely) 4th zones",
+       "Al must be an insulator because its first zone is filled",
+       "Only the 2nd band of Al is partially filled while the 3rd band is empty"
+      ],
+      "answer": 1,
+      "explain": "Since $k_F > k_W$, the free-electron sphere completely encloses the first BZ (filling band 1) and extends across multiple Bragg planes into zones 2, 3, and the corners of zone 4."
+     }
+    ]
+   }
+  },
+  "semiclassical": {
+   "zh": {
+    "summary": "半经典动力学用布洛赫波包描述缓变外场中的晶体电子运动，将周期晶格势的全部效应打包进色散关系 $\\varepsilon_n(\\mathbf{k})$、群速度、有效质量张量以及空穴准粒子之中。",
+    "analogy": "可以把晶体中的电子想象成在水草丛生的浅溪里游动的鱼：我们不必追踪每一根水草对鱼身的推挤（晶格内力），只需根据“水流地形图”$\\varepsilon_n(\\mathbf{k})$ 给鱼赋予一个随方向和速度变化的“有效惯性”$m^*$，只用外加推力就能预测它的运动；而满带中缺少一个电子所形成的空穴，就像装满水的密封管里上升的气泡——实际下落的是周围沉重的水，但把空缺本身当成一个向上运动、带正质量和正电荷的独立粒子来算，要简洁得多。这个类比在强电场、超快交变场或强磁场下会失效，因为外场太猛时会把鱼直接“掀”到另一层水系（带间齐纳隧穿或磁击穿），单能带波包图像不再成立。",
+    "principle": [
+     "自由电子在真空中只受外力，其加速度恒为 $\\mathbf{F}/m_0$；而在晶体中，电子同时承受幅度高达数伏/埃的剧烈周期晶格内力。半经典动力学通过构造由同一能带 $n$ 内邻近布洛赫态叠加而成的波包（实空间展宽满足 $a \\ll \\Delta x \\ll \\lambda_{\\text{field}}$，倒空间展宽 $\\Delta k \\ll \\pi/a$），神奇地把复杂的晶格内力完全隐含在能带色散 $\\varepsilon_n(\\mathbf{k})$ 中。",
+     "波包中心在实空间以群速度 $\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$ 移动，其倒空间波矢遵循晶体动量定理 $\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = \\mathbf{F}_{\\text{ext}} = -e(\\mathbf{E} + \\mathbf{v}_n\\times\\mathbf{B})$。务必注意：$\\hbar\\mathbf{k}$ 是准动量（crystal momentum）而非真实机械动量 $m_0\\mathbf{v}_n$，右端只出现外力而不包含晶格内力——晶格通过布拉格散射吸收或补足其余动量。",
+     "将群速度对时间求导即可得到加速度与外力的关系，从而引出逆有效质量张量 $(m^{*-1})_{ij} = \\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}$。有效质量是二阶对称张量，表明加速度方向通常不必与外力平行（各向异性），且大小与正负随 $\\mathbf{k}$ 剧烈变化：在能带底曲率为正，$m^* > 0$；在拐点处曲率为零，$|m^*| \\to \\infty$；接近能带顶时曲率为负，竟出现 $m^* < 0$——施加向前推力反而令电子减速甚至反向加速，物理根源是此时布拉格反射传给晶格的动量超过了外力给予电子的动量。",
+     "当价带几乎填满、仅在能带顶附近波矢 $\\mathbf{k}_e$ 处缺失一个电子时，借助满带零电流与零总波矢的性质，整条价带中所有其余电子的集体行为可严格等价于一个带正电 $+e$ 的准粒子——空穴（hole）。它具有波矢 $\\mathbf{k}_h = -\\mathbf{k}_e$、与缺失电子相同的速度 $\\mathbf{v}_h = \\mathbf{v}_e$，以及正的有效质量 $m_h^* = -m_e^* > 0$，并在电磁场中严格遵循带正电粒子的洛伦兹力方程 $\\hbar\\dot{\\mathbf{k}}_h = +e(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B})$。",
+     "在互动动画中，沿着一维布里渊区拖动波矢 $k$（或打开电场并调节跃迁振幅 $t$），可以同步观察 $\\varepsilon(k)$、群速度 $v(k)$ 与逆有效质量 $1/m^*(k)$ 的变化：$v(k)$ 在带底 $k=0$ 与区界 $k=\\pm\\pi/a$ 处归零、在拐点处达最大；越过拐点后 $m^*$ 由正翻负；若在价带顶切换“空穴视角”，可以看到缺失的负质量电子如何化身为正质量、正电荷的空穴沿电场方向加速。半经典模型的成立需要弱场与缓变条件：$eEa \\ll E_g^2/E_F$、$\\hbar\\omega_c \\ll E_g^2/E_F$、$\\hbar\\omega \\ll E_g$；此外在破缺反演或时间反演对称性的拓扑材料中，群速度还须补充反常速度项 $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k})$（贝里曲率修正）。"
+    ],
+    "equations": [
+     {
+      "name": "布洛赫电子群速度",
+      "tex": "\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})",
+      "meaning": "给出第 $n$ 条能带中波矢为 $\\mathbf{k}$ 的电子波包在实空间的平均运动速度，正比于能带斜率。适用于单带近似且忽略贝里曲率反常速度的情形。",
+      "vars": [
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "波包群速度",
+        "\\text{m/s}"
+       ],
+       [
+        "\\varepsilon_n(\\mathbf{k})",
+        "能带色散关系",
+        "\\text{J}"
+       ],
+       [
+        "\\mathbf{k}",
+        "布洛赫波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "半经典运动方程（晶体动量定理）",
+      "tex": "\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = -e\\left(\\mathbf{E} + \\mathbf{v}_n(\\mathbf{k})\\times\\mathbf{B}\\right)",
+      "meaning": "外电磁场直接改变的是准动量 $\\hbar\\mathbf{k}$ 而非真实动量；周期晶格势的作用已完全被吸收到 $\\mathbf{v}_n(\\mathbf{k})$ 中。成立条件为缓变弱场（无带间跃迁与磁击穿）。",
+      "vars": [
+       [
+        "\\mathbf{E}",
+        "外加电场",
+        "\\text{V/m}"
+       ],
+       [
+        "\\mathbf{B}",
+        "外加磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "e",
+        "元电荷大小",
+        "\\text{C}"
+       ],
+       [
+        "t",
+        "时间",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "逆有效质量张量",
+      "tex": "\\left(\\frac{1}{m^*}\\right)_{ij} = \\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n(\\mathbf{k})}{\\partial k_i\\partial k_j}",
+      "meaning": "由能带曲率决定外力引起加速度的难易与方向：$a_i = \\sum_j (m^{*-1})_{ij} F_{\\text{ext},j}$。带底为正，带顶为负，窄带重而宽带轻。",
+      "vars": [
+       [
+        "(1/m^*)_{ij}",
+        "逆有效质量张量分量",
+        "\\text{kg}^{-1}"
+       ],
+       [
+        "k_i, k_j",
+        "波矢的直角坐标分量",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "空穴准粒子动力学关系",
+      "tex": "\\mathbf{k}_h = -\\mathbf{k}_e, \\quad m_h^* = -m_e^*, \\quad \\hbar\\frac{\\mathrm{d}\\mathbf{k}_h}{\\mathrm{d}t} = +e\\left(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B}\\right)",
+      "meaning": "近满价带中缺失一个位于 $\\mathbf{k}_e$ 的电子，等价于一个带正电 $+e$、波矢为 $-\\mathbf{k}_e$、质量为正（带顶附近）且速度 $\\mathbf{v}_h = \\mathbf{v}_e$ 的空穴。适用于单带近满情形。",
+      "vars": [
+       [
+        "\\mathbf{k}_h, \\mathbf{k}_e",
+        "空穴与缺失电子的波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "m_h^*, m_e^*",
+        "空穴与电子的有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "\\mathbf{v}_h",
+        "空穴群速度",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "用第 $n$ 条能带中集中在 $\\mathbf{k}_0$ 附近的布洛赫态构造波包 $\\psi(\\mathbf{r},t) = \\sum_{\\mathbf{k}} g(\\mathbf{k}) u_{n\\mathbf{k}}(\\mathbf{r}) e^{i[\\mathbf{k}\\cdot\\mathbf{r} - \\varepsilon_n(\\mathbf{k})t/\\hbar]}$。由驻相条件 $\\nabla_{\\mathbf{k}}[\\mathbf{k}\\cdot\\mathbf{r} - \\varepsilon_n(\\mathbf{k})t/\\hbar] = \\mathbf{0}$ 得波包中心群速度 $\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$（亦可通过海尔曼-费曼定理严格证明）。",
+     "在外加静电场 $\\mathbf{E}$ 中，电子在 $\\mathrm{d}t$ 时间内获得的能量等于外力做功：$\\mathrm{d}\\varepsilon_n = \\nabla_{\\mathbf{k}}\\varepsilon_n\\cdot\\mathrm{d}\\mathbf{k} = \\hbar\\mathbf{v}_n\\cdot\\mathrm{d}\\mathbf{k} = \\mathbf{F}_{\\text{ext}}\\cdot\\mathbf{v}_n\\,\\mathrm{d}t$。结合磁场洛伦兹力不做功的完整波包拉格朗日推导，得到 $\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = \\mathbf{F}_{\\text{ext}} = -e(\\mathbf{E} + \\mathbf{v}_n\\times\\mathbf{B})$。",
+     "对群速度分量求时间导数并用链式法则代入 $\\dot{k}_j = F_{\\text{ext},j}/\\hbar$：$\\frac{\\mathrm{d}v_i}{\\mathrm{d}t} = \\frac{1}{\\hbar}\\sum_j \\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}\\frac{\\mathrm{d}k_j}{\\mathrm{d}t} = \\sum_j \\left(\\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}\\right) F_{\\text{ext},j}$，由此定义逆有效质量张量 $(m^{*-1})_{ij}$。",
+     "对一条仅缺少波矢 $\\mathbf{k}_e$ 处电子的价带，利用满带总波矢与总电流皆为零：$\\mathbf{k}_{\\text{band}} = \\sum_{\\mathbf{k}\\ne\\mathbf{k}_e}\\mathbf{k} = -\\mathbf{k}_e \\equiv \\mathbf{k}_h$，而净电流 $\\mathbf{J} = \\frac{-e}{V}\\sum_{\\mathbf{k}\\ne\\mathbf{k}_e}\\mathbf{v}(\\mathbf{k}) = \\frac{+e}{V}\\mathbf{v}(\\mathbf{k}_e)$。",
+     "由于空穴带正电 $+e$，由 $\\mathbf{J} = (+e/V)\\mathbf{v}_h$ 立得 $\\mathbf{v}_h(\\mathbf{k}_h) = \\mathbf{v}_e(\\mathbf{k}_e)$。又由 $\\mathbf{k}_h = -\\mathbf{k}_e$ 对时间求导得 $\\hbar\\dot{\\mathbf{k}}_h = -\\hbar\\dot{\\mathbf{k}}_e = +e(\\mathbf{E} + \\mathbf{v}_e\\times\\mathbf{B}) = +e(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B})$。",
+     "空穴激发能量为 $\\varepsilon_h(\\mathbf{k}_h) = \\varepsilon_{\\text{top}} - \\varepsilon_e(\\mathbf{k}_e) = \\varepsilon_{\\text{top}} - \\varepsilon_e(-\\mathbf{k}_h)$，对 $\\mathbf{k}_h$ 求二阶导即得 $m_h^{*-1} = -m_e^{*-1}$，因此在价带顶处负的电子有效质量自然转化为正的空穴有效质量 $m_h^* > 0$。"
+    ],
+    "example": "考虑一维紧束缚能带 $\\varepsilon(k) = \\varepsilon_0 - 2t\\cos(ka)$，取晶格常数 $a = 4.0\\text{ Å} = 4.0 \\times 10^{-10}\\text{ m}$、跃迁积分 $t = 0.50\\text{ eV}$（带宽 $4t = 2.0\\text{ eV}$）。① 群速度为 $v(k) = \\frac{1}{\\hbar}\\frac{\\mathrm{d}\\varepsilon}{\\mathrm{d}k} = \\frac{2ta}{\\hbar}\\sin(ka)$，在拐点 $ka = \\pi/2$ 处取得最大速率：$v_{\\max} = \\frac{2 \\times 0.50 \\times 1.602 \\times 10^{-19}\\text{ J} \\times 4.0 \\times 10^{-10}\\text{ m}}{1.055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}} = 6.08 \\times 10^5\\text{ m/s}$。② 有效质量为 $m^*(k) = \\frac{\\hbar^2}{2ta^2\\cos(ka)}$。在带底 $k = 0$ 处，利用 $\\frac{\\hbar^2}{2m_0} = 3.810\\text{ eV}\\cdot\\text{Å}^2$，得 $\\frac{m^*(0)}{m_0} = \\frac{3.810}{t a^2} = \\frac{3.810}{0.50 \\times 16} = 0.476 \\approx 0.48$，即 $m^*(0) = +0.48\\,m_0$（约 $4.34 \\times 10^{-31}\\text{ kg}$）。③ 在拐点 $k = \\pi/(2a)$ 处，$|m^*| \\to \\infty$，外力瞬时无法改变速度；而在带顶 $k = \\pi/a$ 处，$m^*(\\pi/a) = -0.48\\,m_0$，若此处缺失一个电子，对应空穴的有效质量即为 $m_h^* = -m^*(\\pi/a) = +0.48\\,m_0$。",
+    "numbers": "典型电子有效质量跨越四个数量级：InSb 导带极轻 $m^* \\approx 0.014\\,m_0$，GaAs $0.067\\,m_0$，Si 导带呈椭球各向异性 $m_l^* = 0.98\\,m_0$、$m_t^* = 0.19\\,m_0$，金属 Na $m^* \\approx 1.0\\text{--}1.2\\,m_0$，重费米子化合物（如 $\\text{UPt}_3$、$\\text{CeAl}_3$）可达 $100\\text{--}1000\\,m_0$；金属费米速率 $v_F \\sim 10^6\\text{ m/s}$。",
+    "history": "1928–1929 年，布洛赫导出晶体电子的波包群速度与运动方程，鲁道夫·派尔斯（Rudolf Peierls）随即在 1929 年提出近满能带中的“空穴”概念，成功解释了锌、镉、铍等金属中霍尔系数反常为正的长期谜题；海森堡于 1931 年进一步严格化了电子-空穴对称性。半经典方程至今仍是金属与半导体输运理论的核心骨架。",
+    "applications": "有效质量张量与空穴概念是设计 CMOS 互补逻辑电路（依赖 $n$ 型电子与 $p$ 型空穴沟道）、应变硅沟道工程（通过机械应变减小有效质量以提高迁移率）、回旋共振测能带以及霍尔传感器件的理论核心。",
+    "misconceptions": [
+     "误区：“有效质量是电子在晶体里真正变重或变轻了（比如吸收了能量）。” 纠正：电子本身的静止质量始终是 $m_0$；有效质量 $m^*$ 只是把周期晶格对电子的布拉格散射内力折算进牛顿第二定律后得到的动力学等效参数，甚至可以为负值或各向异性张量。",
+     "误区：“因为空穴波矢 $\\mathbf{k}_h = -\\mathbf{k}_e$，所以空穴的运动速度与缺失电子的速度方向相反。” 纠正：恰恰相反，空穴速度 $\\mathbf{v}_h = +\\mathbf{v}_e$ 与缺失电子同向！因为缺失一个速度为 $\\mathbf{v}_e$ 的负电荷 $-e$，等价于叠加一个同样速度为 $\\mathbf{v}_e$ 的正电荷 $+e$，才能产生相同的净电流 $+e\\mathbf{v}_e/V$。",
+     "误区：“晶体动量 $\\hbar\\mathbf{k}$ 就是布洛赫电子的真实平均动量 $\\langle\\mathbf{p}\\rangle$。” 纠正：布洛赫态不是动量本征态，其平均真实动量为 $\\langle\\mathbf{p}\\rangle = m_0\\mathbf{v}_n(\\mathbf{k}) = \\frac{m_0}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$，通常不等于 $\\hbar\\mathbf{k}$；$\\hbar\\mathbf{k}$ 仅在模倒格矢 $\\hbar\\mathbf{G}$ 的意义下守恒。"
+    ],
+    "quiz": [
+     {
+      "q": "在价带顶附近，电子的有效质量为负值（$m_e^* < 0$）。当沿 $+x$ 方向施加外力（使电子沿 $+x$ 方向受力，即电场沿 $-x$ 方向）时，该电子将如何运动？",
+      "options": [
+       "沿 $+x$ 方向加速，因为外力指向 $+x$",
+       "沿 $-x$ 方向加速，因为晶格布拉格反射传给晶格的动量大于外力提供的动量",
+       "保持静止，因为负质量被正电荷抵消",
+       "立即跃迁到更高的导带中"
+      ],
+      "answer": 1,
+      "explain": "由 $a = F_{\\text{ext}}/m_e^*$，当 $m_e^* < 0$ 时加速度与外力反向；物理上，波矢靠近布里渊区边界时布拉格反射增强，晶格反作用力压倒了外力。"
+     },
+     {
+      "q": "一条原本填满的价带中，波矢为 $\\mathbf{k}_e$、群速度为 $\\mathbf{v}_e$ 的电子被激发移走，留下一个空穴。该空穴的波矢 $\\mathbf{k}_h$ 与速度 $\\mathbf{v}_h$ 分别为：",
+      "options": [
+       "$\\mathbf{k}_h = +\\mathbf{k}_e$，$\\mathbf{v}_h = +\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = -\\mathbf{k}_e$，$\\mathbf{v}_h = -\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = -\\mathbf{k}_e$，$\\mathbf{v}_h = +\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = +\\mathbf{k}_e$，$\\mathbf{v}_h = -\\mathbf{v}_e$"
+      ],
+      "answer": 2,
+      "explain": "满带总波矢为零，移走 $\\mathbf{k}_e$ 后剩余总波矢为 $-\\mathbf{k}_e = \\mathbf{k}_h$；满带总电流为零，移走带电 $-e$、速度 $\\mathbf{v}_e$ 的电子留下净电流 $+e\\mathbf{v}_e/V$，故带正电的空穴速度 $\\mathbf{v}_h = +\\mathbf{v}_e$。"
+     },
+     {
+      "q": "两条一维余弦紧束缚能带具有相同的晶格常数 $a$，但能带 A 的总宽度是能带 B 的 4 倍。在能带底部，两者有效质量之比 $m_A^* / m_B^*$ 为：",
+      "options": [
+       "$4$",
+       "$2$",
+       "$1/2$",
+       "$1/4$"
+      ],
+      "answer": 3,
+      "explain": "对 $\\varepsilon(k) = \\varepsilon_0 - \\frac{W}{2}\\cos(ka)$，带底曲率 $\\mathrm{d}^2\\varepsilon/\\mathrm{d}k^2 = Wa^2/2 \\propto W$，故 $m^* \\propto 1/W$。更宽的能带曲率更大、电子更“轻”，因此 $m_A^*/m_B^* = 1/4$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Semiclassical dynamics tracks a Bloch electron wave packet in slowly varying external fields, absorbing the entire periodic crystal potential into the band dispersion $\\varepsilon_n(\\mathbf{k})$, group velocity, effective mass tensor, and hole quasiparticles.",
+    "analogy": "Think of an electron in a crystal like a fish swimming through a dense bed of reeds: instead of calculating the force from every single reed (lattice ions), you fold the entire underwater environment into a direction- and speed-dependent \"effective inertia\" $m^*$ read off the dispersion map $\\varepsilon_n(\\mathbf{k})$, and track only external pushes. A missing electron near the top of a full band—a hole—is like an air bubble rising in a water-filled tube: heavy water is what actually falls, yet treating the empty bubble as an independent particle with positive mass and positive charge is far simpler and exact. This picture breaks down under intense or high-frequency fields strong enough to kick the electron across a band gap (Zener tunneling or magnetic breakdown), where a single-band wave packet no longer suffices.",
+    "principle": [
+     "In vacuum, an electron accelerates as $\\mathbf{F}/m_0$; inside a crystal, it feels colossal internal forces of several $\\text{V/Å}$ from the periodic lattice. Semiclassical dynamics builds a localized wave packet from Bloch states of a single band $n$ (with spatial width $a \\ll \\Delta x \\ll \\lambda_{\\text{field}}$ and momentum spread $\\Delta k \\ll \\pi/a$), remarkably encapsulating all periodic lattice forces inside the band structure $\\varepsilon_n(\\mathbf{k})$.",
+     "The wave packet moves at the group velocity $\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$, while its wavevector obeys the crystal-momentum equation of motion $\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = \\mathbf{F}_{\\text{ext}} = -e(\\mathbf{E} + \\mathbf{v}_n\\times\\mathbf{B})$. Crucially, $\\hbar\\mathbf{k}$ is crystal momentum—not true mechanical momentum $m_0\\mathbf{v}_n$—and only external forces appear on the right-hand side because the lattice silently absorbs or supplies the rest via Bragg diffraction.",
+     "Differentiating $\\mathbf{v}_n(\\mathbf{k}(t))$ with respect to time defines the inverse effective mass tensor $(m^{*-1})_{ij} = \\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}$. Because it is a symmetric tensor, acceleration need not point along the applied force in anisotropic crystals, and its sign varies across the band: near a band minimum curvature is positive ($m^* > 0$); at an inflection point curvature vanishes ($|m^*| \\to \\infty$); and near a band maximum curvature is negative ($m^* < 0$), meaning a forward push decelerates the electron or accelerates it backward as Bragg reflection transfers more momentum to the lattice than the field supplies.",
+     "When a valence band is full except for one missing electron at $\\mathbf{k}_e$ near the band top, subtracting that single state from the zero-current, zero-momentum full band proves that all remaining electrons act collectively as a single positively charged quasiparticle—a hole. The hole carries wavevector $\\mathbf{k}_h = -\\mathbf{k}_e$, velocity $\\mathbf{v}_h = +\\mathbf{v}_e$ (the same direction as the missing electron!), positive effective mass $m_h^* = -m_e^* > 0$, and obeys $\\hbar\\dot{\\mathbf{k}}_h = +e(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B})$.",
+     "In the interactive animation, sweeping $k$ across the 1D Brillouin zone (or applying a field $E$ and tuning hopping $t$) plots $\\varepsilon(k)$, $v(k)$, and $1/m^*(k)$ side by side: $v(k)$ vanishes at $k = 0$ and $\\pm\\pi/a$ and peaks at the inflection points, where $m^*$ flips sign from positive to negative; toggling the hole view near the band top shows a missing negative-mass electron transform into a positive-mass, positive-charge hole accelerating with $\\mathbf{E}$. Semiclassical dynamics requires slowly varying, weak fields ($eEa \\ll E_g^2/E_F$, $\\hbar\\omega_c \\ll E_g^2/E_F$, $\\hbar\\omega \\ll E_g$); in modern topological or symmetry-broken crystals, $\\mathbf{v}_n(\\mathbf{k})$ also acquires an anomalous Berry-curvature velocity $-\\dot{\\mathbf{k}}\\times\\boldsymbol{\\Omega}_n(\\mathbf{k})$."
+    ],
+    "equations": [
+     {
+      "name": "Bloch Group Velocity",
+      "tex": "\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})",
+      "meaning": "Mean real-space velocity of a Bloch wave packet in band $n$ at wavevector $\\mathbf{k}$, proportional to the band slope. Valid in the single-band limit without Berry-curvature anomalous velocity.",
+      "vars": [
+       [
+        "\\mathbf{v}_n(\\mathbf{k})",
+        "Wave-packet group velocity",
+        "\\text{m/s}"
+       ],
+       [
+        "\\varepsilon_n(\\mathbf{k})",
+        "Band dispersion relation",
+        "\\text{J}"
+       ],
+       [
+        "\\mathbf{k}",
+        "Bloch wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Semiclassical Equation of Motion",
+      "tex": "\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = -e\\left(\\mathbf{E} + \\mathbf{v}_n(\\mathbf{k})\\times\\mathbf{B}\\right)",
+      "meaning": "External fields change the crystal momentum $\\hbar\\mathbf{k}$ directly, while periodic lattice forces are encoded entirely in $\\mathbf{v}_n(\\mathbf{k})$. Valid for weak, slowly varying fields without interband tunneling or magnetic breakdown.",
+      "vars": [
+       [
+        "\\mathbf{E}",
+        "External electric field",
+        "\\text{V/m}"
+       ],
+       [
+        "\\mathbf{B}",
+        "External magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "e",
+        "Elementary charge magnitude",
+        "\\text{C}"
+       ],
+       [
+        "t",
+        "Time",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Inverse Effective Mass Tensor",
+      "tex": "\\left(\\frac{1}{m^*}\\right)_{ij} = \\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n(\\mathbf{k})}{\\partial k_i\\partial k_j}",
+      "meaning": "Connects external force to acceleration via $a_i = \\sum_j (m^{*-1})_{ij} F_{\\text{ext},j}$; set by local band curvature, positive near band minima, negative near band maxima, and lighter for wider bands.",
+      "vars": [
+       [
+        "(1/m^*)_{ij}",
+        "Inverse effective mass tensor component",
+        "\\text{kg}^{-1}"
+       ],
+       [
+        "k_i, k_j",
+        "Cartesian components of wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Hole Quasiparticle Relations",
+      "tex": "\\mathbf{k}_h = -\\mathbf{k}_e, \\quad m_h^* = -m_e^*, \\quad \\hbar\\frac{\\mathrm{d}\\mathbf{k}_h}{\\mathrm{d}t} = +e\\left(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B}\\right)",
+      "meaning": "A nearly full band missing an electron at $\\mathbf{k}_e$ behaves identically to a single $+e$ quasiparticle with opposite wavevector, positive mass near the band top, and identical velocity $\\mathbf{v}_h = \\mathbf{v}_e$. Valid for a single nearly filled band.",
+      "vars": [
+       [
+        "\\mathbf{k}_h, \\mathbf{k}_e",
+        "Hole and missing-electron wavevectors",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "m_h^*, m_e^*",
+        "Hole and electron effective masses",
+        "\\text{kg}"
+       ],
+       [
+        "\\mathbf{v}_h",
+        "Hole group velocity",
+        "\\text{m/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Construct a wave packet from Bloch states of band $n$ centered around $\\mathbf{k}_0$: $\\psi(\\mathbf{r},t) = \\sum_{\\mathbf{k}} g(\\mathbf{k}) u_{n\\mathbf{k}}(\\mathbf{r}) e^{i[\\mathbf{k}\\cdot\\mathbf{r} - \\varepsilon_n(\\mathbf{k})t/\\hbar]}$. Setting the phase gradient $\\nabla_{\\mathbf{k}}[\\mathbf{k}\\cdot\\mathbf{r} - \\varepsilon_n(\\mathbf{k})t/\\hbar] = \\mathbf{0}$ yields $\\mathbf{v}_n(\\mathbf{k}) = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$ (also provable rigorously via the Hellmann–Feynman theorem).",
+     "Under an external electric field $\\mathbf{E}$, energy conservation over $\\mathrm{d}t$ gives $\\mathrm{d}\\varepsilon_n = \\nabla_{\\mathbf{k}}\\varepsilon_n\\cdot\\mathrm{d}\\mathbf{k} = \\hbar\\mathbf{v}_n\\cdot\\mathrm{d}\\mathbf{k} = \\mathbf{F}_{\\text{ext}}\\cdot\\mathbf{v}_n\\,\\mathrm{d}t$. Including the workless magnetic Lorentz force via a full wave-packet Lagrangian gives $\\hbar\\frac{\\mathrm{d}\\mathbf{k}}{\\mathrm{d}t} = -e(\\mathbf{E} + \\mathbf{v}_n\\times\\mathbf{B})$.",
+     "Differentiating $v_i(\\mathbf{k}(t))$ via the chain rule and substituting $\\dot{k}_j = F_{\\text{ext},j}/\\hbar$ gives $\\frac{\\mathrm{d}v_i}{\\mathrm{d}t} = \\frac{1}{\\hbar}\\sum_j \\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}\\frac{\\mathrm{d}k_j}{\\mathrm{d}t} = \\sum_j \\left(\\frac{1}{\\hbar^2}\\frac{\\partial^2\\varepsilon_n}{\\partial k_i\\partial k_j}\\right) F_{\\text{ext},j}$, defining the inverse effective mass tensor $(m^{*-1})_{ij}$.",
+     "For a band missing only the electron at $\\mathbf{k}_e$, use the vanishing total wavevector and current of a filled band: $\\mathbf{k}_{\\text{band}} = \\sum_{\\mathbf{k}\\ne\\mathbf{k}_e}\\mathbf{k} = -\\mathbf{k}_e \\equiv \\mathbf{k}_h$, and $\\mathbf{J} = \\frac{-e}{V}\\sum_{\\mathbf{k}\\ne\\mathbf{k}_e}\\mathbf{v}(\\mathbf{k}) = \\frac{+e}{V}\\mathbf{v}(\\mathbf{k}_e)$.",
+     "Writing $\\mathbf{J} = (+e/V)\\mathbf{v}_h$ immediately identifies $\\mathbf{v}_h(\\mathbf{k}_h) = \\mathbf{v}_e(\\mathbf{k}_e)$. Differentiating $\\mathbf{k}_h = -\\mathbf{k}_e$ gives $\\hbar\\dot{\\mathbf{k}}_h = -\\hbar\\dot{\\mathbf{k}}_e = +e(\\mathbf{E} + \\mathbf{v}_e\\times\\mathbf{B}) = +e(\\mathbf{E} + \\mathbf{v}_h\\times\\mathbf{B})$.",
+     "Since the hole excitation energy is $\\varepsilon_h(\\mathbf{k}_h) = \\varepsilon_{\\text{top}} - \\varepsilon_e(\\mathbf{k}_e) = \\varepsilon_{\\text{top}} - \\varepsilon_e(-\\mathbf{k}_h)$, differentiating twice with respect to $\\mathbf{k}_h$ yields $m_h^{*-1} = -m_e^{*-1}$, turning the negative electron mass at the valence band maximum into a positive hole mass $m_h^* > 0$."
+    ],
+    "example": "Consider a 1D tight-binding band $\\varepsilon(k) = \\varepsilon_0 - 2t\\cos(ka)$ with lattice constant $a = 4.0\\text{ Å} = 4.0 \\times 10^{-10}\\text{ m}$ and hopping integral $t = 0.50\\text{ eV}$ (bandwidth $4t = 2.0\\text{ eV}$). (1) The group velocity is $v(k) = \\frac{1}{\\hbar}\\frac{\\mathrm{d}\\varepsilon}{\\mathrm{d}k} = \\frac{2ta}{\\hbar}\\sin(ka)$, peaking at the inflection point $ka = \\pi/2$ with $v_{\\max} = \\frac{2 \\times 0.50 \\times 1.602 \\times 10^{-19}\\text{ J} \\times 4.0 \\times 10^{-10}\\text{ m}}{1.055 \\times 10^{-34}\\text{ J}\\cdot\\text{s}} = 6.08 \\times 10^5\\text{ m/s}$. (2) The effective mass is $m^*(k) = \\frac{\\hbar^2}{2ta^2\\cos(ka)}$. At the band bottom ($k = 0$), using $\\frac{\\hbar^2}{2m_0} = 3.810\\text{ eV}\\cdot\\text{Å}^2$, we obtain $\\frac{m^*(0)}{m_0} = \\frac{3.810}{t a^2} = \\frac{3.810}{0.50 \\times 16} = 0.476 \\approx 0.48$, i.e. $m^*(0) = +0.48\\,m_0$ ($4.34 \\times 10^{-31}\\text{ kg}$). (3) At $k = \\pi/(2a)$, $|m^*| \\to \\infty$ (zero instantaneous acceleration), while at the band top ($k = \\pi/a$), $m^*(\\pi/a) = -0.48\\,m_0$; a missing electron there acts as a hole of positive mass $m_h^* = -m^*(\\pi/a) = +0.48\\,m_0$.",
+    "numbers": "Effective masses span four orders of magnitude: InSb conduction electrons $m^* \\approx 0.014\\,m_0$, GaAs $0.067\\,m_0$, Si ellipsoidal conduction valleys $m_l^* = 0.98\\,m_0$ and $m_t^* = 0.19\\,m_0$, metallic Na $m^* \\approx 1.0\\text{--}1.2\\,m_0$, and heavy-fermion compounds ($\\text{UPt}_3$, $\\text{CeAl}_3$) $100\\text{--}1000\\,m_0$; metallic Fermi velocities $v_F \\sim 10^6\\text{ m/s}$.",
+    "history": "In 1928–1929 Felix Bloch derived the group velocity and acceleration equations for crystal electrons, and Rudolf Peierls (1929) introduced the hole concept to resolve the longstanding mystery of positive Hall coefficients in metals such as Zn, Cd, and Be; Werner Heisenberg formalized electron–hole symmetry in 1931. Semiclassical transport remains the workhorse of solid-state physics.",
+    "applications": "The effective mass tensor and hole quasiparticles are central to CMOS electronics (pairing $n$-type electron and $p$-type hole channels), strained-silicon mobility engineering (tuning band curvature to lighten $m^*$), cyclotron resonance band mapping, and Hall-effect sensors.",
+    "misconceptions": [
+     "Misconception: \"An electron's actual rest mass changes inside a crystal.\" Correction: The electron's intrinsic mass is always $m_0$; $m^*$ is an effective dynamical parameter packaging the internal Bragg-scattering forces of the periodic lattice into Newton's second law, which is why it can be anisotropic or even negative.",
+     "Misconception: \"Because $\\mathbf{k}_h = -\\mathbf{k}_e$, a hole moves in the opposite direction to the missing electron.\" Correction: A hole moves in the exact same direction as the missing electron ($\\mathbf{v}_h = +\\mathbf{v}_e$)! Removing a charge $-e$ moving at $\\mathbf{v}_e$ leaves a net current $+e\\mathbf{v}_e/V$, matching a $+e$ particle moving at $+\\mathbf{v}_e$.",
+     "Misconception: \"Crystal momentum $\\hbar\\mathbf{k}$ equals the electron's true average mechanical momentum $\\langle\\mathbf{p}\\rangle$.\" Correction: Bloch states are not momentum eigenstates; the true expectation value is $\\langle\\mathbf{p}\\rangle = m_0\\mathbf{v}_n(\\mathbf{k}) = \\frac{m_0}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon_n(\\mathbf{k})$, which generally differs from $\\hbar\\mathbf{k}$ (conserved only modulo $\\hbar\\mathbf{G}$)."
+    ],
+    "quiz": [
+     {
+      "q": "An electron sits near the top of a band where $m_e^* < 0$. If an external force pushes the electron in the $+x$ direction (i.e. $\\mathbf{E}$ points along $-x$), how does the electron accelerate?",
+      "options": [
+       "In the $+x$ direction, along the external force",
+       "In the $-x$ direction, opposite to the external force, because Bragg reflection transfers more momentum to the lattice than the field supplies",
+       "It remains stationary because negative mass cancels negative charge",
+       "It immediately jumps to a higher conduction band"
+      ],
+      "answer": 1,
+      "explain": "From $a = F_{\\text{ext}}/m_e^*$, negative $m_e^*$ reverses the acceleration relative to the external force; physically, approaching the Bragg plane transfers excess momentum to the crystal lattice."
+     },
+     {
+      "q": "One electron with wavevector $\\mathbf{k}_e$ and group velocity $\\mathbf{v}_e$ is removed from an otherwise filled valence band. What are the wavevector $\\mathbf{k}_h$ and velocity $\\mathbf{v}_h$ of the resulting hole?",
+      "options": [
+       "$\\mathbf{k}_h = +\\mathbf{k}_e$, $\\mathbf{v}_h = +\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = -\\mathbf{k}_e$, $\\mathbf{v}_h = -\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = -\\mathbf{k}_e$, $\\mathbf{v}_h = +\\mathbf{v}_e$",
+       "$\\mathbf{k}_h = +\\mathbf{k}_e$, $\\mathbf{v}_h = -\\mathbf{v}_e$"
+      ],
+      "answer": 2,
+      "explain": "Subtracting $\\mathbf{k}_e$ from a zero-sum filled band leaves total wavevector $\\mathbf{k}_h = -\\mathbf{k}_e$, while subtracting current $(-e/V)\\mathbf{v}_e$ leaves net current $(+e/V)\\mathbf{v}_e$, so $\\mathbf{v}_h = +\\mathbf{v}_e$."
+     },
+     {
+      "q": "Two 1D cosine tight-binding bands share the same lattice constant $a$, but band A has 4 times the bandwidth of band B. What is the ratio of their effective masses $m_A^* / m_B^*$ at the band bottom?",
+      "options": [
+       "$4$",
+       "$2$",
+       "$1/2$",
+       "$1/4$"
+      ],
+      "answer": 3,
+      "explain": "For $\\varepsilon(k) = \\varepsilon_0 - \\frac{W}{2}\\cos(ka)$, the band-bottom curvature is $Wa^2/2 \\propto W$, so $m^* \\propto 1/W$. A wider band gives a lighter effective mass, hence $m_A^*/m_B^* = 1/4$."
+     }
+    ]
+   }
+  },
+  "bloch_oscillation": {
+   "zh": {
+    "summary": "布洛赫振荡是周期晶格中的反直觉量子输运现象：在恒定直流电场作用下，无散射且无带间跃迁的布洛赫电子不会无限加速，而是在布拉格反射驱动下于实空间中以角频率 $\\omega_B = eEa/\\hbar$ 往复振荡。",
+    "analogy": "可以把受直流电场推动的电子想象成在一个环形跑道（布里渊区）上匀速奔跑的选手，而我们在实空间中只测量他东西方向上的速度分量：每当选手跑过跑道尽头，布拉格反射就像无形弹簧把他折返回来，结果他在东西方向上来回摆动而不是一路向西狂奔。这个类比在普通块体金属中几乎无法直接看到——现实中的“跑道”上挤满了声子与杂质，选手每走几步就撞车重置（散射时间 $\\tau \\ll T_B$），于是在宏观上退化成了平淡的欧姆定律稳态漂移。",
+    "principle": [
+     "按照经典直觉，恒定电场 $E$ 应使带电粒子持续加速。但在完美周期晶格的单带近似下，半经典方程 $\\hbar\\dot{k} = -eE$ 令波矢 $k(t)$ 随时间线性扫过布里渊区。由于能带 $\\varepsilon(k)$ 具有倒格周期 $2\\pi/a$，当电子到达布里渊区边界 $k = -\\pi/a$ 时，满足布拉格反射条件，在简约布里渊区图式中等价地从 $+\\pi/a$ 重新进入，群速度 $v(k)$ 反向并周而复始地周期变化。",
+     "于是，在直流电场下竟产生交流实空间振荡——布洛赫振荡！波矢扫过整个布里渊区宽度 $2\\pi/a$ 所需的时间即为布洛赫周期 $T_B = \\frac{h}{eEa}$，对应布洛赫角频率 $\\omega_B = \\frac{eEa}{\\hbar}$。从能量守恒 $\\varepsilon(k) + eEx = \\text{const}$ 立刻可以看出，既然单能带能量只能在总宽度 $W$ 内变化，电子在实空间中的峰-峰摆动范围就严格受限于 $\\Delta x = \\frac{W}{eE}$（对余弦带振幅为 $A_B = \\frac{W}{2eE}$）：电场越强，振荡反而越快、摆幅反而越窄！",
+     "从完全量子力学视角看，静电场使周期势发生线性倾斜，破坏了连续的布洛赫平移对称性，把连续能带劈裂成一组等间距的局域能级——瓦尼尔-斯塔克梯（Wannier–Stark ladder），相邻阶梯能量差恰好为 $\\Delta E_{\\text{WS}} = eEa = \\hbar\\omega_B$，每个本征态局域在尺度 $\\sim W/(eE)$ 内（瓦尼尔-斯塔克局域化）。由若干个阶梯态叠加而成的波包以拍频 $\\Delta E_{\\text{WS}}/\\hbar = \\omega_B$ 演化，这正是布洛赫振荡的量子本质。",
+     "为什么这一惊人预言提出近六十年后才被实验观测到？关键在于相干判据 $\\omega_B\\tau \\gg 1$（即振荡周期必须远短于动量散射时间 $\\tau$）。在普通块体晶体中，原子间距 $a \\sim 3\\text{--}5\\text{ Å}$，室温散射时间 $\\tau \\sim 10^{-14}\\text{--}10^{-13}\\text{ s}$，要满足 $\\omega_B\\tau \\sim 1$ 需高达 $E \\sim 10^7\\text{--}10^8\\text{ V/m}$ 的电场，远超介电击穿场强并会剧烈引发带间齐纳隧穿（Zener tunneling）。人工半导体超晶格（如 GaAs/AlGaAs，周期 $d \\sim 10\\text{ nm}$ 比原子间距大二十余倍）大幅降低了所需电场，配合低温长散射时间与太赫兹超快光学探测，终于在 1992 年首次实现直接观测；随后在几乎无散射的光晶格超冷原子体系中也呈现了教科书级的布洛赫振荡。",
+     "在互动动画中，增大电场 $E$ 或晶格/超晶格周期 $a$，学习者可以看到倒空间波矢扫动加快、实空间振荡频率 $\\omega_B$ 升高而振幅 $W/(2eE)$ 收缩；增大带宽 $W$ 则同步扩大实空间摆幅；而调高散射率 $1/\\tau$ 会清楚地展示相干振荡如何被随机碰撞迅速阻尼，最终演变为普通的德鲁德直流漂移。注意：当电场极强使 $eEa$ 接近或超过带隙 $E_g$ 时，单带近似失效，电子将通过齐纳隧穿逃逸至相邻能带。"
+    ],
+    "equations": [
+     {
+      "name": "布洛赫振荡频率与周期",
+      "tex": "\\omega_B = \\frac{eEa}{\\hbar}, \\qquad T_B = \\frac{2\\pi}{\\omega_B} = \\frac{h}{eEa}",
+      "meaning": "给出周期为 $a$ 的晶格中电子在恒定电场 $E$ 下扫过整个布里渊区的角频率与周期。成立条件为单带近似且散射时间满足 $\\omega_B\\tau \\gg 1$。",
+      "vars": [
+       [
+        "\\omega_B",
+        "布洛赫振荡角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "T_B",
+        "布洛赫振荡周期",
+        "\\text{s}"
+       ],
+       [
+        "E",
+        "恒定外加电场",
+        "\\text{V/m}"
+       ],
+       [
+        "a",
+        "晶格或超晶格周期",
+        "\\text{m}"
+       ],
+       [
+        "h, \\hbar",
+        "普朗克常数与约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "一维余弦带中的实空间轨迹",
+      "tex": "x(t) = x_0 + \\frac{W}{2eE}\\cos(\\omega_B t)",
+      "meaning": "在带宽为 $W$ 的一维紧束缚余弦能带中，无散射电子（$k(0)=0$）作简谐实空间振荡，振幅 $A_B = W/(2eE)$ 随电场增大而反比缩小。适用于无散射、无带间隧穿的余弦色散模型。",
+      "vars": [
+       [
+        "x(t)",
+        "电子波包中心实空间位置",
+        "\\text{m}"
+       ],
+       [
+        "W",
+        "单条能带的总宽度（$4t$）",
+        "\\text{J}"
+       ],
+       [
+        "x_0",
+        "振荡中心位置",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "瓦尼尔-斯塔克能级梯",
+      "tex": "E_m = E_0 + m\\,eEa \\quad (m \\in \\mathbb{Z})",
+      "meaning": "恒定电场下周期晶格单带哈密顿量的分立局域能谱，相邻能级差 $\\hbar\\omega_B = eEa$ 直接给出布洛赫振荡的拍频。忽略带间耦合（齐纳隧穿导致能级获得有限寿命展宽）。",
+      "vars": [
+       [
+        "E_m",
+        "第 $m$ 阶瓦尼尔-斯塔克本征能量",
+        "\\text{J}"
+       ],
+       [
+        "E_0",
+        "参考中心能级",
+        "\\text{J}"
+       ],
+       [
+        "m",
+        "整数格点指标",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "布洛赫振荡可观测判据",
+      "tex": "\\omega_B\\tau = \\frac{eEa\\tau}{\\hbar} \\gg 1",
+      "meaning": "电子必须在发生一次动量散射前完成至少数个布里渊区循环；同时还需满足齐纳隧穿可忽略（$eEa \\ll E_g$）。",
+      "vars": [
+       [
+        "\\tau",
+        "动量弛豫（散射）时间",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在沿 $+x$ 方向的恒定直流电场 $E$ 中，电子受外力 $F = -eE$，由半经典运动方程 $\\hbar\\frac{\\mathrm{d}k}{\\mathrm{d}t} = -eE$ 积分得 $k(t) = k_0 - \\frac{eE}{\\hbar}t$（为简便取初值 $k_0 = 0$）。",
+     "取带宽为 $W = 4t$ 的一维紧束缚余弦能带 $\\varepsilon(k) = \\varepsilon_0 - \\frac{W}{2}\\cos(ka)$，其群速度为 $v(k) = \\frac{1}{\\hbar}\\frac{\\mathrm{d}\\varepsilon}{\\mathrm{d}k} = \\frac{Wa}{2\\hbar}\\sin(ka)$。",
+     "将 $k(t) = -\\frac{eE}{\\hbar}t = -\\frac{\\omega_B}{a}t$（其中 $\\omega_B = eEa/\\hbar$）代入群速度表达式，得 $v(t) = -\\frac{Wa}{2\\hbar}\\sin(\\omega_B t)$：速度呈周期为 $T_B = 2\\pi/\\omega_B = h/(eEa)$ 的正弦交变。",
+     "对速度积分求实空间位移：$x(t) = \\int v(t)\\,\\mathrm{d}t = x_0 + \\frac{Wa}{2\\hbar\\omega_B}\\cos(\\omega_B t) = x_0 + \\frac{W}{2eE}\\cos(\\omega_B t)$，可见总峰-峰摆幅为 $\\Delta x = W/(eE)$。",
+     "利用能量守恒 $\\varepsilon(k(t)) + eEx(t) = \\text{const}$ 检验：对任意形状的单条周期能带，$\\varepsilon(k)$ 仅在宽度 $W$ 内变化，故实空间运动范围恒为 $\\Delta x = W/(eE)$；相应地在量子图像中，外场将能带劈裂为间距 $\\Delta E_{\\text{WS}} = eEa = \\hbar\\omega_B$ 的瓦尼尔-斯塔克梯，波包拍频精确等于 $\\omega_B$。"
+    ],
+    "example": "在相同直流电场 $E = 1.0 \\times 10^6\\text{ V/m}$（$10\\text{ kV/cm}$）下，比较普通块体晶体（$a = 0.50\\text{ nm}$，室温 $\\tau = 0.10\\text{ ps}$）与低温 GaAs/AlGaAs 半导体超晶格（周期 $d = 10\\text{ nm}$，微带宽度 $W = 20\\text{ meV}$，$\\tau = 2.0\\text{ ps}$）。利用 $h/e = 4.136 \\times 10^{-15}\\text{ V}\\cdot\\text{s}$ 与 $e/\\hbar = 1.519 \\times 10^{15}\\text{ s}^{-1}\\cdot\\text{V}^{-1}$：① 对块体晶体：$eEa = 1.0 \\times 10^6 \\times 5.0 \\times 10^{-10}\\text{ eV} = 0.50\\text{ meV}$，$\\omega_B = 7.60 \\times 10^{11}\\text{ rad/s}$，$T_B = \\frac{4.136 \\times 10^{-15}}{5.0 \\times 10^{-4}} = 8.27\\text{ ps}$。于是 $\\omega_B\\tau = 7.60 \\times 10^{11} \\times 10^{-13} = 0.076 \\ll 1$（电子完成一圈前就被散射约 80 次，无法观测振荡）。② 对超晶格：瓦尼尔-斯塔克间距 $eEd = 10\\text{ meV}$，振荡频率 $f_B = \\frac{eEd}{h} = \\frac{0.010}{4.136 \\times 10^{-15}} = 2.42\\text{ THz}$，周期 $T_B = 0.414\\text{ ps}$。此时 $\\omega_B\\tau = 1.519 \\times 10^{13} \\times 2.0 \\times 10^{-12} = 30.4 \\gg 1$（在 $\\tau$ 内可完成近 5 个完整周期），实空间振幅 $A_B = \\frac{W}{2eE} = \\frac{20\\text{ meV}}{2 \\times 1.0\\text{ meV/nm}} = 10\\text{ nm} = 1.0\\,d$（峰-峰摆幅跨越 2 个超晶格周期）。",
+    "numbers": "半导体超晶格中布洛赫频率 $f_B \\sim 0.5\\text{--}5\\text{ THz}$（周期 $0.2\\text{--}2\\text{ ps}$），实空间摆幅约 $10\\text{--}50\\text{ nm}$；光晶格超冷原子（$d \\approx 400\\text{ nm}$，受重力或加速势驱动）中 $f_B \\sim 10^2\\text{--}10^3\\text{ Hz}$，相干时间可达数十毫秒至数秒。",
+    "history": "布洛赫（1928）建立了准动量随外场线性演化的方程后，克拉伦斯·齐纳（Clarence Zener）于 1934 年明确预言了直流电场下的实空间布洛赫振荡（以及竞争机制齐纳隧穿），格雷戈里·瓦尼尔（Gregory Wannier）于 1960 年给出了量子化的瓦尼尔-斯塔克梯图像。经历近六十年等待后，费尔德曼（J. Feldmann）与莱奥（K. Leo）等人在 1992 年首次在 GaAs/AlGaAs 超晶格中观测到太赫兹布洛赫振荡，本·达汉（M. Ben Dahan）等人于 1996 年在光晶格超冷原子中实现了高保真观测。",
+    "applications": "布洛赫振荡可用于构建电调谐太赫兹辐射源（通过调节偏压 $E$ 连续改变 $f_B = eEd/h$）；而在光晶格超冷原子中，精确测量重力驱动的布洛赫频率已成为高精度原子干涉重力仪与精细结构常数 $\\alpha$（通过 $h/m$ 测量）的核心计量手段。",
+    "misconceptions": [
+     "误区：“布洛赫振荡是电子在两堵晶体表面墙之间来回反弹造成的。” 纠正：振荡完全发生在晶体内部（振幅往往只有几个晶格/超晶格周期），反转方向的原因是电子波矢到达布里渊区边界时发生内在的布拉格反射，与样品外边界无关。",
+     "误区：“直流电场越强，电子在布洛赫振荡中跑得越远。” 纠正：由能量守恒 $\\Delta x = W/(eE)$，单条能带总宽度 $W$ 固定，电场越强时静电能坡度越陡，电子反而被束缚在更窄的实空间范围内，只是振荡频率 $\\omega_B = eEa/\\hbar$ 更高。",
+     "误区：“在铜线里接上电池没看到交流振荡，说明布洛赫振荡理论错了。” 纠正：理论本身完全正确，但在普通金属中极短的散射时间 $\\tau \\sim 10^{-14}\\text{ s}$ 与极小的原子间距 $a \\sim 3\\text{ Å}$ 使 $\\omega_B\\tau \\ll 1$，电子在远未到达布里渊区边界前就反复散射，因而表现为稳态直流漂移。"
+    ],
+    "quiz": [
+     {
+      "q": "在无散射的一维周期能带中，将外加恒定直流电场 $E$ 增大为原来的 2 倍（保持晶格周期 $a$ 与带宽 $W$ 不变），布洛赫振荡的频率 $\\omega_B$ 和实空间振幅 $A_B$ 将如何变化？",
+      "options": [
+       "$\\omega_B$ 变为 2 倍，$A_B$ 变为 2 倍",
+       "$\\omega_B$ 变为 2 倍，$A_B$ 变为 $1/2$",
+       "$\\omega_B$ 变为 $1/2$，$A_B$ 变为 2 倍",
+       "$\\omega_B$ 与 $A_B$ 均保持不变"
+      ],
+      "answer": 1,
+      "explain": "由 $\\omega_B = eEa/\\hbar$ 与 $A_B = W/(2eE)$，电场加倍使波矢扫过布里渊区的速率加倍（$\\omega_B \\to 2\\omega_B$），但固定带宽下的势能坡度加倍使空间局域摆幅减半（$A_B \\to A_B/2$）。"
+     },
+     {
+      "q": "为何半导体超晶格（周期 $d \\approx 10\\text{ nm}$）比普通块体晶体（$a \\approx 0.5\\text{ nm}$）容易得多地观测到布洛赫振荡？",
+      "options": [
+       "超晶格中的电子不带电荷，因此不受杂质散射",
+       "更大的周期 $d$ 缩小了布里渊区宽度 $2\\pi/d$，在相同电场下将 $\\omega_B = eEd/\\hbar$ 提高约 20 倍，从而在远低于击穿场强时就能满足 $\\omega_B\\tau \\gg 1$",
+       "超晶格的能带无限宽，不会发生布拉格反射",
+       "超晶格中不存在瓦尼尔-斯塔克能级劈裂"
+      ],
+      "answer": 1,
+      "explain": "布里渊区宽度为 $2\\pi/d$，周期增大 20 倍意味着电子在更弱的电场下就能在散射时间 $\\tau$ 内多次扫过整个微带布里渊区，同时避免介电击穿。"
+     },
+     {
+      "q": "在量子力学描述中，布洛赫振荡对应的能谱结构是瓦尼尔-斯塔克梯，相邻两级能量差 $\\Delta E_{\\text{WS}}$ 等于：",
+      "options": [
+       "能带总宽度 $W$",
+       "禁带宽度 $E_g$",
+       "$eEa$（即 $\\hbar\\omega_B$）",
+       "$k_B T$"
+      ],
+      "answer": 2,
+      "explain": "静电场使相邻晶格格点间的静电势能相差 $eEa$，形成等间距能级 $E_m = E_0 + meEa$，其能级差对应的拍频 $\\Delta E_{\\text{WS}}/\\hbar = eEa/\\hbar$ 精确等于布洛赫振荡角频率 $\\omega_B$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Bloch oscillations are a counterintuitive quantum transport phenomenon in periodic lattices: under a constant DC electric field, a scattering-free electron confined to a single band does not accelerate indefinitely, but oscillates back and forth in real space at angular frequency $\\omega_B = eEa/\\hbar$ due to repeated Bragg reflection.",
+    "analogy": "Imagine an electron driven by a DC field as a runner jogging steadily around a circular track (the Brillouin zone), while we monitor only her east–west velocity in real space: every time she crosses the zone boundary, Bragg reflection acts like an invisible spring reversing her velocity, so she oscillates east and west instead of running away forever. In ordinary bulk metals this picture is hidden because the track is packed with obstacles (phonons and impurities) that reset the runner after a tiny fraction of a lap ($\\tau \\ll T_B$), turning the motion into ordinary steady Ohm's-law drift.",
+    "principle": [
+     "Classically, a constant electric field $E$ accelerates a charged particle without bound. Inside a perfect periodic crystal within a single band, however, the semiclassical equation $\\hbar\\dot{k} = -eE$ sweeps the crystal wavevector $k(t)$ linearly across the Brillouin zone. Because $\\varepsilon(k)$ is periodic with period $2\\pi/a$, reaching the zone edge $k = -\\pi/a$ triggers Bragg reflection—equivalently re-entering at $+\\pi/a$ in the reduced zone scheme—reversing the group velocity $v(k)$ periodically.",
+     "A purely DC field therefore generates an AC real-space oscillation—a Bloch oscillation! Crossing the full Brillouin zone width $2\\pi/a$ takes one Bloch period $T_B = \\frac{h}{eEa}$, corresponding to angular frequency $\\omega_B = \\frac{eEa}{\\hbar}$. Energy conservation $\\varepsilon(k) + eEx = \\text{const}$ immediately fixes the real-space range: because $\\varepsilon(k)$ is bounded by the bandwidth $W$, the full peak-to-peak excursion is strictly $\\Delta x = \\frac{W}{eE}$ (amplitude $A_B = \\frac{W}{2eE}$ for a cosine band). Paradoxically, a stronger electric field makes the electron oscillate faster over a smaller spatial range!",
+     "Fully quantum-mechanically, a uniform electric field tilts the periodic potential and breaks translational invariance, splitting the continuous band into an equally spaced ladder of localized eigenstates—the Wannier–Stark ladder—with spacing $\\Delta E_{\\text{WS}} = eEa = \\hbar\\omega_B$ and localization length $\\sim W/(eE)$. A wave packet spanning several Wannier–Stark rungs beats at $\\Delta E_{\\text{WS}}/\\hbar = \\omega_B$, which is the exact quantum origin of Bloch oscillations.",
+     "Why did nearly sixty years pass between prediction and experimental confirmation? Observing coherent oscillations requires completing cycles before scattering: $\\omega_B\\tau \\gg 1$. In bulk solids ($a \\sim 3\\text{--}5\\text{ Å}$, room-temperature $\\tau \\sim 10^{-14}\\text{--}10^{-13}\\text{ s}$), reaching $\\omega_B\\tau \\sim 1$ demands $E \\sim 10^7\\text{--}10^8\\text{ V/m}$, causing dielectric breakdown and rapid Zener interband tunneling. Artificial semiconductor superlattices (e.g. GaAs/AlGaAs with period $d \\sim 10\\text{ nm}$, twenty times larger than $a$) slash the required field and enabled the first direct THz observation in 1992; soon after, nearly scattering-free ultracold atoms in optical lattices displayed textbook Bloch oscillations.",
+     "In the interactive animation, raising the electric field $E$ or lattice period $a$ accelerates the sweep across the Brillouin zone, speeding up $\\omega_B$ while shrinking the real-space amplitude $W/(2eE)$; widening the bandwidth $W$ proportionally expands the spatial excursion; and increasing the scattering rate $1/\\tau$ visibly damps the coherent oscillation back into steady Drude drift. Note that when $eEa$ approaches or exceeds the band gap $E_g$, the single-band approximation fails as Zener tunneling leaks probability into neighboring bands."
+    ],
+    "equations": [
+     {
+      "name": "Bloch Oscillation Frequency and Period",
+      "tex": "\\omega_B = \\frac{eEa}{\\hbar}, \\qquad T_B = \\frac{2\\pi}{\\omega_B} = \\frac{h}{eEa}",
+      "meaning": "Angular frequency and period for an electron to traverse one full Brillouin zone of width $2\\pi/a$ under a constant field $E$. Valid in the single-band, coherent regime $\\omega_B\\tau \\gg 1$.",
+      "vars": [
+       [
+        "\\omega_B",
+        "Bloch oscillation angular frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "T_B",
+        "Bloch oscillation period",
+        "\\text{s}"
+       ],
+       [
+        "E",
+        "Constant external electric field",
+        "\\text{V/m}"
+       ],
+       [
+        "a",
+        "Lattice or superlattice period",
+        "\\text{m}"
+       ],
+       [
+        "h, \\hbar",
+        "Planck and reduced Planck constants",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Real-Space Trajectory (1D Cosine Band)",
+      "tex": "x(t) = x_0 + \\frac{W}{2eE}\\cos(\\omega_B t)",
+      "meaning": "Harmonic real-space oscillation of a scattering-free wave packet (starting at $k(0)=0$) in a 1D tight-binding band of width $W$; amplitude $A_B = W/(2eE)$ shrinks inversely with $E$. Valid without scattering or Zener tunneling.",
+      "vars": [
+       [
+        "x(t)",
+        "Real-space wave-packet center",
+        "\\text{m}"
+       ],
+       [
+        "W",
+        "Total bandwidth ($4t$)",
+        "\\text{J}"
+       ],
+       [
+        "x_0",
+        "Center of oscillation",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Wannier–Stark Ladder",
+      "tex": "E_m = E_0 + m\\,eEa \\quad (m \\in \\mathbb{Z})",
+      "meaning": "Discrete spectrum of spatially localized eigenstates of a tilted single-band crystal; level spacing $\\hbar\\omega_B = eEa$ sets the beat frequency of Bloch oscillations. Interband Zener coupling broadens these rungs into resonances.",
+      "vars": [
+       [
+        "E_m",
+        "$m$-th Wannier–Stark energy level",
+        "\\text{J}"
+       ],
+       [
+        "E_0",
+        "Reference band-center energy",
+        "\\text{J}"
+       ],
+       [
+        "m",
+        "Integer site index",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Coherence Criterion",
+      "tex": "\\omega_B\\tau = \\frac{eEa\\tau}{\\hbar} \\gg 1",
+      "meaning": "The electron must complete multiple Brillouin-zone traversals before momentum relaxation occurs, while staying below the Zener breakdown regime ($eEa \\ll E_g$).",
+      "vars": [
+       [
+        "\\tau",
+        "Momentum scattering (relaxation) time",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under a constant electric field $E$ along $+x$, the force on an electron is $F = -eE$, so $\\hbar\\frac{\\mathrm{d}k}{\\mathrm{d}t} = -eE$ integrates to $k(t) = k_0 - \\frac{eE}{\\hbar}t$ (taking $k_0 = 0$ for simplicity).",
+     "For a 1D cosine tight-binding band of width $W = 4t$, $\\varepsilon(k) = \\varepsilon_0 - \\frac{W}{2}\\cos(ka)$, the group velocity is $v(k) = \\frac{1}{\\hbar}\\frac{\\mathrm{d}\\varepsilon}{\\mathrm{d}k} = \\frac{Wa}{2\\hbar}\\sin(ka)$.",
+     "Substituting $k(t) = -\\frac{eE}{\\hbar}t = -\\frac{\\omega_B}{a}t$ with $\\omega_B = eEa/\\hbar$ yields $v(t) = -\\frac{Wa}{2\\hbar}\\sin(\\omega_B t)$, alternating sinusoidally with period $T_B = 2\\pi/\\omega_B = h/(eEa)$.",
+     "Integrating $v(t)$ over time yields the real-space trajectory $x(t) = x_0 + \\frac{Wa}{2\\hbar\\omega_B}\\cos(\\omega_B t) = x_0 + \\frac{W}{2eE}\\cos(\\omega_B t)$, giving peak-to-peak excursion $\\Delta x = W/(eE)$.",
+     "Energy conservation $\\varepsilon(k(t)) + eEx(t) = \\text{const}$ confirms that $\\Delta x = W/(eE)$ holds for any 1D band shape of width $W$; quantum mechanically, the tilted potential yields the Wannier–Stark ladder $E_m = E_0 + meEa$, whose beat frequency $\\Delta E_{\\text{WS}}/\\hbar$ matches $\\omega_B$ identically."
+    ],
+    "example": "Compare a bulk crystal ($a = 0.50\\text{ nm}$, room-temperature $\\tau = 0.10\\text{ ps}$) with a cryogenic GaAs/AlGaAs superlattice (period $d = 10\\text{ nm}$, miniband width $W = 20\\text{ meV}$, $\\tau = 2.0\\text{ ps}$) under the same DC field $E = 1.0 \\times 10^6\\text{ V/m}$ ($10\\text{ kV/cm}$), using $h/e = 4.136 \\times 10^{-15}\\text{ V}\\cdot\\text{s}$ and $e/\\hbar = 1.519 \\times 10^{15}\\text{ s}^{-1}\\cdot\\text{V}^{-1}$. (1) Bulk crystal: $eEa = 0.50\\text{ meV}$, $\\omega_B = 7.60 \\times 10^{11}\\text{ rad/s}$, and $T_B = \\frac{4.136 \\times 10^{-15}}{5.0 \\times 10^{-4}} = 8.27\\text{ ps}$. Thus $\\omega_B\\tau = 0.076 \\ll 1$: the electron scatters $\\sim 80$ times per cycle, preventing oscillations. (2) Superlattice: Wannier–Stark spacing $eEd = 10\\text{ meV}$, giving $f_B = \\frac{eEd}{h} = \\frac{0.010}{4.136 \\times 10^{-15}} = 2.42\\text{ THz}$ and $T_B = 0.414\\text{ ps}$. Now $\\omega_B\\tau = 1.519 \\times 10^{13} \\times 2.0 \\times 10^{-12} = 30.4 \\gg 1$ (nearly 5 coherent cycles within $\\tau$), with real-space oscillation amplitude $A_B = \\frac{W}{2eE} = \\frac{20\\text{ meV}}{2 \\times 1.0\\text{ meV/nm}} = 10\\text{ nm} = 1.0\\,d$ (peak-to-peak excursion spanning 2 superlattice periods).",
+    "numbers": "Semiconductor superlattices exhibit $f_B \\sim 0.5\\text{--}5\\text{ THz}$ ($T_B \\sim 0.2\\text{--}2\\text{ ps}$) with amplitudes $\\sim 10\\text{--}50\\text{ nm}$; ultracold atoms in optical lattices ($d \\approx 400\\text{ nm}$ under gravity or lattice acceleration) oscillate at $f_B \\sim 10^2\\text{--}10^3\\text{ Hz}$ with coherence times from tens of milliseconds to seconds.",
+    "history": "Following Bloch's 1928 crystal-momentum dynamics, Clarence Zener (1934) explicitly predicted real-space Bloch oscillations alongside competing interband Zener tunneling, and Gregory Wannier (1960) formulated the quantized Wannier–Stark ladder. After nearly six decades, J. Feldmann, K. Leo, and collaborators first observed THz Bloch oscillations directly in GaAs/AlGaAs superlattices in 1992, followed in 1996 by crisp demonstrations with ultracold atoms in optical lattices (M. Ben Dahan et al.).",
+    "applications": "Superlattice Bloch oscillators offer voltage-tunable THz radiation sources ($f_B = eEd/h$), while gravity-driven Bloch oscillations of ultracold atoms in optical lattices serve as precision force/gravity sensors and metrological tools for measuring $h/m$ and the fine-structure constant $\\alpha$.",
+    "misconceptions": [
+     "Misconception: \"Bloch oscillations happen because electrons bounce back and forth between the two physical ends of the crystal.\" Correction: The oscillation occurs strictly inside the bulk over just a few lattice or superlattice periods; velocity reversal comes from internal Bragg diffraction at the Brillouin zone boundary, not sample walls.",
+     "Misconception: \"A stronger DC electric field pushes the oscillating electron farther across the crystal.\" Correction: Because total energy $\\varepsilon(k) + eEx$ is conserved and $\\varepsilon(k)$ spans only the fixed bandwidth $W$, the excursion $\\Delta x = W/(eE)$ actually shrinks as $E$ increases—the electron oscillates faster within a tighter region.",
+     "Misconception: \"Because a copper wire attached to a battery carries steady DC current instead of oscillating, Bloch oscillation theory must fail in metals.\" Correction: The physics still governs the band, but in ordinary metals $a \\sim 3\\text{ Å}$ and $\\tau \\sim 10^{-14}\\text{ s}$ make $\\omega_B\\tau \\ll 1$, so scattering resets the electron long before it reaches the zone edge, recovering steady Drude drift."
+    ],
+    "quiz": [
+     {
+      "q": "For a scattering-free electron in a 1D periodic band, doubling the constant DC electric field $E$ (at fixed period $a$ and bandwidth $W$) changes the Bloch frequency $\\omega_B$ and real-space amplitude $A_B$ by what factors?",
+      "options": [
+       "$\\omega_B \\to 2\\omega_B$ and $A_B \\to 2A_B$",
+       "$\\omega_B \\to 2\\omega_B$ and $A_B \\to A_B/2$",
+       "$\\omega_B \\to \\omega_B/2$ and $A_B \\to 2A_B$",
+       "Both $\\omega_B$ and $A_B$ stay unchanged"
+      ],
+      "answer": 1,
+      "explain": "Since $\\omega_B = eEa/\\hbar$ and $A_B = W/(2eE)$, doubling $E$ doubles the rate of sweeping the Brillouin zone while steepening the potential slope and halving the spatial excursion."
+     },
+     {
+      "q": "Why are Bloch oscillations vastly easier to observe in a semiconductor superlattice ($d \\approx 10\\text{ nm}$) than in an ordinary bulk crystal ($a \\approx 0.5\\text{ nm}$)?",
+      "options": [
+       "Electrons in superlattices are electrically neutral and immune to impurity scattering",
+       "The larger period $d$ shrinks the Brillouin zone width $2\\pi/d$, increasing $\\omega_B = eEd/\\hbar$ by $\\sim 20\\times$ at the same field so $\\omega_B\\tau \\gg 1$ is achieved well below breakdown",
+       "Superlattice minibands have infinite bandwidth and avoid Bragg reflection",
+       "Superlattices suppress Wannier–Stark level splitting"
+      ],
+      "answer": 1,
+      "explain": "Enlarging the spatial period by $20\\times$ shrinks the mini-BZ by $20\\times$, allowing electrons to complete multiple coherent cycles within $\\tau$ at moderate fields below dielectric/Zener breakdown."
+     },
+     {
+      "q": "In the quantum picture of Bloch oscillations, what is the energy spacing $\\Delta E_{\\text{WS}}$ between adjacent rungs of the Wannier–Stark ladder?",
+      "options": [
+       "The bandwidth $W$",
+       "The band gap $E_g$",
+       "$eEa$ (equal to $\\hbar\\omega_B$)",
+       "$k_B T$"
+      ],
+      "answer": 2,
+      "explain": "The uniform field shifts electrostatic potential energy by $eEa$ from one unit cell to the next, creating rungs $E_m = E_0 + meEa$ whose beat frequency $\\Delta E_{\\text{WS}}/\\hbar = eEa/\\hbar$ equals $\\omega_B$."
+     }
+    ]
+   }
+  }
+ }
+}

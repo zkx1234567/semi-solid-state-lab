@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>格物 SolidLab · 固体物理</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/anim.css">
+</head>
+<body>
+  <a id="skip" class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" id="home" href="#/" aria-label="格物 SolidLab">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>格物 <b>SolidLab</b></span>
+        <span class="brand-subtitle" data-i18n="subtitle">固体物理</span>
+      </a>
+      <div class="language segmented" role="group" data-label="language">
+        <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+        <button type="button" lang="en" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="library" aria-labelledby="library-heading">
+      <div class="library-head">
+        <div class="library-title">
+          <h2 id="library-heading" data-i18n="library">主题库</h2>
+          <span id="count" role="status"></span>
+        </div>
+        <input type="search" id="search" autocomplete="off" data-label="search">
+        <div class="sort segmented" role="group" aria-labelledby="library-heading">
+          <button type="button" data-mode="category" data-i18n="category">按类别</button>
+          <button type="button" data-mode="timeline" data-i18n="timeline">按年代</button>
+          <button type="button" data-mode="learning" data-i18n="learning">学习路径</button>
+        </div>
+      </div>
+      <nav id="library-list" aria-labelledby="library-heading"></nav>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="footer"><span data-i18n="credits">动画 Claude · 代码 Codex · 文字 Antigravity</span><a href="LICENSE">MIT</a></footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/text.zh.js"></script>
+  <script src="data/text.en.js"></script>
+  <script src="js/ui-strings.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/phys.js"></script>
+  <script src="js/anim/core.js"></script>
+  <script src="js/anim/physx.js"></script>
+  <script src="js/anim/labs-bl-dl-basics.js"></script>
+  <script src="js/anim/labs-bl-crystal.js"></script>
+  <script src="js/anim/labs-bl-bands.js"></script>
+  <script src="js/anim/labs-bl-dynamics.js"></script>
+  <script src="js/anim/labs-bl-stats.js"></script>
+  <script src="js/anim/labs-bl-impurity.js"></script>
+  <script src="js/anim/labs-bl-optical.js"></script>
+  <script src="js/anim/labs-bl-quantum.js"></script>
+  <script src="js/anim/labs-bl-other.js"></script>
+  <script src="js/anim/labs-structure.js"></script>
+  <script src="js/anim/labs-diffraction.js"></script>
+  <script src="js/anim/labs-bonding.js"></script>
+  <script src="js/anim/labs-phonons.js"></script>
+  <script src="js/anim/labs-thermal.js"></script>
+  <script src="js/anim/labs-metals.js"></script>
+  <script src="js/anim/labs-bands.js"></script>
+  <script src="js/anim/labs-magnetotransport.js"></script>
+  <script src="js/anim/labs-semi.js"></script>
+  <script src="js/anim/labs-dielectric.js"></script>
+  <script src="js/anim/labs-magnetism.js"></script>
+  <script src="js/anim/labs-supercond.js"></script>
+  <script src="js/anim/labs-defects.js"></script>
+  <script src="js/anim/labs-frontier.js"></script>
+  <script src="js/anim/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

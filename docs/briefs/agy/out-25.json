@@ -1,0 +1,476 @@
+{
+ "topic": {
+  "order_disorder": {
+   "zh": {
+    "summary": "在二元替位固溶体合金中，当异类原子键比同类原子键更稳定时，降温会触发从无规固溶体到各原子分占特定亚晶格的超晶格有序态的相变，布拉格–威廉斯（Bragg–Williams）平均场理论用长程序参量定量刻画了这一能量与构型熵的竞争。",
+    "analogy": "可以把等原子比 AB 合金想象成棋盘大厅里穿着红衣和蓝衣的宾客：每个人都更喜欢邻座穿不同颜色的衣服。大厅冷清（低温）时，大家自觉按黑白格交替就坐，全局呈现清晰的棋盘图案；一旦音乐躁动（高温），人们四处乱串，黑白格上红蓝比例变成各半，全局图案消失。这一类比在两处失效：其一，真实原子不能凭空瞬移，只能靠空位扩散慢速换位，骤冷会把“混乱座位”冻结下来；其二，即使高于临界温度、全局棋盘图案已消失，真实原子仍会保持局部的“异色相邻”偏好（短程序），而非完全随机。",
+    "principle": [
+     "在二元替位固溶体合金（如体心立方 $\\beta$-黄铜 $\\mathrm{CuZn}$ 或面心立方 $\\mathrm{Cu}_3\\mathrm{Au}$）中，决定低温平衡态的关键是最近邻对势的有序化能 $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB}$。若 $V > 0$，异类原子对 $\\mathrm{A\\text{–}B}$ 的能量低于同类对平均能量，内能驱使 A、B 原子分别占据晶格中不同的亚晶格（如体心立方拆分为角顶 $\\alpha$ 与体心 $\\beta$ 两套简单立方亚晶格），形成化学有序的超晶格；若 $V < 0$，同类原子倾向聚团，降温将导致相分离（偏析）而非超晶格有序。与此竞争的是构型熵 $S_{\\mathrm{conf}}$：温度越高，$-T S_{\\mathrm{conf}}$ 项越倾向于将两种原子无规混合，从而在某一临界温度 $T_c$ 处发生有序–无序相变。",
+     "拖动交互滑块调节温度 $T$ 与耦合强度 $V$ 时，可以直观看到自由能景观与晶格图像的协同演变。当 $T > T_c$ 时，自由能 $F(\\eta, T)$ 仅在 $\\eta = 0$ 处有一个极小值，两套亚晶格统计等价，晶格呈无规 A2 固溶体；将 $T$ 降至 $T_c$ 以下时，$\\eta = 0$ 变为极大值，自由能分裂为关于 $\\pm\\eta$ 对称的双势阱，体系自发破缺亚晶格等价对称性，长程序参量 $\\eta$ 连续增长并在 $T \\to 0$ 时趋于 $1$（完整 B2/CsCl 结构）。增大 $V$ 会按正比抬高 $T_c$ 并加深势阱；若把 $V$ 调为负值，则不再出现交替超晶格，而是出现同种原子成团的相分离趋势。对于等原子比体心立方 AB 合金，互换 $\\alpha \\leftrightarrow \\beta$ 对应 $\\eta \\to -\\eta$ 的对称性，朗道自由能展开禁止 $\\eta^3$ 奇次项，因此该相变是连续的二级相变（严格等价于三维反铁磁伊辛模型）；而在面心立方 $\\mathrm{A}_3\\mathrm{B}$ 合金（如 $\\mathrm{Cu}_3\\mathrm{Au}$ 的 $\\mathrm{L1}_2$ 结构）中，1 套角顶与 3 套面心亚晶格并不等价，$\\eta \\to -\\eta$ 不再对称，自由能允许 $\\eta^3$ 项，导致相变为一级相变，伴有潜热和 $\\eta$ 在 $T_c$ 处的突变。",
+     "有序化在衍射与输运性质上都会留下鲜明指纹。由于 $\\alpha$ 与 $\\beta$ 亚晶格的平均散射因子在有序态下不再相等，体心立方原本消光的 $h+k+l$ 为奇数衍射面（如 $(100)$、$(111)$）会出现强度正比于 $\\eta^2 |f_A - f_B|^2$ 的超晶格衍射峰，随 $T$ 升高至 $T_c$ 时平滑消失（注：Cu 与 Zn 的 X 射线散射因子相近，实验上常用中子衍射或反常 X 射线散射分辨 $\\mathrm{CuZn}$ 超晶格峰）。同时，长程周期势的恢复会消除无规固溶体势场散射，使有序态的剩余电阻率大幅下降。此外，热力学平衡态能否实现受限于空位扩散动力学（扩散系数 $D \\propto e^{-E_a/k_B T}$）：从 $T > T_c$ 急冷（淬火）会冻结无序态，需在低于 $T_c$ 的适当温度退火，有序畴才得以形核长大；不同亚晶格相位的有序畴相遇时还会形成反相畴界（APB）。",
+     "布拉格–威廉斯模型的核心近似是平均场假设：认为每个亚晶格内部原子完全随机分布，忽略相邻格点占据概率的关联（即令短程序为零），同时忽略了声子振动熵差异与弹性晶格畸变。该近似定性正确地给出了 $T_c$、自发对称性破缺与有序热容异常，但在定量上有三处系统性偏差：第一，因忽略临界涨落而高估 $T_c$（对体心立方最近邻模型高估约 $26\\%$，对二维方格子高估达 $76\\%$）；第二，临界指数预测为平均场值 $\\beta = 1/2$，而三维伊辛普适类及 $\\beta$-黄铜中子散射实测为 $\\beta \\approx 0.31\\text{–}0.33$；第三，模型预言构型热容在 $T_c$ 处骤降为零，但真实合金在 $T > T_c$ 仍保留显著的短程序（可用贝特–派尔斯 Bethe–Peierls 近似或考利 Cowley 短程序参量描述），表现为实验上的 $\\lambda$ 型热容峰高温拖尾和布拉格峰之间的漫散射。"
+    ],
+    "equations": [
+     {
+      "name": "长程序参量与亚晶格占据概率",
+      "tex": "p_A^\\alpha = p_B^\\beta = \\frac{1+\\eta}{2}, \\quad p_B^\\alpha = p_A^\\beta = \\frac{1-\\eta}{2}",
+      "meaning": "刻画等原子比 AB 合金在 $\\alpha$、$\\beta$ 两套等容亚晶格上的长程有序程度：$\\eta = 2p_A^\\alpha - 1 \\in [0, 1]$。$\\eta = 1$ 为完全有序超晶格，$\\eta = 0$ 为完全无规固溶体；适用于化学计量比 1:1 的二分晶格。",
+      "vars": [
+       [
+        "p_A^\\alpha, p_B^\\beta",
+        "A 原子占 $\\alpha$ 位、B 原子占 $\\beta$ 位的概率",
+        "无量纲"
+       ],
+       [
+        "p_B^\\alpha, p_A^\\beta",
+        "反位原子（B 占 $\\alpha$ 位、A 占 $\\beta$ 位）的概率",
+        "无量纲"
+       ],
+       [
+        "\\eta",
+        "长程序参量（LRO parameter）",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "布拉格–威廉斯亥姆霍兹自由能",
+      "tex": "F(\\eta, T) = U_0 - \\frac{1}{4} z N V \\eta^2 - N k_B T \\ln 2 + \\frac{1}{2} N k_B T \\left[(1+\\eta)\\ln(1+\\eta) + (1-\\eta)\\ln(1-\\eta)\\right]",
+      "meaning": "平均场近似下体系的内能项与构型熵项之和，其中有序化能 $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB} > 0$。假设仅存在最近邻成对相互作用、亚晶格内无规分布（忽略短程序）且 $N \\gg 1$。",
+      "vars": [
+       [
+        "F",
+        "体系亥姆霍兹自由能",
+        "J"
+       ],
+       [
+        "U_0",
+        "完全无序态（$\\eta=0$）的构型内能",
+        "J"
+       ],
+       [
+        "z",
+        "最近邻配位数（体心立方 $z=8$）",
+        "无量纲"
+       ],
+       [
+        "N",
+        "晶格总格点数（A、B 原子各 $N/2$）",
+        "无量纲"
+       ],
+       [
+        "V",
+        "最近邻有序化能 $\\frac{1}{2}(\\varepsilon_{AA}+\\varepsilon_{BB})-\\varepsilon_{AB}$",
+        "J"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J/K"
+       ],
+       [
+        "T",
+        "热力学温度",
+        "K"
+       ],
+       [
+        "\\eta",
+        "长程序参量",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "自洽方程与临界温度",
+      "tex": "\\eta = \\tanh\\!\\left(\\frac{z V}{2 k_B T}\\,\\eta\\right) = \\tanh\\!\\left(\\frac{T_c}{T}\\,\\eta\\right), \\quad k_B T_c = \\frac{1}{2} z V",
+      "meaning": "由自由能极小化 $\\partial F/\\partial \\eta = 0$ 得到的平衡态方程：仅当 $T < T_c$ 时存在非零解 $\\eta(T) > 0$。与平均场伊辛模型完全同构（对应有效交换耦合 $J = V/2$），因忽略涨落而高估真实 $T_c$。",
+      "vars": [
+       [
+        "\\eta",
+        "平衡长程序参量",
+        "无量纲"
+       ],
+       [
+        "z",
+        "最近邻配位数",
+        "无量纲"
+       ],
+       [
+        "V",
+        "有序化能",
+        "J"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "T_c",
+        "有序–无序相变临界温度",
+        "K"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J/K"
+       ]
+      ]
+     },
+     {
+      "name": "近临界朗道展开与临界行为",
+      "tex": "\\Delta F(\\eta, T) \\approx \\frac{1}{2} N k_B (T - T_c)\\eta^2 + \\frac{1}{12} N k_B T \\eta^4, \\quad \\eta(T) \\approx \\sqrt{3\\left(1 - \\frac{T}{T_c}\\right)} \\quad (T \\to T_c^-)",
+      "meaning": "在 $|\\eta| \\ll 1$、$T$ 接近 $T_c$ 时对自由能作泰勒展开：二次项系数在 $T_c$ 处变号驱动二级相变，给出平均场临界指数 $\\beta = 1/2$ 与热容跳变 $\\Delta C_{\\mathrm{conf}}(T_c) = \\frac{3}{2} N k_B$。仅在 $T \\to T_c^-$ 的平均场区间有效。",
+      "vars": [
+       [
+        "\\Delta F",
+        "相对无序态的自由能变化 $F(\\eta,T)-F(0,T)$",
+        "J"
+       ],
+       [
+        "N",
+        "总原子数",
+        "无量纲"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J/K"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "T_c",
+        "临界温度",
+        "K"
+       ],
+       [
+        "\\eta",
+        "长程序参量",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "B2 超晶格结构因子",
+      "tex": "F_{hkl} = \\begin{cases} f_A + f_B, & h+k+l = 2n \\\\ \\eta\\,(f_A - f_B), & h+k+l = 2n+1 \\end{cases}",
+      "meaning": "以体心立方惯用晶胞（基元为 $(0,0,0)$ 的 $\\alpha$ 位与 $(\\tfrac{1}{2},\\tfrac{1}{2},\\tfrac{1}{2})$ 的 $\\beta$ 位）计算的平均结构因子。偶数指数为不受有序度影响的基本衍射，奇数指数为强度正比于 $\\eta^2$ 的超晶格衍射，是实验测量 $\\eta(T)$ 的直接依据。",
+      "vars": [
+       [
+        "F_{hkl}",
+        "$(hkl)$ 晶面的晶胞结构因子",
+        "无量纲"
+       ],
+       [
+        "f_A, f_B",
+        "A、B 原子的原子散射因子（或中子散射长度）",
+        "无量纲"
+       ],
+       [
+        "h, k, l",
+        "密勒指数",
+        "无量纲"
+       ],
+       [
+        "\\eta",
+        "长程序参量",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑含 $N$ 个格点的等原子比体心立方二分晶格（$\\alpha$、$\\beta$ 亚晶格各含 $N/2$ 个格点，配位数 $z$，任一 $\\alpha$ 格点的 $z$ 个最近邻全在 $\\beta$ 上）。由长程序参量 $\\eta$ 定义各亚晶格的原子数：$N_A^\\alpha = N_B^\\beta = \\frac{N}{4}(1+\\eta)$，$N_B^\\alpha = N_A^\\beta = \\frac{N}{4}(1-\\eta)$。",
+     "采用布拉格–威廉斯无规亚晶格近似（忽略相邻格点关联），在总数为 $\\frac{1}{2}zN$ 的最近邻键中，各类键数为 $N_{AA} = N_{BB} = \\frac{zN}{2}\\cdot\\frac{1+\\eta}{2}\\cdot\\frac{1-\\eta}{2} = \\frac{zN}{8}(1-\\eta^2)$，$N_{AB} = \\frac{zN}{2}\\left[\\left(\\frac{1+\\eta}{2}\\right)^2 + \\left(\\frac{1-\\eta}{2}\\right)^2\\right] = \\frac{zN}{4}(1+\\eta^2)$。代入最近邻键能得总构型内能 $U(\\eta) = N_{AA}\\varepsilon_{AA} + N_{BB}\\varepsilon_{BB} + N_{AB}\\varepsilon_{AB} = U_0 - \\frac{1}{4} z N V \\eta^2$，其中 $V = \\frac{1}{2}(\\varepsilon_{AA}+\\varepsilon_{BB})-\\varepsilon_{AB}$。",
+     "计算微观构型数 $\\Omega = \\frac{(N/2)!}{N_A^\\alpha!\\,N_B^\\alpha!} \\cdot \\frac{(N/2)!}{N_A^\\beta!\\,N_B^\\beta!} = \\left[\\frac{(N/2)!}{[\\frac{N}{4}(1+\\eta)]!\\,[\\frac{N}{4}(1-\\eta)]!}\\right]^2$。在大数极限 $N \\gg 1$ 下应用斯特林公式 $\\ln M! \\approx M\\ln M - M$，化简得构型熵 $S_{\\mathrm{conf}}(\\eta) = k_B \\ln\\Omega = N k_B \\ln 2 - \\frac{1}{2} N k_B\\left[(1+\\eta)\\ln(1+\\eta) + (1-\\eta)\\ln(1-\\eta)\\right]$。",
+     "构造亥姆霍兹自由能 $F(\\eta, T) = U(\\eta) - T S_{\\mathrm{conf}}(\\eta)$ 并求平衡极值 $\\frac{\\partial F}{\\partial \\eta} = 0$，得 $-\\frac{1}{2} z N V \\eta + \\frac{1}{2} N k_B T \\ln\\frac{1+\\eta}{1-\\eta} = 0$。",
+     "利用恒等式 $\\frac{1}{2}\\ln\\frac{1+\\eta}{1-\\eta} = \\operatorname{artanh}\\eta$，立即解出自洽方程 $\\eta = \\tanh\\left(\\frac{zV}{2k_B T}\\eta\\right)$。比较函数 $y=\\eta$ 与 $y=\\tanh\\left(\\frac{zV}{2k_B T}\\eta\\right)$ 在原点处的斜率：当 $\\frac{zV}{2k_B T} > 1$ 时才出现非零稳定解，从而确定临界温度 $k_B T_c = \\frac{1}{2} z V$。",
+     "在 $T \\to T_c^-$ 处将 $(1\\pm\\eta)\\ln(1\\pm\\eta)$ 按 $\\eta$ 展开至四阶，得 $\\Delta F(\\eta, T) \\approx \\frac{1}{2} N k_B (T - T_c)\\eta^2 + \\frac{1}{12} N k_B T \\eta^4$。极小化得 $\\eta^2 \\approx 3(1 - T/T_c)$（临界指数 $\\beta = 1/2$）；代入内能 $U(\\eta) - U_0 = -\\frac{1}{2} N k_B T_c \\eta^2$ 对温度求导，得到 $T_c$ 处的构型热容跳变 $\\Delta C_{\\mathrm{conf}}(T_c) = C_{\\mathrm{conf}}(T_c^-) - C_{\\mathrm{conf}}(T_c^+) = \\frac{3}{2} N k_B$。"
+    ],
+    "example": "已知体心立方 $\\beta$-黄铜（$\\mathrm{CuZn}$，配位数 $z = 8$）的有序–无序转变温度为 $T_c = 741\\text{ K}$（$468^\\circ\\mathrm{C}$）。（1）在布拉格–威廉斯模型下估算有效有序化能 $V$：由 $k_B T_c = \\frac{1}{2} z V$ 及 $k_B = 8.617 \\times 10^{-5}\\text{ eV/K}$，得 $k_B T_c = 8.617 \\times 10^{-5} \\times 741 = 0.0639\\text{ eV}$，故 $V = \\frac{2 k_B T_c}{z} = \\frac{2 \\times 0.0639}{8} \\approx 0.0160\\text{ eV} = 16.0\\text{ meV}$（即 $2.56 \\times 10^{-21}\\text{ J}$）。（2）求 $T = 600\\text{ K}$ 时的平衡长程序参量、亚晶格占据率与超晶格衍射相对强度：此时 $T_c / T = 741 / 600 = 1.235$，数值求解自洽方程 $\\eta = \\tanh(1.235\\,\\eta)$ 得 $\\eta \\approx 0.696$（验证：$\\tanh(1.235 \\times 0.696) = \\tanh(0.8596) = 0.6960$）。由此可得 Cu 原子占据正确 $\\alpha$ 亚晶格的比例为 $p_{\\mathrm{Cu}}^\\alpha = (1 + 0.696)/2 = 84.8\\%$（反位缺陷占 $15.2\\%$）；$(100)$ 超晶格衍射峰强度降至完全有序态的 $I(600\\text{ K})/I(0\\text{ K}) = \\eta^2 = 0.696^2 \\approx 48.4\\%$；每原子有序化内能降低 $\\Delta u = -\\frac{1}{2} k_B T_c \\eta^2 = -0.5 \\times 63.9 \\times 0.484 \\approx -15.5\\text{ meV/atom}$（约 $-1.49\\text{ kJ/mol}$），而在 $T_c$ 处的模型摩尔构型热容跳变为 $\\Delta C_{\\mathrm{conf}} = \\frac{3}{2} R \\approx 12.5\\text{ J/(mol}\\cdot\\mathrm{K)}$。",
+    "numbers": "典型合金有序化能 $V \\sim 10\\text{–}50\\text{ meV}$，$T_c \\sim 500\\text{–}1600\\text{ K}$：$\\mathrm{CuZn}$（B2，二级）$T_c \\approx 741\\text{ K}$，$\\beta_{\\mathrm{exp}} \\approx 0.31\\text{–}0.33$；$\\mathrm{Cu}_3\\mathrm{Au}$（$\\mathrm{L1}_2$，一级）$T_c \\approx 663\\text{ K}$，相变潜热 $\\approx 1.3\\text{–}1.6\\text{ kJ/mol}$；$\\mathrm{FePt}$（$\\mathrm{L1}_0$）$T_c \\approx 1570\\text{ K}$；$\\mathrm{Ni}_3\\mathrm{Al}$ 保持 $\\mathrm{L1}_2$ 有序直至熔点 $\\approx 1668\\text{ K}$。",
+    "history": "1919 年塔曼（G. Tammann）从金铜合金耐蚀性突变中首次推测固溶体存在化学有序，1925 年约翰逊（C. H. Johansson）与林德（J. O. Linde）在 $\\mathrm{Cu}_3\\mathrm{Au}$ 和 $\\mathrm{CuAu}$ 中直接测到 X 射线超晶格衍射峰，确立了合金长程有序的实验事实。1934–1935 年布拉格（W. L. Bragg）与威廉斯（E. J. Williams）提出首个定量统计平均场理论，引入长程序参量解释了临界温度与热容反常；随后贝特（H. Bethe，1935）和派尔斯（R. Peierls，1936）计入最近邻短程序，朗道（L. D. Landau，1937）则将其升华为普适的对称性破缺相变理论。",
+    "applications": "航空发动机镍基高温合金依靠 $\\mathrm{L1}_2$ 有序 $\\mathrm{Ni}_3\\mathrm{Al}$（$\\gamma'$ 相）析出强化——位错必须成对滑移（超位错）才能避免产生高能反相畴界，从而获得卓越的高温抗蠕变能力；热辅助磁记录（HAMR）硬盘利用 $\\mathrm{L1}_0$ 有序 $\\mathrm{FePt}$ 薄膜的超高单轴磁晶各向异性实现超高存储密度，而调控 $\\mathrm{Cu\\text{–}Au}$、$\\mathrm{Fe\\text{–}Co}$ 等合金的有序度也是优化电阻率与软磁性能的常用工艺。",
+    "misconceptions": [
+     "误区：“高于临界温度 $T_c$ 时，合金中所有原子的排布都完全随机，毫无关联。”纠正：高于 $T_c$ 仅意味着长程序参量 $\\eta = 0$，由于异类键能量仍更低，近邻之间依然保留显著的短程序（SRO），这会导致 $T > T_c$ 时出现热容高温拖尾和衍射漫散射。",
+     "误区：“所有合金的有序–无序相变都像布拉格–威廉斯 AB 模型那样是连续的二级相变。”纠正：相变阶数受晶格对称性制约。体心立方 AB（如 $\\mathrm{CuZn}$）因亚晶格互换对称性呈二级相变，而面心立方 $\\mathrm{A}_3\\mathrm{B}$（如 $\\mathrm{Cu}_3\\mathrm{Au}$）允许自由能中存在 $\\eta^3$ 项，实际为伴随潜热和序参量跳变的一级相变。",
+     "误区：“只要把合金冷却到 $T_c$ 以下，就一定能自发得到高度有序的超晶格。”纠正：热力学驱动力必须借助空位扩散才能实现。从高温快速淬火会因扩散冻结而将无序态保留为亚稳态；即使缓慢退火，不同亚晶格相位的有序畴相遇也会留下反相畴界（APB）。",
+     "误区：“有序化引入了额外的超晶格布里渊区，因此有序合金的电阻率比无序固溶体更高。”纠正：在无序固溶体中，随机分布的异类原子势场强烈散射传导电子；形成长程周期有序超晶格后，势场恢复严格平移周期性（布洛赫波散射大幅减弱），因此化学计量比合金的剩余电阻率在有序化后通常会显著下降。"
+    ],
+    "quiz": [
+     {
+      "q": "将完全有序的 B2 结构 $\\mathrm{CuZn}$ 合金加热至某一低于 $T_c$ 的温度，使其长程序参量从 $\\eta = 1$ 降至 $\\eta = 0.5$。若忽略德拜–瓦勒热振动因子，$(100)$ 超晶格衍射峰的积分强度将变为原来的多少？",
+      "options": [
+       "$1/2$",
+       "$1/4$",
+       "保持不变",
+       "立即降为零"
+      ],
+      "answer": 1,
+      "explain": "B2 超晶格衍射峰的结构因子为 $F_{100} = \\eta(f_{\\mathrm{Cu}} - f_{\\mathrm{Zn}})$，衍射强度 $I_{100} \\propto |F_{100}|^2 \\propto \\eta^2$。当 $\\eta$ 减半至 $0.5$ 时，强度降为 $0.5^2 = 1/4$。"
+     },
+     {
+      "q": "下列哪一项实验现象在 $\\beta$-黄铜（$\\mathrm{CuZn}$）中直接暴露了布拉格–威廉斯平均场近似的局限性？",
+      "options": [
+       "高于 $T_c$ 时，体心立方基本衍射峰 $(110)$ 依然存在",
+       "高于 $T_c$ 时构型热容并未骤降为零而是保留拖尾（伴有漫散射），且实测临界指数 $\\beta \\approx 0.31\\text{–}0.33$ 而非 $1/2$",
+       "增大有序化能 $V$ 会使相变温度 $T_c$ 升高",
+       "从高温急冷淬火可以冻结出无序固溶体"
+      ],
+      "answer": 1,
+      "explain": "布拉格–威廉斯模型忽略短程序与临界涨落，错误预言 $T > T_c$ 时构型热容恒为零且临界指数为平均场值 $\\beta = 1/2$；真实 $\\mathrm{CuZn}$ 在 $T > T_c$ 存在短程序导致的 $\\lambda$ 峰拖尾与漫散射，且属于三维伊辛普适类（$\\beta \\approx 0.326$）。"
+     },
+     {
+      "q": "在二元替位合金中，若最近邻键能满足 $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB} < 0$，降温时体系的热力学平衡趋势是什么？",
+      "options": [
+       "形成 A、B 交替排列的 B2 超晶格",
+       "在任意温度下保持完全无规的理想固溶体直至 $T = 0\\text{ K}$",
+       "同类原子键能量更低，体系倾向于聚团并发生相分离（拆分为富 A 相与富 B 相）",
+       "晶格自动由体心立方转变为面心立方且 $T_c = z|V|/(2k_B)$"
+      ],
+      "answer": 2,
+      "explain": "$V < 0$ 意味着 $\\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) < \\varepsilon_{AB}$，即 $\\mathrm{A\\text{–}A}$ 和 $\\mathrm{B\\text{–}B}$ 同类键比 $\\mathrm{A\\text{–}B}$ 键更稳定。低温下能量项主导，合金不会形成化学交替的超晶格，而是进入溶解度间隙发生相分离。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In substitutional binary alloys where unlike-atom bonds are energetically favored over like-atom bonds, cooling drives a phase transition from a random solid solution to an ordered superlattice with atoms segregated onto distinct sublattices, quantitatively captured in mean-field theory by the Bragg–Williams long-range order parameter.",
+    "analogy": "Picture a checkerboard hall filled with guests wearing red and blue shirts, where everyone prefers sitting next to the opposite color. When the hall is calm (low temperature), guests settle into an alternating pattern across the entire floor; when the room grows rowdy (high temperature), they wander around until both square colors hold an equal mix and the global pattern disappears. The analogy breaks down in two key ways: real atoms cannot teleport across the crystal—they must swap via sluggish vacancy diffusion, so rapid quenching can freeze in disorder—and even above the critical temperature real alloys keep local unlike-neighbor preferences (short-range order) instead of becoming completely uncorrelated.",
+    "principle": [
+     "In a substitutional binary alloy such as bcc $\\beta$-brass ($\\mathrm{CuZn}$) or fcc $\\mathrm{Cu}_3\\mathrm{Au}$, the low-temperature ground state is governed by the nearest-neighbor ordering (interchange) energy $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB}$. When $V > 0$, $\\mathrm{A\\text{–}B}$ bonds have lower energy than the average of $\\mathrm{A\\text{–}A}$ and $\\mathrm{B\\text{–}B}$ bonds, so internal energy favors partitioning A and B atoms onto distinct sublattices (for example, splitting a bcc lattice into corner $\\alpha$ and body-center $\\beta$ simple-cubic sublattices) to form a chemically ordered superlattice. Conversely, if $V < 0$, like atoms attract and cooling induces clustering and phase separation (a miscibility gap) rather than ordering. Competing against ordering energy is the configurational entropy $S_{\\mathrm{conf}}$, whose $-T S_{\\mathrm{conf}}$ contribution favors random mixing at high temperature and drives an order–disorder transition at a critical temperature $T_c$.",
+     "Sweeping the temperature $T$ and coupling $V$ sliders in the interactive visualization reveals the interplay between the free-energy landscape and the atomic lattice. Above $T_c$, the Helmholtz free energy $F(\\eta, T)$ has a single minimum at $\\eta = 0$: the two sublattices are statistically equivalent and the alloy is a random A2 solid solution. Cooling below $T_c$ turns $\\eta = 0$ into a local maximum and splits $F(\\eta, T)$ into a symmetric double well at $\\pm\\eta$, spontaneously breaking sublattice equivalence as the long-range order parameter $\\eta$ grows continuously toward $1$ (ideal B2/CsCl order) as $T \\to 0$. Increasing $V$ raises $T_c$ proportionally and deepens the wells, whereas flipping $V < 0$ replaces alternating superlattice domains with like-atom clusters. Because swapping $\\alpha \\leftrightarrow \\beta$ maps $\\eta \\to -\\eta$ in equiatomic bcc AB alloys, symmetry forbids a cubic $\\eta^3$ term in the Landau free energy and forces a continuous (second-order) transition—mathematically isomorphic to the 3D antiferromagnetic Ising model. By contrast, fcc $\\mathrm{A}_3\\mathrm{B}$ alloys such as $\\mathrm{Cu}_3\\mathrm{Au}$ ($\\mathrm{L1}_2$ structure) divide into one corner and three face-center sublattices; $\\eta \\to -\\eta$ is not a symmetry, a cubic $\\eta^3$ term is permitted, and the transition becomes first-order with latent heat and a discontinuous jump in $\\eta$ at $T_c$.",
+     "Ordering leaves unmistakable experimental signatures in both diffraction and transport. Once $\\eta > 0$, the average scattering powers of the $\\alpha$ and $\\beta$ sublattices diverge, turning previously forbidden bcc reflections with odd $h+k+l$—such as $(100)$ and $(111)$—into superlattice peaks whose intensity scales as $\\eta^2 |f_A - f_B|^2$ and vanishes continuously at $T_c$ (because Cu and Zn have nearly identical X-ray form factors, neutron diffraction or anomalous X-ray scattering near the absorption edge is typically used for $\\mathrm{CuZn}$). Simultaneously, restoring a strictly periodic crystal potential suppresses random-alloy electron scattering, causing a sharp drop in residual electrical resistivity upon ordering. Realizing the ordered state also depends on vacancy-mediated atomic diffusion ($D \\propto e^{-E_a/k_B T}$): quenching rapidly from $T > T_c$ kinetically traps the disordered phase, while annealing below $T_c$ lets ordered domains nucleate and coarsen—forming antiphase boundaries (APBs) wherever domains nucleated on opposite sublattice registries meet.",
+     "The Bragg–Williams model rests on a mean-field approximation: atoms are assumed to distribute randomly within each sublattice, neglecting pair correlations between adjacent sites (zero short-range order), as well as vibrational entropy differences and elastic lattice relaxation. While it captures $T_c$, spontaneous symmetry breaking, and the ordering heat-capacity anomaly, it fails quantitatively in three instructive ways. First, ignoring fluctuations systematically overestimates $T_c$ (by $\\approx 26\\%$ for the 3D bcc lattice and $76\\%$ for the 2D square lattice). Second, it predicts the mean-field critical exponent $\\beta = 1/2$, whereas the 3D Ising universality class and neutron scattering in $\\beta$-brass give $\\beta \\approx 0.31\\text{–}0.33$. Third, it predicts the configurational heat capacity drops abruptly to zero above $T_c$, whereas real alloys retain substantial short-range order (captured by the Bethe–Peierls approximation and quantified by Cowley SRO parameters), yielding a high-temperature tail on the $\\lambda$-shaped heat-capacity peak and diffuse scattering between Bragg peaks."
+    ],
+    "equations": [
+     {
+      "name": "Long-range order parameter and sublattice occupancies",
+      "tex": "p_A^\\alpha = p_B^\\beta = \\frac{1+\\eta}{2}, \\quad p_B^\\alpha = p_A^\\beta = \\frac{1-\\eta}{2}",
+      "meaning": "Defines the site-occupation probabilities on two equal sublattices $\\alpha$ and $\\beta$ of an equiatomic AB alloy in terms of the long-range order parameter $\\eta = 2p_A^\\alpha - 1 \\in [0,1]$. Perfect superlattice order corresponds to $\\eta = 1$, and complete long-range disorder to $\\eta = 0$; valid for stoichiometric 1:1 bipartite lattices.",
+      "vars": [
+       [
+        "p_A^\\alpha, p_B^\\beta",
+        "Probability of an A atom on an $\\alpha$ site or a B atom on a $\\beta$ site",
+        "dimensionless"
+       ],
+       [
+        "p_B^\\alpha, p_A^\\beta",
+        "Probability of antisite occupancy (B on $\\alpha$ or A on $\\beta$)",
+        "dimensionless"
+       ],
+       [
+        "\\eta",
+        "Long-range order (LRO) parameter",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Bragg–Williams Helmholtz free energy",
+      "tex": "F(\\eta, T) = U_0 - \\frac{1}{4} z N V \\eta^2 - N k_B T \\ln 2 + \\frac{1}{2} N k_B T \\left[(1+\\eta)\\ln(1+\\eta) + (1-\\eta)\\ln(1-\\eta)\\right]",
+      "meaning": "Combines pairwise internal energy and ideal sublattice mixing entropy, with ordering energy $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB} > 0$. Assumes nearest-neighbor pair interactions only, no short-range correlation within sublattices, and the thermodynamic limit $N \\gg 1$.",
+      "vars": [
+       [
+        "F",
+        "Helmholtz free energy",
+        "J"
+       ],
+       [
+        "U_0",
+        "Configurational internal energy of the disordered state ($\\eta = 0$)",
+        "J"
+       ],
+       [
+        "z",
+        "Nearest-neighbor coordination number ($z = 8$ for bcc)",
+        "dimensionless"
+       ],
+       [
+        "N",
+        "Total number of lattice sites ($N/2$ A atoms and $N/2$ B atoms)",
+        "dimensionless"
+       ],
+       [
+        "V",
+        "Nearest-neighbor ordering energy $\\frac{1}{2}(\\varepsilon_{AA}+\\varepsilon_{BB})-\\varepsilon_{AB}$",
+        "J"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J/K"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "K"
+       ],
+       [
+        "\\eta",
+        "Long-range order parameter",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Self-consistent equation and critical temperature",
+      "tex": "\\eta = \\tanh\\!\\left(\\frac{z V}{2 k_B T}\\,\\eta\\right) = \\tanh\\!\\left(\\frac{T_c}{T}\\,\\eta\\right), \\quad k_B T_c = \\frac{1}{2} z V",
+      "meaning": "Equilibrium condition from $\\partial F/\\partial \\eta = 0$: a nonzero ordered solution $\\eta(T) > 0$ exists only for $T < T_c$. Identical in form to the mean-field Ising model with effective exchange coupling $J = V/2$; overestimates the true $T_c$ because fluctuations are omitted.",
+      "vars": [
+       [
+        "\\eta",
+        "Equilibrium long-range order parameter",
+        "dimensionless"
+       ],
+       [
+        "z",
+        "Nearest-neighbor coordination number",
+        "dimensionless"
+       ],
+       [
+        "V",
+        "Ordering energy",
+        "J"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "K"
+       ],
+       [
+        "T_c",
+        "Order–disorder critical temperature",
+        "K"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J/K"
+       ]
+      ]
+     },
+     {
+      "name": "Landau expansion and near-critical scaling",
+      "tex": "\\Delta F(\\eta, T) \\approx \\frac{1}{2} N k_B (T - T_c)\\eta^2 + \\frac{1}{12} N k_B T \\eta^4, \\quad \\eta(T) \\approx \\sqrt{3\\left(1 - \\frac{T}{T_c}\\right)} \\quad (T \\to T_c^-)",
+      "meaning": "Small-$\\eta$ expansion of the free-energy difference around $T_c$: the sign change of the quadratic coefficient drives a continuous transition with mean-field critical exponent $\\beta = 1/2$ and a heat-capacity jump $\\Delta C_{\\mathrm{conf}}(T_c) = \\frac{3}{2} N k_B$. Valid only in the mean-field regime close to $T_c^-$.",
+      "vars": [
+       [
+        "\\Delta F",
+        "Free-energy difference $F(\\eta, T) - F(0, T)$",
+        "J"
+       ],
+       [
+        "N",
+        "Total number of atoms",
+        "dimensionless"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J/K"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "K"
+       ],
+       [
+        "T_c",
+        "Critical temperature",
+        "K"
+       ],
+       [
+        "\\eta",
+        "Long-range order parameter",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "B2 superlattice structure factor",
+      "tex": "F_{hkl} = \\begin{cases} f_A + f_B, & h+k+l = 2n \\\\ \\eta\\,(f_A - f_B), & h+k+l = 2n+1 \\end{cases}",
+      "meaning": "Average structure factor for the conventional cubic cell of a bcc/B2 alloy with basis $\\alpha$ at $(0,0,0)$ and $\\beta$ at $(\\tfrac{1}{2},\\tfrac{1}{2},\\tfrac{1}{2})$. Even-sum reflections are order-independent fundamental peaks; odd-sum reflections are superlattice peaks whose intensity $I \\propto \\eta^2$ directly measures long-range order.",
+      "vars": [
+       [
+        "F_{hkl}",
+        "Structure factor for the $(hkl)$ reflection",
+        "dimensionless"
+       ],
+       [
+        "f_A, f_B",
+        "Atomic form factors (or coherent neutron scattering lengths) of A and B",
+        "dimensionless"
+       ],
+       [
+        "h, k, l",
+        "Miller indices",
+        "dimensionless"
+       ],
+       [
+        "\\eta",
+        "Long-range order parameter",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider an equiatomic bipartite lattice of $N$ sites ($N/2$ sites each on sublattices $\\alpha$ and $\\beta$, coordination number $z$, with every nearest neighbor of an $\\alpha$ site lying on $\\beta$). Express the sublattice populations in terms of the long-range order parameter $\\eta \\in [0,1]$: $N_A^\\alpha = N_B^\\beta = \\frac{N}{4}(1+\\eta)$ and $N_B^\\alpha = N_A^\\beta = \\frac{N}{4}(1-\\eta)$.",
+     "Under the Bragg–Williams mean-field assumption (random distribution within each sublattice), the $\\frac{1}{2} z N$ nearest-neighbor bonds divide into $N_{AA} = N_{BB} = \\frac{zN}{2}\\cdot\\frac{1+\\eta}{2}\\cdot\\frac{1-\\eta}{2} = \\frac{zN}{8}(1-\\eta^2)$ and $N_{AB} = \\frac{zN}{2}\\left[\\left(\\frac{1+\\eta}{2}\\right)^2 + \\left(\\frac{1-\\eta}{2}\\right)^2\\right] = \\frac{zN}{4}(1+\\eta^2)$. Summing pairwise energies yields $U(\\eta) = N_{AA}\\varepsilon_{AA} + N_{BB}\\varepsilon_{BB} + N_{AB}\\varepsilon_{AB} = U_0 - \\frac{1}{4} z N V \\eta^2$, where $V = \\frac{1}{2}(\\varepsilon_{AA}+\\varepsilon_{BB}) - \\varepsilon_{AB}$.",
+     "Count the number of microstates consistent with $\\eta$: $\\Omega = \\frac{(N/2)!}{N_A^\\alpha!\\,N_B^\\alpha!} \\cdot \\frac{(N/2)!}{N_A^\\beta!\\,N_B^\\beta!} = \\left[\\frac{(N/2)!}{[\\frac{N}{4}(1+\\eta)]!\\,[\\frac{N}{4}(1-\\eta)]!}\\right]^2$. Applying Stirling's approximation $\\ln M! \\approx M\\ln M - M$ for $N \\gg 1$ gives the configurational entropy $S_{\\mathrm{conf}}(\\eta) = k_B \\ln\\Omega = N k_B \\ln 2 - \\frac{1}{2} N k_B\\left[(1+\\eta)\\ln(1+\\eta) + (1-\\eta)\\ln(1-\\eta)\\right]$.",
+     "Form the Helmholtz free energy $F(\\eta, T) = U(\\eta) - T S_{\\mathrm{conf}}(\\eta)$ and impose the equilibrium condition $\\frac{\\partial F}{\\partial \\eta} = 0$, obtaining $-\\frac{1}{2} z N V \\eta + \\frac{1}{2} N k_B T \\ln\\frac{1+\\eta}{1-\\eta} = 0$.",
+     "Using the identity $\\frac{1}{2}\\ln\\frac{1+\\eta}{1-\\eta} = \\operatorname{artanh}\\eta$, rewrite this as the self-consistent equation $\\eta = \\tanh\\left(\\frac{zV}{2k_B T}\\eta\\right)$. A nonzero solution bifurcates from $\\eta = 0$ when the initial slope exceeds unity ($\\frac{zV}{2k_B T} > 1$), identifying the critical temperature $k_B T_c = \\frac{1}{2} z V$.",
+     "Expanding $(1\\pm\\eta)\\ln(1\\pm\\eta)$ to fourth order near $T_c^-$ produces $\\Delta F(\\eta, T) \\approx \\frac{1}{2} N k_B (T - T_c)\\eta^2 + \\frac{1}{12} N k_B T \\eta^4$. Minimizing gives $\\eta^2 \\approx 3(1 - T/T_c)$ ($\\beta = 1/2$); differentiating $U(\\eta) - U_0 = -\\frac{1}{2} N k_B T_c \\eta^2$ with respect to $T$ yields the configurational heat-capacity discontinuity $\\Delta C_{\\mathrm{conf}}(T_c) = C_{\\mathrm{conf}}(T_c^-) - C_{\\mathrm{conf}}(T_c^+) = \\frac{3}{2} N k_B$."
+    ],
+    "example": "Consider bcc $\\beta$-brass ($\\mathrm{CuZn}$, coordination number $z = 8$), which has an experimental order–disorder transition temperature $T_c = 741\\text{ K}$ ($468^\\circ\\mathrm{C}$). (1) Estimate the Bragg–Williams ordering energy $V$: using $k_B = 8.617 \\times 10^{-5}\\text{ eV/K}$, we have $k_B T_c = 8.617 \\times 10^{-5} \\times 741 = 0.0639\\text{ eV}$, so $V = \\frac{2 k_B T_c}{z} = \\frac{2 \\times 0.0639}{8} \\approx 0.0160\\text{ eV} = 16.0\\text{ meV}$ ($2.56 \\times 10^{-21}\\text{ J}$). (2) Find the equilibrium order parameter, sublattice occupancy, and relative superlattice diffraction intensity at $T = 600\\text{ K}$: with $T_c/T = 741/600 = 1.235$, solving $\\eta = \\tanh(1.235\\,\\eta)$ numerically yields $\\eta \\approx 0.696$ (check: $\\tanh(1.235 \\times 0.696) = \\tanh(0.8596) = 0.6960$). Thus $p_{\\mathrm{Cu}}^\\alpha = (1 + 0.696)/2 = 84.8\\%$ of $\\alpha$ sites hold Cu atoms ($15.2\\%$ antisite Zn), the $(100)$ superlattice peak drops to $I(600\\text{ K})/I(0\\text{ K}) = \\eta^2 = 0.696^2 \\approx 48.4\\%$ of its fully ordered intensity, and the ordering energy per atom is $\\Delta u = -\\frac{1}{2} k_B T_c \\eta^2 = -0.5 \\times 63.9 \\times 0.484 \\approx -15.5\\text{ meV/atom}$ ($-1.49\\text{ kJ/mol}$). At $T_c$, the model predicts a molar heat-capacity jump of $\\Delta C_{\\mathrm{conf}} = \\frac{3}{2} R \\approx 12.5\\text{ J/(mol}\\cdot\\mathrm{K)}$.",
+    "numbers": "Typical ordering energies $V \\sim 10\\text{–}50\\text{ meV}$ and $T_c \\sim 500\\text{–}1600\\text{ K}$: $\\mathrm{CuZn}$ (B2, 2nd-order) $T_c \\approx 741\\text{ K}$, $\\beta_{\\mathrm{exp}} \\approx 0.31\\text{–}0.33$; $\\mathrm{Cu}_3\\mathrm{Au}$ ($\\mathrm{L1}_2$, 1st-order) $T_c \\approx 663\\text{ K}$, latent heat $\\approx 1.3\\text{–}1.6\\text{ kJ/mol}$; $\\mathrm{FePt}$ ($\\mathrm{L1}_0$) $T_c \\approx 1570\\text{ K}$; $\\mathrm{Ni}_3\\mathrm{Al}$ stays $\\mathrm{L1}_2$-ordered up to its melting point $\\approx 1668\\text{ K}$.",
+    "history": "G. Tammann (1919) first proposed chemical ordering in Au–Cu solid solutions from anomalies in chemical corrosion resistance, and C. H. Johansson and J. O. Linde (1925) confirmed it directly by observing X-ray superlattice lines in $\\mathrm{Cu}_3\\mathrm{Au}$ and $\\mathrm{CuAu}$. W. L. Bragg and E. J. Williams (1934–1935) then formulated the first quantitative statistical-mechanical mean-field theory using a long-range order parameter to explain $T_c$ and the heat-capacity anomaly; H. Bethe (1935) and R. Peierls (1936) soon incorporated nearest-neighbor short-range order, and L. D. Landau (1937) generalized order–disorder transitions into a universal framework of symmetry breaking.",
+    "applications": "Nickel-based superalloys in jet-engine turbine blades derive their exceptional high-temperature creep resistance from $\\mathrm{L1}_2$-ordered $\\mathrm{Ni}_3\\mathrm{Al}$ ($\\gamma'$) precipitates, where dislocations must travel in pairs (superdislocations) to avoid creating high-energy antiphase boundaries. Meanwhile, $\\mathrm{L1}_0$-ordered $\\mathrm{FePt}$ thin films provide the enormous uniaxial magnetocrystalline anisotropy required for heat-assisted magnetic recording (HAMR) drives, and controlled ordering heat treatments tune resistivity and coercivity in $\\mathrm{Cu\\text{–}Au}$ and $\\mathrm{Fe\\text{–}Co}$ alloys.",
+    "misconceptions": [
+     "Misconception: Above $T_c$, atomic positions are completely random with zero correlation between neighbors. Correction: Only long-range order ($\\eta$) vanishes at $T_c$; because unlike bonds remain energetically preferred, substantial short-range order (SRO) persists above $T_c$, producing diffuse scattering and a high-temperature heat-capacity tail.",
+     "Misconception: All alloy order–disorder transitions are continuous (second-order) like the Bragg–Williams AB model. Correction: The order of the transition depends on lattice symmetry; equiatomic bcc AB ($\\mathrm{CuZn}$) has $\\eta \\leftrightarrow -\\eta$ symmetry and is second-order, whereas fcc $\\mathrm{A}_3\\mathrm{B}$ ($\\mathrm{Cu}_3\\mathrm{Au}$) permits a cubic $\\eta^3$ free-energy term and undergoes a first-order transition with latent heat and a jump in $\\eta$.",
+     "Misconception: Simply cooling an alloy below $T_c$ guarantees a fully ordered superlattice. Correction: Ordering requires vacancy-mediated atomic diffusion; rapid quenching traps the high-temperature disordered state as a metastable solid solution, and annealing typically creates antiphase boundaries (APBs) where oppositely phased ordered domains impinge.",
+     "Misconception: Ordering raises electrical resistivity because superlattice zone boundaries scatter electrons. Correction: In random solid solutions, disordered atomic potentials strongly scatter conduction electrons; restoring strict translational periodicity via long-range ordering dramatically reduces residual electrical resistivity at stoichiometric compositions."
+    ],
+    "quiz": [
+     {
+      "q": "A fully ordered B2 $\\mathrm{CuZn}$ alloy is heated below $T_c$ until its long-range order parameter decreases from $\\eta = 1$ to $\\eta = 0.5$. Neglecting the Debye–Waller factor, how does the integrated intensity of the $(100)$ superlattice diffraction peak change?",
+      "options": [
+       "It drops to $1/2$ of its fully ordered value",
+       "It drops to $1/4$ of its fully ordered value",
+       "It stays unchanged",
+       "It drops immediately to zero"
+      ],
+      "answer": 1,
+      "explain": "For a B2 superlattice, the $(100)$ structure factor is $F_{100} = \\eta(f_{\\mathrm{Cu}} - f_{\\mathrm{Zn}})$, so the diffraction intensity scales as $I_{100} \\propto |F_{100}|^2 \\propto \\eta^2$. Halving $\\eta$ to $0.5$ reduces the peak intensity to $0.5^2 = 1/4$."
+     },
+     {
+      "q": "Which experimental observation in $\\beta$-brass ($\\mathrm{CuZn}$) directly exposes the breakdown of the Bragg–Williams mean-field approximation?",
+      "options": [
+       "Fundamental bcc reflections such as $(110)$ remain present above $T_c$",
+       "The configurational heat capacity keeps a non-zero tail above $T_c$ (accompanied by diffuse scattering), and the measured critical exponent is $\\beta \\approx 0.31\\text{–}0.33$ rather than $1/2$",
+       "Increasing the ordering energy $V$ increases the transition temperature $T_c$",
+       "Rapid quenching from above $T_c$ retains a disordered solid solution"
+      ],
+      "answer": 1,
+      "explain": "Because Bragg–Williams omits short-range correlations and critical fluctuations, it predicts $C_{\\mathrm{conf}} = 0$ identically for $T > T_c$ and $\\beta = 1/2$. Real $\\mathrm{CuZn}$ exhibits short-range order above $T_c$ (heat-capacity tail and diffuse scattering) and follows 3D Ising critical scaling ($\\beta \\approx 0.326$)."
+     },
+     {
+      "q": "In a substitutional binary alloy, if the nearest-neighbor bond energies satisfy $V = \\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) - \\varepsilon_{AB} < 0$, what is the equilibrium tendency upon cooling?",
+      "options": [
+       "Formation of an alternating B2 superlattice",
+       "Persistence of a completely random ideal solid solution down to $T = 0\\text{ K}$",
+       "Clustering of like atoms and phase separation into A-rich and B-rich phases (miscibility gap)",
+       "Spontaneous transformation from bcc to fcc with $T_c = z|V|/(2k_B)$"
+      ],
+      "answer": 2,
+      "explain": "When $V < 0$, $\\frac{1}{2}(\\varepsilon_{AA} + \\varepsilon_{BB}) < \\varepsilon_{AB}$, meaning like-atom bonds ($\\mathrm{A\\text{–}A}$ and $\\mathrm{B\\text{–}B}$) are lower in energy than $\\mathrm{A\\text{–}B}$ bonds. At low temperature, the alloy lowers its energy by clustering and phase-separating rather than forming an alternating superlattice."
+     }
+    ]
+   }
+  }
+ }
+}

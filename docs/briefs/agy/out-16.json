@@ -1,0 +1,968 @@
+{
+ "topic": {
+  "intrinsic_semi": {
+   "zh": {
+    "summary": "本征半导体是无杂质的纯净晶体，在绝对零度时价带全满、导带全空，在有限温度下靠热激发跨越中等宽度能隙产生等量的电子与空穴，使电导率随温度呈指数上升。",
+    "analogy": "可以把满价带想象成座无虚席的一楼礼堂，把空导带想象成完全空置的二楼看台，两层之间的楼梯高度就是能隙 $E_g$。绝对零度时所有人静坐不动，无法形成人流（电流）；升温如同大家躁动起来，少数人跨上二楼自由走动（导带电子），同时在一楼留下空位，邻座依次补位使空位整体反向移动（价带空穴）。这个类比在深层上会失效：电子并非经典小球，而是遍布晶体的布洛赫波，空穴也不是真正的“空气”，而是整个满带减去一个电子后的集体准粒子响应，且跃迁必须服从泡利不相容原理与准动量守恒。",
+    "principle": [
+     "在绝对零度 $T=0$ 下，理想纯净（本征）半导体的最高被占能带（价带，顶边 $E_v$）被电子完全填满，最低未占能带（导带，底边 $E_c$）完全为空，二者之间隔着宽度为 $E_g = E_c - E_v$（典型值 $0.1\\text{–}3\\,\\text{eV}$）的禁带。与金属不同，费米能级 $E_F$ 落在禁带内部而非能带之中，因此 $T=0$ 时电导率为零；与绝缘体的区别并非定性的，而是定量上的：$E_g$ 足够小，使得在室温或不太高的温度下，热涨落就能把可观数量的电子激发到导带。",
+     "在有限温度 $T>0$ 时，晶格热振动（声子）将部分价带电子激发越过能隙进入导带，同时在价带留下等量带正电的空穴。电子占据能量为 $E$ 的量子态的概率由费米–狄拉克分布 $f(E) = [\\exp((E-E_F)/(k_B T)) + 1]^{-1}$ 决定，空穴占据概率为 $1-f(E)$。在互动动画中提高温度 $T$ 滑块时，可以看到 $f(E)$ 的台阶边缘变宽，其指数“尾巴”伸入导带底与价带顶，导带电子数与价带空穴数同步激增；若调大能隙 $E_g$，分布尾部与能带的重叠被指数级切断，材料迅速趋近绝缘体。",
+     "当 $E_F$ 远离导带底和价带顶（满足非简并条件 $E_c - E_F \\gg k_B T$ 且 $E_F - E_v \\gg k_B T$，通常 $\\gtrsim 3k_B T$）时，可用玻尔兹曼分布近似费米–狄拉克分布。在抛物线能带近似下，把三维状态密度与分布函数积分，得到导带电子浓度 $n$ 和价带空穴浓度 $p$。二者乘积 $np = n_i^2$ 仅取决于能隙 $E_g$、有效状态密度 $N_c, N_v$ 和温度 $T$，而与费米能级位置无关，这就是半导体统计中极其普适的质量作用定律。",
+     "在本征半导体中，电中性要求 $n = p = n_i$。由此解出本征载流子浓度 $n_i \\propto T^{3/2}\\exp(-E_g / (2k_B T))$，以及本征费米能级 $E_i$。当导带与价带状态密度有效质量相等（$m_{de}^* = m_{dh}^*$）时，$E_i$ 严格位于禁带中央；若在动画中调节有效质量比 $m_{dh}^*/m_{de}^*$，随着温度升高，$E_i$ 会略微向有效质量较小、状态密度较低的那一侧能带偏移，以维持 $n=p$。",
+     "上述标准模型建立在独立电子、抛物线各向同性能带、非简并统计和刚性能隙近似之上。在真实晶体中，导带常为多能谷椭球（如 Si 有 6 个等效谷），价带存在重空穴、轻空穴和自旋–轨道分裂带，须用状态密度有效质量 $m_{de}^*$ 和 $m_{dh}^*$ 取代单一 $m^*$；而且由于晶格热膨胀和电子–声子相互作用，能隙 $E_g(T)$ 会随温度升高略微收缩（Varshni 经验关系）。在窄禁带半导体（如 InSb）的高温区或极高载流子浓度下，非简并近似会失效，必须回归精确的费米–狄拉克积分。"
+    ],
+    "equations": [
+     {
+      "name": "有效状态密度",
+      "tex": "N_c(T) = 2\\left(\\frac{2\\pi m_{de}^* k_B T}{h^2}\\right)^{3/2}, \\qquad N_v(T) = 2\\left(\\frac{2\\pi m_{dh}^* k_B T}{h^2}\\right)^{3/2}",
+      "meaning": "表征导带底和价带顶在约 $k_B T$ 能量窗口内的等效量子态密度；适用于抛物线能带近似，多能谷和重/轻空穴带效应均已吸收进 $m_{de}^*$ 与 $m_{dh}^*$ 中。",
+      "vars": [
+       [
+        "N_c, N_v",
+        "导带与价带有效状态密度",
+        "\\text{m}^{-3}\\text{ 或 }\\text{cm}^{-3}"
+       ],
+       [
+        "m_{de}^*, m_{dh}^*",
+        "电子与空穴状态密度有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "质量作用定律与本征载流子浓度",
+      "tex": "n p = n_i^2 = N_c N_v \\exp\\!\\left(-\\frac{E_g}{k_B T}\\right), \\qquad n_i = \\sqrt{N_c N_v}\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "热平衡下非简并半导体的普适乘积关系；指数因子中出现 $E_g/(2k_B T)$ 而非 $E_g/(k_B T)$，源于电子与空穴成对产生。仅在 $E_c - E_F \\gg k_B T$ 且 $E_F - E_v \\gg k_B T$ 时成立。",
+      "vars": [
+       [
+        "n, p",
+        "导带电子与价带空穴浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "禁带宽度 $E_c - E_v$",
+        "\\text{eV}\\text{ 或 }\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "本征费米能级（化学势）",
+      "tex": "E_i = \\frac{E_c + E_v}{2} + \\frac{3}{4} k_B T \\ln\\!\\left(\\frac{m_{dh}^*}{m_{de}^*}\\right)",
+      "meaning": "给出本征半导体热平衡化学势的位置：绝对零度时在禁带正中，有限温度时随 $T$ 线性微偏，方向指向状态密度较小的能带。",
+      "vars": [
+       [
+        "E_i",
+        "本征费米能级",
+        "\\text{eV}"
+       ],
+       [
+        "E_c, E_v",
+        "导带底与价带顶能量",
+        "\\text{eV}"
+       ],
+       [
+        "m_{dh}^*/m_{de}^*",
+        "空穴与电子状态密度有效质量之比",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "本征电导率",
+      "tex": "\\sigma_i = e n_i (\\mu_e + \\mu_h) \\propto \\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "本征电导率由电子和空穴共同贡献；由于 $n_i(T)$ 的指数增长远胜过声子散射引起的迁移率幂律下降（$\\mu \\propto T^{-3/2}$ 左右），$\\ln\\sigma_i$ 对 $1/T$ 近似呈斜率为 $-E_g/(2k_B)$ 的直线，是测定能隙的经典实验方法。",
+      "vars": [
+       [
+        "\\sigma_i",
+        "本征电导率",
+        "\\text{S}\\cdot\\text{m}^{-1}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "电子与空穴迁移率",
+        "\\text{m}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从三维抛物线能带的状态密度出发，导带底附近 $g_c(E) = \\frac{1}{2\\pi^2}\\left(\\frac{2m_{de}^*}{\\hbar^2}\\right)^{3/2}(E - E_c)^{1/2}$（含自旋简并度 2），电子浓度为积分 $n = \\int_{E_c}^{\\infty} g_c(E) f(E)\\,\\mathrm{d}E$。",
+     "采用非简并玻尔兹曼近似（$E_c - E_F \\gg k_B T$）：$f(E) \\approx \\exp\\!\\left(-\\frac{E - E_F}{k_B T}\\right)$，并令无量纲变量 $x = (E - E_c)/(k_B T)$。",
+     "利用伽马函数积分 $\\int_0^\\infty x^{1/2} e^{-x}\\,\\mathrm{d}x = \\frac{\\sqrt{\\pi}}{2}$，直接积出 $n = 2\\left(\\frac{2\\pi m_{de}^* k_B T}{h^2}\\right)^{3/2}\\exp\\!\\left(-\\frac{E_c - E_F}{k_B T}\\right) = N_c \\exp\\!\\left(-\\frac{E_c - E_F}{k_B T}\\right)$。",
+     "对价带空穴采用完全对称的步骤，空穴占据概率 $1 - f(E) \\approx \\exp\\!\\left(-\\frac{E_F - E}{k_B T}\\right)$（条件 $E_F - E_v \\gg k_B T$），得到 $p = N_v \\exp\\!\\left(-\\frac{E_F - E_v}{k_B T}\\right)$。",
+     "将两式相乘，费米能级 $E_F$ 精确抵消，得到质量作用定律 $np = N_c N_v \\exp\\!\\left(-\\frac{E_c - E_v}{k_B T}\\right) = N_c N_v \\exp\\!\\left(-\\frac{E_g}{k_B T}\\right)$。",
+     "施加本征电中性条件 $n = p = n_i$，开平方立即给出 $n_i = \\sqrt{N_c N_v}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)$；再令 $n = p$ 两边取对数，整理即得 $E_i = \\frac{E_c + E_v}{2} + \\frac{1}{2}k_B T \\ln(N_v/N_c) = \\frac{E_c + E_v}{2} + \\frac{3}{4}k_B T \\ln(m_{dh}^*/m_{de}^*)$。"
+    ],
+    "example": "计算室温（$T = 300\\,\\text{K}$，$k_B T = 0.02585\\,\\text{eV}$）下本征硅（Si）的 $n_i$ 与费米能级偏移。取 $E_g = 1.12\\,\\text{eV}$，$m_{de}^* = 1.08\\,m_0$，$m_{dh}^* = 0.81\\,m_0$（已计入室温价带非抛物性修正）。自由电子基准有效状态密度为 $N_0 = 2(2\\pi m_0 k_B T / h^2)^{3/2} = 2.51 \\times 10^{19}\\,\\text{cm}^{-3}$，因此 $N_c = N_0 (1.08)^{3/2} = 2.82 \\times 10^{19}\\,\\text{cm}^{-3}$，$N_v = N_0 (0.81)^{3/2} = 1.83 \\times 10^{19}\\,\\text{cm}^{-3}$，几何平均 $\\sqrt{N_c N_v} = 2.27 \\times 10^{19}\\,\\text{cm}^{-3}$。指数因子为 $\\exp(-1.12 / (2 \\times 0.02585)) = \\exp(-21.66) = 3.91 \\times 10^{-10}$，故 $n_i = 2.27 \\times 10^{19} \\times 3.91 \\times 10^{-10} \\approx 8.9 \\times 10^9\\,\\text{cm}^{-3}$（与现代实验公认值 $\\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$ 吻合良好）。与硅的原子密度 $5.0 \\times 10^{22}\\,\\text{cm}^{-3}$ 相比，室温下平均每 $5 \\times 10^{12}$ 个硅原子才贡献一对热激发载流子。本征费米能级偏离禁带中央 $\\Delta E = \\frac{3}{4}(0.02585)\\ln(0.81/1.08) = -5.6\\,\\text{meV}$，略低于禁带中线。",
+    "numbers": "室温（$300\\,\\text{K}$）典型参数：Si（$E_g = 1.12\\,\\text{eV}$，$n_i \\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$）、Ge（$E_g = 0.67\\,\\text{eV}$，$n_i \\approx 2.0 \\times 10^{13}\\,\\text{cm}^{-3}$）、GaAs（$E_g = 1.42\\,\\text{eV}$，$n_i \\approx 2.1 \\times 10^6\\,\\text{cm}^{-3}$）、InSb（$E_g = 0.17\\,\\text{eV}$，$n_i \\approx 2 \\times 10^{16}\\,\\text{cm}^{-3}$）；对比铜的电子密度 $8.5 \\times 10^{22}\\,\\text{cm}^{-3}$。",
+    "history": "1833 年法拉第在硫化银（$\\text{Ag}_2\\text{S}$）中首次发现与金属相反的负电阻温度系数，但百年间缺乏微观解释。1931 年阿兰·威尔逊（Alan H. Wilson）把布洛赫能带论应用于固体分类，定量阐明了热激发跨越禁带导致半导体电导率指数增长的机制；同期海森堡与派尔斯建立了近满带中的空穴概念，彻底解释了正霍尔系数之谜。",
+    "applications": "本征电导率的强温度敏感性被直接用于负温度系数（NTC）热敏电阻与红外光电探测器（如窄禁带 $\\text{HgCdTe}$、InSb），而 $n_i(T)$ 的指数增长也决定了硅芯片的工作温度上限（超过约 $150\\text{–}200\\,^\\circ\\text{C}$ 后本征载流子会淹没掺杂结）。",
+    "misconceptions": [
+     "误区：“电子被热激发到导带需要能量 $E_g$，所以本征载流子浓度应正比于 $\\exp(-E_g / k_B T)$。” 纠正：每发生一次热激发就同时生成一个电子和一个空穴，质量作用定律决定的是乘积 $np = n_i^2 \\propto \\exp(-E_g / k_B T)$，开方后 $n_i$ 的指数因子是 $\\exp(-E_g / (2k_B T))$。",
+     "误区：“费米能级 $E_F$ 处必须有电子态存在，因此 $E_F$ 不能落在禁带里。” 纠正：有限温度下的费米能级实质是热力学化学势 $\\mu$，它是决定各能量态占据概率的参数，完全可以位于状态密度为零的禁带中。",
+     "误区：“半导体室温下电阻率比金属高，是因为电子散射更严重。” 纠正：根本原因在于载流子浓度悬殊——室温本征硅的 $n_i \\sim 10^{10}\\,\\text{cm}^{-3}$，比铜的自由电子密度低了 12 个数量级，而硅的电子迁移率（$\\sim 1400\\,\\text{cm}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}$）实际上还高于铜（$\\sim 35\\,\\text{cm}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}$）。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么本征载流子浓度 $n_i(T)$ 的指数项是 $\\exp(-E_g / (2k_B T))$，而不是 $\\exp(-E_g / (k_B T))$？",
+      "options": [
+       "因为电子只需吸收一半的能隙能量就能隧穿到导带",
+       "因为电子与空穴成对产生（$n=p=n_i$），由质量作用定律 $n_i^2 \\propto \\exp(-E_g / k_B T)$ 开方得到因子 $1/2$",
+       "因为声子的平均能量恰好等于 $E_g/2$",
+       "因为自旋简并度 2 除以了指数中的能隙"
+      ],
+      "answer": 1,
+      "explain": "热平衡下电子和空穴浓度乘积满足 $np = N_c N_v \\exp(-E_g/k_B T)$。本征电中性条件 $n = p = n_i$ 要求对该乘积开平方（等价于费米能级接近禁带中央，距导带底与价带顶均约 $E_g/2$），因此指数分母出现因子 2。"
+     },
+     {
+      "q": "若某本征半导体的空穴状态密度有效质量大于电子（$m_{dh}^* > m_{de}^*$），当温度 $T$ 升高时，本征费米能级 $E_i$ 如何移动？",
+      "options": [
+       "始终严格固定在禁带正中央不变",
+       "略微向下向价带顶移动",
+       "略微向上向导带底移动",
+       "直接跳入价带内部"
+      ],
+      "answer": 2,
+      "explain": "由 $E_i = \\frac{E_c+E_v}{2} + \\frac{3}{4}k_B T \\ln(m_{dh}^*/m_{de}^*)$ 可知，当 $m_{dh}^* > m_{de}^*$ 时对数项为正。因导带状态密度较小，费米能级必须略向导带底靠近以提高导带占据概率，从而维持 $n=p$。"
+     },
+     {
+      "q": "温度从 $300\\,\\text{K}$ 升至 $400\\,\\text{K}$ 时，本征硅和金属铜的电导率分别如何变化？",
+      "options": [
+       "两者都显著增大",
+       "硅因 $n_i$ 指数激增而电导率大幅上升，铜因载流子数不变且声子散射增强而电导率下降",
+       "硅因声子散射增强而电导率下降，铜基本不变",
+       "两者都因热膨胀导致电导率下降"
+      ],
+      "answer": 1,
+      "explain": "金属中自由电子密度几乎不随温度变化，升温增强电子–声子散射使电导率下降；本征半导体中虽然迁移率也因声子散射略有下降，但 $n_i(T) \\propto \\exp(-E_g/(2k_B T))$ 激增数个数量级，主导了电导率的上升。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "An intrinsic semiconductor is a chemically pure crystal whose valence band is full and conduction band is empty at $T = 0$, while thermal excitation across a modest band gap $E_g$ generates equal populations of electrons and holes that drive an exponential rise in conductivity with temperature.",
+    "analogy": "Picture a two-story auditorium where the ground floor (valence band) is completely packed, the balcony (conduction band) is empty, and the staircase height between them is the band gap $E_g$. At absolute zero nobody can move to create a net flow of people (current); warming the room excites a few people up to the empty balcony where they roam freely (conduction electrons), leaving empty seats downstairs that shift backward as neighbors slide over (valence holes). The picture breaks down because electrons are delocalized Bloch waves rather than classical spectators, a hole is the collective response of an almost-full band rather than literal empty space, and optical or thermal transitions must obey the Pauli exclusion principle and crystal momentum conservation.",
+    "principle": [
+     "At $T = 0$, an ideal pure (intrinsic) semiconductor has a completely filled highest occupied band (the valence band, top at $E_v$) and a completely empty lowest unoccupied band (the conduction band, bottom at $E_c$), separated by a band gap $E_g = E_c - E_v$ of roughly $0.1\\text{–}3\\,\\text{eV}$. Unlike a metal, the chemical potential (Fermi level $E_F$) lies inside the forbidden gap, so the DC conductivity vanishes at $T = 0$. The distinction from an insulator is quantitative rather than sharp: $E_g$ is small enough that thermal fluctuations at room temperature excite a measurable carrier population across the gap.",
+     "At finite temperature $T > 0$, lattice vibrations (phonons) promote electrons from the valence band to the conduction band, creating equal numbers of conduction electrons and positively charged valence holes. State occupancy follows the Fermi–Dirac distribution $f(E) = [\\exp((E - E_F)/(k_B T)) + 1]^{-1}$ for electrons and $1 - f(E)$ for holes. In the interactive animation, raising the temperature slider $T$ broadens the step of $f(E)$ so its exponential tails reach further into both bands, causing electron and hole populations to surge together; widening the band-gap slider $E_g$ cuts off that overlap exponentially and drives the crystal toward insulating behavior.",
+     "Whenever $E_F$ remains several $k_B T$ away from both band edges (the non-degenerate regime, $E_c - E_F \\gg k_B T$ and $E_F - E_v \\gg k_B T$), the Fermi–Dirac tails reduce to Boltzmann exponentials. Integrating these against the 3D parabolic-band density of states yields simple closed-form expressions for the electron density $n$ and hole density $p$. Their product $np = n_i^2$ depends only on $E_g$, the effective densities of states $N_c$ and $N_v$, and $T$—completely independent of $E_F$. This is the law of mass action, a cornerstone of semiconductor statistics.",
+     "Charge neutrality in a pure crystal imposes $n = p = n_i$, giving the intrinsic carrier concentration $n_i \\propto T^{3/2}\\exp(-E_g / (2k_B T))$ and fixing the intrinsic Fermi level $E_i$. If the density-of-states effective masses are equal ($m_{de}^* = m_{dh}^*$), $E_i$ sits exactly at mid-gap; adjusting the mass-ratio knob $m_{dh}^*/m_{de}^*$ in the simulation shows $E_i$ drifting linearly with $T$ toward whichever band has the smaller effective mass (and therefore lower density of states) so that $n = p$ is preserved.",
+     "This textbook treatment rests on independent electrons, parabolic isotropic bands, non-degenerate Boltzmann statistics, and a rigid gap. In real crystals, conduction bands often comprise multiple anisotropic ellipsoidal valleys (six in Si) and valence bands combine heavy-hole, light-hole, and spin–orbit split-off branches, requiring density-of-states effective masses $m_{de}^*$ and $m_{dh}^*$. Furthermore, thermal lattice expansion and electron–phonon coupling shrink $E_g(T)$ with rising temperature (Varshni's empirical relation), and in narrow-gap materials like InSb at elevated $T$ the Boltzmann approximation fails and exact Fermi–Dirac integrals must be used."
+    ],
+    "equations": [
+     {
+      "name": "Effective densities of states",
+      "tex": "N_c(T) = 2\\left(\\frac{2\\pi m_{de}^* k_B T}{h^2}\\right)^{3/2}, \\qquad N_v(T) = 2\\left(\\frac{2\\pi m_{dh}^* k_B T}{h^2}\\right)^{3/2}",
+      "meaning": "Count the effective number of available band-edge states per unit volume within an energy slice of order $k_B T$. Valid under the parabolic-band approximation, with multi-valley degeneracy and heavy/light-hole branches folded into $m_{de}^*$ and $m_{dh}^*$.",
+      "vars": [
+       [
+        "N_c, N_v",
+        "Conduction- and valence-band effective densities of states",
+        "\\text{m}^{-3}\\text{ or }\\text{cm}^{-3}"
+       ],
+       [
+        "m_{de}^*, m_{dh}^*",
+        "Electron and hole density-of-states effective masses",
+        "\\text{kg}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "h",
+        "Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Law of mass action & intrinsic density",
+      "tex": "n p = n_i^2 = N_c N_v \\exp\\!\\left(-\\frac{E_g}{k_B T}\\right), \\qquad n_i = \\sqrt{N_c N_v}\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "In thermal equilibrium, the $np$ product is independent of $E_F$. The factor of $2$ in $E_g/(2k_B T)$ arises because electrons and holes are generated in equal pairs. Valid only in the non-degenerate limit ($E_c - E_F \\gg k_B T$, $E_F - E_v \\gg k_B T$).",
+      "vars": [
+       [
+        "n, p",
+        "Electron and hole concentrations",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "Band gap $E_c - E_v$",
+        "\\text{eV}\\text{ or }\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Intrinsic Fermi level",
+      "tex": "E_i = \\frac{E_c + E_v}{2} + \\frac{3}{4} k_B T \\ln\\!\\left(\\frac{m_{dh}^*}{m_{de}^*}\\right)",
+      "meaning": "Locates the equilibrium chemical potential of a pure semiconductor: exactly at mid-gap as $T \\to 0$, and shifted slightly toward the band with the smaller effective mass at finite $T$.",
+      "vars": [
+       [
+        "E_i",
+        "Intrinsic Fermi level (chemical potential)",
+        "\\text{eV}"
+       ],
+       [
+        "E_c, E_v",
+        "Conduction-band minimum and valence-band maximum",
+        "\\text{eV}"
+       ],
+       [
+        "m_{dh}^*/m_{de}^*",
+        "Ratio of hole to electron density-of-states effective mass",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Intrinsic conductivity",
+      "tex": "\\sigma_i = e n_i (\\mu_e + \\mu_h) \\propto \\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "Both electrons and holes carry current in the same direction under an applied field. Because the exponential rise of $n_i(T)$ overwhelms the gentler power-law decrease in phonon-limited mobility ($\\mu \\sim T^{-3/2}$), an Arrhenius plot of $\\ln\\sigma_i$ vs $1/T$ has slope $\\approx -E_g/(2k_B)$.",
+      "vars": [
+       [
+        "\\sigma_i",
+        "Intrinsic electrical conductivity",
+        "\\text{S}\\cdot\\text{m}^{-1}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "Electron and hole mobilities",
+        "\\text{m}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Begin with the 3D parabolic-band density of states near the conduction-band minimum (including spin degeneracy $2$): $g_c(E) = \\frac{1}{2\\pi^2}\\left(\\frac{2m_{de}^*}{\\hbar^2}\\right)^{3/2}(E - E_c)^{1/2}$, and write $n = \\int_{E_c}^{\\infty} g_c(E) f(E)\\,\\mathrm{d}E$.",
+     "Invoke the non-degenerate Boltzmann approximation ($E_c - E_F \\gg k_B T$), replacing $f(E)$ with $\\exp[-(E - E_F)/(k_B T)]$, and substitute $x = (E - E_c)/(k_B T)$.",
+     "Evaluate the standard integral $\\int_0^\\infty x^{1/2} e^{-x}\\,\\mathrm{d}x = \\sqrt{\\pi}/2$ to obtain $n = 2\\left(\\frac{2\\pi m_{de}^* k_B T}{h^2}\\right)^{3/2}\\exp\\!\\left(-\\frac{E_c - E_F}{k_B T}\\right) = N_c \\exp\\!\\left(-\\frac{E_c - E_F}{k_B T}\\right)$.",
+     "Repeat symmetrically for valence-band holes using $1 - f(E) \\approx \\exp[-(E_F - E)/(k_B T)]$ (for $E_F - E_v \\gg k_B T$) to get $p = N_v \\exp\\!\\left(-\\frac{E_F - E_v}{k_B T}\\right)$.",
+     "Multiply $n$ and $p$ so that $E_F$ cancels identically, yielding the law of mass action $np = N_c N_v \\exp(-E_g / (k_B T))$ with $E_g = E_c - E_v$.",
+     "Enforce intrinsic charge neutrality $n = p = n_i$: taking the square root gives $n_i = \\sqrt{N_c N_v}\\exp(-E_g/(2k_B T))$, while equating $n = p$ and taking the logarithm yields $E_i = \\frac{E_c + E_v}{2} + \\frac{1}{2}k_B T \\ln(N_v/N_c) = \\frac{E_c + E_v}{2} + \\frac{3}{4}k_B T \\ln(m_{dh}^*/m_{de}^*)$."
+    ],
+    "example": "Compute $n_i$ and the mid-gap Fermi-level shift for intrinsic silicon at $T = 300\\,\\text{K}$ ($k_B T = 0.02585\\,\\text{eV}$), using $E_g = 1.12\\,\\text{eV}$, $m_{de}^* = 1.08\\,m_0$, and $m_{dh}^* = 0.81\\,m_0$ (effective room-temperature value including valence-band non-parabolicity). The free-electron prefactor is $N_0 = 2(2\\pi m_0 k_B T / h^2)^{3/2} = 2.51 \\times 10^{19}\\,\\text{cm}^{-3}$, so $N_c = N_0 (1.08)^{3/2} = 2.82 \\times 10^{19}\\,\\text{cm}^{-3}$ and $N_v = N_0 (0.81)^{3/2} = 1.83 \\times 10^{19}\\,\\text{cm}^{-3}$, giving $\\sqrt{N_c N_v} = 2.27 \\times 10^{19}\\,\\text{cm}^{-3}$. The Boltzmann factor is $\\exp(-1.12 / (2 \\times 0.02585)) = \\exp(-21.66) = 3.91 \\times 10^{-10}$, yielding $n_i = 2.27 \\times 10^{19} \\times 3.91 \\times 10^{-10} \\approx 8.9 \\times 10^9\\,\\text{cm}^{-3}$ (close to the accepted measured value of $\\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$). Compared with silicon's atomic density of $5.0 \\times 10^{22}\\,\\text{cm}^{-3}$, only about one atom in $5 \\times 10^{12}$ supplies a thermally excited electron–hole pair at room temperature. The intrinsic Fermi level shifts by $\\Delta E = \\frac{3}{4}(0.02585)\\ln(0.81/1.08) = -5.6\\,\\text{meV}$, just below mid-gap.",
+    "numbers": "Room-temperature ($300\\,\\text{K}$) values: Si ($E_g = 1.12\\,\\text{eV}$, $n_i \\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$), Ge ($0.67\\,\\text{eV}$, $2.0 \\times 10^{13}\\,\\text{cm}^{-3}$), GaAs ($1.42\\,\\text{eV}$, $2.1 \\times 10^6\\,\\text{cm}^{-3}$), InSb ($0.17\\,\\text{eV}$, $2 \\times 10^{16}\\,\\text{cm}^{-3}$); compare Cu with $n = 8.5 \\times 10^{22}\\,\\text{cm}^{-3}$.",
+    "history": "Michael Faraday noticed in 1833 that silver sulfide ($\\text{Ag}_2\\text{S}$) became more conductive when heated—the opposite of metals—a puzzle that persisted for nearly a century. In 1931 Alan H. Wilson applied Bloch's band theory to distinguish metals, insulators, and semiconductors, showing that thermal excitation across a band gap quantitatively explained this exponential rise; around the same time Werner Heisenberg and Rudolf Peierls established the hole concept in nearly filled bands, resolving the mystery of positive Hall coefficients.",
+    "applications": "The steep temperature dependence of $n_i(T)$ underpins negative-temperature-coefficient (NTC) thermistors and narrow-gap infrared photodetectors (such as $\\text{HgCdTe}$ and InSb), while also setting the upper operating temperature limit of silicon electronics (above $\\sim 150\\text{–}200\\,^\\circ\\text{C}$, intrinsic carriers swamp doped junctions).",
+    "misconceptions": [
+     "Misconception: \"Promoting an electron across the gap costs $E_g$, so $n_i$ should scale as $\\exp(-E_g / k_B T)$.\" Correction: Thermal excitation creates electrons and holes in equal pairs; the mass-action law fixes $np = n_i^2 \\propto \\exp(-E_g / k_B T)$, so taking the square root yields $\\exp(-E_g / (2k_B T))$.",
+     "Misconception: \"The Fermi level $E_F$ cannot lie inside the band gap because there are no allowed electron states there.\" Correction: At finite temperature $E_F$ is the thermodynamic chemical potential $\\mu$ governing occupation probabilities; it need not coincide with an allowed energy level.",
+     "Misconception: \"Intrinsic silicon is much less conductive than copper at $300\\,\\text{K}$ because electrons scatter far more strongly in silicon.\" Correction: The difference is overwhelmingly due to carrier density ($10^{10}\\,\\text{cm}^{-3}$ vs $8.5 \\times 10^{22}\\,\\text{cm}^{-3}$); silicon's room-temperature electron mobility ($\\sim 1400\\,\\text{cm}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}$) actually exceeds copper's ($\\sim 35\\,\\text{cm}^2\\cdot\\text{V}^{-1}\\cdot\\text{s}^{-1}$)."
+    ],
+    "quiz": [
+     {
+      "q": "Why does the intrinsic carrier density $n_i(T)$ contain $\\exp(-E_g / (2k_B T))$ rather than $\\exp(-E_g / (k_B T))$?",
+      "options": [
+       "Electrons tunnel across the second half of the gap without needing thermal energy",
+       "Electrons and holes are generated in equal pairs ($n = p = n_i$), so taking the square root of $np = n_i^2 \\propto \\exp(-E_g / k_B T)$ introduces the factor of $1/2$",
+       "Typical optical phonons carry energy $E_g/2$",
+       "Spin degeneracy divides the band gap in the exponent by 2"
+      ],
+      "answer": 1,
+      "explain": "In thermal equilibrium $np = N_c N_v \\exp(-E_g / k_B T)$. Because an intrinsic crystal must satisfy $n = p = n_i$, taking the square root gives $n_i \\propto \\exp(-E_g / (2k_B T))$ (equivalently, $E_i$ sits near mid-gap, about $E_g/2$ from each band edge)."
+     },
+     {
+      "q": "If an intrinsic semiconductor has $m_{dh}^* > m_{de}^*$, how does its Fermi level $E_i$ shift as temperature $T$ increases?",
+      "options": [
+       "It remains pinned strictly at mid-gap",
+       "It moves slightly downward toward the valence band",
+       "It moves slightly upward toward the conduction band",
+       "It jumps directly into the valence band"
+      ],
+      "answer": 2,
+      "explain": "From $E_i = \\frac{E_c+E_v}{2} + \\frac{3}{4}k_B T \\ln(m_{dh}^*/m_{de}^*)$, $m_{dh}^* > m_{de}^*$ makes the logarithmic term positive. Because the conduction band has fewer states per unit energy, $E_i$ must edge closer to $E_c$ to raise electron occupancy and keep $n = p$."
+     },
+     {
+      "q": "When temperature increases from $300\\,\\text{K}$ to $400\\,\\text{K}$, how do the electrical conductivities of intrinsic Si and metallic Cu behave?",
+      "options": [
+       "Both increase strongly",
+       "Si increases dramatically due to the exponential surge in $n_i(T)$, while Cu decreases because carrier density is fixed and phonon scattering strengthens",
+       "Si decreases due to stronger phonon scattering while Cu stays constant",
+       "Both decrease due to thermal lattice expansion"
+      ],
+      "answer": 1,
+      "explain": "In a simple metal like Cu the conduction-electron density is temperature-independent, so stronger phonon scattering lowers $\\sigma$. In intrinsic Si the exponential jump in $n_i(T)$ completely overwhelms the modest drop in mobility, raising $\\sigma$ by orders of magnitude."
+     }
+    ]
+   }
+  },
+  "doping": {
+   "zh": {
+    "summary": "在纯净半导体中按百万分之一量级替位掺入多一个或少一个价电子的杂质原子，会在禁带边缘附近形成束缚能极小的类氢施主或受主能级，从而使载流子类型和浓度可在数个数量级内精确调控。",
+    "analogy": "把硅晶体中的每个原子想象成用四只手（四个共价键）与邻居牵手的舞者。若换成有五只手的磷原子（施主），多出的第五个电子无键可成，只能松松地绕着带一个正电的磷离子打转——仿佛一个浸泡在“高介电常数糖浆”中的氢原子，糖浆大幅削弱了正负电荷的吸引力，使轨道半径膨胀几十倍，微弱的室温热扰动就能把它吹跑成为自由电子。这个类比在杂质距离很近时会失效：真实波函数是经晶格周期势调制的包络波函数，而非在均匀介质中运动的经典电子；且在磷离子核心附近宏观介电屏蔽失效，会产生依赖具体化学元素的“中心胞修正”。",
+    "principle": [
+     "在四价硅（Si）或锗（Ge）晶体中替位掺入五价元素（P、As、Sb）时，杂质原子有四个价电子与近邻成共价键，余下的第五个电子受带正电的杂质离子（如 $\\text{P}^+$）库仑吸引。这类提供导带电子的杂质称为施主（donor，形成 n 型半导体）；相应地，替位掺入三价元素（B、Al、Ga、In）会缺少一个成键电子，形成束缚在负离子（如 $\\text{B}^-$）旁的空穴，称为受主（acceptor，形成 p 型半导体）。",
+     "用有效质量近似（envelope-function approximation）处理这个多出电子的薛定谔方程，晶格周期势的全部效应归结为有效质量 $m^*$，周围价电子极化把库仑势屏蔽为 $-e^2/(4\\pi\\varepsilon_0\\varepsilon_r r)$。于是杂质束缚态直接映射为“标度化的氢原子”：有效玻尔半径放大 $\\varepsilon_r (m_0/m^*)$ 倍，达到数纳米至十纳米（跨越数十个原胞，反过来为连续介电屏蔽和有效质量近似提供了自洽基础）；而基态电离能 $E_d = E_c - E_D$ 缩小 $(m^*/m_0)/\\varepsilon_r^2$ 倍，从氢原子的 $13.6\\,\\text{eV}$ 锐减至几毫电子伏到几十毫电子伏，紧贴导带底（浅施主）或价带顶（浅受主）。",
+     "在互动动画中调节介电常数 $\\varepsilon_r$ 或有效质量 $m^*$，可以直观看到杂质波函数包络的扩张与收缩以及浅能级 $E_D$ 相对导带底的深浅变化；调节温度 $T$ 滑块，则可完整追踪掺杂半导体的三个载流子温区（常绘制成 $\\ln n$ 对 $1/T$ 曲线）：（1）极低温冻结区（$k_B T \\ll E_d$），电子主要束缚在施主上，$n \\propto \\exp(-E_d/(2k_B T))$，费米能级位于 $E_c$ 与 $E_D$ 之间；（2）室温附近的杂质饱和电离区（$E_d \\lesssim k_B T \\ll E_g$），施主几乎完全电离而本征激发仍可忽略，出现平坦平台 $n \\approx N_D$，少数载流子被质量作用定律压制至 $p = n_i^2/N_D \\ll n$；（3）高温本征区，$n_i(T)$ 超过 $N_D$，掺杂控制失效，$E_F$ 跌回禁带中央。",
+     "类氢有效质量模型的适用边界十分清晰：第一，它无法区分同族不同化学元素（如 Si 中的 P、As、Sb 电离能分别为 $45, 54, 43\\,\\text{meV}$），因为在杂质核附近（$r \\lesssim a$）介电屏蔽失效、核心势差异显著，导致所谓的中心胞修正（central-cell correction）及多能谷耦合劈裂；第二，过渡金属（如 Si 中的 Au、Fe）形成的是波函数高度局域的深能级（deep level），完全不能用类氢模型描述，它们主要充当非辐射复合中心而非有效载流子来源；第三，当掺杂浓度极高、满足莫特判据 $N_D^{1/3} a_B^* \\gtrsim 0.25$ 时（如 Si:P 在 $N_D \\gtrsim 3.7 \\times 10^{18}\\,\\text{cm}^{-3}$），相邻施主波函数交叠形成杂质带并与导带合并，发生莫特绝缘体–金属相变，电子即使在 $T \\to 0$ 也不再冻结，成为简并半导体。"
+    ],
+    "equations": [
+     {
+      "name": "类氢有效玻尔半径",
+      "tex": "a_B^* = \\frac{4\\pi\\varepsilon_0\\varepsilon_r\\hbar^2}{m^* e^2} = \\varepsilon_r \\frac{m_0}{m^*} a_B",
+      "meaning": "浅杂质束缚态包络波函数的特征半径；要求 $a_B^* \\gg a$（晶格常数），连续介电近似和单带有效质量近似才自洽。",
+      "vars": [
+       [
+        "a_B^*",
+        "杂质有效玻尔半径",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_r",
+        "半导体静态相对介电常数",
+        "1"
+       ],
+       [
+        "m^*",
+        "载流子有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "m_0",
+        "自由电子质量",
+        "\\text{kg}"
+       ],
+       [
+        "a_B",
+        "氢原子玻尔半径（$0.0529\\,\\text{nm}$）",
+        "\\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "类氢施主电离能",
+      "tex": "E_d = E_c - E_D = \\frac{m^* e^4}{2(4\\pi\\varepsilon_0\\varepsilon_r\\hbar)^2} = \\frac{m^*}{m_0}\\frac{1}{\\varepsilon_r^2}\\,\\mathrm{Ry}",
+      "meaning": "浅施主基态到导带底的束缚能（受主形式类似）；$\\mathrm{Ry} = 13.6\\,\\text{eV}$。对各向同性单谷材料（如 GaAs）极为精确，对各向异性多谷材料（如 Si）和极短程核心势存在修正。",
+      "vars": [
+       [
+        "E_d",
+        "施主电离能（束缚能）",
+        "\\text{meV}\\text{ 或 }\\text{eV}"
+       ],
+       [
+        "E_D",
+        "施主能级能量",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathrm{Ry}",
+        "里德伯能量（$13.6\\,\\text{eV}$）",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "电中性条件与饱和区载流子浓度",
+      "tex": "n + N_A^- = p + N_D^+, \\qquad n \\approx N_D, \\quad p = \\frac{n_i^2}{N_D} \\quad (N_A = 0,\\; N_D \\gg n_i)",
+      "meaning": "一般热平衡下电子与电离受主之和等于空穴与电离施主之和；在室温饱和电离区（如未补偿 n 型硅），多数载流子由掺杂浓度钉扎，少数载流子按质量作用定律被大幅压低。",
+      "vars": [
+       [
+        "N_D^+, N_A^-",
+        "电离施主与电离受主浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_D",
+        "施主总浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "低温冻结区电子浓度与莫特判据",
+      "tex": "n \\approx \\sqrt{\\frac{N_c N_D}{2}}\\exp\\!\\left(-\\frac{E_d}{2 k_B T}\\right), \\qquad N_D^{1/3} a_B^* \\approx 0.25",
+      "meaning": "左式给出未补偿浅施主在低温冻结区的载流子浓度（因子 $1/2$ 源于单占据施主态的自旋简并度 $g_D = 2$）；右式为重掺杂触发杂质带金属化（莫特相变）的临界判据。",
+      "vars": [
+       [
+        "N_c",
+        "导带有效状态密度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "k_B T",
+        "热能",
+        "\\text{eV}"
+       ],
+       [
+        "N_D^{1/3} a_B^*",
+        "平均杂质间距的倒数与有效玻尔半径之积",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在有效质量近似下，将施主束缚电子波函数写成布洛赫底态与缓变包络函数的乘积 $\\psi(\\mathbf{r}) = F(\\mathbf{r}) u_{c,\\mathbf{k}_0}(\\mathbf{r})$，忽略短程中心胞势，包络函数 $F(\\mathbf{r})$ 满足有效薛定谔方程 $\\left[-\\frac{\\hbar^2}{2m^*}\\nabla^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r r}\\right] F(\\mathbf{r}) = (E - E_c) F(\\mathbf{r})$。",
+     "该方程与真空氢原子薛定谔方程形式完全相同，只需作替换 $m_0 \\to m^*$ 和 $e^2 \\to e^2/\\varepsilon_r$。",
+     "直接代换氢原子基态解，立刻得到有效玻尔半径 $a_B^* = \\varepsilon_r (m_0/m^*) a_B$ 和束缚能 $E_d = (m^*/m_0)\\varepsilon_r^{-2}\\,\\mathrm{Ry}$。",
+     "转向载流子统计：一个中性施主可容纳自旋向上或向下的单个电子（但因强库仑排斥不能同时容纳两个电子），其统计简并度 $g_D = 2$，故未电离施主浓度为 $N_D^0 = \\frac{N_D}{1 + \\frac{1}{2}\\exp[(E_D - E_F)/(k_B T)]}$，电离施主浓度为 $N_D^+ = N_D - N_D^0$。",
+     "在未补偿 n 型半导体的极低温区（$p \\approx 0$ 且 $N_D^+ \\ll N_D$），电中性 $n = N_D^+$ 给出 $N_c e^{-(E_c - E_F)/k_B T} \\approx \\frac{N_D}{2} e^{(E_D - E_F)/k_B T}$；消去 $E_F$ 并开方即得冻结区规律 $n \\approx \\sqrt{\\frac{N_c N_D}{2}}\\exp\\!\\left(-\\frac{E_d}{2k_B T}\\right)$。",
+     "当温度升至室温（$k_B T \\sim E_d$ 且 $N_D \\ll N_c$），$\\frac{1}{2}\\exp[(E_D - E_F)/(k_B T)] \\gg 1$，几乎全部施主电离（$N_D^+ \\approx N_D$），从而进入平台区 $n \\approx N_D$，并由 $E_c - E_F = k_B T \\ln(N_c/N_D)$ 确定费米能级位置。"
+    ],
+    "example": "先用类氢模型估算 GaAs（$m_e^* = 0.067\\,m_0$，$\\varepsilon_r = 12.9$）和 Si（电导有效质量 $m^* \\approx 0.26\\,m_0$，$\\varepsilon_r = 11.7$）的浅施主参数：对 GaAs，$E_d = (0.067/12.9^2)\\times 13.6\\,\\text{eV} = 5.5\\,\\text{meV}$（实验值 $5.8\\,\\text{meV}$，极为吻合），$a_B^* = (12.9/0.067)\\times 0.0529\\,\\text{nm} = 10.2\\,\\text{nm}$（约 $18$ 个晶格常数）；对 Si，$E_d = (0.26/11.7^2)\\times 13.6\\,\\text{eV} = 26\\,\\text{meV}$（P 的实验值 $45\\,\\text{meV}$，偏高来自多能谷各向异性与中心胞修正），$a_B^* = (11.7/0.26)\\times 0.0529\\,\\text{nm} = 2.4\\,\\text{nm}$（约 $4.4$ 个晶格常数）。再考虑室温（$300\\,\\text{K}$）掺杂 $N_D = 1.0 \\times 10^{16}\\,\\text{cm}^{-3}$ 的 n 型硅（$N_c = 2.82 \\times 10^{19}\\,\\text{cm}^{-3}$，$n_i \\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$）：饱和电离下 $n \\approx 1.0 \\times 10^{16}\\,\\text{cm}^{-3}$，少数载流子空穴浓度剧降至 $p = n_i^2/N_D \\approx 1.0 \\times 10^4\\,\\text{cm}^{-3}$，费米能级位于导带底下方 $E_c - E_F = 0.02585 \\times \\ln(2.82 \\times 10^{19}/10^{16}) = 0.205\\,\\text{eV}$ 处。",
+    "numbers": "常见浅杂质电离能：Si 中 P（$45\\,\\text{meV}$）、As（$54\\,\\text{meV}$）、B（$45\\,\\text{meV}$）；Ge 中 P/B（$\\sim 10\\text{–}13\\,\\text{meV}$）；GaAs 中浅施主（$\\sim 5.8\\,\\text{meV}$）、受主（$\\sim 26\\text{–}35\\,\\text{meV}$）。实用掺杂范围 $10^{14}\\text{–}10^{20}\\,\\text{cm}^{-3}$；Si:P 莫特金属化临界浓度 $\\approx 3.7 \\times 10^{18}\\,\\text{cm}^{-3}$。",
+    "history": "20 世纪 40 年代，贝尔实验室与普渡大学的研究团队（拉尔克–霍罗维茨、蒂尔、肖克利、巴丁、布拉顿等）结合普凡（1952）发明的区域熔炼提纯技术，首次把锗、硅的杂质控制到十亿分之一级别并实现可重复掺杂，直接催生了 1947–1948 年晶体管的诞生。理论上，贝特（1942）与科恩–卢廷格（Kohn & Luttinger, 1955）完善了包含多能谷各向异性的有效质量类氢理论，成为固体缺陷电子态的典范模型。",
+    "applications": "在芯片中按纳米尺度空间分布注入施主与受主（离子注入与扩散），可构筑 p–n 结、MOSFET 沟道、发光二极管和太阳电池，使同一块单晶硅上不同区域的电导率跨越十个数量级。",
+    "misconceptions": [
+     "误区：“n 型半导体带负电，p 型半导体带正电。” 纠正：整个掺杂晶体在宏观上严格电中性！n 型中每一个自由导带电子都对应晶格中一个固定的正电施主离子（如 $\\text{P}^+$），p 型中每一个自由空穴都对应一个固定的负电受主离子（如 $\\text{B}^-$）。",
+     "误区：“只要有少量本征热激发存在，掺杂后少数载流子浓度仍保持在 $n_i$ 附近。” 纠正：热平衡质量作用定律 $np = n_i^2$ 依然成立，大量施主电子大幅提高电子–空穴复合速率，反而把少数载流子空穴压低至 $p = n_i^2/N_D \\ll n_i$。",
+     "误区：“任何杂质都能像磷、硼一样高效地提供室温载流子。” 纠正：只有束缚能与 $k_B T$ 相当的浅能级杂质才能在室温充分电离；像硅中的金（Au）、铁（Fe）等会形成靠近禁带中央的深能级，不仅难以提供载流子，还会成为致命的复合陷阱，大幅缩短少子寿命。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么 GaAs 中的浅施主电离能（$\\sim 5.8\\,\\text{meV}$）比真空氢原子（$13.6\\,\\text{eV}$）小两千多倍？",
+      "options": [
+       "因为杂质核只带不到 $1\\%$ 的元电荷",
+       "因为大介电常数 $\\varepsilon_r$ 以 $\\varepsilon_r^2$ 因子削弱库仑引力，且很小的导带有效质量 $m^*$ 进一步按 $m^*/m_0$ 缩小束缚能",
+       "因为晶格振动直接抵消了全部静电力",
+       "因为导带底能量高于真空能级"
+      ],
+      "answer": 1,
+      "explain": "类氢模型给出 $E_d = (m^*/m_0)\\varepsilon_r^{-2}\\,\\mathrm{Ry}$。在 GaAs 中 $m_e^* = 0.067\\,m_0$、$\\varepsilon_r = 12.9$，两项乘积仅为 $0.067/166.4 \\approx 4.0 \\times 10^{-4}$，使电离能降至约 $5.5\\,\\text{meV}$。"
+     },
+     {
+      "q": "在 $300\\,\\text{K}$ 下（硅的 $n_i \\approx 10^{10}\\,\\text{cm}^{-3}$），向纯硅中掺入 $N_D = 10^{16}\\,\\text{cm}^{-3}$ 的磷后，热平衡下的空穴浓度 $p$ 约为多少？",
+      "options": [
+       "$10^{16}\\,\\text{cm}^{-3}$",
+       "$10^{10}\\,\\text{cm}^{-3}$",
+       "$10^4\\,\\text{cm}^{-3}$",
+       "$0$"
+      ],
+      "answer": 2,
+      "explain": "室温饱和电离区 $n \\approx N_D = 10^{16}\\,\\text{cm}^{-3}$；由质量作用定律 $np = n_i^2$ 得 $p = (10^{10})^2 / 10^{16} = 10^4\\,\\text{cm}^{-3}$，比本征浓度降低了 6 个数量级。"
+     },
+     {
+      "q": "观察中等掺杂 n 型半导体的 $\\ln n$ 随 $1/T$ 变化曲线，室温附近的“饱和电离平台区”有何特征？",
+      "options": [
+       "几乎所有施主均已电离且本征激发仍可忽略，因此 $n \\approx N_D$ 几乎不随温度变化",
+       "施主电子重新冻结回杂质核上，电导率趋零",
+       "本征热激发主导载流子浓度，$n \\approx p \\approx n_i$",
+       "电子浓度随温度升高呈指数下降"
+      ],
+      "answer": 0,
+      "explain": "在 $E_d \\lesssim k_B T \\ll E_g$ 的中间温区，浅施主几乎 $100\\%$ 电离，同时热能远不足以大量跨越 $E_g$，故电子浓度稳定钉扎在 $n \\approx N_D$，这正是半导体器件最可靠的工作温区。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Substituting parts-per-million impurities with one more or one fewer valence electron than the host creates shallow hydrogen-like donor or acceptor levels near the band edges, allowing carrier type and density to be tuned across many orders of magnitude.",
+    "analogy": "Imagine silicon atoms as dancers holding hands with four neighbors (four covalent bonds). Replacing one silicon atom with five-valent phosphorus (a donor) leaves an extra electron with no bond to form, loosely orbiting the positively charged $\\text{P}^+$ ion—like a hydrogen atom submerged in a high-permittivity \"syrup\" that weakens Coulomb attraction and bloats the orbit dozens of times over, so gentle room-temperature thermal agitation shakes the electron free. The analogy breaks down at short range and high density: the real state is a crystal Bloch wave modulated by an envelope function rather than a classical charge in a uniform fluid, and right next to the impurity core macroscopic dielectric screening fails, introducing species-dependent central-cell corrections.",
+    "principle": [
+     "When a Group V impurity (P, As, Sb) substitutes for a Group IV host atom in Si or Ge, four of its valence electrons satisfy the tetrahedral covalent bonds while the fifth is weakly bound to the singly positive impurity core (e.g., $\\text{P}^+$); such electron-supplying impurities are called donors and produce n-type semiconductors. Conversely, a Group III atom (B, Al, Ga, In) lacks one bonding electron and binds a positively charged hole to a negative core (e.g., $\\text{B}^-$); these are acceptors, producing p-type semiconductors.",
+     "Within the effective-mass (envelope-function) approximation, the periodic lattice potential is absorbed into the band effective mass $m^*$ while polarization of the host crystal screens the impurity Coulomb potential by the static relative permittivity $\\varepsilon_r$. The bound state maps directly onto a rescaled hydrogen atom: the effective Bohr radius expands by $\\varepsilon_r(m_0/m^*)$ to several nanometers—spanning dozens of unit cells and self-consistently justifying continuum screening—while the ionization energy $E_d = E_c - E_D$ shrinks by $(m^*/m_0)/\\varepsilon_r^2$, dropping from $13.6\\,\\text{eV}$ down to a few or a few tens of $\\text{meV}$ right below $E_c$ (shallow donors) or above $E_v$ (shallow acceptors).",
+     "In the interactive simulation, tuning $\\varepsilon_r$ or $m^*$ visibly expands or shrinks the hydrogenic donor orbit and shifts $E_D$ closer to or deeper below $E_c$. Sweeping the temperature slider $T$ traces the three classic regimes on an Arrhenius plot of $\\ln n$ vs $1/T$: (1) the low-$T$ freeze-out regime ($k_B T \\ll E_d$), where carriers remain bound and $n \\propto \\exp(-E_d/(2k_B T))$ with $E_F$ between $E_D$ and $E_c$; (2) the room-temperature extrinsic (exhaustion) plateau ($E_d \\lesssim k_B T \\ll E_g$), where essentially all donors are ionized so $n \\approx N_D$ is nearly flat and minority holes are suppressed to $p = n_i^2/N_D \\ll n$; and (3) the high-$T$ intrinsic regime, where $n_i(T)$ overtakes $N_D$ and $E_F$ drops back to mid-gap.",
+     "The simple hydrogenic model has well-defined limits. First, it predicts identical $E_d$ for all Group V donors in a given host, whereas measured energies in Si vary (P: $45\\,\\text{meV}$, As: $54\\,\\text{meV}$, Sb: $43\\,\\text{meV}$) due to short-range central-cell corrections where dielectric screening breaks down, along with effective-mass anisotropy and valley–orbit coupling. Second, transition-metal impurities (e.g., Au or Fe in Si) create tightly localized deep levels near mid-gap that act as recombination traps rather than shallow carrier sources. Third, at heavy doping satisfying the Mott criterion $N_D^{1/3} a_B^* \\gtrsim 0.25$ (around $3.7 \\times 10^{18}\\,\\text{cm}^{-3}$ for Si:P), donor wavefunctions overlap into an impurity band that merges with the conduction band, triggering a Mott insulator–metal transition into a degenerate semiconductor where carriers never freeze out even as $T \\to 0$."
+    ],
+    "equations": [
+     {
+      "name": "Effective Bohr radius",
+      "tex": "a_B^* = \\frac{4\\pi\\varepsilon_0\\varepsilon_r\\hbar^2}{m^* e^2} = \\varepsilon_r \\frac{m_0}{m^*} a_B",
+      "meaning": "Spatial extent of the shallow-impurity envelope wavefunction. Self-consistency of the continuum dielectric and effective-mass approximations requires $a_B^* \\gg a$ (the lattice constant).",
+      "vars": [
+       [
+        "a_B^*",
+        "Effective Bohr radius of the impurity state",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_r",
+        "Static relative permittivity of the host",
+        "1"
+       ],
+       [
+        "m^*",
+        "Carrier effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "m_0",
+        "Free-electron mass",
+        "\\text{kg}"
+       ],
+       [
+        "a_B",
+        "Vacuum Bohr radius ($0.0529\\,\\text{nm}$)",
+        "\\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "Hydrogenic donor binding energy",
+      "tex": "E_d = E_c - E_D = \\frac{m^* e^4}{2(4\\pi\\varepsilon_0\\varepsilon_r\\hbar)^2} = \\frac{m^*}{m_0}\\frac{1}{\\varepsilon_r^2}\\,\\mathrm{Ry}",
+      "meaning": "Ionization energy of a shallow donor (and analogously for acceptors), with $\\mathrm{Ry} = 13.6\\,\\text{eV}$. Highly accurate for single isotropic valleys (GaAs), while anisotropic multi-valley hosts (Si, Ge) and short-range core potentials require corrections.",
+      "vars": [
+       [
+        "E_d",
+        "Donor binding (ionization) energy",
+        "\\text{meV}\\text{ or }\\text{eV}"
+       ],
+       [
+        "E_D",
+        "Donor energy level",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathrm{Ry}",
+        "Rydberg energy ($13.6\\,\\text{eV}$)",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Charge neutrality & exhaustion regime",
+      "tex": "n + N_A^- = p + N_D^+, \\qquad n \\approx N_D, \\quad p = \\frac{n_i^2}{N_D} \\quad (N_A = 0,\\; N_D \\gg n_i)",
+      "meaning": "Global neutrality equates negative charges (electrons and ionized acceptors) to positive charges (holes and ionized donors). In the room-temperature exhaustion plateau of uncompensated n-type material, $n$ is pinned at $N_D$ and $p$ is strongly suppressed.",
+      "vars": [
+       [
+        "N_D^+, N_A^-",
+        "Ionized donor and acceptor concentrations",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_D",
+        "Total donor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Freeze-out density & Mott criterion",
+      "tex": "n \\approx \\sqrt{\\frac{N_c N_D}{2}}\\exp\\!\\left(-\\frac{E_d}{2 k_B T}\\right), \\qquad N_D^{1/3} a_B^* \\approx 0.25",
+      "meaning": "Left: low-temperature freeze-out electron density for uncompensated donors (the factor $1/2$ reflects the spin degeneracy $g_D = 2$ of a singly occupied donor). Right: Mott threshold for impurity-band overlap and insulator-to-metal transition.",
+      "vars": [
+       [
+        "N_c",
+        "Conduction-band effective density of states",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "k_B T",
+        "Thermal energy",
+        "\\text{eV}"
+       ],
+       [
+        "N_D^{1/3} a_B^*",
+        "Dimensionless overlap parameter",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the effective-mass approximation, write the donor wavefunction as a slowly varying envelope times the band-edge Bloch function, $\\psi(\\mathbf{r}) = F(\\mathbf{r}) u_{c,\\mathbf{k}_0}(\\mathbf{r})$. Neglecting the short-range core potential, $F(\\mathbf{r})$ satisfies $\\left[-\\frac{\\hbar^2}{2m^*}\\nabla^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r r}\\right] F(\\mathbf{r}) = (E - E_c) F(\\mathbf{r})$.",
+     "Recognize this as the exact vacuum hydrogen-atom Schrödinger equation with the substitutions $m_0 \\to m^*$ and $e^2 \\to e^2/\\varepsilon_r$.",
+     "Rescale the known hydrogen ground-state radius and energy immediately to obtain $a_B^* = \\varepsilon_r (m_0/m^*) a_B$ and $E_d = (m^*/m_0)\\varepsilon_r^{-2}\\,\\mathrm{Ry}$.",
+     "For carrier statistics, a neutral donor can bind one electron with either spin ($g_D = 2$) but not two (because of strong on-site Coulomb repulsion), giving the neutral fraction $N_D^0 / N_D = \\left[1 + \\frac{1}{2}\\exp\\!\\left(\\frac{E_D - E_F}{k_B T}\\right)\\right]^{-1}$ and ionized density $N_D^+ = N_D - N_D^0$.",
+     "In the low-$T$ freeze-out regime of an uncompensated n-type crystal ($p \\approx 0$, $N_D^+ \\ll N_D$), neutrality $n = N_D^+$ yields $N_c e^{-(E_c - E_F)/(k_B T)} \\approx \\frac{N_D}{2} e^{(E_D - E_F)/(k_B T)}$; eliminating $E_F$ and taking the square root gives $n \\approx \\sqrt{\\frac{N_c N_D}{2}}\\exp\\!\\left(-\\frac{E_d}{2k_B T}\\right)$.",
+     "As $T$ rises into the room-temperature regime ($k_B T \\sim E_d$ and $N_D \\ll N_c$), $\\frac{1}{2}\\exp[(E_D - E_F)/(k_B T)] \\gg 1$ so virtually every donor ionizes ($N_D^+ \\approx N_D$), establishing the plateau $n \\approx N_D$ with $E_c - E_F = k_B T \\ln(N_c/N_D)$."
+    ],
+    "example": "First apply the hydrogenic model to GaAs ($m_e^* = 0.067\\,m_0$, $\\varepsilon_r = 12.9$) and Si (conductivity effective mass $m^* \\approx 0.26\\,m_0$, $\\varepsilon_r = 11.7$). For GaAs, $E_d = (0.067/12.9^2) \\times 13.6\\,\\text{eV} = 5.5\\,\\text{meV}$ (experiment: $5.8\\,\\text{meV}$) and $a_B^* = (12.9/0.067) \\times 0.0529\\,\\text{nm} = 10.2\\,\\text{nm}$ ($\\approx 18$ lattice constants). For Si, $E_d = (0.26/11.7^2) \\times 13.6\\,\\text{eV} = 26\\,\\text{meV}$ (experiment for P: $45\\,\\text{meV}$, higher due to mass anisotropy and central-cell corrections) and $a_B^* = (11.7/0.26) \\times 0.0529\\,\\text{nm} = 2.4\\,\\text{nm}$ ($\\approx 4.4$ lattice constants). Next, consider n-type Si doped with $N_D = 1.0 \\times 10^{16}\\,\\text{cm}^{-3}$ at $300\\,\\text{K}$ ($N_c = 2.82 \\times 10^{19}\\,\\text{cm}^{-3}$, $n_i \\approx 1.0 \\times 10^{10}\\,\\text{cm}^{-3}$): in the exhaustion regime $n \\approx 1.0 \\times 10^{16}\\,\\text{cm}^{-3}$, minority holes plummet to $p = n_i^2 / N_D \\approx 1.0 \\times 10^4\\,\\text{cm}^{-3}$, and the Fermi level sits $E_c - E_F = 0.02585 \\times \\ln(2.82 \\times 10^{19}/10^{16}) = 0.205\\,\\text{eV}$ below the conduction-band edge.",
+    "numbers": "Shallow ionization energies: Si:P ($45\\,\\text{meV}$), Si:As ($54\\,\\text{meV}$), Si:B ($45\\,\\text{meV}$); Ge:P/B ($\\sim 10\\text{–}13\\,\\text{meV}$); GaAs donors ($\\sim 5.8\\,\\text{meV}$), acceptors ($\\sim 26\\text{–}35\\,\\text{meV}$). Practical doping range $10^{14}\\text{–}10^{20}\\,\\text{cm}^{-3}$; Mott metal–insulator threshold in Si:P $\\approx 3.7 \\times 10^{18}\\,\\text{cm}^{-3}$.",
+    "history": "In the 1940s, researchers at Bell Labs and Purdue University (including Karl Lark-Horovitz, Gordon Teal, William Shockley, John Bardeen, and Walter Brattain), aided by William Pfann's zone-refining breakthrough (1952), achieved parts-per-billion purification and reproducible doping of Ge and Si, directly enabling the invention of the transistor (1947–1948). On the theory side, Hans Bethe (1942) and Walter Kohn & Joaquin Luttinger (1955) developed the anisotropic effective-mass hydrogenic theory of shallow impurity states.",
+    "applications": "Patterned ion implantation and diffusion of donors and acceptors on nanometer scales create p–n junctions, MOSFET channels, LEDs, and solar cells, tuning local conductivity across ten orders of magnitude on a single silicon wafer.",
+    "misconceptions": [
+     "Misconception: \"An n-type semiconductor carries a net negative charge and a p-type semiconductor carries a net positive charge.\" Correction: Both are strictly electrically neutral as a whole; every free conduction electron in n-type Si is balanced by a fixed positive donor ion ($\\text{P}^+$), and every hole in p-type Si by a fixed negative acceptor ion ($\\text{B}^-$).",
+     "Misconception: \"Doping with donors leaves the minority hole density near $n_i$.\" Correction: The equilibrium mass-action law $np = n_i^2$ still applies; abundant donor electrons enhance recombination and suppress the minority hole density to $p = n_i^2/N_D \\ll n_i$.",
+     "Misconception: \"Any foreign atom in silicon acts as an efficient room-temperature dopant.\" Correction: Only shallow impurities with $E_d \\sim k_B T$ ionize readily; transition metals such as Au or Fe create deep mid-gap levels that do not supply carriers and instead act as potent non-radiative recombination centers."
+    ],
+    "quiz": [
+     {
+      "q": "Why is the shallow donor binding energy in GaAs ($\\sim 5.8\\,\\text{meV}$) over two thousand times smaller than that of a vacuum hydrogen atom ($13.6\\,\\text{eV}$)?",
+      "options": [
+       "The donor ion carries less than $1\\%$ of an elementary charge",
+       "Dielectric screening lowers the Coulomb interaction by $\\varepsilon_r^2$ and the small conduction-band effective mass further scales the energy by $m^*/m_0$",
+       "Lattice phonons completely cancel the electrostatic potential",
+       "The conduction-band edge lies above the vacuum level"
+      ],
+      "answer": 1,
+      "explain": "In the hydrogenic model, $E_d = (m^*/m_0)\\varepsilon_r^{-2}\\,\\mathrm{Ry}$. With $m_e^* = 0.067\\,m_0$ and $\\varepsilon_r = 12.9$ in GaAs, $(0.067 / 166.4) \\times 13.6\\,\\text{eV} \\approx 5.5\\,\\text{meV}$."
+     },
+     {
+      "q": "At $300\\,\\text{K}$ ($n_i \\approx 10^{10}\\,\\text{cm}^{-3}$), silicon is doped with $N_D = 10^{16}\\,\\text{cm}^{-3}$ phosphorus atoms. What is the equilibrium hole concentration $p$?",
+      "options": [
+       "$10^{16}\\,\\text{cm}^{-3}$",
+       "$10^{10}\\,\\text{cm}^{-3}$",
+       "$10^4\\,\\text{cm}^{-3}$",
+       "$0$"
+      ],
+      "answer": 2,
+      "explain": "In the exhaustion regime $n \\approx N_D = 10^{16}\\,\\text{cm}^{-3}$. By the law of mass action $np = n_i^2$, $p = (10^{10})^2 / 10^{16} = 10^4\\,\\text{cm}^{-3}$, six orders of magnitude below $n_i$."
+     },
+     {
+      "q": "On an Arrhenius plot of $\\ln n$ vs $1/T$ for moderately doped n-type silicon, what defines the intermediate (room-temperature) exhaustion plateau?",
+      "options": [
+       "Nearly all donors are ionized while intrinsic excitation across $E_g$ is still negligible, keeping $n \\approx N_D$ almost constant",
+       "Donors re-capture electrons so conductivity drops toward zero",
+       "Thermal excitation across $E_g$ dominates so $n \\approx p \\approx n_i$",
+       "The electron density falls exponentially as temperature increases"
+      ],
+      "answer": 0,
+      "explain": "Between the freeze-out and intrinsic temperatures ($E_d \\lesssim k_B T \\ll E_g$), virtually $100\\%$ of shallow donors are ionized while $n_i(T) \\ll N_D$, pinning $n \\approx N_D$ in a stable plateau ideal for device operation."
+     }
+    ]
+   }
+  },
+  "exciton": {
+   "zh": {
+    "summary": "激子是导带电子与价带空穴通过库仑引力结合而成的电中性束缚准粒子，在强屏蔽的半导体中表现为大半径类氢瓦尼尔–莫特激子，在弱屏蔽的分子晶体与宽禁带绝缘体中则表现为局域在单格点上的弗仑克尔激子。",
+    "analogy": "可以把瓦尼尔–莫特激子想象成在宽阔舞池（晶格）里相隔数米拉着长橡皮筋旋转的电子与空穴双人舞者——因为舞池中其他人群的屏蔽效应很强，两人保持着宽大轨道并一起在舞池中平移；而弗仑克尔激子则像是同一个分子内部被激发的“闪电”，能量包在相邻分子间像接力棒一样靠偶极耦合传递。这个类比在深层上会失效：激子不是经典双球，而是多电子体系的相干元激发；在低密度下它近似服从玻色子统计（可形成激子–极化激元乃至玻色–爱因斯坦凝聚），但在高密度下电子与空穴的费米子泡利排斥会显现，最终触发莫特相变解离为电子–空穴等离子体。",
+    "principle": [
+     "在独立电子近似的能带论中，半导体或绝缘体的光吸收应从光子能量 $\\hbar\\omega = E_g$ 处才开始。但实际上，光子激发出的导带电子与留下的价带空穴带有相反电荷，彼此存在被晶体屏蔽的库仑吸引作用 $-e^2/(4\\pi\\varepsilon_0\\varepsilon_r |\\mathbf{r}_e - \\mathbf{r}_h|)$。这一超出单电子图像的二体相互作用把电子和空穴束缚成电中性的准粒子——激子（exciton）。激子能把能量（激发态）沿晶体输运，但由于总电荷为零，在低温未解离前并不直接贡献直流光电导。",
+     "在介电常数大（$\\varepsilon_r \\sim 7\\text{–}16$）、有效质量小的共价或弱离子半导体（如 GaAs、Si、Ge、$\\text{Cu}_2\\text{O}$）中，激子半径 $a_{\\text{ex}}$ 远大于晶格常数 $a$，称为瓦尼尔–莫特（Wannier–Mott）激子。在有效质量近似下，电子–空穴二体问题严格分离为总质量 $M = m_e^* + m_h^*$ 的质心平动（波矢 $\\mathbf{K}$）与约化质量 $\\mu^* = (m_e^{*-1} + m_h^{*-1})^{-1}$ 的类氢相对运动。其能级在能隙 $E_g$ 下方排布成类似氢原子的里德伯序列 $E_n(\\mathbf{K}) = E_g - R_{\\text{ex}}/n^2 + \\hbar^2 K^2/(2M)$，在低温吸收谱中呈现一系列锐利的次能隙吸收峰（在 $\\text{Cu}_2\\text{O}$ 中已观测到 $n > 20$ 的高激发里德伯态），并在 $\\hbar\\omega \\ge E_g$ 处与连续带吸收平滑衔接（索末菲增强效应）。",
+     "在介电屏蔽很弱（$\\varepsilon_r \\sim 2\\text{–}5$）、能带窄（有效质量极大）的有机分子晶体（如蒽、并五苯）、稀有气体固体（固态 Ar、Xe）和碱卤化物中，电子与空穴被紧紧束缚在同一个分子或原胞内（$a_{\\text{ex}} \\lesssim a$，束缚能可达 $0.1\\text{–}1\\,\\text{eV}$），称为弗仑克尔（Frenkel）激子。此时连续有效质量近似完全失效，必须用紧束缚表象描述：单个格点的局域电子激发借助分子间偶极–偶极作用（福斯特机制，Förster）或波函数交叠交换作用（德克斯特机制，Dexter）以跃迁矩阵元 $J(\\mathbf{R})$ 在晶格间相干传播，形成色散为 $E(\\mathbf{K})$ 的激子能带。若原胞内含多个不等价分子，偶极耦合还会引起光谱的达维多夫劈裂（Davydov splitting）。",
+     "在互动动画中调节介电常数 $\\varepsilon_r$ 与约化质量 $\\mu^*$，可以连续观察激子从跨越多个晶胞、吸收峰紧贴 $E_g$ 下方的瓦尼尔–莫特极限，收缩为锁定在单格点、深藏禁带内的弗仑克尔极限；调节温度 $T$ 滑块可见当热能 $k_B T$ 超过束缚能 $R_{\\text{ex}}$ 时，体材料瓦尼尔激子迅速热电离、次能隙峰展宽消失，而弗仑克尔激子或单层二维半导体（如单层 $\\text{MoS}_2$、$\\text{WSe}_2$，因层外真空屏蔽大幅减弱使束缚能高达 $0.3\\text{–}0.5\\,\\text{eV}$）在室温下仍保持稳定；调节质心波矢 $K$ 则可追踪激子色散曲线，注意到只有 $K \\approx 0$ 的激子才能与光子直接耦合。",
+     "理论模型的局限与延伸同样关键：首先，当激子束缚能与光学声子能量相当时，需区分静态介电常数 $\\varepsilon_r(0)$ 与高频介电常数 $\\varepsilon_\\infty$，并计入极化子效应；其次，两极限之间还存在电子与空穴分居相邻分子的电荷转移激子（charge-transfer exciton）；最后，在高激发密度下，大量激子彼此屏蔽库仑引力，当激子密度达到莫特密度（$n_{\\text{ex}}^{1/3} a_{\\text{ex}} \\sim 0.25$）时，束缚态瓦解为金属态电子–空穴液滴或等离子体。"
+    ],
+    "equations": [
+     {
+      "name": "瓦尼尔–莫特激子能谱与约化质量",
+      "tex": "E_n(\\mathbf{K}) = E_g - \\frac{R_{\\text{ex}}}{n^2} + \\frac{\\hbar^2 K^2}{2(m_e^* + m_h^*)}, \\qquad \\frac{1}{\\mu^*} = \\frac{1}{m_e^*} + \\frac{1}{m_h^*}",
+      "meaning": "给出瓦尼尔–莫特激子在能隙下方的分立类氢能级及质心平动动能；适用于 $a_{\\text{ex}} \\gg a$ 且导/价带近似抛物线各向同性的低密度弱耦合极限。",
+      "vars": [
+       [
+        "E_n(\\mathbf{K})",
+        "主量子数 $n$、质心波矢 $\\mathbf{K}$ 的激子能量",
+        "\\text{eV}"
+       ],
+       [
+        "R_{\\text{ex}}",
+        "激子里德伯（$n=1$ 基态束缚能）",
+        "\\text{meV}\\text{ 或 }\\text{eV}"
+       ],
+       [
+        "n",
+        "主量子数（$1, 2, 3, \\dots$）",
+        "1"
+       ],
+       [
+        "\\mu^*",
+        "电子–空穴约化有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "\\mathbf{K}",
+        "激子质心波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "瓦尼尔–莫特激子束缚能与玻尔半径",
+      "tex": "R_{\\text{ex}} = \\frac{\\mu^*}{m_0 \\varepsilon_r^2}\\,\\mathrm{Ry}, \\qquad a_{\\text{ex}} = \\varepsilon_r \\frac{m_0}{\\mu^*} a_B",
+      "meaning": "与浅施主公式同构，但电子有效质量 $m_e^*$ 被更小的约化质量 $\\mu^*$ 取代，因此同一半导体中激子束缚能通常小于浅施主电离能、半径更大。",
+      "vars": [
+       [
+        "a_{\\text{ex}}",
+        "激子有效玻尔半径",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_r",
+        "有效相对介电常数",
+        "1"
+       ],
+       [
+        "\\mathrm{Ry}",
+        "里德伯能量（$13.6\\,\\text{eV}$）",
+        "\\text{eV}"
+       ],
+       [
+        "a_B",
+        "氢原子玻尔半径（$0.0529\\,\\text{nm}$）",
+        "\\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "弗仑克尔激子紧束缚能带",
+      "tex": "E(\\mathbf{K}) = E_0 + \\Delta + \\sum_{\\mathbf{R} \\neq 0} J(\\mathbf{R}) e^{i\\mathbf{K}\\cdot\\mathbf{R}}",
+      "meaning": "描述强束缚分子激子通过格点间耦合 $J(\\mathbf{R})$ 形成的相干激发能带；在一维最近邻近似下简化为 $E(K) = E_{\\text{loc}} + 2J\\cos(Ka)$。适用于波函数交叠很小、单格点激发清晰可辨的弱屏蔽晶体。",
+      "vars": [
+       [
+        "E_0",
+        "孤立分子或原子的电子激发能",
+        "\\text{eV}"
+       ],
+       [
+        "\\Delta",
+        "晶体环境静移（溶剂化/范德华位移）",
+        "\\text{eV}"
+       ],
+       [
+        "J(\\mathbf{R})",
+        "相距 $\\mathbf{R}$ 的格点间激发转移矩阵元",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{R}",
+        "晶格矢量",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从电子（坐标 $\\mathbf{r}_e$）和空穴（坐标 $\\mathbf{r}_h$）的有效质量二体哈密顿量出发：$H = E_g - \\frac{\\hbar^2}{2m_e^*}\\nabla_e^2 - \\frac{\\hbar^2}{2m_h^*}\\nabla_h^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r |\\mathbf{r}_e - \\mathbf{r}_h|}$。",
+     "引入质心坐标 $\\mathbf{R}_c = \\frac{m_e^*\\mathbf{r}_e + m_h^*\\mathbf{r}_h}{m_e^* + m_h^*}$ 与相对坐标 $\\mathbf{r} = \\mathbf{r}_e - \\mathbf{r}_h$，定义总质量 $M = m_e^* + m_h^*$ 与约化质量 $\\mu^* = \\frac{m_e^* m_h^*}{m_e^* + m_h^*}$。",
+     "哈密顿量严格分离为质心自由运动与相对运动两部分：$H = E_g - \\frac{\\hbar^2}{2M}\\nabla_{\\mathbf{R}_c}^2 + \\left(-\\frac{\\hbar^2}{2\\mu^*}\\nabla_{\\mathbf{r}}^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r r}\\right)$。",
+     "作分离变量 $\\Psi(\\mathbf{R}_c, \\mathbf{r}) = e^{i\\mathbf{K}\\cdot\\mathbf{R}_c}\\phi_{nlm}(\\mathbf{r})$，质心部分给出平动动能 $\\frac{\\hbar^2 K^2}{2M}$，相对部分与标度化氢原子完全同构，立刻得到瓦尼尔–莫特能谱 $E_n(\\mathbf{K}) = E_g - \\frac{R_{\\text{ex}}}{n^2} + \\frac{\\hbar^2 K^2}{2M}$。",
+     "转向强束缚极限（弗仑克尔激子）：设 $|n\\rangle$ 表示仅第 $n$ 个格点处于分子激发态而其余格点处于基态的局域态，格点间偶极或交换耦合矩阵元为 $J(\\mathbf{R}_m - \\mathbf{R}_n) = \\langle m | H_{\\text{int}} | n \\rangle$。",
+     "由晶格平移对称性构造布洛赫叠加态 $|\\mathbf{K}\\rangle = \\frac{1}{\\sqrt{N}}\\sum_n e^{i\\mathbf{K}\\cdot\\mathbf{R}_n} |n\\rangle$，直接求期望值 $\\langle \\mathbf{K} | H | \\mathbf{K} \\rangle$ 即得弗仑克尔激子能带 $E(\\mathbf{K}) = E_0 + \\Delta + \\sum_{\\mathbf{R} \\neq 0} J(\\mathbf{R}) e^{i\\mathbf{K}\\cdot\\mathbf{R}}$。"
+    ],
+    "example": "计算体材料 GaAs 中瓦尼尔–莫特激子的束缚能与半径，并判断其室温稳定性。取 $m_e^* = 0.067\\,m_0$、重空穴有效质量 $m_h^* = 0.45\\,m_0$、$\\varepsilon_r = 12.9$。先求约化质量：$\\frac{1}{\\mu^*} = \\frac{1}{0.067} + \\frac{1}{0.45} = 14.93 + 2.22 = 17.15\\,m_0^{-1}$，得 $\\mu^* = 0.0583\\,m_0$。由此算得激子束缚能 $R_{\\text{ex}} = \\frac{0.0583}{12.9^2} \\times 13.6\\,\\text{eV} = 4.8\\,\\text{meV}$（实验值为 $4.2\\,\\text{meV}$），激子玻尔半径 $a_{\\text{ex}} = \\frac{12.9}{0.0583} \\times 0.0529\\,\\text{nm} = 11.7\\,\\text{nm}$，跨越约 $21$ 个 GaAs 晶格常数（$a = 0.565\\,\\text{nm}$），远大于单胞尺寸。与室温热能 $k_B T = 25.9\\,\\text{meV}$ 相比，$R_{\\text{ex}} \\ll k_B T$，因此体材料 GaAs 的激子在室温下极易热解离，必须在低温（如 $T \\lesssim 50\\,\\text{K}$ 或液氦温度 $4.2\\,\\text{K}$）下才能观察到尖锐的激子吸收峰；相比之下，单层 $\\text{MoS}_2$（$R_{\\text{ex}} \\sim 0.4\\,\\text{eV}$）和有机晶体蒽中的弗仑克尔激子（$E_b \\sim 0.5\\text{–}1\\,\\text{eV}$）远大于 $26\\,\\text{meV}$，在室温下异常稳定。",
+    "numbers": "瓦尼尔–莫特激子：$R_{\\text{ex}}$ 典型值 Ge（$4.1\\,\\text{meV}$）、GaAs（$4.2\\,\\text{meV}$）、Si（$14.7\\,\\text{meV}$）、CdS（$29\\,\\text{meV}$）、ZnO（$60\\,\\text{meV}$）、$\\text{Cu}_2\\text{O}$（$\\sim 140\\,\\text{meV}$），$a_{\\text{ex}} \\sim 1\\text{–}15\\,\\text{nm}$；二维单层 $\\text{MoS}_2$（$300\\text{–}500\\,\\text{meV}$）；弗仑克尔激子（蒽、固态 Ar、NaCl）：$E_b \\sim 0.3\\text{–}2\\,\\text{eV}$，$a_{\\text{ex}} \\lesssim 0.5\\,\\text{nm}$。",
+    "history": "1931 年苏联物理学家雅科夫·弗仑克尔（Yakov Frenkel）为解释绝缘体在无光电导条件下吸收光能的现象，首次提出并命名了“激子”概念（紧束缚极限）。随后格雷戈里·瓦尼尔（1937）与内维尔·莫特（1938）建立了半导体中的弱束缚类氢激子理论；1952 年格罗斯与卡雷耶夫在 $\\text{Cu}_2\\text{O}$ 晶体中清晰测出次能隙类氢里德伯吸收线，使激子成为凝聚态光学研究的基石。",
+    "applications": "有机发光二极管（OLED）与有机太阳电池的能量输运和解离由弗仑克尔激子主导，而量子阱激光器、单层过渡金属硫族化物（TMDC）谷电子器件及微腔激子–极化激元激光器则充分利用了瓦尼尔–莫特激子的强光–物质耦合特性。",
+    "misconceptions": [
+     "误区：“只要吸收了能量略低于 $E_g$ 的光子产生了激子，半导体就会立刻导电。” 纠正：激子是电中性的电子–空穴束缚对，它只搬运能量而不搬运净电荷；只有当激子受热、强电场或异质结界面驱动解离成自由电子与自由空穴后，才产生光电导。",
+     "误区：“瓦尼尔–莫特激子与弗仑克尔激子是两种完全不同的粒子。” 纠正：二者物理本质完全相同，都是电子–空穴库仑束缚态，只是在晶格介电屏蔽强弱与能带宽度两个极端参数下的表现极限，自然界中还存在介于两者之间的中间型及电荷转移激子。",
+     "误区：“在同一种半导体里，瓦尼尔–莫特激子的束缚能和浅施主电离能一样大。” 纠正：施主离子钉扎在晶格上质量可视为无穷大，进入公式的是 $m_e^*$；激子中电子和空穴共同运动，进入公式的是更小的约化质量 $\\mu^* < m_e^*$，因此 $R_{\\text{ex}} < E_d$ 且 $a_{\\text{ex}} > a_B^*$。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么半导体在低温下可以强烈吸收能量略小于禁带宽度 $E_g$ 的光子，却几乎不伴随直流光电导？",
+      "options": [
+       "因为这些光子直接被晶格声子吸收变成了热量",
+       "因为光子激发的是能量位于 $E_g$ 下方的电中性束缚电子–空穴对（激子），它输运能量但不携带净电荷",
+       "因为空穴在低温下质量变为零",
+       "因为泡利不相容原理禁止光生载流子在电场中加速"
+      ],
+      "answer": 1,
+      "explain": "库仑吸引把电子和空穴束缚在 $E_g - R_{\\text{ex}}/n^2$ 的分立能级上。激子整体呈电中性，在外加弱直流电场下不产生净电流，除非经热或电场作用解离为自由载流子。"
+     },
+     {
+      "q": "以下哪种材料特征最有利于形成高度局域的弗仑克尔（Frenkel）激子，而非大半径的瓦尼尔–莫特激子？",
+      "options": [
+       "高介电常数 $\\varepsilon_r$ 与很小的载流子有效质量（如 GaAs）",
+       "低介电常数 $\\varepsilon_r$ 与很窄的电子能带/大有效质量（如分子晶体或固态稀有气体）",
+       "高密度自由电子气（如金属钠）",
+       "极窄的直接禁带（如 InSb）"
+      ],
+      "answer": 1,
+      "explain": "当 $\\varepsilon_r$ 很小且有效质量很大时，库仑屏蔽微弱、动能局域化代价低，公式 $a_{\\text{ex}} = \\varepsilon_r (m_0/\\mu^*) a_B$ 缩减到晶格常数甚至单个分子尺寸以内，进入弗仑克尔激子极限。"
+     },
+     {
+      "q": "在同一种各向同性直接带隙半导体（已知 $m_e^* < m_h^*$）中，瓦尼尔–莫特激子的束缚能 $R_{\\text{ex}}$ 和半径 $a_{\\text{ex}}$ 与浅施主的 $E_d$、$a_B^*$ 相比如何？",
+      "options": [
+       "$R_{\\text{ex}} > E_d$ 且 $a_{\\text{ex}} < a_B^*$",
+       "$R_{\\text{ex}} = E_d$ 且 $a_{\\text{ex}} = a_B^*$",
+       "$R_{\\text{ex}} < E_d$ 且 $a_{\\text{ex}} > a_B^*$",
+       "两者之间没有确定的大小关系"
+      ],
+      "answer": 2,
+      "explain": "施主核静止在格点上，束缚能正比于 $m_e^*$；激子中电子与空穴绕共同质心运动，必须用约化质量 $\\mu^* = m_e^* m_h^*/(m_e^* + m_h^*) < m_e^*$ 替代 $m_e^*$，故 $R_{\\text{ex}} < E_d$ 而 $a_{\\text{ex}} > a_B^*$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "An exciton is an electrically neutral bound quasiparticle formed by the Coulomb attraction between a conduction electron and a valence hole, appearing as a large-radius hydrogenic Wannier–Mott exciton in strongly screened semiconductors and as a tightly localized Frenkel exciton in weakly screened molecular crystals and wide-gap insulators.",
+    "analogy": "Picture a Wannier–Mott exciton as a pair of dancers (electron and hole) spinning across a crowded ballroom (the crystal) connected by a long elastic cord—heavy screening from the surrounding crowd lets them orbit many steps apart while gliding together across the floor. A Frenkel exciton is more like an excited spark confined to a single molecule that hands its excitation energy off to neighboring molecules like a relay baton via dipole coupling. The analogy breaks down because an exciton is a coherent many-electron elementary excitation rather than two classical spheres; at low density it behaves approximately like a boson (capable of forming polaritons or condensates), whereas at high density fermionic Pauli exclusion between constituent electrons and holes takes over and dissolves excitons into an electron–hole plasma.",
+    "principle": [
+     "In independent-electron band theory, optical absorption in a semiconductor or insulator should begin abruptly at $\\hbar\\omega = E_g$. In reality, a photoexcited conduction electron and the valence hole it leaves behind attract each other through the screened Coulomb potential $-e^2/(4\\pi\\varepsilon_0\\varepsilon_r |\\mathbf{r}_e - \\mathbf{r}_h|)$. This two-body interaction binds them into a charge-neutral quasiparticle—an exciton—whose energy lies inside the band gap. Because an exciton carries no net charge, it transports excitation energy through the crystal without contributing to DC photoconductivity until it dissociates.",
+     "In covalently or weakly ionic semiconductors with large dielectric constant ($\\varepsilon_r \\sim 7\\text{–}16$) and small effective masses (e.g., GaAs, Si, Ge, $\\text{Cu}_2\\text{O}$), the electron–hole orbit spans many lattice constants ($a_{\\text{ex}} \\gg a$). These are Wannier–Mott excitons. Within the effective-mass approximation, the two-body Schrödinger equation separates cleanly into center-of-mass motion (total mass $M = m_e^* + m_h^*$, wavevector $\\mathbf{K}$) and hydrogen-like relative motion governed by the reduced effective mass $\\mu^* = (m_e^{*-1} + m_h^{*-1})^{-1}$. The resulting spectrum forms a Rydberg series $E_n(\\mathbf{K}) = E_g - R_{\\text{ex}}/n^2 + \\hbar^2 K^2/(2M)$ just below $E_g$, producing sharp sub-gap absorption peaks (observed up to $n > 20$ in $\\text{Cu}_2\\text{O}$) that merge smoothly into a Sommerfeld-enhanced continuum at $\\hbar\\omega \\ge E_g$.",
+     "In organic molecular crystals (anthracene, pentacene), rare-gas solids (solid Ar, Xe), and wide-gap alkali halides where dielectric screening is weak ($\\varepsilon_r \\sim 2\\text{–}5$) and electronic bands are narrow (large $m^*$), the electron and hole remain tightly bound on the same molecule or unit cell ($a_{\\text{ex}} \\lesssim a$, binding energies $0.1\\text{–}1\\,\\text{eV}$). These are Frenkel excitons. Here the continuum effective-mass picture breaks down, and a tight-binding description takes over: an intra-molecular excitation hops coherently from site to site via dipole–dipole (Förster) or exchange (Dexter) coupling $J(\\mathbf{R})$, forming an exciton band $E(\\mathbf{K})$. When a unit cell contains more than one inequivalent molecule, intermolecular dipole coupling splits the absorption line into multiple components (Davydov splitting).",
+     "In the interactive simulation, varying the dielectric constant $\\varepsilon_r$ and reduced mass $\\mu^*$ continuously interpolates between the wide-orbit Wannier–Mott limit (shallow Rydberg lines hugging $E_g$) and the compact Frenkel limit (deeply bound single-site excitation propagating via $J$). Raising the temperature knob $T$ broadens and ionizes bulk Wannier excitons once $k_B T \\gtrsim R_{\\text{ex}}$, whereas Frenkel excitons—and 2D monolayer semiconductors like $\\text{MoS}_2$ or $\\text{WSe}_2$, where reduced environmental screening boosts binding energies to $0.3\\text{–}0.5\\,\\text{eV}$—remain bound well above $300\\,\\text{K}$. Sweeping center-of-mass wavevector $K$ traces the exciton dispersion, illustrating why direct optical transitions probe only the $K \\approx 0$ region.",
+     "Several physical subtleties bound these two limiting models. When $R_{\\text{ex}}$ approaches optical phonon energies, one must interpolate between the static permittivity $\\varepsilon_r(0)$ and high-frequency permittivity $\\varepsilon_\\infty$ and include polaron dressing. Intermediate charge-transfer excitons, with electron and hole on adjacent molecules, bridge the Frenkel and Wannier–Mott regimes. Finally, at intense optical pumping, mutual screening among excitons weakens their binding until, near the Mott density ($n_{\\text{ex}}^{1/3} a_{\\text{ex}} \\sim 0.25$), bound excitons collapse into a metallic electron–hole plasma or liquid."
+    ],
+    "equations": [
+     {
+      "name": "Wannier–Mott exciton dispersion & reduced mass",
+      "tex": "E_n(\\mathbf{K}) = E_g - \\frac{R_{\\text{ex}}}{n^2} + \\frac{\\hbar^2 K^2}{2(m_e^* + m_h^*)}, \\qquad \\frac{1}{\\mu^*} = \\frac{1}{m_e^*} + \\frac{1}{m_h^*}",
+      "meaning": "Discrete hydrogenic levels below $E_g$ plus center-of-mass kinetic energy. Valid in the low-density, large-radius limit ($a_{\\text{ex}} \\gg a$) for parabolic isotropic bands.",
+      "vars": [
+       [
+        "E_n(\\mathbf{K})",
+        "Exciton energy for principal quantum number $n$ and wavevector $\\mathbf{K}$",
+        "\\text{eV}"
+       ],
+       [
+        "R_{\\text{ex}}",
+        "Exciton Rydberg ($n=1$ binding energy)",
+        "\\text{meV}\\text{ or }\\text{eV}"
+       ],
+       [
+        "n",
+        "Principal quantum number ($1, 2, 3, \\dots$)",
+        "1"
+       ],
+       [
+        "\\mu^*",
+        "Electron–hole reduced effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "\\mathbf{K}",
+        "Center-of-mass wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Wannier–Mott binding energy & Bohr radius",
+      "tex": "R_{\\text{ex}} = \\frac{\\mu^*}{m_0 \\varepsilon_r^2}\\,\\mathrm{Ry}, \\qquad a_{\\text{ex}} = \\varepsilon_r \\frac{m_0}{\\mu^*} a_B",
+      "meaning": "Same scaling as a shallow hydrogenic donor, except $m_e^*$ is replaced by the smaller reduced mass $\\mu^*$; hence in a given host an exciton is typically less tightly bound and larger than a shallow donor.",
+      "vars": [
+       [
+        "a_{\\text{ex}}",
+        "Exciton effective Bohr radius",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_r",
+        "Effective relative permittivity",
+        "1"
+       ],
+       [
+        "\\mathrm{Ry}",
+        "Rydberg energy ($13.6\\,\\text{eV}$)",
+        "\\text{eV}"
+       ],
+       [
+        "a_B",
+        "Vacuum Bohr radius ($0.0529\\,\\text{nm}$)",
+        "\\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "Frenkel exciton tight-binding band",
+      "tex": "E(\\mathbf{K}) = E_0 + \\Delta + \\sum_{\\mathbf{R} \\neq 0} J(\\mathbf{R}) e^{i\\mathbf{K}\\cdot\\mathbf{R}}",
+      "meaning": "Describes a coherent band of localized molecular excitations hopping via inter-site transfer integral $J(\\mathbf{R})$; in a 1D nearest-neighbor chain this simplifies to $E(K) = E_{\\text{loc}} + 2J\\cos(Ka)$. Valid when site wavefunctions overlap only weakly.",
+      "vars": [
+       [
+        "E_0",
+        "Isolated molecular or atomic excitation energy",
+        "\\text{eV}"
+       ],
+       [
+        "\\Delta",
+        "Crystal environment shift (van der Waals / gas-to-crystal shift)",
+        "\\text{eV}"
+       ],
+       [
+        "J(\\mathbf{R})",
+        "Excitation transfer matrix element at lattice vector $\\mathbf{R}$",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{R}",
+        "Lattice translation vector",
+        "\\text{m}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the two-body effective-mass Hamiltonian for a conduction electron at $\\mathbf{r}_e$ and a valence hole at $\\mathbf{r}_h$: $H = E_g - \\frac{\\hbar^2}{2m_e^*}\\nabla_e^2 - \\frac{\\hbar^2}{2m_h^*}\\nabla_h^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r |\\mathbf{r}_e - \\mathbf{r}_h|}$.",
+     "Transform to center-of-mass coordinate $\\mathbf{R}_c = \\frac{m_e^*\\mathbf{r}_e + m_h^*\\mathbf{r}_h}{m_e^* + m_h^*}$ and relative coordinate $\\mathbf{r} = \\mathbf{r}_e - \\mathbf{r}_h$, with total mass $M = m_e^* + m_h^*$ and reduced mass $\\mu^* = \\frac{m_e^* m_h^*}{m_e^* + m_h^*}$.",
+     "The Hamiltonian separates exactly into center-of-mass translation and relative Coulomb motion: $H = E_g - \\frac{\\hbar^2}{2M}\\nabla_{\\mathbf{R}_c}^2 + \\left(-\\frac{\\hbar^2}{2\\mu^*}\\nabla_{\\mathbf{r}}^2 - \\frac{e^2}{4\\pi\\varepsilon_0\\varepsilon_r r}\\right)$.",
+     "With the product ansatz $\\Psi(\\mathbf{R}_c, \\mathbf{r}) = e^{i\\mathbf{K}\\cdot\\mathbf{R}_c}\\phi_{nlm}(\\mathbf{r})$, the center of mass contributes $\\frac{\\hbar^2 K^2}{2M}$ while the relative equation is a rescaled hydrogen atom, giving $E_n(\\mathbf{K}) = E_g - \\frac{R_{\\text{ex}}}{n^2} + \\frac{\\hbar^2 K^2}{2M}$.",
+     "In the opposite tightly bound (Frenkel) limit, define $|n\\rangle$ as the state with only molecule $n$ electronically excited and all others in the ground state, coupled across sites by $J(\\mathbf{R}_m - \\mathbf{R}_n) = \\langle m | H_{\\text{int}} | n \\rangle$.",
+     "By lattice translation invariance, form Bloch states $|\\mathbf{K}\\rangle = \\frac{1}{\\sqrt{N}}\\sum_n e^{i\\mathbf{K}\\cdot\\mathbf{R}_n}|n\\rangle$; taking the expectation value $\\langle \\mathbf{K} | H | \\mathbf{K} \\rangle$ directly yields the Frenkel exciton dispersion $E(\\mathbf{K}) = E_0 + \\Delta + \\sum_{\\mathbf{R} \\neq 0} J(\\mathbf{R}) e^{i\\mathbf{K}\\cdot\\mathbf{R}}$."
+    ],
+    "example": "Calculate the Wannier–Mott exciton binding energy and radius in bulk GaAs ($m_e^* = 0.067\\,m_0$, heavy-hole mass $m_h^* = 0.45\\,m_0$, $\\varepsilon_r = 12.9$) and assess its room-temperature stability. First find the reduced mass: $\\frac{1}{\\mu^*} = \\frac{1}{0.067} + \\frac{1}{0.45} = 14.93 + 2.22 = 17.15\\,m_0^{-1}$, so $\\mu^* = 0.0583\\,m_0$. The binding energy is $R_{\\text{ex}} = \\frac{0.0583}{12.9^2} \\times 13.6\\,\\text{eV} = 4.8\\,\\text{meV}$ (measured: $4.2\\,\\text{meV}$), and the exciton Bohr radius is $a_{\\text{ex}} = \\frac{12.9}{0.0583} \\times 0.0529\\,\\text{nm} = 11.7\\,\\text{nm}$—spanning roughly $21$ GaAs lattice constants ($a = 0.565\\,\\text{nm}$). Because $R_{\\text{ex}} \\ll k_B T = 25.9\\,\\text{meV}$ at $300\\,\\text{K}$, bulk GaAs excitons thermally dissociate at room temperature and require cryogenic cooling ($T \\lesssim 50\\,\\text{K}$, e.g. $4.2\\,\\text{K}$) for sharp excitonic peaks to appear. By contrast, monolayer $\\text{MoS}_2$ ($R_{\\text{ex}} \\sim 0.4\\,\\text{eV}$) and Frenkel excitons in anthracene ($E_b \\sim 0.5\\text{–}1\\,\\text{eV}$) have binding energies far exceeding $26\\,\\text{meV}$ and remain robust at room temperature.",
+    "numbers": "Wannier–Mott $R_{\\text{ex}}$: Ge ($4.1\\,\\text{meV}$), GaAs ($4.2\\,\\text{meV}$), Si ($14.7\\,\\text{meV}$), CdS ($29\\,\\text{meV}$), ZnO ($60\\,\\text{meV}$), $\\text{Cu}_2\\text{O}$ ($\\sim 140\\,\\text{meV}$), with $a_{\\text{ex}} \\sim 1\\text{–}15\\,\\text{nm}$; 2D monolayer $\\text{MoS}_2$ ($300\\text{–}500\\,\\text{meV}$); Frenkel excitons (anthracene, solid Ar, NaCl): $E_b \\sim 0.3\\text{–}2\\,\\text{eV}$, $a_{\\text{ex}} \\lesssim 0.5\\,\\text{nm}$.",
+    "history": "In 1931 Yakov Frenkel proposed and named the exciton to explain how insulating crystals can absorb light without becoming photoconductive, formulating the tightly bound limit. Gregory Wannier (1937) and Nevill Mott (1938) independently developed the weakly bound hydrogenic semiconductor model, and in 1952 E. F. Gross and N. A. Karryev observed the classic sub-gap hydrogenic Rydberg series in $\\text{Cu}_2\\text{O}$, cementing excitons as a central theme of solid-state optics.",
+    "applications": "Frenkel exciton diffusion and interface dissociation govern organic LEDs (OLEDs) and organic photovoltaics, while strong Wannier–Mott light–matter coupling drives quantum-well lasers, monolayer TMDC valleytronic devices, and microcavity exciton–polariton lasers.",
+    "misconceptions": [
+     "Misconception: \"Absorbing a sub-gap photon to create an exciton immediately generates DC photoconductivity.\" Correction: An exciton is an electrically neutral bound pair that carries energy but zero net charge; it contributes to current only after thermal, electric-field, or heterojunction dissociation into free electrons and holes.",
+     "Misconception: \"Wannier–Mott and Frenkel excitons are fundamentally different particles.\" Correction: Both are Coulomb-bound electron–hole excitations; they simply represent opposite limits of dielectric screening and bandwidth, bridged in real materials by intermediate and charge-transfer excitons.",
+     "Misconception: \"In the same semiconductor, a Wannier–Mott exciton has the same binding energy as a shallow donor.\" Correction: A donor ion is fixed in the lattice so $m_e^*$ enters $E_d$, whereas both electron and hole move in an exciton, replacing $m_e^*$ with the smaller reduced mass $\\mu^* < m_e^*$ so that $R_{\\text{ex}} < E_d$ and $a_{\\text{ex}} > a_B^*$."
+    ],
+    "quiz": [
+     {
+      "q": "Why can a semiconductor at low temperature absorb photons with energy slightly below $E_g$ without producing immediate DC photoconductivity?",
+      "options": [
+       "Sub-gap photons are absorbed exclusively by lattice phonons as heat",
+       "The photon creates a bound, electrically neutral electron–hole pair (exciton) below $E_g$, which transports energy rather than net electric charge",
+       "Holes have zero effective mass at cryogenic temperatures",
+       "The Pauli exclusion principle prevents photoexcited carriers from accelerating in an electric field"
+      ],
+      "answer": 1,
+      "explain": "Screened Coulomb attraction binds the photoexcited electron and hole into discrete levels at $E_g - R_{\\text{ex}}/n^2$. Because the pair is charge-neutral, it produces no DC current unless dissociated into free carriers."
+     },
+     {
+      "q": "Which combination of material properties most strongly favors a tightly bound Frenkel exciton over a Wannier–Mott exciton?",
+      "options": [
+       "Large dielectric constant $\\varepsilon_r$ and very small effective masses (like GaAs)",
+       "Small dielectric constant $\\varepsilon_r$ and narrow electronic bands / large effective masses (like molecular crystals or solid rare gases)",
+       "High-density free electron gas (like metallic Na)",
+       "Extremely narrow direct band gap (like InSb)"
+      ],
+      "answer": 1,
+      "explain": "Weak dielectric screening (small $\\varepsilon_r$) and heavy carriers (large $\\mu^*$) shrink $a_{\\text{ex}} = \\varepsilon_r (m_0/\\mu^*) a_B$ down to a single molecule or unit cell, placing the system firmly in the Frenkel limit."
+     },
+     {
+      "q": "In the same isotropic direct-gap semiconductor (with $m_e^* < m_h^*$), how do a Wannier–Mott exciton's binding energy $R_{\\text{ex}}$ and radius $a_{\\text{ex}}$ compare to a shallow donor's $E_d$ and $a_B^*$?",
+      "options": [
+       "$R_{\\text{ex}} > E_d$ and $a_{\\text{ex}} < a_B^*$",
+       "$R_{\\text{ex}} = E_d$ and $a_{\\text{ex}} = a_B^*$",
+       "$R_{\\text{ex}} < E_d$ and $a_{\\text{ex}} > a_B^*$",
+       "There is no systematic relationship between them"
+      ],
+      "answer": 2,
+      "explain": "For a fixed donor ion, $E_d \\propto m_e^*$; for a mobile electron–hole pair, $m_e^*$ is replaced by the smaller reduced mass $\\mu^* = m_e^* m_h^*/(m_e^* + m_h^*) < m_e^*$, resulting in a smaller binding energy $R_{\\text{ex}} < E_d$ and a larger radius $a_{\\text{ex}} > a_B^*$."
+     }
+    ]
+   }
+  },
+  "cat": {
+   "semi": {
+    "zh": "半导体凭借 $0.1\\text{–}3\\,\\text{eV}$ 的适中能隙，架起了金属与绝缘体之间最具可调控性的桥梁。热激发跨带跃迁、百万分之一量级的类氢杂质掺杂，以及电子与空穴之间的库仑束缚态（激子），使我们能够在十余个数量级内精确设计材料的载流子浓度与光学响应。本模块从凝聚态多体与统计视角打通半导体核心机制，为深入器件物理奠定微观基础。",
+    "en": "With a modest band gap of $0.1\\text{–}3\\,\\text{eV}$, semiconductors occupy the most tunable middle ground between metals and insulators. Thermal excitation across the gap, parts-per-million hydrogenic doping, and Coulomb-bound electron–hole pairs (excitons) allow carrier densities and optical responses to be engineered across more than ten orders of magnitude. This section develops the essential solid-state mechanisms of semiconductors from statistical mechanics and effective-mass theory."
+   }
+  }
+ }
+}

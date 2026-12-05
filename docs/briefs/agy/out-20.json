@@ -1,0 +1,1362 @@
+{
+ "topic": {
+  "weiss_ferromagnet": {
+   "zh": {
+    "summary": "外斯分子场理论将复杂的量子交换作用近似为与磁化强度成正比的等效内场，以自洽方程简洁地解释了铁磁体的自发磁化、居里温度相变与居里–外斯定律。",
+    "analogy": "可以想象体育场里成千上万名观众决定站起来鼓掌还是坐下：每个人都有随机扰动（热运动），但也强烈倾向于跟随周围人的多数选择（分子场）。当现场躁动程度（温度）低于临界值时，哪怕没有任何主持人号令（外磁场为零），微小的起伏也会被集体正反馈放大，最终全场自发一致地站起来；可一旦躁动太强，集体共识瓦解，必须靠主持人反复号召才能勉强形成局部响应。但这个类比在临界点附近会失效：分子场假设每个人感受的是“全场平均情绪”，忽略了实际上每个人只看紧邻的几个人，因而低估了局域涨落与空间关联对相变温度和临界行为的强烈影响。",
+    "principle": [
+     "在顺磁体中，无外场时各原子的磁矩方向完全随机，热平均磁化强度为零。为了解释铁、钴、镍等铁磁体在零外场下仍能保持宏观自发磁化，皮埃尔·外斯（Pierre Weiss）于1907年提出分子场假设：每个磁矩不仅受到外加磁感应强度 $B$ 的作用，还感受到由晶体中其余所有磁矩产生的等效内场（分子场）$B_{\\text{mf}} = \\mu_0 \\lambda M$，其中 $\\lambda > 0$ 为无量纲分子场常数。从现代量子力学看，这一等效场并非经典的磁偶极–偶极作用（后者比分子场小三四个数量级），而是海森堡交换哈密顿量 $H = -2J_{\\text{ex}}\\sum_{\\langle i,j\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j$ 在平均场近似下的体现：用近邻自旋的统计平均值 $\\langle\\mathbf{S}\\rangle$ 替代涨落的算符 $\\mathbf{S}_j$。",
+     "将总有效场 $B_{\\text{eff}} = B + \\mu_0\\lambda M$ 代入局域磁矩的布里渊函数，便得到磁化强度 $M$ 的自洽方程。当外场 $B = 0$ 时，这一方程的解对应于坐标系中布里渊曲线 $y = B_J(x)$ 与直线 $y = \\frac{k_B T}{n\\mu_0\\lambda g^2\\mu_B^2 J^2}x$ 的交点。拖动交互动画中的温度滑块 $T$ 时，你会看到这条直线的斜率随 $T$ 线性增大：在高温区（$T > T_C$），直线太陡，仅在原点 $M = 0$ 处相交，体系处于无序顺磁态；当 $T$ 降至临界值——居里温度 $T_C$ 时，直线恰好与布里渊曲线在原点相切；继续降温至 $T < T_C$，出现非零交点，体系发生二级相变并产生自发磁化 $M_s(T)$，且随着 $T \\to 0$ 迅速趋近饱和值 $M_s(0) = ng\\mu_B J$。",
+     "若在动画中增大外磁场滑块 $B$，布里渊曲线沿横轴平移，原本在 $T = T_C$ 处的尖锐相变被抹平，顺磁区也出现有限磁化。特别地，在 $T > T_C$ 的弱场区对布里渊函数作线性展开，磁化率服从居里–外斯定律 $\\chi = C/(T - T_C)$，在 $T \\to T_C^+$ 时发散，反映临界点附近微小外场就能诱发巨大的集体磁矩响应。增大交换耦合（或分子场常数 $\\lambda$）滑块则会按比例抬高 $T_C$，使铁磁序在更高温度下保持稳定。",
+     "需要明确平均场近似的适用边界与失效之处。首先，外斯理论忽略了自旋间的空间关联与临界涨落，因此系统性地高估了真实的 $T_C$，并在临界点给出经典平均场临界指数（如 $M \\propto (T_C - T)^\\beta$ 中 $\\beta = 1/2$、$\\chi \\propto (T - T_C)^{-\\gamma}$ 中 $\\gamma = 1$），而真实三维海森堡铁磁体为 $\\beta \\approx 0.365$、$\\gamma \\approx 1.39$。其次，平均场预言在任意维度都存在有限 $T_C$，违背了一维和二维各向同性海森堡模型在有限温度下无长程序（默明–瓦格纳定理）的严格结论。第三，在低温 $T \\ll T_C$ 时，平均场因把单自旋翻转当作独立能隙激发，预言磁化衰减呈指数律 $1 - M(T)/M(0) \\propto e^{-2T_C/T}$，远慢于实验观测到的自旋波（磁振子）所主导的布洛赫 $T^{3/2}$ 定律。最后，外斯模型针对局域磁矩建立，对铁、镍等3d过渡金属中巡游电子贡献的非整数原子磁矩（如 Fe 为 $2.22\\,\\mu_B$）仅能作为唯象描述。"
+    ],
+    "equations": [
+     {
+      "name": "外斯有效场",
+      "tex": "B_{\\text{eff}} = B + \\mu_0 \\lambda M",
+      "meaning": "总有效磁感应强度等于外加磁场与分子场之和；在平均场近似下，海森堡交换对应 $\\mu_0\\lambda = \\frac{2zJ_{\\text{ex}}}{ng^2\\mu_B^2}$。",
+      "vars": [
+       [
+        "B_{\\text{eff}}",
+        "磁矩感受到的总有效磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "B",
+        "外加磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率",
+        "\\text{T}\\cdot\\text{m/A}"
+       ],
+       [
+        "\\lambda",
+        "无量纲外斯分子场常数",
+        "1"
+       ],
+       [
+        "M",
+        "宏观磁化强度",
+        "\\text{A/m}"
+       ]
+      ]
+     },
+     {
+      "name": "布里渊自洽方程",
+      "tex": "\\frac{M}{M_s(0)} = B_J\\!\\left(\\frac{g\\mu_B J (B + \\mu_0\\lambda M)}{k_B T}\\right)",
+      "meaning": "决定任意温度 $T$ 与外场 $B$ 下平衡磁化强度的自洽方程；对 $J = 1/2$ 简化为 $\\tanh(x)$。适用于局域磁矩的平均场模型。",
+      "vars": [
+       [
+        "M_s(0)",
+        "零温饱和磁化强度 $ng\\mu_B J$",
+        "\\text{A/m}"
+       ],
+       [
+        "B_J",
+        "总角动量量子数为 $J$ 的布里渊函数",
+        "1"
+       ],
+       [
+        "g",
+        "朗德 $g$ 因子",
+        "1"
+       ],
+       [
+        "\\mu_B",
+        "玻尔磁子",
+        "\\text{J/T}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "热力学温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "居里温度与交换常数的关系",
+      "tex": "T_C = \\lambda C = \\frac{n\\mu_0\\lambda g^2\\mu_B^2 J(J+1)}{3k_B} = \\frac{2zJ_{\\text{ex}}S(S+1)}{3k_B}",
+      "meaning": "给出铁磁相变的平均场临界温度 $T_C$（末项为纯自旋近邻海森堡模型结果）；因忽略空间涨落，通常会高估真实 $T_C$。",
+      "vars": [
+       [
+        "T_C",
+        "居里温度",
+        "\\text{K}"
+       ],
+       [
+        "C",
+        "无量纲居里常数",
+        "\\text{K}"
+       ],
+       [
+        "n",
+        "单位体积磁性离子数",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "z",
+        "最近邻配位数",
+        "1"
+       ],
+       [
+        "J_{\\text{ex}}",
+        "最近邻海森堡交换积分",
+        "\\text{J}"
+       ],
+       [
+        "S",
+        "自旋量子数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "居里–外斯定律",
+      "tex": "\\chi = \\frac{M}{H} = \\frac{C}{T - T_C} \\quad (T > T_C)",
+      "meaning": "描述铁磁体在居里温度以上顺磁态的磁化率发散行为；严格成立于远离临界区的 $T \\gg T_C$ 弱场区，在贴近 $T_C$ 时受临界涨落修正。",
+      "vars": [
+       [
+        "\\chi",
+        "无量纲体积磁化率",
+        "1"
+       ],
+       [
+        "H",
+        "外加磁场强度 $B/\\mu_0$",
+        "\\text{A/m}"
+       ],
+       [
+        "C",
+        "居里常数",
+        "\\text{K}"
+       ],
+       [
+        "T_C",
+        "居里温度",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从最近邻海森堡哈密顿量出发：$H = -2J_{\\text{ex}}\\sum_{\\langle i,j\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j + g\\mu_B\\sum_i\\mathbf{S}_i\\cdot\\mathbf{B}$（磁矩 $\\boldsymbol{\\mu}_i = -g\\mu_B\\mathbf{S}_i$）。聚焦单个格点 $i$，将其 $z$ 个近邻的自旋算符替换为热平均值 $\\langle\\mathbf{S}\\rangle$，并略去涨落二次项 $(\\mathbf{S}_i-\\langle\\mathbf{S}\\rangle)\\cdot(\\mathbf{S}_j-\\langle\\mathbf{S}\\rangle)$。",
+     "单个自旋的有效哈密顿量化为 $H_i^{\\text{eff}} = g\\mu_B\\mathbf{S}_i\\cdot\\mathbf{B}_{\\text{eff}}$，其中等效场 $\\mathbf{B}_{\\text{eff}} = \\mathbf{B} - \\frac{2zJ_{\\text{ex}}}{g\\mu_B}\\langle\\mathbf{S}\\rangle$。由磁化强度定义 $\\mathbf{M} = -ng\\mu_B\\langle\\mathbf{S}\\rangle$，立即得到外斯分子场 $\\mathbf{B}_{\\text{mf}} = \\frac{2zJ_{\\text{ex}}}{ng^2\\mu_B^2}\\mathbf{M} \\equiv \\mu_0\\lambda\\mathbf{M}$。",
+     "将体系视为处于有效场 $B_{\\text{eff}}$ 中的独立局域磁矩（推广至总角动量 $J$），按正则系综配分函数求热平均，得到自洽方程 $M = ng\\mu_B J B_J(x)$，其中无量纲变量 $x = \\frac{g\\mu_B J(B + \\mu_0\\lambda M)}{k_B T}$。",
+     "在高温或临界点附近 $x \\ll 1$，将布里渊函数泰勒展开至三阶：$B_J(x) = \\frac{J+1}{3J}x - \\frac{(2J+1)^4 - 1}{45(2J)^4}x^3 + O(x^5)$。",
+     "保留线性项得 $M \\approx \\frac{ng^2\\mu_B^2 J(J+1)}{3k_B T}(B + \\mu_0\\lambda M) = \\frac{C}{T}(H + \\lambda M)$，其中居里常数 $C = \\frac{n\\mu_0 g^2\\mu_B^2 J(J+1)}{3k_B}$。移项解出 $T > T_C$ 的磁化率：$\\chi = \\frac{M}{H} = \\frac{C}{T - \\lambda C}$，从而确定临界温度 $T_C = \\lambda C$。",
+     "令外场 $B = 0$ 并保留至 $x^3$ 项，得 $M\\left(1 - \\frac{T_C}{T}\\right) = -\\text{const}\\cdot M^3$。当 $T < T_C$ 且 $T \\to T_C^-$ 时，非零解给出 $M(T) \\propto (T_C - T)^{1/2}$，即平均场临界指数 $\\beta = 1/2$；在 $T = T_C$ 时线性项相消，保留外场项得 $M \\propto B^{1/3}$（$\\delta = 3$）。"
+    ],
+    "example": "估算体心立方铁（BCC Fe）的分子场强度、分子场常数 $\\lambda$ 与近邻交换常数 $J_{\\text{ex}}$。已知 Fe 的实验居里温度 $T_C = 1043\\text{ K}$，晶格常数 $a = 2.866\\text{ Å}$（单胞含2个原子，近邻数 $z = 8$），原子密度 $n = 2/a^3 = 8.50\\times 10^{28}\\text{ m}^{-3}$。为简化，取局域自旋模型 $S = 1, g = 2$（对应 $2\\,\\mu_B$/原子，接近实测 $2.22\\,\\mu_B$），零温饱和磁化强度 $M_s(0) = ng\\mu_B S = 8.50\\times 10^{28}\\times 2\\times 9.274\\times 10^{-24} = 1.58\\times 10^6\\text{ A/m}$。由 $T_C = \\frac{n\\mu_0\\lambda g^2\\mu_B^2 S(S+1)}{3k_B}$，得零温分子场 $B_{\\text{mf}}(0) = \\mu_0\\lambda M_s(0) = \\frac{3k_B T_C}{g\\mu_B(S+1)} = \\frac{3\\times 1.381\\times 10^{-23}\\times 1043}{2\\times 9.274\\times 10^{-24}\\times 2} = 1.16\\times 10^3\\text{ T}$；分子场常数 $\\lambda = \\frac{B_{\\text{mf}}(0)}{\\mu_0 M_s(0)} = \\frac{1164}{4\\pi\\times 10^{-7}\\times 1.58\\times 10^6} \\approx 588$；近邻交换积分 $J_{\\text{ex}} = \\frac{3k_B T_C}{2zS(S+1)} = \\frac{4.32\\times 10^{-20}}{2\\times 8\\times 2} = 1.35\\times 10^{-21}\\text{ J} \\approx 8.4\\text{ meV}$。相比之下，相邻铁原子的经典磁偶极场仅约 $\\frac{\\mu_0(2\\mu_B)}{4\\pi r^3} \\approx 0.12\\text{ T}$，相差近四个数量级。",
+    "numbers": "常见铁磁体居里温度 $T_C$：Co $1388\\text{ K}$、Fe $1043\\text{ K}$、Ni $627\\text{ K}$、Gd $293\\text{ K}$、EuO $69\\text{ K}$；典型分子场 $B_{\\text{mf}} \\sim 10^2\\text{–}10^3\\text{ T}$，分子场常数 $\\lambda \\sim 10^2\\text{–}10^3$，交换常数 $J_{\\text{ex}} \\sim 1\\text{–}20\\text{ meV}$。",
+    "history": "1907年，法国物理学家皮埃尔·外斯在朗之万顺磁理论基础上提出分子场假说与磁畴概念，首次定量解释了铁磁体的居里点相变和室温下未磁化铁块为何对外不显磁性。由于当时尚未建立量子力学，外斯无法解释为何分子场高达上千特斯拉；直到1928年海森堡揭示泡利不相容原理与库仑排斥导致的量子交换作用，分子场的微观起源才水落石出。",
+    "applications": "外斯分子场与居里温度是设计永磁材料（如 $\\text{Nd}_2\\text{Fe}_{14}\\text{B}$，$T_C \\approx 585\\text{ K}$）、软磁变压器铁芯（硅钢）、磁记录介质以及热磁开关与磁制冷（利用 Gd 在室温 $T_C$ 附近的巨大磁热效应）的核心物理依据。",
+    "misconceptions": [
+     "误区：铁磁体中的外斯分子场是相邻原子磁矩之间真实的经典磁偶极场。纠正：两个原子磁矩在晶格间距处的经典偶极场仅约 $0.1\\text{ T}$，对应相变温度不到 $1\\text{ K}$；高达 $10^3\\text{ T}$ 的分子场本质上是静电库仑作用与泡利不相容原理共同产生的量子交换作用的等效表示。",
+     "误区：一块处于 $T < T_C$ 的铁块一定会表现出强大的宏观磁场。纠正：外斯理论同时预言了磁畴的存在——为了降低静磁退磁能，铁块在无外场时分裂为许多内部已达饱和磁化 $M_s(T)$ 但取向各异的磁畴，宏观净磁矩可接近零；外部磁场的作用主要是移动畴壁和转动畴矩。",
+     "误区：在临界温度 $T_C$ 附近，真实铁磁体的自发磁化严格按 $(T_C - T)^{1/2}$ 趋近于零，且 $1/\\chi$ 对 $T$ 呈完美直线。纠正：这是平均场忽略空间涨落的近似结果；实验上 $1/\\chi(T)$ 在 $T_C$ 附近向下弯曲，顺磁居里温度 $\\theta_p$ 往往略高于真实铁磁居里温度 $T_C$，且三维海森堡体系的临界指数为 $\\beta \\approx 0.365$ 而非 $1/2$。"
+    ],
+    "quiz": [
+     {
+      "q": "铁的居里温度约为 $1043\\text{ K}$，按外斯分子场理论估算其等效内场数量级约为多少？",
+      "options": [
+       "$10^{-3}\\text{ T}$",
+       "$0.1\\text{ T}$",
+       "$10^3\\text{ T}$",
+       "$10^7\\text{ T}$"
+      ],
+      "answer": 2,
+      "explain": "由 $B_{\\text{mf}} \\sim \\frac{k_B T_C}{\\mu_B}$，代入 $T_C \\approx 10^3\\text{ K}$ 可得 $B_{\\text{mf}} \\sim 10^3\\text{ T}$，比约 $0.1\\text{ T}$ 的经典磁偶极场大四个数量级。"
+     },
+     {
+      "q": "在外斯分子场图解法中，零外场下随着温度 $T$ 升高，直线 $y = \\frac{k_B T}{n\\mu_0\\lambda g^2\\mu_B^2 J^2}x$ 与布里渊曲线 $y = B_J(x)$ 的交点如何变化？",
+      "options": [
+       "直线斜率变小，非零交点右移，磁化强度增大",
+       "直线斜率变大，非零交点沿曲线向原点移动，在 $T = T_C$ 处与原点重合",
+       "直线上下平移，在 $T = T_C$ 处发生不连续的一级跳变",
+       "直线斜率不变，布里渊曲线幅值随温度线性缩小"
+      ],
+      "answer": 1,
+      "explain": "直线斜率正比于 $T$；升温使直线变陡，非零自发磁化交点连续收缩至原点，在 $T = T_C$ 时直线与 $B_J(x)$ 在原点相切，对应连续二级相变。"
+     },
+     {
+      "q": "下列哪项属于外斯平均场理论的已知失效之处？",
+      "options": [
+       "无法解释为何存在居里–外斯定律 $\\chi = C/(T-T_C)$",
+       "给出低温磁化衰减为指数规律而非磁振子导致的 $T^{3/2}$ 定律",
+       "在 $T > T_C$ 时预言零外场磁化强度不为零",
+       "要求交换积分 $J_{\\text{ex}}$ 必须为负值"
+      ],
+      "answer": 1,
+      "explain": "平均场将热激发视为克服分子场能隙的单自旋翻转，给出低温指数衰减；真实铁磁体存在无能隙的长波自旋波（磁振子），导致布洛赫 $T^{3/2}$ 定律。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Weiss mean-field theory approximates complex quantum exchange interactions as an effective internal field proportional to the magnetization, providing a self-consistent account of spontaneous magnetization, the Curie transition, and the Curie–Weiss law.",
+    "analogy": "Imagine a packed stadium where every spectator feels random restlessness (thermal fluctuations) yet strongly prefers to match the majority posture of the crowd (the molecular field). Below a critical level of restlessness (temperature), even with no announcer giving cues (zero external field), a tiny random tilt gets amplified by positive feedback until the entire stadium spontaneously stands together; above the threshold, collective consensus collapses and an external cue is needed to elicit a partial response. The analogy breaks down near the critical point because Weiss theory assumes each spectator feels the stadium-wide average rather than just their immediate neighbors, thereby neglecting local spatial correlations and fluctuations that strongly alter the true transition temperature and critical exponents.",
+    "principle": [
+     "In a paramagnet, atomic magnetic moments point randomly in zero applied field, yielding zero net magnetization. To explain why ferromagnets such as Fe, Co, and Ni sustain macroscopic spontaneous magnetization in zero field, Pierre Weiss proposed in 1907 that every moment experiences not only the external magnetic flux density $B$, but also an internal molecular field $B_{\\text{mf}} = \\mu_0 \\lambda M$ proportional to the magnetization $M$, with dimensionless molecular-field constant $\\lambda > 0$. From modern quantum mechanics, this internal field is not the classical magnetic dipole–dipole field (which is three to four orders of magnitude too weak), but the mean-field approximation to the Heisenberg exchange Hamiltonian $H = -2J_{\\text{ex}}\\sum_{\\langle i,j\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j$, obtained by replacing fluctuating neighbor spin operators $\\mathbf{S}_j$ with their thermal average $\\langle\\mathbf{S}\\rangle$.",
+     "Substituting the total effective field $B_{\\text{eff}} = B + \\mu_0\\lambda M$ into the Brillouin function for localized moments yields a self-consistent equation for $M(T, B)$. In zero applied field ($B = 0$), graphical solutions correspond to intersections between the Brillouin curve $y = B_J(x)$ and the straight line $y = \\frac{k_B T}{n\\mu_0\\lambda g^2\\mu_B^2 J^2}x$. As you drag the temperature slider $T$ in the interactive animation, you watch the slope of this straight line grow linearly with $T$: for $T > T_C$ the line is too steep and intersects the curve only at the origin ($M = 0$, disordered paramagnet); at $T = T_C$ the line is tangent to $B_J(x)$ at the origin; for $T < T_C$ a non-zero intersection emerges continuously, producing spontaneous magnetization $M_s(T)$ that approaches saturation $M_s(0) = ng\\mu_B J$ as $T \\to 0$.",
+     "Turning up the applied-field slider $B$ shifts the Brillouin curve horizontally, rounding off the sharp phase transition at $T_C$ and inducing finite magnetization in the paramagnetic phase. Expanding $B_J(x)$ to linear order for $T > T_C$ and weak fields yields the Curie–Weiss law $\\chi = C/(T - T_C)$, which diverges as $T \\to T_C^+$ and signals the extreme sensitivity of collective moments near criticality. Increasing the exchange coupling (or $\\lambda$) slider raises $T_C$ proportionally, stabilizing ferromagnetic order to higher temperatures.",
+     "The approximations and limits of Weiss mean-field theory are equally instructive. First, ignoring spatial spin fluctuations systematically overestimates $T_C$ and yields classical mean-field critical exponents ($\\beta = 1/2$ for $M \\propto (T_C - T)^\\beta$, $\\gamma = 1$ for $\\chi \\propto (T - T_C)^{-\\gamma}$) rather than the true 3D Heisenberg values ($\\beta \\approx 0.365$, $\\gamma \\approx 1.39$). Second, mean-field theory predicts a finite $T_C$ in any dimension, violating the Mermin–Wagner theorem that forbids finite-$T$ long-range order in 1D and 2D isotropic Heisenberg ferromagnets. Third, at low temperatures ($T \\ll T_C$), treating excitations as gapped single-spin flips predicts an exponential decay $1 - M(T)/M(0) \\propto e^{-2T_C/T}$, missing the gapless spin-wave (magnon) excitations responsible for Bloch's $T^{3/2}$ law. Finally, the model assumes localized moments and only phenomenologically represents itinerant $3d$ metals like Fe and Ni, whose non-integer moments (e.g., $2.22\\,\\mu_B$/atom in Fe) require band magnetism."
+    ],
+    "equations": [
+     {
+      "name": "Weiss Effective Field",
+      "tex": "B_{\\text{eff}} = B + \\mu_0 \\lambda M",
+      "meaning": "Total effective flux density seen by each moment as the sum of the applied field and the internal molecular field; in mean-field Heisenberg theory, $\\mu_0\\lambda = \\frac{2zJ_{\\text{ex}}}{ng^2\\mu_B^2}$.",
+      "vars": [
+       [
+        "B_{\\text{eff}}",
+        "total effective magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "B",
+        "applied magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability",
+        "\\text{T}\\cdot\\text{m/A}"
+       ],
+       [
+        "\\lambda",
+        "dimensionless Weiss molecular-field constant",
+        "1"
+       ],
+       [
+        "M",
+        "magnetization",
+        "\\text{A/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Brillouin Self-Consistency Equation",
+      "tex": "\\frac{M}{M_s(0)} = B_J\\!\\left(\\frac{g\\mu_B J (B + \\mu_0\\lambda M)}{k_B T}\\right)",
+      "meaning": "Determines equilibrium $M(T,B)$ self-consistently; reduces to $\\tanh(x)$ for $J = 1/2$. Valid within the mean-field localized-moment approximation.",
+      "vars": [
+       [
+        "M_s(0)",
+        "zero-temperature saturation magnetization $ng\\mu_B J$",
+        "\\text{A/m}"
+       ],
+       [
+        "B_J",
+        "Brillouin function for angular momentum $J$",
+        "1"
+       ],
+       [
+        "g",
+        "Landé $g$-factor",
+        "1"
+       ],
+       [
+        "\\mu_B",
+        "Bohr magneton",
+        "\\text{J/T}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Curie Temperature & Exchange Coupling",
+      "tex": "T_C = \\lambda C = \\frac{n\\mu_0\\lambda g^2\\mu_B^2 J(J+1)}{3k_B} = \\frac{2zJ_{\\text{ex}}S(S+1)}{3k_B}",
+      "meaning": "Mean-field critical temperature for ferromagnetic ordering (final expression for spin-only nearest-neighbor Heisenberg exchange); typically overestimates the true $T_C$ by neglecting fluctuations.",
+      "vars": [
+       [
+        "T_C",
+        "Curie temperature",
+        "\\text{K}"
+       ],
+       [
+        "C",
+        "dimensionless Curie constant",
+        "\\text{K}"
+       ],
+       [
+        "n",
+        "number density of magnetic ions",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "z",
+        "nearest-neighbor coordination number",
+        "1"
+       ],
+       [
+        "J_{\\text{ex}}",
+        "nearest-neighbor Heisenberg exchange integral",
+        "\\text{J}"
+       ],
+       [
+        "S",
+        "spin quantum number",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Curie–Weiss Law",
+      "tex": "\\chi = \\frac{M}{H} = \\frac{C}{T - T_C} \\quad (T > T_C)",
+      "meaning": "Paramagnetic susceptibility above $T_C$; valid in weak fields for $T > T_C$, with deviations very close to $T_C$ due to critical fluctuations.",
+      "vars": [
+       [
+        "\\chi",
+        "dimensionless volume magnetic susceptibility",
+        "1"
+       ],
+       [
+        "H",
+        "applied magnetic field strength $B/\\mu_0$",
+        "\\text{A/m}"
+       ],
+       [
+        "C",
+        "Curie constant",
+        "\\text{K}"
+       ],
+       [
+        "T_C",
+        "Curie temperature",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the nearest-neighbor Heisenberg Hamiltonian $H = -2J_{\\text{ex}}\\sum_{\\langle i,j\\rangle}\\mathbf{S}_i\\cdot\\mathbf{S}_j + g\\mu_B\\sum_i\\mathbf{S}_i\\cdot\\mathbf{B}$ (with moment $\\boldsymbol{\\mu}_i = -g\\mu_B\\mathbf{S}_i$). Isolate site $i$, replace each of its $z$ neighbors by the thermal average $\\langle\\mathbf{S}\\rangle$, and drop fluctuation products $(\\mathbf{S}_i - \\langle\\mathbf{S}\\rangle)\\cdot(\\mathbf{S}_j - \\langle\\mathbf{S}\\rangle)$.",
+     "The single-site effective Hamiltonian becomes $H_i^{\\text{eff}} = g\\mu_B\\mathbf{S}_i\\cdot\\mathbf{B}_{\\text{eff}}$ with $\\mathbf{B}_{\\text{eff}} = \\mathbf{B} - \\frac{2zJ_{\\text{ex}}}{g\\mu_B}\\langle\\mathbf{S}\\rangle$. Substituting $\\mathbf{M} = -ng\\mu_B\\langle\\mathbf{S}\\rangle$ identifies the molecular field $\\mathbf{B}_{\\text{mf}} = \\frac{2zJ_{\\text{ex}}}{ng^2\\mu_B^2}\\mathbf{M} \\equiv \\mu_0\\lambda\\mathbf{M}$.",
+     "Evaluating the canonical partition function for independent localized moments (generalized to total angular momentum $J$) in field $B_{\\text{eff}}$ yields $M = ng\\mu_B J B_J(x)$, where $x = \\frac{g\\mu_B J(B + \\mu_0\\lambda M)}{k_B T}$.",
+     "For $x \\ll 1$ (high $T$ or near $T_C$), expand the Brillouin function to third order: $B_J(x) = \\frac{J+1}{3J}x - \\frac{(2J+1)^4 - 1}{45(2J)^4}x^3 + O(x^5)$.",
+     "Keeping the linear term gives $M \\approx \\frac{ng^2\\mu_B^2 J(J+1)}{3k_B T}(B + \\mu_0\\lambda M) = \\frac{C}{T}(H + \\lambda M)$ with Curie constant $C = \\frac{n\\mu_0 g^2\\mu_B^2 J(J+1)}{3k_B}$. Solving for $M/H$ gives $\\chi = \\frac{C}{T - \\lambda C}$, establishing $T_C = \\lambda C$.",
+     "Setting $B = 0$ and keeping the $x^3$ term yields $M\\left(1 - \\frac{T_C}{T}\\right) = -\\text{const}\\cdot M^3$, so for $T \\to T_C^-$ the spontaneous magnetization scales as $M(T) \\propto (T_C - T)^{1/2}$ ($\\beta = 1/2$); at $T = T_C$ the linear term vanishes, leaving $M \\propto B^{1/3}$ ($\\delta = 3$)."
+    ],
+    "example": "Estimate the Weiss molecular field, molecular-field constant $\\lambda$, and nearest-neighbor exchange $J_{\\text{ex}}$ for BCC iron (Fe). Given $T_C = 1043\\text{ K}$ and lattice constant $a = 2.866\\text{ Å}$ (2 atoms per unit cell, $z = 8$), the atomic density is $n = 2/a^3 = 8.50\\times 10^{28}\\text{ m}^{-3}$. Modeling Fe with $S = 1, g = 2$ ($2\\,\\mu_B$/atom, close to the measured $2.22\\,\\mu_B$) gives $M_s(0) = ng\\mu_B S = 8.50\\times 10^{28}\\times 2\\times 9.274\\times 10^{-24} = 1.58\\times 10^6\\text{ A/m}$. From $T_C = \\frac{n\\mu_0\\lambda g^2\\mu_B^2 S(S+1)}{3k_B}$, the zero-temperature molecular field is $B_{\\text{mf}}(0) = \\mu_0\\lambda M_s(0) = \\frac{3k_B T_C}{g\\mu_B(S+1)} = \\frac{3\\times 1.381\\times 10^{-23}\\times 1043}{2\\times 9.274\\times 10^{-24}\\times 2} = 1.16\\times 10^3\\text{ T}$. This gives $\\lambda = \\frac{B_{\\text{mf}}(0)}{\\mu_0 M_s(0)} = \\frac{1164}{4\\pi\\times 10^{-7}\\times 1.58\\times 10^6} \\approx 588$, and $J_{\\text{ex}} = \\frac{3k_B T_C}{2zS(S+1)} = \\frac{4.32\\times 10^{-20}}{2\\times 8\\times 2} = 1.35\\times 10^{-21}\\text{ J} \\approx 8.4\\text{ meV}$. By contrast, the classical dipolar field from a neighbor is only $\\frac{\\mu_0(2\\mu_B)}{4\\pi r^3} \\approx 0.12\\text{ T}$, nearly four orders of magnitude smaller.",
+    "numbers": "Typical Curie temperatures $T_C$: Co $1388\\text{ K}$, Fe $1043\\text{ K}$, Ni $627\\text{ K}$, Gd $293\\text{ K}$, EuO $69\\text{ K}$; typical Weiss molecular fields $B_{\\text{mf}} \\sim 10^2\\text{–}10^3\\text{ T}$, $\\lambda \\sim 10^2\\text{–}10^3$, exchange $J_{\\text{ex}} \\sim 1\\text{–}20\\text{ meV}$.",
+    "history": "In 1907, French physicist Pierre Weiss extended Langevin's theory of paramagnetism by introducing the internal molecular field and magnetic domains, giving the first quantitative account of the Curie transition and explaining why demagnetized iron appears non-magnetic below $T_C$. The microscopic origin of a $10^3\\text{ T}$ internal field remained a mystery until 1928, when Werner Heisenberg showed it arises from quantum-mechanical Coulomb exchange.",
+    "applications": "Weiss theory and $T_C$ engineering underpin permanent magnets (e.g., $\\text{Nd}_2\\text{Fe}_{14}\\text{B}$, $T_C \\approx 585\\text{ K}$), soft-magnetic transformer cores, magnetic storage media, and magnetocaloric refrigeration near Gd's room-temperature $T_C$.",
+    "misconceptions": [
+     "Misconception: The Weiss molecular field is the real classical magnetic dipole field created by neighboring atoms. Correction: Interatomic magnetic dipole fields are only $\\sim 0.1\\text{ T}$ (ordering temperature $< 1\\text{ K}$); the $\\sim 10^3\\text{ T}$ molecular field is an effective representation of quantum electrostatic exchange governed by the Pauli exclusion principle.",
+     "Misconception: Any piece of iron below $T_C$ must exhibit a strong macroscopic magnetic field. Correction: To minimize magnetostatic stray-field energy, bulk ferromagnets break into magnetic domains, each locally saturated at $M_s(T)$ but oriented in different directions so the net moment can vanish until an external field aligns them.",
+     "Misconception: Real ferromagnets strictly obey $M \\propto (T_C - T)^{1/2}$ and a perfectly linear $1/\\chi$ right down to $T_C$. Correction: Fluctuations neglected by mean-field theory curve $1/\\chi(T)$ downward near $T_C$ (so the extrapolated paramagnetic Weiss temperature $\\theta_p$ slightly exceeds $T_C$) and shift the 3D Heisenberg exponent to $\\beta \\approx 0.365$."
+    ],
+    "quiz": [
+     {
+      "q": "For iron ($T_C = 1043\\text{ K}$), what is the order of magnitude of the Weiss molecular field $B_{\\text{mf}}(0)$?",
+      "options": [
+       "$10^{-3}\\text{ T}$",
+       "$0.1\\text{ T}$",
+       "$10^3\\text{ T}$",
+       "$10^7\\text{ T}$"
+      ],
+      "answer": 2,
+      "explain": "Using $B_{\\text{mf}} \\sim k_B T_C / \\mu_B$ with $T_C \\approx 10^3\\text{ K}$ gives $B_{\\text{mf}} \\sim 10^3\\text{ T}$, roughly $10^4$ times larger than the $\\sim 0.1\\text{ T}$ classical dipole field."
+     },
+     {
+      "q": "In the graphical solution of the zero-field Weiss equation, what happens as the temperature $T$ is raised toward $T_C$?",
+      "options": [
+       "The straight line becomes flatter and the nonzero intersection moves outward",
+       "The straight line becomes steeper and the nonzero intersection slides continuously to the origin, becoming tangent at $T = T_C$",
+       "The straight line shifts vertically, causing a discontinuous first-order jump at $T_C$",
+       "The slope stays constant while the Brillouin curve shrinks linearly with $T$"
+      ],
+      "answer": 1,
+      "explain": "The line's slope is proportional to $T$; warming steepens the line so the spontaneous-magnetization intersection smoothly shrinks to zero at $T = T_C$, marking a continuous second-order phase transition."
+     },
+     {
+      "q": "Which of the following is a well-known failure of Weiss mean-field theory?",
+      "options": [
+       "It cannot derive the Curie–Weiss law $\\chi = C/(T - T_C)$ above $T_C$",
+       "It predicts an exponential low-temperature decay of $M(T)$ rather than the magnon-driven Bloch $T^{3/2}$ law",
+       "It predicts spontaneous magnetization for $T > T_C$ in zero field",
+       "It requires the exchange constant $J_{\\text{ex}}$ to be negative"
+      ],
+      "answer": 1,
+      "explain": "Mean-field theory treats excitations as gapped single-spin flips, giving exponential low-$T$ decay, whereas real ferromagnets host gapless spin waves (magnons) producing Bloch's $T^{3/2}$ law."
+     }
+    ]
+   }
+  },
+  "antiferromagnetism": {
+   "zh": {
+    "summary": "当负交换作用迫使相邻自旋反平行排列时，晶体在奈尔温度 $T_N$ 以下形成两套反向磁化的子晶格：磁矩完全抵消即为反铁磁体，不完全抵消则形成具有宏观净磁矩的亚铁磁体。",
+    "analogy": "设想一块国际象棋棋盘，白格和黑格上的舞者互不喜欢，因此白格舞者一律朝北站、黑格舞者一律朝南站。从远处看，人群的“平均朝向”完全为零（类似反铁磁体没有宏观净磁化），但内部秩序高度森严；如果白格舞者身材比黑格高大（或人数不等），虽然双方仍背道而驰，远观却仍有一支朝北的净余量（亚铁磁体）。这个类比无法涵盖量子涨落与几何阻挫：例如在三角形格子上，三个彼此反铁磁耦合的舞者不可能两两相反，且在量子自旋-1/2体系中，真实的反铁磁基态并非静态的经典“一上一下”奈尔态，而是包含零点自旋涨落的纠缠态。",
+    "principle": [
+     "在许多过渡金属氧化物（如 $\\text{MnO}$、$\\text{NiO}$、$\\text{FeO}$）中，磁性阳离子通过中间氧离子的超交换作用耦合，海森堡交换积分 $J_{\\text{ex}} < 0$，能量偏爱最近邻自旋反平行排列。路易·奈尔（Louis Néel）在1932年将外斯分子场推广至两套相互穿插的等价子晶格 $A$ 与 $B$（如体心立方的顶点与体心）：$A$ 子晶格主要感受到来自 $B$ 子晶格的反向分子场 $-\\mu_0\\lambda M_B$，反之亦然；若进一步计入同一子晶格内部次近邻的耦合 $-\\mu_0\\lambda' M_A$，则两子晶格的有效场为 $B_A = B - \\mu_0\\lambda M_B - \\mu_0\\lambda' M_A$ 与 $B_B = B - \\mu_0\\lambda M_A - \\mu_0\\lambda' M_B$（$\\lambda > 0$）。",
+     "在高温顺磁区（$T > T_N$），两子晶格被外场 $H$ 沿同一方向微弱磁化，总磁化率服从带正号分母的居里–外斯定律 $\\chi = C/(T + \\theta)$，其中顺磁居里温度 $\\theta = C(\\lambda + \\lambda')/2 > 0$（即 $1/\\chi$ 外推至横轴的截距在负温 $-\\theta$ 处）。降温至奈尔温度 $T_N = C(\\lambda - \\lambda')/2$ 时，零外场下出现交错序参量 $L = M_A - M_B \\neq 0$（而 $M_A + M_B = 0$）。在交互动画中拖动温度滑块经过 $T_N$ 时，你会看到磁化率曲线 $\\chi(T)$ 并非发散，而是出现一个尖锐的拐点峰值；若增大子晶格内反铁磁耦合 $\\lambda'$，你会观察到 $\\theta/T_N = (\\lambda+\\lambda')/(\\lambda-\\lambda')$ 显著大于1——这正是真实氧化物（如 $\\text{MnO}$ 的 $\\theta/T_N \\approx 5.3$）中普遍偏离最简模型 $\\theta = T_N$ 的原因。",
+     "在 $T < T_N$ 的有序相中，反铁磁体对外部磁场方向的响应呈显著各向异性。调节动画中的磁场方向滑块：当外场平行于自旋易轴（奈尔矢量方向）时，顺场子晶格接近饱和、逆场子晶格被强分子场锁死，因此平行磁化率 $\\chi_\\parallel(T)$ 随降温单调下降并于 $T \\to 0$ 趋近于零；当外场垂直于易轴时，两套反平行子晶格同时向磁场方向对称倾斜一个小角度 $\\phi$，力矩平衡给出与温度几乎无关的常量垂直磁化率 $\\chi_\\perp = 1/\\lambda = \\chi(T_N)$。对多晶粉末平均后，$\\chi_{\\text{powder}}(0) = \\frac{1}{3}\\chi_\\parallel(0) + \\frac{2}{3}\\chi_\\perp(0) = \\frac{2}{3}\\chi(T_N)$。若沿易轴施加足够强的磁场，体系还会发生“自旋翻转”（spin-flop）转变，使两子晶格突然转至垂直于外场的倾斜构型以降低总能量。",
+     "若两套反平行子晶格的磁性离子种类、价态或格点数目不等（$M_A \\neq M_B$），便形成亚铁磁体（ferrimagnet），典型代表是磁铁矿 $\\text{Fe}_3\\text{O}_4$ 和钇铁石榴石（YIG）。在反尖晶石结构的 $\\text{Fe}_3\\text{O}_4$ 中，四面体 $A$ 位占据1个 $\\text{Fe}^{3+}$（$5\\,\\mu_B$），八面体 $B$ 位占据1个 $\\text{Fe}^{3+}$（$5\\,\\mu_B$）与1个 $\\text{Fe}^{2+}$（$4\\,\\mu_B$）；$A$、$B$ 位间的强反铁磁超交换使两个 $\\text{Fe}^{3+}$ 磁矩相消，留下每个化学式约 $4\\,\\mu_B$ 的净铁磁矩。亚铁磁体在 $T_C$ 以上表现为双曲线型的 $1/\\chi(T)$，在 $T_C$ 以下由于 $M_A(T)$ 与 $M_B(T)$ 随温度衰减速率不同，某些材料还会出现净磁矩为零的补偿温度 $T_{\\text{comp}}$。同样需注意，奈尔平均场忽略了临界涨落、量子零点退磁及三角形/笼目晶格中的几何阻挫。"
+    ],
+    "equations": [
+     {
+      "name": "两子晶格奈尔有效场",
+      "tex": "B_A = B - \\mu_0\\lambda M_B - \\mu_0\\lambda' M_A, \\quad B_B = B - \\mu_0\\lambda M_A - \\mu_0\\lambda' M_B",
+      "meaning": "反铁磁体两子晶格的平均场耦合方程；$\\lambda > 0$ 为子晶格间反铁磁耦合，$\\lambda'$ 为子晶格内次近邻耦合。",
+      "vars": [
+       [
+        "B_A, B_B",
+        "$A, B$ 子晶格所受有效磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "M_A, M_B",
+        "$A, B$ 子晶格的磁化强度",
+        "\\text{A/m}"
+       ],
+       [
+        "\\lambda",
+        "子晶格间分子场常数",
+        "1"
+       ],
+       [
+        "\\lambda'",
+        "子晶格内分子场常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "反铁磁居里–外斯定律",
+      "tex": "\\chi = \\frac{C}{T + \\theta} \\quad (T > T_N), \\qquad \\theta = \\frac{C(\\lambda + \\lambda')}{2}",
+      "meaning": "高温顺磁区的磁化率规律；与铁磁体相反，分母为 $T + \\theta$，表明反铁磁关联抑制均匀磁化响应。",
+      "vars": [
+       [
+        "\\chi",
+        "体积磁化率",
+        "1"
+       ],
+       [
+        "C",
+        "晶体总居里常数",
+        "\\text{K}"
+       ],
+       [
+        "\\theta",
+        "反铁磁居里–外斯温度",
+        "\\text{K}"
+       ],
+       [
+        "T_N",
+        "奈尔温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "奈尔温度与 $\\theta/T_N$ 比值",
+      "tex": "T_N = \\frac{C(\\lambda - \\lambda')}{2}, \\qquad \\frac{\\theta}{T_N} = \\frac{\\lambda + \\lambda'}{\\lambda - \\lambda'}",
+      "meaning": "给出反铁磁有序温度 $T_N$；当仅存在子晶格间耦合（$\\lambda'=0$）时 $\\theta = T_N$，存在反铁磁次近邻耦合（$\\lambda'>0$）时 $\\theta > T_N$。",
+      "vars": [
+       [
+        "T_N",
+        "奈尔温度",
+        "\\text{K}"
+       ],
+       [
+        "\\theta",
+        "顺磁居里–外斯温度",
+        "\\text{K}"
+       ],
+       [
+        "\\lambda, \\lambda'",
+        "子晶格间与子晶格内分子场常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "低温垂直与多晶磁化率",
+      "tex": "\\chi_\\perp = \\frac{1}{\\lambda} = \\chi(T_N), \\qquad \\chi_{\\text{powder}}(T\\to 0) = \\frac{2}{3}\\chi(T_N)",
+      "meaning": "$T < T_N$ 时垂直于易轴的磁化率保持常量，而 $\\chi_\\parallel(T\\to 0)\\to 0$；适用于单轴弱各向异性共线反铁磁体的平均场近似。",
+      "vars": [
+       [
+        "\\chi_\\perp",
+        "垂直于奈尔矢量的磁化率",
+        "1"
+       ],
+       [
+        "\\chi(T_N)",
+        "奈尔温度处的峰值磁化率",
+        "1"
+       ],
+       [
+        "\\chi_{\\text{powder}}",
+        "各向同性多晶平均磁化率",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设反铁磁晶体由两套完全等价的子晶格 $A, B$ 构成，各自占据一半磁性离子，因此各自的居里常数为总居里常数的一半 $C/2$。在 $T > T_N$ 的线性响应区，两子晶格磁化满足 $M_A = \\frac{C}{2T}(H - \\lambda M_B - \\lambda' M_A)$ 与 $M_B = \\frac{C}{2T}(H - \\lambda M_A - \\lambda' M_B)$。",
+     "将两式相加并记总磁化强度 $M = M_A + M_B$，得 $M = \\frac{C}{T}H - \\frac{C(\\lambda+\\lambda')}{2T}M$，整理即得高温居里–外斯定律 $\\chi = \\frac{M}{H} = \\frac{C}{T + \\theta}$，其中 $\\theta = \\frac{C(\\lambda+\\lambda')}{2}$。",
+     "将两式相减并令外场 $H = 0$，记交错磁化 $L = M_A - M_B$，得 $L\\left[1 - \\frac{C(\\lambda - \\lambda')}{2T}\\right] = 0$。当 $T$ 降至 $T_N = \\frac{C(\\lambda - \\lambda')}{2}$ 时括号归零，允许非零反平行自发磁化 $M_A = -M_B$ 出现。",
+     "由此直接给出 $T_N + \\theta = \\lambda C$，故奈尔点处的峰值磁化率为 $\\chi(T_N) = \\frac{C}{T_N + \\theta} = \\frac{1}{\\lambda}$（该结果对任意 $\\lambda'$ 均成立）。",
+     "在 $T < T_N$ 时沿垂直于易轴方向加场 $H$，两子晶格磁矩大小均为 $M_0$，并各向磁场方向倾斜小角 $\\phi$（二者夹角为 $\\pi - 2\\phi$），总磁化 $M = 2M_0\\sin\\phi$。由平衡条件 $\\mathbf{M}_A \\times \\mathbf{B}_A = 0$（注意 $\\mathbf{M}_A \\times (-\\lambda'\\mathbf{M}_A) = 0$）得 $H\\cos\\phi = \\lambda M_0\\sin(\\pi - 2\\phi) = 2\\lambda M_0\\sin\\phi\\cos\\phi$，消去 $\\cos\\phi$ 即得 $\\chi_\\perp = \\frac{2M_0\\sin\\phi}{H} = \\frac{1}{\\lambda} = \\chi(T_N)$。"
+    ],
+    "example": "分析氧化锰（$\\text{MnO}$）的反铁磁分子场常数与奈尔点磁化率。实验测得 $\\text{MnO}$ 的 $T_N = 116\\text{ K}$，顺磁居里–外斯温度 $\\theta = 610\\text{ K}$。$\\text{MnO}$ 为岩盐结构，晶格常数 $a = 4.445\\text{ Å}$（每单胞4个 $\\text{Mn}^{2+}$），离子密度 $n = 4/a^3 = 4.56\\times 10^{28}\\text{ m}^{-3}$；$\\text{Mn}^{2+}$ 具有半满 $3d^5$ 壳层（$S = 5/2, L = 0, g = 2$），故 $g^2 S(S+1) = 35$。总居里常数 $C = \\frac{n\\mu_0 g^2\\mu_B^2 S(S+1)}{3k_B} = \\frac{4.56\\times 10^{28}\\times 4\\pi\\times 10^{-7}\\times 35\\times(9.274\\times 10^{-24})^2}{3\\times 1.381\\times 10^{-23}} = 4.16\\text{ K}$。由 $\\frac{\\theta}{T_N} = \\frac{\\lambda+\\lambda'}{\\lambda-\\lambda'} = \\frac{610}{116} = 5.26$，解得 $\\lambda'/\\lambda = 0.68$，表明面心立方 $\\text{Mn}^{2+}$ 子晶格内的反铁磁耦合非常显著。进一步联立 $\\lambda + \\lambda' = 2\\theta/C = 293$ 与 $\\lambda - \\lambda' = 2T_N/C = 55.8$，得 $\\lambda \\approx 175$、$\\lambda' \\approx 119$，而奈尔温度处的峰值磁化率为 $\\chi(T_N) = 1/\\lambda = 5.7\\times 10^{-3}$。",
+    "numbers": "常见反铁磁体奈尔温度 $T_N$：$\\text{NiO}$ $523\\text{ K}$、$\\text{Cr}$ $311\\text{ K}$、$\\text{FeO}$ $198\\text{ K}$、$\\text{MnO}$ $116\\text{ K}$、$\\text{MnF}_2$ $67\\text{ K}$；常见亚铁磁体居里温度 $T_C$：$\\text{Fe}_3\\text{O}_4$ $858\\text{ K}$、$\\text{Y}_3\\text{Fe}_5\\text{O}_{12}$ (YIG) $560\\text{ K}$。",
+    "history": "1932年法国物理学家路易·奈尔通过两子晶格分子场模型预言了反铁磁性，并在1948年进一步提出亚铁磁理论，成功解释了铁氧体兼具绝缘性与强磁性的奥秘；1949年沙尔（C. G. Shull）利用中子衍射在 $\\text{MnO}$ 中首次直接观测到反铁磁超晶格衍射峰，奈尔因此荣获1970年诺贝尔物理学奖。",
+    "applications": "反铁磁材料（如 $\\text{IrMn}$、$\\text{PtMn}$）通过交换偏置效应钉扎自旋阀与磁隧道结（MRAM、硬盘读头）的参考层，同时也是太赫兹反铁磁自旋电子学的前沿载体；亚铁磁铁氧体（如 YIG、$\\text{MnZn}$ 铁氧体）因高电阻率、低涡流损耗，广泛用于微波隔离器、环行器和高频电感磁芯。",
+    "misconceptions": [
+     "误区：反铁磁体在 $T < T_N$ 时因为净磁化为零，所以它的磁化率也等于零，像完全抗磁体一样。纠正：反铁磁体在 $T < T_N$ 仍有正的顺磁型磁化率，垂直磁化率 $\\chi_\\perp$ 基本保持在峰值 $\\chi(T_N)$，仅平行磁化率 $\\chi_\\parallel$ 在 $T \\to 0$ 时趋近于零。",
+     "误区：在 $1/\\chi$ 对 $T$ 图像中，外推截距给出负值 $-\\theta$，说明体系在负绝对温度发生相变。纠正：$-\\theta$ 只是高温线性外推的几何截距，真实的反铁磁相变发生在正温度 $T_N > 0$；而且由于次近邻耦合或阻挫，$\\theta$ 通常明显大于 $T_N$。",
+     "误区：历史悠久的天然磁石 $\\text{Fe}_3\\text{O}_4$ 属于铁磁体。纠正：$\\text{Fe}_3\\text{O}_4$ 是典型的亚铁磁体，其内部主导交换作用是反铁磁性的，只是四面体位与八面体位磁矩未能完全抵消，才表现出类似铁磁体的宏观自发磁化与磁滞回线。"
+    ],
+    "quiz": [
+     {
+      "q": "在经典两子晶格反铁磁体中，温度从 $T_N$ 降至接近 $0\\text{ K}$ 时，多晶样品的磁化率 $\\chi_{\\text{powder}}$ 如何变化？",
+      "options": [
+       "保持不变，始终等于 $\\chi(T_N)$",
+       "单调下降并趋近于 $\\frac{2}{3}\\chi(T_N)$",
+       "单调下降并趋近于 $0$",
+       "继续上升并在 $0\\text{ K}$ 处发散"
+      ],
+      "answer": 1,
+      "explain": "降温至 $0\\text{ K}$ 时，平行分量 $\\chi_\\parallel \\to 0$，垂直分量 $\\chi_\\perp \\approx \\chi(T_N)$，三维各向同性多晶平均为 $\\frac{1}{3}\\chi_\\parallel + \\frac{2}{3}\\chi_\\perp \\to \\frac{2}{3}\\chi(T_N)$。"
+     },
+     {
+      "q": "在反尖晶石亚铁磁体 $\\text{Fe}_3\\text{O}_4$ 中，每分子式含一个四面体 $A$ 位 $\\text{Fe}^{3+}$（$5\\,\\mu_B$），以及八面体 $B$ 位的一个 $\\text{Fe}^{3+}$（$5\\,\\mu_B$）和一个 $\\text{Fe}^{2+}$（$4\\,\\mu_B$）。由强 $A$-$B$ 反铁磁耦合预言的净磁矩约为多少？",
+      "options": [
+       "$14\\,\\mu_B$",
+       "$5\\,\\mu_B$",
+       "$4\\,\\mu_B$",
+       "$1\\,\\mu_B$"
+      ],
+      "answer": 2,
+      "explain": "$A$ 位的 $5\\,\\mu_B$ 与 $B$ 位中 $\\text{Fe}^{3+}$ 的 $5\\,\\mu_B$ 反平行抵消，净剩 $B$ 位 $\\text{Fe}^{2+}$ 贡献的约 $4\\,\\mu_B$（实验值为 $4.1\\,\\mu_B$）。"
+     },
+     {
+      "q": "为什么真实反铁磁氧化物（如 $\\text{MnO}$）的居里–外斯温度 $\\theta$ 往往远大于奈尔温度 $T_N$？",
+      "options": [
+       "因为实验测量中存在不可避免的铁磁杂质",
+       "因为同一子晶格内部还存在反铁磁次近邻耦合（$\\lambda' > 0$），使 $\\theta/T_N = (\\lambda+\\lambda')/(\\lambda-\\lambda') > 1$",
+       "因为反铁磁体的居里常数 $C$ 为负值",
+       "因为泡利不相容原理禁止 $T_N$ 超过 $\\theta/2$"
+      ],
+      "answer": 1,
+      "explain": "子晶格内反铁磁耦合 $\\lambda' > 0$ 一方面与 $\\lambda$ 叠加压制高温顺磁响应（增大 $\\theta$），另一方面阻碍同子晶格内的平行排列（压低 $T_N$），导致 $\\theta/T_N > 1$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When negative exchange favors antiparallel neighboring spins, a crystal orders below the Néel temperature $T_N$ into two oppositely magnetized sublattices: complete cancellation yields an antiferromagnet, whereas unequal sublattices yield a ferrimagnet with net spontaneous magnetization.",
+    "analogy": "Picture a chessboard where dancers on white squares and black squares dislike facing the same way, so all white-square dancers face north while all black-square dancers face south. From afar the crowd has zero average direction (an antiferromagnet with no net magnetization) despite strict internal order; if the white-square dancers are taller or more numerous than the black-square ones, the two groups still oppose each other yet leave a net northward excess (a ferrimagnet). The analogy misses quantum zero-point fluctuations and geometric frustration: on a triangular lattice, three mutually antiparallel dancers cannot all be satisfied simultaneously, and the true quantum spin-$1/2$ antiferromagnetic ground state is an entangled state rather than a static classical up–down Néel pattern.",
+    "principle": [
+     "In many transition-metal oxides such as $\\text{MnO}$, $\\text{NiO}$, and $\\text{FeO}$, magnetic cations couple via superexchange through intervening oxygen ions with negative Heisenberg exchange ($J_{\\text{ex}} < 0$), favoring antiparallel nearest-neighbor spins. In 1932, Louis Néel extended Weiss mean-field theory to two interpenetrating equivalent sublattices $A$ and $B$: sublattice $A$ feels an opposing molecular field $-\\mu_0\\lambda M_B$ from $B$ (and vice versa). Including an intra-sublattice next-nearest-neighbor coupling $\\lambda'$ yields $B_A = B - \\mu_0\\lambda M_B - \\mu_0\\lambda' M_A$ and $B_B = B - \\mu_0\\lambda M_A - \\mu_0\\lambda' M_B$ (with $\\lambda > 0$).",
+     "In the high-temperature paramagnetic phase ($T > T_N$), both sublattices magnetize weakly along the applied field $H$, giving a Curie–Weiss susceptibility $\\chi = C/(T + \\theta)$ with positive denominator and Weiss temperature $\\theta = C(\\lambda + \\lambda')/2 > 0$ (so $1/\\chi$ extrapolates to $-\\theta$). Upon cooling to the Néel temperature $T_N = C(\\lambda - \\lambda')/2$, a nonzero staggered order parameter $L = M_A - M_B$ develops spontaneously in zero field while $M_A + M_B = 0$. Dragging the temperature slider across $T_N$ in the interactive animation reveals a sharp cusp in $\\chi(T)$ rather than a divergence; increasing the intra-sublattice antiferromagnetic coupling $\\lambda'$ drives the ratio $\\theta/T_N = (\\lambda + \\lambda')/(\\lambda - \\lambda')$ well above unity, explaining why real oxides like $\\text{MnO}$ exhibit $\\theta/T_N \\approx 5.3$.",
+     "Below $T_N$, an antiferromagnet responds anisotropically to an applied field. Rotating the field-angle slider in the animation shows two distinct regimes: for $H$ parallel to the easy (Néel) axis, the aligned sublattice is near saturation while the opposed sublattice is locked by the strong molecular field, so $\\chi_\\parallel(T)$ falls smoothly to zero as $T \\to 0$; for $H$ perpendicular to the easy axis, both sublattices cant symmetrically toward $H$ by a small angle $\\phi$, and torque balance yields a temperature-independent susceptibility $\\chi_\\perp = 1/\\lambda = \\chi(T_N)$. Averaging over random crystal orientations in a powder sample gives $\\chi_{\\text{powder}}(0) = \\frac{1}{3}\\chi_\\parallel(0) + \\frac{2}{3}\\chi_\\perp(0) = \\frac{2}{3}\\chi(T_N)$. Under a sufficiently strong parallel field, a uniaxial antiferromagnet undergoes a spin-flop transition, abruptly rotating its sublattices perpendicular to $H$.",
+     "If the two antiparallel sublattices carry unequal moments or ion densities ($M_A \\neq M_B$), the material is a ferrimagnet, exemplified by magnetite ($\\text{Fe}_3\\text{O}_4$) and yttrium iron garnet (YIG). In inverse-spinel $\\text{Fe}_3\\text{O}_4$, tetrahedral $A$ sites host one $\\text{Fe}^{3+}$ ($5\\,\\mu_B$) while octahedral $B$ sites host one $\\text{Fe}^{3+}$ ($5\\,\\mu_B$) and one $\\text{Fe}^{2+}$ ($4\\,\\mu_B$) per formula unit; strong $A$–$B$ antiferromagnetic superexchange cancels the two $\\text{Fe}^{3+}$ ions, leaving $\\approx 4\\,\\mu_B$ per formula unit. Ferrimagnets display a hyperbolic $1/\\chi(T)$ curve above $T_C$ and can exhibit a compensation temperature $T_{\\text{comp}} < T_C$ where $M_A(T)$ and $M_B(T)$ momentarily cancel. As with Weiss theory, Néel mean-field theory neglects critical fluctuations, quantum zero-point spin reduction, and geometric frustration on non-bipartite lattices."
+    ],
+    "equations": [
+     {
+      "name": "Two-Sublattice Néel Effective Fields",
+      "tex": "B_A = B - \\mu_0\\lambda M_B - \\mu_0\\lambda' M_A, \\quad B_B = B - \\mu_0\\lambda M_A - \\mu_0\\lambda' M_B",
+      "meaning": "Mean-field effective flux densities on sublattices $A$ and $B$, with inter-sublattice antiferromagnetic coupling $\\lambda > 0$ and intra-sublattice coupling $\\lambda'$.",
+      "vars": [
+       [
+        "B_A, B_B",
+        "effective flux density on sublattices $A$ and $B$",
+        "\\text{T}"
+       ],
+       [
+        "M_A, M_B",
+        "sublattice magnetizations",
+        "\\text{A/m}"
+       ],
+       [
+        "\\lambda",
+        "inter-sublattice molecular-field constant",
+        "1"
+       ],
+       [
+        "\\lambda'",
+        "intra-sublattice molecular-field constant",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Antiferromagnetic Curie–Weiss Law",
+      "tex": "\\chi = \\frac{C}{T + \\theta} \\quad (T > T_N), \\qquad \\theta = \\frac{C(\\lambda + \\lambda')}{2}",
+      "meaning": "Paramagnetic susceptibility above $T_N$; the plus sign in $T + \\theta$ reflects antiferromagnetic suppression of uniform magnetization.",
+      "vars": [
+       [
+        "\\chi",
+        "dimensionless volume susceptibility",
+        "1"
+       ],
+       [
+        "C",
+        "total Curie constant of the crystal",
+        "\\text{K}"
+       ],
+       [
+        "\\theta",
+        "antiferromagnetic Curie–Weiss temperature",
+        "\\text{K}"
+       ],
+       [
+        "T_N",
+        "Néel temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Néel Temperature & $\\theta/T_N$ Ratio",
+      "tex": "T_N = \\frac{C(\\lambda - \\lambda')}{2}, \\qquad \\frac{\\theta}{T_N} = \\frac{\\lambda + \\lambda'}{\\lambda - \\lambda'}",
+      "meaning": "Mean-field ordering temperature $T_N$; gives $\\theta = T_N$ when $\\lambda' = 0$ and $\\theta > T_N$ when intra-sublattice coupling is antiferromagnetic ($\\lambda' > 0$).",
+      "vars": [
+       [
+        "T_N",
+        "Néel temperature",
+        "\\text{K}"
+       ],
+       [
+        "\\theta",
+        "paramagnetic Weiss temperature",
+        "\\text{K}"
+       ],
+       [
+        "\\lambda, \\lambda'",
+        "inter- and intra-sublattice molecular-field constants",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Perpendicular & Powder Susceptibility Below $T_N$",
+      "tex": "\\chi_\\perp = \\frac{1}{\\lambda} = \\chi(T_N), \\qquad \\chi_{\\text{powder}}(T\\to 0) = \\frac{2}{3}\\chi(T_N)",
+      "meaning": "Below $T_N$, transverse canting keeps $\\chi_\\perp$ constant while $\\chi_\\parallel(T\\to 0)\\to 0$; valid for collinear antiferromagnets in the mean-field approximation.",
+      "vars": [
+       [
+        "\\chi_\\perp",
+        "susceptibility perpendicular to the Néel axis",
+        "1"
+       ],
+       [
+        "\\chi(T_N)",
+        "cusp susceptibility at the Néel temperature",
+        "1"
+       ],
+       [
+        "\\chi_{\\text{powder}}",
+        "orientation-averaged polycrystalline susceptibility",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Split an antiferromagnet into two identical sublattices $A$ and $B$, each holding half the magnetic ions and thus Curie constant $C/2$. In the linear paramagnetic regime ($T > T_N$), $M_A = \\frac{C}{2T}(H - \\lambda M_B - \\lambda' M_A)$ and $M_B = \\frac{C}{2T}(H - \\lambda M_A - \\lambda' M_B)$.",
+     "Adding both equations for the total magnetization $M = M_A + M_B$ yields $M = \\frac{C}{T}H - \\frac{C(\\lambda + \\lambda')}{2T}M$, which rearranges to $\\chi = \\frac{M}{H} = \\frac{C}{T + \\theta}$ with $\\theta = \\frac{C(\\lambda + \\lambda')}{2}$.",
+     "Subtracting the two equations in zero field ($H = 0$) for the staggered magnetization $L = M_A - M_B$ gives $L\\left[1 - \\frac{C(\\lambda - \\lambda')}{2T}\\right] = 0$. A nontrivial antiparallel solution ($M_A = -M_B \\neq 0$) appears at $T_N = \\frac{C(\\lambda - \\lambda')}{2}$.",
+     "Summing $T_N + \\theta = \\lambda C$ immediately gives the cusp susceptibility $\\chi(T_N) = \\frac{C}{T_N + \\theta} = \\frac{1}{\\lambda}$, independent of $\\lambda'$.",
+     "For $T < T_N$ with $H$ applied perpendicular to the Néel axis, both sublattices of magnitude $M_0$ cant symmetrically toward $H$ by angle $\\phi$ (angle $\\pi - 2\\phi$ between them), giving net magnetization $M = 2M_0\\sin\\phi$. Torque balance $\\mathbf{M}_A \\times \\mathbf{B}_A = 0$ (noting $\\mathbf{M}_A \\times (-\\lambda'\\mathbf{M}_A) = 0$) requires $H\\cos\\phi = \\lambda M_0\\sin(\\pi - 2\\phi) = 2\\lambda M_0\\sin\\phi\\cos\\phi$, so $\\chi_\\perp = \\frac{2M_0\\sin\\phi}{H} = \\frac{1}{\\lambda} = \\chi(T_N)$."
+    ],
+    "example": "Determine the molecular-field constants and cusp susceptibility of rocksalt $\\text{MnO}$, which has $T_N = 116\\text{ K}$, $\\theta = 610\\text{ K}$, and $a = 4.445\\text{ Å}$ (4 $\\text{Mn}^{2+}$ ions per unit cell, so $n = 4/a^3 = 4.56\\times 10^{28}\\text{ m}^{-3}$). Each $\\text{Mn}^{2+}$ ($3d^5$) has $S = 5/2, L = 0, g = 2$, so $g^2 S(S+1) = 35$. Its Curie constant is $C = \\frac{n\\mu_0 g^2\\mu_B^2 S(S+1)}{3k_B} = \\frac{4.56\\times 10^{28}\\times 4\\pi\\times 10^{-7}\\times 35\\times(9.274\\times 10^{-24})^2}{3\\times 1.381\\times 10^{-23}} = 4.16\\text{ K}$. From $\\frac{\\theta}{T_N} = \\frac{\\lambda + \\lambda'}{\\lambda - \\lambda'} = \\frac{610}{116} = 5.26$, we obtain $\\lambda'/\\lambda = 0.68$, highlighting strong intra-sublattice antiferromagnetic coupling on the FCC $\\text{Mn}^{2+}$ lattice. Solving $\\lambda + \\lambda' = 2\\theta/C = 293$ and $\\lambda - \\lambda' = 2T_N/C = 55.8$ gives $\\lambda \\approx 175$, $\\lambda' \\approx 119$, and $\\chi(T_N) = 1/\\lambda = 5.7\\times 10^{-3}$.",
+    "numbers": "Typical Néel temperatures $T_N$: $\\text{NiO}$ $523\\text{ K}$, $\\text{Cr}$ $311\\text{ K}$, $\\text{FeO}$ $198\\text{ K}$, $\\text{MnO}$ $116\\text{ K}$, $\\text{MnF}_2$ $67\\text{ K}$; typical ferrimagnet $T_C$: $\\text{Fe}_3\\text{O}_4$ $858\\text{ K}$, $\\text{Y}_3\\text{Fe}_5\\text{O}_{12}$ (YIG) $560\\text{ K}$.",
+    "history": "Louis Néel proposed the two-sublattice model of antiferromagnetism in 1932 and extended it to ferrimagnetism in 1948, explaining how insulating ferrites combine strong magnetization with low electrical conductivity. In 1949, Clifford Shull directly confirmed antiferromagnetic order in $\\text{MnO}$ via neutron diffraction, and Néel received the 1970 Nobel Prize in Physics.",
+    "applications": "Antiferromagnets such as $\\text{IrMn}$ and $\\text{PtMn}$ pin the reference layer in spin valves and magnetic tunnel junctions (hard-drive read heads and MRAM) via exchange bias, and enable ultrafast THz spintronics; ferrimagnetic ferrites (YIG, $\\text{MnZn}$ ferrite) are indispensable in microwave isolators, circulators, and high-frequency inductors due to negligible eddy-current loss.",
+    "misconceptions": [
+     "Misconception: Because an antiferromagnet has zero net magnetization below $T_N$, its magnetic susceptibility must also vanish. Correction: An antiferromagnet retains a positive susceptibility below $T_N$; $\\chi_\\perp$ stays constant at $\\chi(T_N)$ while only $\\chi_\\parallel$ drops toward zero as $T \\to 0$.",
+     "Misconception: A negative temperature intercept $-\\theta$ in a $1/\\chi$ vs. $T$ plot means the phase transition occurs at a negative absolute temperature. Correction: $-\\theta$ is merely the linear high-temperature extrapolation; the actual antiferromagnetic ordering transition occurs at a positive temperature $T_N > 0$, often well below $\\theta$ when intra-sublattice coupling or frustration is present.",
+     "Misconception: Lodestone (magnetite, $\\text{Fe}_3\\text{O}_4$) is a ferromagnet. Correction: $\\text{Fe}_3\\text{O}_4$ is a ferrimagnet whose dominant exchange is antiferromagnetic; its macroscopic spontaneous magnetization arises only from the incomplete cancellation between tetrahedral and octahedral sublattices."
+    ],
+    "quiz": [
+     {
+      "q": "As a polycrystalline collinear antiferromagnet is cooled from $T_N$ toward $0\\text{ K}$, how does its susceptibility $\\chi_{\\text{powder}}$ behave in Néel mean-field theory?",
+      "options": [
+       "It remains constant at $\\chi(T_N)$",
+       "It decreases smoothly toward $\\frac{2}{3}\\chi(T_N)$",
+       "It decreases smoothly toward $0$",
+       "It diverges as $T \\to 0$"
+      ],
+      "answer": 1,
+      "explain": "As $T \\to 0$, $\\chi_\\parallel \\to 0$ while $\\chi_\\perp \\approx \\chi(T_N)$, so the isotropic powder average $\\frac{1}{3}\\chi_\\parallel + \\frac{2}{3}\\chi_\\perp$ approaches $\\frac{2}{3}\\chi(T_N)$."
+     },
+     {
+      "q": "In inverse-spinel $\\text{Fe}_3\\text{O}_4$, each formula unit has one tetrahedral $A$-site $\\text{Fe}^{3+}$ ($5\\,\\mu_B$) coupled antiferromagnetically to octahedral $B$-site ions consisting of one $\\text{Fe}^{3+}$ ($5\\,\\mu_B$) and one $\\text{Fe}^{2+}$ ($4\\,\\mu_B$). What is the predicted net moment per formula unit?",
+      "options": [
+       "$14\\,\\mu_B$",
+       "$5\\,\\mu_B$",
+       "$4\\,\\mu_B$",
+       "$1\\,\\mu_B$"
+      ],
+      "answer": 2,
+      "explain": "The two $\\text{Fe}^{3+}$ moments ($5\\,\\mu_B$ each) on opposite sublattices cancel, leaving $\\approx 4\\,\\mu_B$ from the $B$-site $\\text{Fe}^{2+}$ ion (measured value $4.1\\,\\mu_B$)."
+     },
+     {
+      "q": "Why does the paramagnetic Weiss temperature $\\theta$ often greatly exceed $T_N$ in real antiferromagnetic oxides such as $\\text{MnO}$?",
+      "options": [
+       "Because trace ferromagnetic impurities always dominate high-temperature susceptibility",
+       "Because antiferromagnetic intra-sublattice coupling ($\\lambda' > 0$) raises $\\theta$ while depressing $T_N$, yielding $\\theta/T_N = (\\lambda+\\lambda')/(\\lambda-\\lambda') > 1$",
+       "Because the Curie constant $C$ is negative in antiferromagnets",
+       "Because the Pauli principle forbids $T_N > \\theta/2$"
+      ],
+      "answer": 1,
+      "explain": "Antiferromagnetic coupling within each sublattice ($\\lambda' > 0$) reinforces suppression of uniform magnetization (increasing $\\theta$) while opposing parallel alignment within a sublattice (lowering $T_N$)."
+     }
+    ]
+   }
+  },
+  "ising": {
+   "zh": {
+    "summary": "伊辛模型用仅取 $\\pm 1$ 的格点自旋刻画短程相互作用与热涨落的竞争，通过严格解与蒙特卡罗模拟揭示了空间维度、临界涨落与普适类在连续相变中的决定性作用。",
+    "analogy": "把二维伊辛模型想象成一座由黑白双面瓷砖铺成的广场：每块砖都倾向于和上下左右四块邻居保持同色（交换能 $J$），而随机刮来的大风不断试图把砖掀翻（温度 $T$）。风很小时广场几乎整片纯黑或纯白；风很大时则碎成盐和胡椒般的杂乱雪花；恰好处于临界风速 $T_c$ 时，你会同时看到从几块砖到横跨整个广场的各种尺度的黑白岛屿（标度不变的分形涨落）。但这个双面瓷砖类比只对应具有分立上下对称性（$Z_2$）的经典单轴磁体，不能描述自旋可以在三维空间连续旋转的各向同性海森堡磁体，也不包含量子叠加与自旋波隧穿。",
+    "principle": [
+     "为了超越平均场近似、正面处理相变中的空间涨落，伦茨（Wilhelm Lenz）与伊辛（Ernst Ising）提出了统计物理中最具里程碑意义的晶格模型：每个晶格格点 $i$ 上放置一个经典标量变量 $s_i \\in \\{+1, -1\\}$，仅与最近邻相互作用，哈密顿量为 $H = -J\\sum_{\\langle i,j\\rangle} s_i s_j - h\\sum_i s_i$（铁磁耦合 $J > 0$，$h = \\mu B$ 为外场能量）。尽管极其简洁，它却严格展现了空间维度对相变的决定性影响：在一维链中，翻转一段自旋只需付出固定能量代价 $2J$（产生一个畴壁），却可放置在 $N$ 个位置中的任意一处从而获得熵增 $k_B\\ln N$，自由能变化 $\\Delta F = 2J - k_B T\\ln N$ 在热力学极限下对任意 $T > 0$ 恒为负，故一维伊辛模型在任何有限温度下都不存在长程铁磁序（$T_c = 0$）。",
+     "在二维方格上，畴壁是一条闭合周长为 $L$ 的环路，能量代价 $2JL$ 随长度增长，足以在低温压制构型熵（皮尔斯论证），从而在有限临界温度 $T_c$ 发生连续相变。1944年昂萨格（Lars Onsager）求得零场二维方格伊辛模型的严格解，给出精确临界温度 $k_B T_c/J = 2/\\ln(1+\\sqrt{2}) \\approx 2.269$，远低于平均场预言的 $k_B T_c^{\\text{MF}}/J = z = 4$（平均场高估了76%）；其自发磁化临界指数 $\\beta = 1/8 = 0.125$、比热在 $T_c$ 处呈对数发散（$\\alpha = 0$），均与平均场（$\\beta = 1/2$，比热有限跳变）迥异。更深刻的是“普适性”：只要空间维度和序参量对称性相同，不仅方格与三角晶格伊辛模型具有完全相同的临界指数，连液–气临界点、二元合金有序–无序相变也属于同一伊辛普适类。",
+     "除了少数可解析求解的特殊情形（如二维零场），三维伊辛模型及外场情形通常借助蒙特卡罗方法进行数值模拟。在交互动画中运行的梅特罗波利斯（Metropolis）算法每次随机选取一个格点自旋并试探翻转 $s_i \\to -s_i$，计算局域能量变化 $\\Delta E = 2s_i(J\\sum_{j\\in\\text{nn}} s_j + h)$：若 $\\Delta E \\le 0$ 则必然接受，若 $\\Delta E > 0$ 则以玻尔兹曼概率 $e^{-\\Delta E/(k_B T)}$ 接受。该转移规则满足细致平衡条件与遍历性，保证马尔可夫链最终按玻尔兹曼分布抽样。",
+     "在动画中拖动温度滑块 $T$ 扫描临界点 $T_c \\approx 2.269 J/k_B$ 时，可以直观观察到三个核心现象：低温区（$T < T_c$）系统迅速合并成单一颜色的大磁畴；高温区（$T > T_c$）自旋彻底碎裂为短程关联的噪点；恰在 $T \\approx T_c$ 时，自旋团簇的关联长度 $\\xi$ 增长至模拟盒子尺寸 $L$，大小团簇嵌套呈现自相似分形图案，同时磁化率与比热出现尖锐峰值。由于计算机只能模拟有限尺寸 $L\\times L$ 晶格，你会注意到磁化曲线在 $T_c$ 处略微圆滑（有限尺寸效应），且在 $T_c$ 附近单自旋翻转演化的弛豫时间急剧变长（临界慢化，$\\tau \\propto \\xi^z$，$z \\approx 2.17$）；若拖动外场滑块 $h$，系统则迅速向顺场颜色极化，并在低温来回扫描 $h$ 时展现出明显的磁滞回线。"
+    ],
+    "equations": [
+     {
+      "name": "伊辛哈密顿量",
+      "tex": "H = -J\\sum_{\\langle i,j\\rangle} s_i s_j - h\\sum_i s_i, \\qquad s_i \\in \\{+1, -1\\}",
+      "meaning": "描述强单轴各向异性局域磁矩的经典格点模型；$J > 0$ 对应铁磁，$J < 0$ 对应反铁磁，求和遍及最近邻自旋对。",
+      "vars": [
+       [
+        "J",
+        "最近邻交换耦合能量",
+        "\\text{J}"
+       ],
+       [
+        "s_i",
+        "第 $i$ 个格点的经典伊辛自旋",
+        "1"
+       ],
+       [
+        "h",
+        "外磁场塞曼能量 $\\mu B$",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "二维方格昂萨格临界温度",
+      "tex": "\\sinh\\!\\left(\\frac{2J}{k_B T_c}\\right) = 1 \\implies \\frac{k_B T_c}{J} = \\frac{2}{\\ln(1+\\sqrt{2})} \\approx 2.269",
+      "meaning": "零场二维正方晶格伊辛模型的精确相变温度；远低于平均场预言 $zJ/k_B = 4J/k_B$。",
+      "vars": [
+       [
+        "T_c",
+        "二维伊辛精确临界温度",
+        "\\text{K}"
+       ],
+       [
+        "J",
+        "最近邻交换耦合能量",
+        "\\text{J}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "昂萨格–杨振宁自发磁化严格解",
+      "tex": "m(T) = \\left[1 - \\sinh^{-4}\\!\\left(\\frac{2J}{k_B T}\\right)\\right]^{1/8} \\quad (T < T_c)",
+      "meaning": "零场二维方格伊辛模型的精确平均自旋磁化强度；在 $T \\to T_c^-$ 时给出精确临界指数 $\\beta = 1/8$。",
+      "vars": [
+       [
+        "m(T)",
+        "单格点平均自发磁化 $\\langle s_i\\rangle$",
+        "1"
+       ],
+       [
+        "T",
+        "热力学温度",
+        "\\text{K}"
+       ],
+       [
+        "T_c",
+        "临界温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "梅特罗波利斯接受概率",
+      "tex": "P_{\\text{acc}}(s_i \\to -s_i) = \\min\\!\\left(1,\\, \\exp\\!\\left(-\\frac{\\Delta E}{k_B T}\\right)\\right), \\quad \\Delta E = 2s_i\\!\\left(J\\sum_{j\\in\\text{nn}(i)} s_j + h\\right)",
+      "meaning": "单自旋翻转蒙特卡罗更新规则，满足细致平衡条件，在平衡后精确按正则系综玻尔兹曼分布抽样。",
+      "vars": [
+       [
+        "P_{\\text{acc}}",
+        "试探翻转的接受概率",
+        "1"
+       ],
+       [
+        "\\Delta E",
+        "翻转自旋 $s_i$ 引起的体系能量变化",
+        "\\text{J}"
+       ],
+       [
+        "\\text{nn}(i)",
+        "格点 $i$ 的最近邻集合",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "一维零场链的精确配分函数：对周期性边界条件（$s_{N+1}=s_1$）的 $N$ 个自旋，引入 $2\\times 2$ 转移矩阵 $\\mathbf{T}$，其矩阵元 $T_{s,s'} = e^{\\beta J s s'}$（$\\beta = 1/(k_B T)$），即 $\\mathbf{T} = \\begin{pmatrix}e^{\\beta J} & e^{-\\beta J}\\\\ e^{-\\beta J} & e^{\\beta J}\\end{pmatrix}$。",
+     "配分函数化为矩阵迹 $Z = \\text{Tr}(\\mathbf{T}^N) = \\lambda_+^N + \\lambda_-^N$，其中本征值 $\\lambda_+ = 2\\cosh(\\beta J)$、$\\lambda_- = 2\\sinh(\\beta J)$。热力学极限下自由能密度 $f = -k_B T\\ln[2\\cosh(\\beta J)]$ 对任意 $T > 0$ 解析光滑，无相变；关联函数 $\\langle s_0 s_r\\rangle = (\\lambda_-/\\lambda_+)^r = [\\tanh(\\beta J)]^r = e^{-r/\\xi}$，关联长度 $\\xi = -1/\\ln\\tanh(\\beta J)$ 仅在 $T \\to 0$ 时发散。",
+     "二维方格的皮尔斯与对偶论证：在低温封闭畴壁周长为 $L$ 时，能量代价 $2JL$ 超过约 $3^L$ 种路径对应的熵项 $k_B T L\\ln 3$，证明 $T_c > 0$。进一步利用克莱默斯–瓦尼尔（Kramers–Wannier）高低温对偶关系 $\\sinh(2K)\\sinh(2K^*) = 1$（$K = J/(k_B T)$），假设相变点唯一即令 $K = K^* = K_c$，立即得 $\\sinh(2K_c) = 1 \\implies k_B T_c/J = 2/\\ln(1+\\sqrt{2}) \\approx 2.269$。",
+     "细致平衡与蒙特卡罗抽样：设两构型 $\\mu, \\nu$ 能量差为 $\\Delta E = E_\\nu - E_\\mu$。平衡玻尔兹曼分布要求转移概率满足 $e^{-\\beta E_\\mu} W(\\mu\\to\\nu) = e^{-\\beta E_\\nu} W(\\nu\\to\\mu)$，即 $W(\\mu\\to\\nu)/W(\\nu\\to\\mu) = e^{-\\beta\\Delta E}$。梅特罗波利斯规则在 $\\Delta E > 0$ 时取 $P_{\\text{acc}}(\\mu\\to\\nu) = e^{-\\beta\\Delta E}$、逆过程取 $1$，严格满足细致平衡。"
+    ],
+    "example": "考虑耦合强度 $J/k_B = 100\\text{ K}$ 的二维正方晶格伊辛铁磁体。（1）由昂萨格公式得精确临界温度 $T_c = 2.269\\times 100\\text{ K} = 226.9\\text{ K}$，而平均场近似给出 $T_c^{\\text{MF}} = zJ/k_B = 400\\text{ K}$，高估了 $76\\%$。（2）在 $T = 200\\text{ K}$（$T/T_c = 0.881$）处，$2J/(k_B T) = 1.000$，$\\sinh(1.000) = 1.1752$，$\\sinh^{-4}(1.000) = 0.5243$，代入昂萨格–杨公式得自发磁化强度 $m = (1 - 0.5243)^{1/8} = (0.4757)^{1/8} = 0.911$——即便已接近 $0.9\\,T_c$，磁化仍维持在饱和值的 $91\\%$，体现了 $\\beta = 1/8$ 的陡峭相变特征。（3）在临界点 $T_c = 226.9\\text{ K}$、零外场下进行蒙特卡罗模拟，若试探翻转一个与4个邻居全部同向的自旋，能量增加 $\\Delta E = 8J$，梅特罗波利斯接受概率为 $P_{\\text{acc}} = e^{-8/2.269} = e^{-3.526} \\approx 2.9\\%$；若仅与3个邻居同向、1个反向，则 $\\Delta E = 4J$，接受概率升至 $e^{-4/2.269} \\approx 17.2\\%$。",
+    "numbers": "临界温度 $k_B T_c/J$：1D 为 $0$，2D 方格精确值为 $2.269$（平均场 $4$），3D 简单立方数值高精度值为 $4.5115$（平均场 $6$）；临界指数 $\\beta$：2D 伊辛 $1/8 = 0.125$，3D 伊辛 $\\approx 0.3265$，平均场（$d \\ge 4$ 精确）$0.5$。",
+    "history": "1920年威廉·伦茨提出该模型作为博士课题交予学生恩斯特·伊辛；伊辛于1925年解出一维情形未发现相变，并误以为高维也无相变。1936年皮尔斯证明二维存在相变，1944年昂萨格给出二维零场自由能的辉煌严格解（1952年杨振宁严格证明其自发磁化公式），1953年梅特罗波利斯等人发明的蒙特卡罗算法则开启了计算统计物理的新纪元。",
+    "applications": "伊辛模型不仅是检验重整化群与临界普适类理论的标准试验场，还直接映射于二元合金有序–无序转变、晶格气体与液–气临界点、二维范德瓦尔斯磁性材料（如 $\\text{CrI}_3$、$\\text{FePS}_3$），以及组合优化与伊辛量子退火机等计算架构。",
+    "misconceptions": [
+     "误区：一维伊辛模型没有有限温度相变，是因为一维中相邻自旋之间没有相互作用。纠正：相互作用 $J$ 依然存在且在低温产生很长的短程关联长度 $\\xi$，但一维中引入单个畴壁的能量代价固定为 $2J$ 而熵增益随系统尺寸 $\\ln N$ 发散，热涨落终将在热力学极限下摧毁任何 $T > 0$ 的长程序。",
+     "误区：在蒙特卡罗模拟中，每接受一次单自旋翻转就代表体系演化了一个真实的物理时间步，且在 $T_c$ 附近依然高效。纠正：梅特罗波利斯动力学只是人为构造的满足细致平衡的马尔可夫抽样过程，并非真实的量子自旋动力学；而且在 $T_c$ 附近单自旋翻转会遭遇严重的临界慢化，高精度模拟常改用 Wolff 等团簇翻转算法。",
+     "误区：伊辛模型只能用来描述磁性材料。纠正：任何具有两态局域变量与短程耦合的体系都可映射为伊辛模型，如晶格气体（占据/空位对应 $\\pm 1$）、AB 二元合金（原子种类对应 $\\pm 1$），且由于普适性，它们在临界点具有完全相同的临界指数。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么一维近邻铁磁伊辛模型在任何有限温度 $T > 0$ 下都没有长程自发磁化？",
+      "options": [
+       "因为一维不存在泡利不相容原理",
+       "因为产生一个畴壁的能量代价固定为 $2J$，而其位置熵贡献 $k_B\\ln N$ 在大体系中发散，使自由能必然降低",
+       "因为一维格点的配位数 $z = 2$ 导致平均场温度 $T_c^{\\text{MF}} = 0$",
+       "因为梅特罗波利斯算法在一维不满足细致平衡"
+      ],
+      "answer": 1,
+      "explain": "一维畴壁是零维点缺陷，能量恒为 $2J$，但可放在 $N$ 个键中任意位置，熵增 $k_B\\ln N \\to \\infty$，故任何 $T > 0$ 都会自发产生大量畴壁破坏长程序。"
+     },
+     {
+      "q": "在二维正方晶格上，昂萨格精确临界温度 $k_B T_c/J \\approx 2.269$ 与外斯平均场结果相比如何？为什么？",
+      "options": [
+       "高于平均场结果，因为二维量子隧穿增强了磁序",
+       "与平均场结果 $4$ 相等，因为正方晶格高度对称",
+       "明显低于平均场结果 $4$，因为平均场忽略了破坏长程序的局域空间涨落",
+       "低于平均场结果 $2$，因为方格是二分晶格"
+      ],
+      "answer": 2,
+      "explain": "方格配位数 $z = 4$，平均场给出 $k_B T_c^{\\text{MF}}/J = 4$；计入真实的短程空间涨落后，长程序在更低温度（$2.269\\,J/k_B$）即被热涨落瓦解。"
+     },
+     {
+      "q": "在零场梅特罗波利斯模拟中，某自旋的4个最近邻有3个与它同向、1个与它反向，若将该自旋翻转，体系能量变化 $\\Delta E$ 是多少？",
+      "options": [
+       "$2J$",
+       "$4J$",
+       "$6J$",
+       "$8J$"
+      ],
+      "answer": 1,
+      "explain": "原局域键能为 $-J(3 - 1) = -2J$，翻转后变为 $+2J$，故能量变化 $\\Delta E = 2s_i J\\sum s_j = 2J(3-1) = 4J$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Ising model captures the competition between short-range spin alignment and thermal fluctuations using discrete $\\pm 1$ spins, revealing through exact solutions and Monte Carlo simulations how spatial dimensionality, critical fluctuations, and universality govern continuous phase transitions.",
+    "analogy": "Imagine a plaza tiled with two-sided black-and-white squares: each tile prefers to match the color of its four immediate neighbors (exchange energy $J$), while random gusts of wind try to flip tiles over (temperature $T$). In gentle breezes the plaza locks into almost solid black or solid white; in strong gales it breaks into salt-and-pepper noise; right at the critical wind speed $T_c$, nested black and white islands appear simultaneously at every size from a few tiles to the whole plaza (scale-invariant critical fluctuations). The analogy applies specifically to classical uniaxial ($Z_2$) magnets: it cannot capture isotropic Heisenberg spins that rotate continuously in 3D, nor quantum superposition and coherent spin-wave dynamics.",
+    "principle": [
+     "To move beyond mean-field theory and confront spatial fluctuations head-on, Wilhelm Lenz and Ernst Ising formulated the cornerstone lattice model of statistical mechanics: each site $i$ carries a classical scalar spin $s_i \\in \\{+1, -1\\}$ interacting with nearest neighbors via $H = -J\\sum_{\\langle i,j\\rangle} s_i s_j - h\\sum_i s_i$ (ferromagnetic for $J > 0$, with Zeeman field energy $h = \\mu B$). Despite its simplicity, the model exposes the decisive role of spatial dimension. In a 1D chain, reversing a semi-infinite block of spins creates a single domain wall costing fixed energy $2J$, yet it can be placed at any of $N$ bonds for an entropy gain $k_B\\ln N$; because $\\Delta F = 2J - k_B T\\ln N < 0$ as $N \\to \\infty$ for every $T > 0$, the 1D Ising model has no finite-temperature phase transition ($T_c = 0$).",
+     "On a 2D square lattice, a domain wall is a closed perimeter of length $L$, whose energy cost $2JL$ grows linearly with $L$ and outweighs its configurational entropy at low $T$ (Peierls' argument), guaranteeing a finite $T_c$. Lars Onsager's celebrated 1944 exact solution yields $k_B T_c/J = 2/\\ln(1 + \\sqrt{2}) \\approx 2.269$, far below the mean-field estimate $k_B T_c^{\\text{MF}}/J = z = 4$ (a $76\\%$ overestimate). Its exact critical exponents—such as $\\beta = 1/8 = 0.125$ for magnetization and a logarithmic divergence of specific heat ($\\alpha = 0$)—differ dramatically from mean-field values ($\\beta = 1/2$, finite specific-heat jump). Even more profoundly, universality dictates that every system with the same spatial dimension and $Z_2$ symmetry—square or triangular magnets, binary order–disorder alloys, and even the liquid–gas critical point—shares the exact same critical exponents.",
+     "For models lacking closed-form solutions (such as the 3D Ising model or nonzero external fields), Monte Carlo simulation is the primary tool. In the Metropolis algorithm running in the interactive animation, a random spin is proposed for flipping ($s_i \\to -s_i$) with energy change $\\Delta E = 2s_i(J\\sum_{j\\in\\text{nn}} s_j + h)$: moves with $\\Delta E \\le 0$ are always accepted, while uphill moves ($\\Delta E > 0$) are accepted with Boltzmann probability $e^{-\\Delta E/(k_B T)}$. Together with ergodicity, this rule satisfies detailed balance and guarantees equilibrium sampling of the canonical Boltzmann distribution.",
+     "Sweeping the temperature slider $T$ across $T_c \\approx 2.269\\,J/k_B$ in the animation highlights three signatures of criticality: below $T_c$ domains coarsen into one dominant color; above $T_c$ correlations decay over a few lattice spacings; right near $T_c$ the correlation length $\\xi$ spans the box size $L$, producing self-similar fractal clusters alongside sharp peaks in susceptibility and heat capacity. Because the lattice has finite size $L\\times L$, you will notice slight rounding of the magnetization drop at $T_c$ (finite-size scaling) and sluggish spin updates near $T_c$ (critical slowing down, $\\tau \\propto \\xi^z$ with $z \\approx 2.17$). Dragging the external-field slider $h$ biases one color and, when cycled back and forth below $T_c$, traces a clear hysteresis loop."
+    ],
+    "equations": [
+     {
+      "name": "Ising Hamiltonian",
+      "tex": "H = -J\\sum_{\\langle i,j\\rangle} s_i s_j - h\\sum_i s_i, \\qquad s_i \\in \\{+1, -1\\}",
+      "meaning": "Classical lattice model for strongly uniaxial spins; $J > 0$ is ferromagnetic, $J < 0$ is antiferromagnetic, summed over nearest-neighbor pairs.",
+      "vars": [
+       [
+        "J",
+        "nearest-neighbor exchange energy",
+        "\\text{J}"
+       ],
+       [
+        "s_i",
+        "classical Ising spin variable at site $i$",
+        "1"
+       ],
+       [
+        "h",
+        "Zeeman field energy $\\mu B$",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Onsager Exact 2D Critical Temperature",
+      "tex": "\\sinh\\!\\left(\\frac{2J}{k_B T_c}\\right) = 1 \\implies \\frac{k_B T_c}{J} = \\frac{2}{\\ln(1+\\sqrt{2})} \\approx 2.269",
+      "meaning": "Exact critical temperature of the zero-field 2D square-lattice Ising model, substantially lower than the mean-field prediction $zJ/k_B = 4J/k_B$.",
+      "vars": [
+       [
+        "T_c",
+        "exact 2D Ising critical temperature",
+        "\\text{K}"
+       ],
+       [
+        "J",
+        "nearest-neighbor exchange energy",
+        "\\text{J}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "Onsager–Yang Spontaneous Magnetization",
+      "tex": "m(T) = \\left[1 - \\sinh^{-4}\\!\\left(\\frac{2J}{k_B T}\\right)\\right]^{1/8} \\quad (T < T_c)",
+      "meaning": "Exact zero-field spontaneous magnetization per spin on the 2D square lattice, yielding the critical exponent $\\beta = 1/8$ as $T \\to T_c^-$.",
+      "vars": [
+       [
+        "m(T)",
+        "average spin magnetization $\\langle s_i\\rangle$",
+        "1"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "T_c",
+        "critical temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Metropolis Acceptance Probability",
+      "tex": "P_{\\text{acc}}(s_i \\to -s_i) = \\min\\!\\left(1,\\, \\exp\\!\\left(-\\frac{\\Delta E}{k_B T}\\right)\\right), \\quad \\Delta E = 2s_i\\!\\left(J\\sum_{j\\in\\text{nn}(i)} s_j + h\\right)",
+      "meaning": "Single-spin-flip Monte Carlo update rule satisfying detailed balance so the Markov chain samples the Boltzmann distribution.",
+      "vars": [
+       [
+        "P_{\\text{acc}}",
+        "acceptance probability for a trial spin flip",
+        "1"
+       ],
+       [
+        "\\Delta E",
+        "energy change upon flipping $s_i$",
+        "\\text{J}"
+       ],
+       [
+        "\\text{nn}(i)",
+        "set of nearest neighbors of site $i$",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Exact 1D zero-field partition function: for $N$ spins on a periodic ring ($s_{N+1} = s_1$), define the $2\\times 2$ transfer matrix $\\mathbf{T}$ with entries $T_{s,s'} = e^{\\beta J s s'}$ ($\\beta = 1/(k_B T)$), i.e. $\\mathbf{T} = \\begin{pmatrix}e^{\\beta J} & e^{-\\beta J}\\\\ e^{-\\beta J} & e^{\\beta J}\\end{pmatrix}$.",
+     "Then $Z = \\text{Tr}(\\mathbf{T}^N) = \\lambda_+^N + \\lambda_-^N$ with eigenvalues $\\lambda_+ = 2\\cosh(\\beta J)$ and $\\lambda_- = 2\\sinh(\\beta J)$. As $N \\to \\infty$, the free energy per spin $f = -k_B T\\ln[2\\cosh(\\beta J)]$ is analytic for all $T > 0$ (no phase transition), and the spin correlation $\\langle s_0 s_r\\rangle = [\\tanh(\\beta J)]^r = e^{-r/\\xi}$ has correlation length $\\xi = -1/\\ln\\tanh(\\beta J)$ diverging only at $T = 0$.",
+     "2D square-lattice Peierls and duality argument: a closed domain wall of perimeter $L$ costs energy $2JL$, which outweighs its combinatorial entropy $\\lesssim k_B T L\\ln 3$ at low $T$, proving $T_c > 0$. By Kramers–Wannier high–low temperature duality, $\\sinh(2K)\\sinh(2K^*) = 1$ with $K = J/(k_B T)$; assuming a unique transition sets $K = K^* = K_c$, immediately giving $\\sinh(2K_c) = 1$ and $k_B T_c/J = 2/\\ln(1+\\sqrt{2}) \\approx 2.269$.",
+     "Detailed balance for Monte Carlo sampling: for two states $\\mu, \\nu$ differing by $\\Delta E = E_\\nu - E_\\mu$, stationarity of the Boltzmann distribution holds if $e^{-\\beta E_\\mu} W(\\mu\\to\\nu) = e^{-\\beta E_\\nu} W(\\nu\\to\\mu)$, or $W(\\mu\\to\\nu)/W(\\nu\\to\\mu) = e^{-\\beta\\Delta E}$. Setting $P_{\\text{acc}}(\\mu\\to\\nu) = e^{-\\beta\\Delta E}$ for $\\Delta E > 0$ and $1$ for the reverse downhill move satisfies this condition identically."
+    ],
+    "example": "Consider a 2D square-lattice Ising ferromagnet with $J/k_B = 100\\text{ K}$. (1) Onsager's exact critical temperature is $T_c = 2.269\\times 100\\text{ K} = 226.9\\text{ K}$, whereas mean-field theory predicts $T_c^{\\text{MF}} = zJ/k_B = 400\\text{ K}$ (overestimating by $76\\%$). (2) At $T = 200\\text{ K}$ ($T/T_c = 0.881$), we have $2J/(k_B T) = 1.000$, $\\sinh(1.000) = 1.1752$, and $\\sinh^{-4}(1.000) = 0.5243$. The Onsager–Yang formula yields $m = (1 - 0.5243)^{1/8} = (0.4757)^{1/8} = 0.911$: even nearly at $0.9\\,T_c$, magnetization remains at $91\\%$ of saturation because $\\beta = 1/8$ produces a steep drop right near $T_c$. (3) In a zero-field Metropolis step at $T_c = 226.9\\text{ K}$, flipping a spin aligned with all 4 neighbors costs $\\Delta E = 8J$, accepted with probability $e^{-8/2.269} = e^{-3.526} \\approx 2.9\\%$; flipping a spin with 3 aligned and 1 opposite neighbor costs $\\Delta E = 4J$, accepted with probability $e^{-4/2.269} \\approx 17.2\\%$.",
+    "numbers": "Critical temperature $k_B T_c/J$: $0$ (1D), $2.269$ exact (2D square; MF $4$), $4.5115$ numerical (3D simple cubic; MF $6$); magnetization exponent $\\beta$: $0.125$ (2D Ising), $\\approx 0.3265$ (3D Ising), $0.5$ (mean field, exact for $d \\ge 4$).",
+    "history": "Wilhelm Lenz proposed the model in 1920 and assigned it to his student Ernst Ising, who solved the 1D chain in 1925, found no phase transition, and mistakenly conjectured the same held in higher dimensions. Rudolf Peierls proved ordering exists in 2D in 1936, Lars Onsager published his landmark 1944 exact 2D free-energy solution (followed by C. N. Yang's 1952 proof of the spontaneous magnetization), and Metropolis et al. introduced Monte Carlo importance sampling in 1953.",
+    "applications": "Beyond serving as the premier testbed for renormalization-group theory and universality classes, the Ising model maps directly onto binary alloy ordering, lattice-gas liquid–vapor criticality, 2D van der Waals magnets (such as $\\text{CrI}_3$ and $\\text{FePS}_3$), and Ising-machine hardware for combinatorial optimization.",
+    "misconceptions": [
+     "Misconception: The 1D Ising model has no finite-$T$ phase transition because neighboring spins do not interact. Correction: Neighboring spins do interact strongly and build long short-range correlations at low $T$, but a single 1D domain wall costs fixed energy $2J$ while gaining $k_B\\ln N$ entropy, so thermal fluctuations always destroy long-range order for $T > 0$ in the thermodynamic limit.",
+     "Misconception: Each Metropolis spin-flip update corresponds to real physical time evolution and remains fast right at $T_c$. Correction: Metropolis dynamics is an artificial Markov process engineered to sample equilibrium states, not true quantum spin dynamics; moreover, single-spin updates suffer severe critical slowing down near $T_c$, motivating cluster algorithms such as Wolff updates.",
+     "Misconception: The Ising model describes only magnetic solids. Correction: Any system with binary local degrees of freedom and short-range interactions—lattice gases, binary alloys, even liquid–vapor transitions—maps onto the Ising universality class and shares identical critical exponents."
+    ],
+    "quiz": [
+     {
+      "q": "Why does the 1D nearest-neighbor ferromagnetic Ising model lack spontaneous magnetization at any $T > 0$?",
+      "options": [
+       "Because the Pauli exclusion principle does not apply in 1D",
+       "Because creating a domain wall costs fixed energy $2J$ while gaining entropy $k_B\\ln N$ that diverges with system size, always lowering the free energy",
+       "Because coordination number $z = 2$ yields $T_c^{\\text{MF}} = 0$",
+       "Because the Metropolis algorithm violates detailed balance in 1D"
+      ],
+      "answer": 1,
+      "explain": "A 1D domain wall is a point defect with fixed energy $2J$ that can sit at any of $N$ bonds, giving entropy $k_B\\ln N \\to \\infty$ and proliferating at any $T > 0$."
+     },
+     {
+      "q": "How does Onsager's exact 2D square-lattice critical temperature ($k_B T_c/J \\approx 2.269$) compare with Weiss mean-field theory, and why?",
+      "options": [
+       "Higher than mean field, because 2D quantum tunneling strengthens order",
+       "Equal to the mean-field value $4$, because the square lattice is symmetric",
+       "Significantly lower than the mean-field value $4$, because mean-field theory ignores short-range spatial fluctuations that destabilize order",
+       "Lower than the mean-field value $2$, because the square lattice is bipartite"
+      ],
+      "answer": 2,
+      "explain": "With $z = 4$, mean-field theory predicts $k_B T_c^{\\text{MF}}/J = 4$; accounting for spatial fluctuations reduces the true transition temperature to $2.269\\,J/k_B$."
+     },
+     {
+      "q": "In a zero-field 2D square-lattice Metropolis simulation, a spin has 3 aligned neighbors and 1 opposite neighbor. What is the energy change $\\Delta E$ if it flips?",
+      "options": [
+       "$2J$",
+       "$4J$",
+       "$6J$",
+       "$8J$"
+      ],
+      "answer": 1,
+      "explain": "Its local interaction energy changes from $-J(3-1) = -2J$ to $+2J$, giving $\\Delta E = 2s_i J\\sum s_j = 4J$."
+     }
+    ]
+   }
+  },
+  "magnons": {
+   "zh": {
+    "summary": "铁磁体在低温下的最低能量元激发并非单个自旋的完全翻转，而是所有自旋协同进动形成的集体自旋波（量子化为磁振子）；其长波二次色散 $\\hbar\\omega = Dk^2$ 直接导出了著名的布洛赫 $T^{3/2}$ 磁化衰减定律。",
+    "analogy": "设想一排彼此用弹簧相连的旋转陀螺全部竖直向上（铁磁基态）：如果你强行把某一个陀螺瞬间倒扣180度（单自旋翻转），会猛烈扯断它与邻居的联系，付出极高的能量代价；但如果让整排陀螺各自只倾斜极小角度，且相邻陀螺的进动相位依次错开一点点，就能形成一道平稳向前传播的螺旋波（自旋波），当波长趋于无穷大时几乎不费任何能量。这一经典陀螺波图像能很好地说明铁磁自旋波为何无能隙，却无法直接体现量子化——每激发一个磁振子只能使体系总自旋恰好减少一份 $\\hbar$（服从玻色–爱因斯坦统计），也无法反映高温时大量磁振子相互碰撞导致的非线性软化。",
+    "principle": [
+     "在铁磁基态中，所有自旋沿 $z$ 轴平行排列。外斯平均场理论误将单自旋翻转视作最低激发，它需要克服 $2zJS$ 的高能量壁垒，从而预言低温磁化强度几乎不变（指数衰减）。1930年费利克斯·布洛赫（Felix Bloch）指出，真正低能的激发是把这份 $\\Delta S^z = -1$ 的自旋反转“分摊”到整个晶体中：每个格点的自旋仅偏离 $z$ 轴极小倾角并绕其进动，相邻格点相位差为 $ka$，形成集体传播的自旋波。类比一维单原子链中的格波与声子（`monatomic_chain`），自旋波的量子化元激发称为磁振子（magnon），每个磁振子携带准动量 $\\hbar\\mathbf{k}$、能量 $\\hbar\\omega(\\mathbf{k})$ 与自旋变化 $\\Delta S^z = -1$，是化学势为零的玻色子。",
+     "从一维海森堡铁磁链的海森堡运动方程出发并在小振幅近似（$S_p^z \\approx S$）下线性化，得到色散关系 $\\hbar\\omega(k) = 4JS(1 - \\cos ka) = 8JS\\sin^2(ka/2)$。在交互动画中拖动波矢滑块 $k$ 时，你可以清晰看到：当 $k \\to 0$ 时，相邻自旋几乎保持平行，进动频率迅速变慢；而当 $k = \\pi/a$（布里渊区边界）时，相邻自旋反相进动，能量达到极大值 $8JS$。与一维单原子链声学声子的长波线性色散 $\\omega \\propto k$ 形成鲜明对比，铁磁磁振子在长波极限 $ka \\ll 1$ 呈现二次色散 $\\hbar\\omega(k) \\approx 2JSa^2 k^2 \\equiv Dk^2$（其中 $D$ 为自旋波刚度常数，对简单立方、体心立方、面心立方均满足 $D = 2JSa^2$）。这一差异源于铁磁自旋进动方程是一阶时间导数（连接 $S^x$ 与 $S^y$），而非牛顿定律的二阶时间导数。（顺便一提，反铁磁自旋波因两套子晶格耦合，在长波下反而是线性色散 $\\omega \\propto k$。）",
+     "长波二次色散直接决定了三维铁磁体的低温热力学性质。三维 $k$ 空间中态密度满足 $g(\\omega) \\propto k^2\\frac{dk}{d\\omega} \\propto \\omega^{1/2}$，按玻色–爱因斯坦分布对所有磁振子模式积分，每激发一个磁振子使磁矩减少 $g\\mu_B$，立即得到布洛赫 $T^{3/2}$ 定律：$\\Delta M(T)/M(0) \\propto (k_B T / D)^{3/2}$，远快于平均场的指数衰减；同时磁振子内能 $U_{\\text{mag}} \\propto T^{5/2}$，贡献低温比热 $C_{\\text{mag}} \\propto T^{3/2}$。在动画中升高温度滑块 $T$ 时，可以看到越来越多低频长波磁振子被热激发，自旋波振幅增大，净磁化强度平滑地按 $T^{3/2}$ 曲线下降；增大交换耦合 $J$（即刚度 $D$）则会抬高色散曲线，显著抑制热退磁。",
+     "色散积分还顺带揭示了空间维度的深刻限制：在 $d$ 维空间中，热磁振子数积分在 $k \\to 0$ 处行为如同 $\\int k^{d-1} dk / (Dk^2/k_B T) \\propto \\int k^{d-3} dk$，当 $d = 1$ 或 $2$ 时积分在长波处发散！这正是默明–瓦格纳定理的直观体现：在各向同性海森堡模型中，一维和二维无能隙戈德斯通磁振子的红外涨落会在任何有限温度下摧毁长程铁磁序（除非引入磁晶各向异性或外场打开磁振子能隙 $\\hbar\\omega_0 = g\\mu_B B$）。需要强调的是，线性自旋波理论与布洛赫 $T^{3/2}$ 定律仅严格适用于低温 $k_B T \\ll D(\\pi/a)^2$（通常 $T \\lesssim 0.2\\,T_C$）且忽略磁振子间相互作用（戴森 $T^4$ 修正）与金属巡游电子斯托纳（Stoner）激发的区间。"
+    ],
+    "equations": [
+     {
+      "name": "一维铁磁自旋波色散关系",
+      "tex": "\\hbar\\omega(k) = 4JS(1 - \\cos ka) = 8JS\\sin^2\\!\\left(\\frac{ka}{2}\\right)",
+      "meaning": "在线性自旋波近似（小进动角、忽略磁振子相互作用）下，一维最近邻海森堡铁磁链的精确色散关系。",
+      "vars": [
+       [
+        "\\omega(k)",
+        "波矢为 $k$ 的自旋波角频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "J",
+        "最近邻海森堡交换常数",
+        "\\text{J}"
+       ],
+       [
+        "S",
+        "原子自旋量子数",
+        "1"
+       ],
+       [
+        "a",
+        "晶格常数",
+        "\\text{m}"
+       ],
+       [
+        "k",
+        "波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "长波二次色散（立方晶系）",
+      "tex": "\\hbar\\omega(\\mathbf{k}) \\approx D k^2, \\qquad D = 2JSa^2",
+      "meaning": "在 $ka \\ll 1$ 的长波极限下，简立方、体心立方与面心立方近邻海森堡铁磁体均满足二次色散（若有外场 $B$ 则增加塞曼能隙 $g\\mu_B B$）。",
+      "vars": [
+       [
+        "D",
+        "自旋波刚度常数",
+        "\\text{J}\\cdot\\text{m}^2"
+       ],
+       [
+        "k",
+        "波矢大小 $|\\mathbf{k}|$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a",
+        "常规立方晶胞边长",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "布洛赫 $T^{3/2}$ 定律",
+      "tex": "\\frac{\\Delta M(T)}{M(0)} = \\frac{\\zeta(3/2)}{nS}\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2} = \\frac{0.0587}{QS}\\left(\\frac{k_B T}{2JS}\\right)^{3/2}",
+      "meaning": "三维铁磁体在低温（$T \\ll T_C$）下由热激发磁振子导致的自发磁化衰减规律；其中 $Q = na^3$ 为常规晶胞内的自旋数（SC: 1, BCC: 2, FCC: 4）。",
+      "vars": [
+       [
+        "\\Delta M(T)",
+        "相对零温的磁化强度减小量 $M(0)-M(T)$",
+        "\\text{A/m}"
+       ],
+       [
+        "\\zeta(3/2)",
+        "黎曼 $\\zeta$ 函数值 $\\approx 2.612$",
+        "1"
+       ],
+       [
+        "n",
+        "单位体积磁性离子数",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "Q",
+        "常规立方单胞内的磁性原子数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "三维铁磁磁振子低温比热",
+      "tex": "C_{\\text{mag}} = \\frac{15}{4}\\frac{\\zeta(5/2)}{(4\\pi)^{3/2}} k_B\\left(\\frac{k_B T}{D}\\right)^{3/2} \\approx 0.113\\,k_B\\left(\\frac{k_B T}{D}\\right)^{3/2}",
+      "meaning": "三维无能隙铁磁磁振子在 $T \\ll T_C$ 时对单位体积定容比热的贡献，随 $T^{3/2}$ 增长，介于电子比热（$\\propto T$）与声子比热（$\\propto T^3$）之间。",
+      "vars": [
+       [
+        "C_{\\text{mag}}",
+        "单位体积磁振子比热",
+        "\\text{J/(m}^3\\cdot\\text{K)}"
+       ],
+       [
+        "\\zeta(5/2)",
+        "黎曼 $\\zeta$ 函数值 $\\approx 1.341$",
+        "1"
+       ],
+       [
+        "D",
+        "自旋波刚度常数",
+        "\\text{J}\\cdot\\text{m}^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从一维近邻铁磁海森堡哈密顿量 $H = -2J\\sum_p \\mathbf{S}_p\\cdot\\mathbf{S}_{p+1}$ 出发，利用角动量对易关系 $[S_p^\\alpha, S_q^\\beta] = i\\delta_{pq}\\varepsilon_{\\alpha\\beta\\gamma}S_p^\\gamma$ 代入海森堡方程 $\\frac{d\\mathbf{S}_p}{dt} = \\frac{1}{i\\hbar}[\\mathbf{S}_p, H]$，得到精确算符方程 $\\frac{d\\mathbf{S}_p}{dt} = \\frac{2J}{\\hbar}\\mathbf{S}_p\\times(\\mathbf{S}_{p-1}+\\mathbf{S}_{p+1})$。",
+     "在低温小激发近似下，令 $S_p^z \\approx S$ 并保留横向分量 $S_p^x, S_p^y$ 的一阶项，得耦合方程 $\\frac{dS_p^x}{dt} = \\frac{2JS}{\\hbar}(2S_p^y - S_{p-1}^y - S_{p+1}^y)$ 与 $\\frac{dS_p^y}{dt} = -\\frac{2JS}{\\hbar}(2S_p^x - S_{p-1}^x - S_{p+1}^x)$。",
+     "构造圆偏振组合 $S_p^+ = S_p^x + iS_p^y$，两式合并为 $\\frac{dS_p^+}{dt} = -i\\frac{2JS}{\\hbar}(2S_p^+ - S_{p-1}^+ - S_{p+1}^+)$。代入平面波试探解 $S_p^+ = u\\,e^{i(kpa - \\omega t)}$，立刻得到色散关系 $\\hbar\\omega(k) = 2JS(2 - e^{-ika} - e^{ika}) = 4JS(1 - \\cos ka)$。",
+     "推广至三维立方晶格并取长波极限 $ka \\ll 1$，展开得 $\\hbar\\omega(\\mathbf{k}) \\approx Dk^2$（$D = 2JSa^2$）。由于磁振子为无守恒数限制的玻色子（化学势 $\\mu = 0$），单位体积热磁振子数为 $n_{\\text{mag}} = \\frac{1}{(2\\pi)^3}\\int \\frac{d^3k}{e^{Dk^2/(k_B T)} - 1} = \\frac{1}{2\\pi^2}\\int_0^\\infty \\frac{k^2\\,dk}{e^{Dk^2/(k_B T)} - 1}$（低温下积分上限可延至无穷）。",
+     "令无量纲变量 $x = \\frac{Dk^2}{k_B T}$，则 $k^2\\,dk = \\frac{1}{2}\\left(\\frac{k_B T}{D}\\right)^{3/2}x^{1/2}\\,dx$，代入得 $n_{\\text{mag}} = \\frac{1}{4\\pi^2}\\left(\\frac{k_B T}{D}\\right)^{3/2}\\int_0^\\infty \\frac{x^{1/2}\\,dx}{e^x - 1}$。",
+     "利用积分恒等式 $\\int_0^\\infty \\frac{x^{1/2}\\,dx}{e^x - 1} = \\Gamma(3/2)\\zeta(3/2) = \\frac{\\sqrt{\\pi}}{2}\\zeta(3/2)$，化简得 $n_{\\text{mag}} = \\zeta(3/2)\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2}$。因每个磁振子使磁矩减少 $g\\mu_B$ 而零温磁化为 $M(0) = ng\\mu_B S$，故 $\\frac{\\Delta M(T)}{M(0)} = \\frac{n_{\\text{mag}}}{nS} = \\frac{\\zeta(3/2)}{nS}\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2}$，即布洛赫 $T^{3/2}$ 定律。"
+    ],
+    "example": "利用非弹性中子散射测得的体心立方铁（BCC Fe）自旋波刚度常数 $D = 280\\text{ meV}\\cdot\\text{Å}^2$，计算 $k = 0.20\\text{ Å}^{-1}$ 处的磁振子能量及室温（$T = 300\\text{ K}$）下铁的磁化强度相对衰减。（1）在 $k = 0.20\\text{ Å}^{-1}$ 处，磁振子能量 $\\hbar\\omega = Dk^2 = 280\\times(0.20)^2 = 11.2\\text{ meV}$，对应频率 $\\nu = \\omega/(2\\pi) = 2.71\\text{ THz}$。（2）在 $T = 300\\text{ K}$ 时，$k_B T = 25.85\\text{ meV}$，故 $\\frac{k_B T}{4\\pi D} = \\frac{25.85}{4\\pi\\times 280} = 7.35\\times 10^{-3}\\text{ Å}^{-2}$。于是热激发磁振子密度 $n_{\\text{mag}} = \\zeta(3/2)\\left(7.35\\times 10^{-3}\\right)^{3/2} = 2.612\\times 6.30\\times 10^{-4} = 1.65\\times 10^{-3}\\text{ Å}^{-3} = 1.65\\times 10^{27}\\text{ m}^{-3}$。已知 Fe 原子密度 $n = 8.50\\times 10^{28}\\text{ m}^{-3} = 0.0850\\text{ Å}^{-3}$，每原子磁矩 $2.22\\,\\mu_B$ 对应有效自旋 $S_{\\text{eff}} = 1.11$（$nS_{\\text{eff}} = 0.0944\\text{ Å}^{-3}$），因此相对磁化衰减 $\\frac{\\Delta M(300\\text{ K})}{M(0)} = \\frac{1.65\\times 10^{-3}}{0.0944} = 1.74\\%$，与实验观测的约 $2.0\\%$ 高度吻合（微小余量来自高阶 $k^4$ 色散与 $T^{5/2}$ 修正）。",
+    "numbers": "实验自旋波刚度常数 $D$：Co $\\approx 500\\text{ meV}\\cdot\\text{Å}^2$、Ni $\\approx 400\\text{ meV}\\cdot\\text{Å}^2$、Fe $\\approx 280\\text{ meV}\\cdot\\text{Å}^2$、YIG $\\approx 500\\text{ meV}\\cdot\\text{Å}^2$、EuO $\\approx 9\\text{ meV}\\cdot\\text{Å}^2$；典型磁振子频率跨越 $\\text{GHz}$（微米级静磁波）至数十 $\\text{THz}$（布里渊区边界交换自旋波）。",
+    "history": "1930年费利克斯·布洛赫提出铁磁自旋波理论并导出著名的 $T^{3/2}$ 定律，首次超越平均场揭示了集体元激发对磁性热力学的支配作用；1940年霍尔斯坦与普里马科夫（Holstein–Primakoff）发展了自旋算符的玻色化表述；1957年布罗克豪斯（B. N. Brockhouse）利用非弹性中子散射在磁铁矿中首次直接测出了磁振子色散曲线。",
+    "applications": "利用低阻尼绝缘体（如 YIG）中传播的自旋波构建的磁振子学（magnonics）器件——如微波延迟线、自旋波滤波器、干涉逻辑门与自旋赛贝克热电器件——能够在无自由电子焦耳热的条件下传输自旋角动量与信息。",
+    "misconceptions": [
+     "误区：磁振子像声子一样，在长波极限下色散总是线性的 $\\omega \\propto k$。纠正：铁磁磁振子在长波下是二次色散 $\\omega \\propto k^2$（对应 $T^{3/2}$ 定律），只有反铁磁磁振子与声学声子在长波下才是线性色散 $\\omega \\propto k$。",
+     "误区：激发一个磁振子意味着晶体中某一个固定位置的原子自旋完全翻转了 $180^\\circ$。纠正：磁振子是遍布整个晶体的离域平面波激发，每个格点的自旋仅倾斜极小角度并协同进动，只是全晶体总自旋量子数之和恰好减少了 $1$。",
+     "误区：布洛赫 $T^{3/2}$ 定律适用于从 $0\\text{ K}$ 一直到居里温度 $T_C$ 的整个铁磁温区。纠正：该定律依赖长波二次色散与无相互作用磁振子假设，仅在低温区（通常 $T \\lesssim 0.2\\,T_C$）精确成立；温度升高后高波矢色散弯曲、磁振子间相互作用以及临界涨落都会导致显著偏离。"
+    ],
+    "quiz": [
+     {
+      "q": "铁磁自旋波在长波极限（$ka \\ll 1$）下具有二次色散 $\\hbar\\omega = Dk^2$，这直接导致三维铁磁体在低温下磁振子比热 $C_{\\text{mag}}$ 随温度如何标度？",
+      "options": [
+       "$C_{\\text{mag}} \\propto T$",
+       "$C_{\\text{mag}} \\propto T^{3/2}$",
+       "$C_{\\text{mag}} \\propto T^3$",
+       "$C_{\\text{mag}} \\propto e^{-\\Delta/(k_B T)}$"
+      ],
+      "answer": 1,
+      "explain": "三维二次色散给出态密度 $g(\\omega) \\propto \\omega^{1/2}$，因此内能 $U \\propto \\int \\omega^{3/2}/(e^{\\beta\\hbar\\omega}-1)\\,d\\omega \\propto T^{5/2}$，求导得比热 $C_{\\text{mag}} \\propto T^{3/2}$。"
+     },
+     {
+      "q": "在各向同性二维海森堡铁磁体中，为何热激发的长波磁振子会在任意有限温度 $T > 0$ 摧毁长程磁序？",
+      "options": [
+       "因为二维磁振子是费米子，受泡利不相容原理排斥",
+       "因为二维中积分 $\\int k\\,dk/(e^{Dk^2/(k_B T)} - 1)$ 在 $k \\to 0$ 处呈对数发散，意味着热磁振子数无穷大",
+       "因为二维交换常数 $J$ 必须为负值",
+       "因为二维布里渊区边界处的磁振子能量为零"
+      ],
+      "answer": 1,
+      "explain": "在 $d = 2$ 时，$k \\to 0$ 处被积函数行为如 $k\\,dk / k^2 = dk/k$，发生红外对数发散，表明无能隙戈德斯通自旋波在任何 $T > 0$ 都会彻底破坏二维各向同性海森堡长程序。"
+     },
+     {
+      "q": "若在三维铁磁体上施加一个较强的外部静磁场 $B$，对磁振子色散和低温磁化衰减有何影响？",
+      "options": [
+       "色散曲线整体上移一个塞曼能隙 $\\hbar\\omega_0 = g\\mu_B B$，在 $k_B T \\ll g\\mu_B B$ 时热退磁被指数抑制",
+       "色散从二次变为线性 $\\omega \\propto k$",
+       "磁振子刚度常数 $D$ 变为负值",
+       "磁化衰减加快为 $T^{1/2}$ 定律"
+      ],
+      "answer": 0,
+      "explain": "外场使全部自旋统一进动需付出塞曼能量，从而在 $k = 0$ 打开能隙 $\\hbar\\omega_0 = g\\mu_B B$，当热能远小于该能隙时磁振子激发被指数压制。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The lowest-energy excitations of a ferromagnet at low temperature are not localized single-spin flips, but collective precessing spin waves quantized as magnons, whose quadratic long-wavelength dispersion $\\hbar\\omega = Dk^2$ directly produces Bloch's $T^{3/2}$ law.",
+    "analogy": "Picture a row of spinning tops coupled by springs and all pointing straight up (the ferromagnetic ground state). Flipping one single top completely upside down breaks its alignment with both neighbors at a steep energy cost; instead, tilting every top by a tiny angle whose precession phase advances smoothly from one top to the next creates a gentle spiral wave (a spin wave) whose energy vanishes as the wavelength grows infinite. This classical wave picture explains why ferromagnetic spin waves are gapless, though it misses quantization—each magnon lowers the total crystal spin by exactly one unit of $\\hbar$ and obeys Bose–Einstein statistics—as well as magnon–magnon interactions at higher temperatures.",
+    "principle": [
+     "In the ferromagnetic ground state, all spins align along the $z$ axis. Weiss mean-field theory treats the lowest excitation as flipping a single localized spin against the full molecular field (costing $\\sim 2zJS$), which predicts an exponentially flat low-temperature magnetization. In 1930, Felix Bloch showed that a far cheaper excitation spreads one unit of spin reversal ($\\Delta S^z = -1$) coherently across the entire crystal: every spin tilts slightly away from $z$ and precesses with a uniform phase shift $ka$ between adjacent sites, forming a propagating spin wave. Just as lattice waves in a monatomic chain (`monatomic_chain`) quantize into phonons, spin waves quantize into bosonic quasiparticles called magnons with crystal momentum $\\hbar\\mathbf{k}$, energy $\\hbar\\omega(\\mathbf{k})$, spin reduction $\\Delta S^z = -1$, and zero chemical potential.",
+     "Linearizing the Heisenberg equation of motion for a 1D ferromagnetic chain around $S_p^z \\approx S$ yields the dispersion $\\hbar\\omega(k) = 4JS(1 - \\cos ka) = 8JS\\sin^2(ka/2)$. Moving the wavevector slider $k$ in the interactive animation shows that as $k \\to 0$ neighboring spins remain nearly parallel and precess ever more slowly, whereas at the Brillouin-zone boundary ($k = \\pi/a$) adjacent spins precess out of phase at maximum energy $8JS$. In sharp contrast to acoustic phonons ($\\omega \\propto k$), ferromagnetic magnons exhibit a quadratic long-wavelength dispersion $\\hbar\\omega(k) \\approx 2JSa^2 k^2 \\equiv Dk^2$ for $ka \\ll 1$, where the spin-wave stiffness $D = 2JSa^2$ holds for SC, BCC, and FCC nearest-neighbor ferromagnets alike. This quadratic law stems from the first-order time derivative in spin precession coupling $S^x$ and $S^y$, unlike Newton's second-order equation for lattice displacements (by contrast, antiferromagnetic magnons have linear $\\omega \\propto k$ dispersion at small $k$).",
+     "The quadratic dispersion governs 3D low-temperature thermodynamics. Because the 3D magnon density of states scales as $g(\\omega) \\propto k^2 (dk/d\\omega) \\propto \\omega^{1/2}$, integrating the Bose–Einstein occupancy over all modes—each reducing the magnetic moment by $g\\mu_B$—yields Bloch's $T^{3/2}$ law, $\\Delta M(T)/M(0) \\propto (k_B T / D)^{3/2}$, much faster than mean-field exponential decay. Simultaneously, the thermal magnon energy scales as $U_{\\text{mag}} \\propto T^{5/2}$, giving a magnetic heat capacity $C_{\\text{mag}} \\propto T^{3/2}$. Raising the temperature slider $T$ in the animation populates long-wavelength spin waves, increasing precession amplitudes and driving the net magnetization smoothly down along the $T^{3/2}$ curve, while increasing the exchange coupling $J$ (stiffness $D$) stiffens the dispersion and suppresses thermal demagnetization.",
+     "The same integral reveals a profound dimensional constraint: in $d$ spatial dimensions, the number of thermal magnons behaves near $k \\to 0$ as $\\int k^{d-1}\\,dk / (Dk^2/k_B T) \\propto \\int k^{d-3}\\,dk$, which diverges in the infrared for $d \\le 2$. This illustrates the Mermin–Wagner theorem: gapless Goldstone magnons destroy finite-temperature long-range order in 1D and 2D isotropic Heisenberg ferromagnets unless magnetic anisotropy or an applied field opens a gap $\\hbar\\omega_0 = g\\mu_B B$. Note that linear spin-wave theory and Bloch's $T^{3/2}$ law are valid only at low temperatures ($k_B T \\ll D(\\pi/a)^2$, typically $T \\lesssim 0.2\\,T_C$), before zone-boundary dispersion curvature, magnon–magnon interactions (Dyson $T^4$ corrections), and itinerant Stoner excitations become significant."
+    ],
+    "equations": [
+     {
+      "name": "1D Ferromagnetic Magnon Dispersion",
+      "tex": "\\hbar\\omega(k) = 4JS(1 - \\cos ka) = 8JS\\sin^2\\!\\left(\\frac{ka}{2}\\right)",
+      "meaning": "Exact dispersion of a 1D nearest-neighbor Heisenberg ferromagnet within linear spin-wave theory (small precession angles, non-interacting magnons).",
+      "vars": [
+       [
+        "\\omega(k)",
+        "angular frequency of spin wave at wavevector $k$",
+        "\\text{rad/s}"
+       ],
+       [
+        "J",
+        "nearest-neighbor Heisenberg exchange constant",
+        "\\text{J}"
+       ],
+       [
+        "S",
+        "atomic spin quantum number",
+        "1"
+       ],
+       [
+        "a",
+        "lattice spacing",
+        "\\text{m}"
+       ],
+       [
+        "k",
+        "wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Long-Wavelength Quadratic Dispersion (Cubic Lattices)",
+      "tex": "\\hbar\\omega(\\mathbf{k}) \\approx D k^2, \\qquad D = 2JSa^2",
+      "meaning": "Valid for $ka \\ll 1$ in SC, BCC, and FCC nearest-neighbor Heisenberg ferromagnets; an external field $B$ adds a uniform Zeeman gap $g\\mu_B B$.",
+      "vars": [
+       [
+        "D",
+        "spin-wave stiffness constant",
+        "\\text{J}\\cdot\\text{m}^2"
+       ],
+       [
+        "k",
+        "wavevector magnitude $|\\mathbf{k}|$",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "a",
+        "conventional cubic lattice parameter",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Bloch's $T^{3/2}$ Law",
+      "tex": "\\frac{\\Delta M(T)}{M(0)} = \\frac{\\zeta(3/2)}{nS}\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2} = \\frac{0.0587}{QS}\\left(\\frac{k_B T}{2JS}\\right)^{3/2}",
+      "meaning": "Low-temperature ($T \\ll T_C$) reduction of spontaneous magnetization in a 3D ferromagnet due to thermally excited magnons; $Q = na^3$ is the number of spins per conventional cubic cell (SC: 1, BCC: 2, FCC: 4).",
+      "vars": [
+       [
+        "\\Delta M(T)",
+        "magnetization reduction $M(0) - M(T)$",
+        "\\text{A/m}"
+       ],
+       [
+        "\\zeta(3/2)",
+        "Riemann zeta value $\\approx 2.612$",
+        "1"
+       ],
+       [
+        "n",
+        "number density of magnetic ions",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "Q",
+        "spins per conventional cubic cell",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "3D Ferromagnetic Magnon Heat Capacity",
+      "tex": "C_{\\text{mag}} = \\frac{15}{4}\\frac{\\zeta(5/2)}{(4\\pi)^{3/2}} k_B\\left(\\frac{k_B T}{D}\\right)^{3/2} \\approx 0.113\\,k_B\\left(\\frac{k_B T}{D}\\right)^{3/2}",
+      "meaning": "Volumetric heat capacity contributed by gapless 3D ferromagnetic magnons for $T \\ll T_C$, intermediate between electronic ($\\propto T$) and phonon ($\\propto T^3$) contributions.",
+      "vars": [
+       [
+        "C_{\\text{mag}}",
+        "magnon heat capacity per unit volume",
+        "\\text{J/(m}^3\\cdot\\text{K)}"
+       ],
+       [
+        "\\zeta(5/2)",
+        "Riemann zeta value $\\approx 1.341$",
+        "1"
+       ],
+       [
+        "D",
+        "spin-wave stiffness constant",
+        "\\text{J}\\cdot\\text{m}^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "From the 1D nearest-neighbor Heisenberg Hamiltonian $H = -2J\\sum_p \\mathbf{S}_p\\cdot\\mathbf{S}_{p+1}$ and spin commutators $[S_p^\\alpha, S_q^\\beta] = i\\delta_{pq}\\varepsilon_{\\alpha\\beta\\gamma}S_p^\\gamma$, the Heisenberg equation $\\frac{d\\mathbf{S}_p}{dt} = \\frac{1}{i\\hbar}[\\mathbf{S}_p, H]$ yields $\\frac{d\\mathbf{S}_p}{dt} = \\frac{2J}{\\hbar}\\mathbf{S}_p\\times(\\mathbf{S}_{p-1}+\\mathbf{S}_{p+1})$.",
+     "Linearizing for small transverse deflections around the ground state ($S_p^z \\approx S$) gives $\\frac{dS_p^x}{dt} = \\frac{2JS}{\\hbar}(2S_p^y - S_{p-1}^y - S_{p+1}^y)$ and $\\frac{dS_p^y}{dt} = -\\frac{2JS}{\\hbar}(2S_p^x - S_{p-1}^x - S_{p+1}^x)$.",
+     "Combining into the circular variable $S_p^+ = S_p^x + iS_p^y$ produces $\\frac{dS_p^+}{dt} = -i\\frac{2JS}{\\hbar}(2S_p^+ - S_{p-1}^+ - S_{p+1}^+)$. Inserting a plane wave $S_p^+ = u\\,e^{i(kpa - \\omega t)}$ yields $\\hbar\\omega(k) = 2JS(2 - e^{-ika} - e^{ika}) = 4JS(1 - \\cos ka)$.",
+     "Extending to a 3D cubic lattice for $ka \\ll 1$ gives $\\hbar\\omega(\\mathbf{k}) \\approx Dk^2$ ($D = 2JSa^2$). Because magnons are non-conserved bosons ($\\mu = 0$), the thermally excited magnon density at low $T$ is $n_{\\text{mag}} = \\frac{1}{(2\\pi)^3}\\int \\frac{d^3k}{e^{Dk^2/(k_B T)} - 1} = \\frac{1}{2\\pi^2}\\int_0^\\infty \\frac{k^2\\,dk}{e^{Dk^2/(k_B T)} - 1}$ (extending the upper limit to $\\infty$).",
+     "Changing variables to $x = \\frac{Dk^2}{k_B T}$ gives $k^2\\,dk = \\frac{1}{2}\\left(\\frac{k_B T}{D}\\right)^{3/2} x^{1/2}\\,dx$, so $n_{\\text{mag}} = \\frac{1}{4\\pi^2}\\left(\\frac{k_B T}{D}\\right)^{3/2}\\int_0^\\infty \\frac{x^{1/2}\\,dx}{e^x - 1}$.",
+     "Evaluating $\\int_0^\\infty \\frac{x^{1/2}\\,dx}{e^x - 1} = \\Gamma(3/2)\\zeta(3/2) = \\frac{\\sqrt{\\pi}}{2}\\zeta(3/2)$ yields $n_{\\text{mag}} = \\zeta(3/2)\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2}$. Since each magnon reduces the moment by $g\\mu_B$ relative to $M(0) = ng\\mu_B S$, we obtain Bloch's law $\\frac{\\Delta M(T)}{M(0)} = \\frac{n_{\\text{mag}}}{nS} = \\frac{\\zeta(3/2)}{nS}\\left(\\frac{k_B T}{4\\pi D}\\right)^{3/2}$."
+    ],
+    "example": "Using the spin-wave stiffness of BCC iron measured by inelastic neutron scattering, $D = 280\\text{ meV}\\cdot\\text{Å}^2$, find the magnon energy at $k = 0.20\\text{ Å}^{-1}$ and the fractional magnetization drop at room temperature ($T = 300\\text{ K}$). (1) At $k = 0.20\\text{ Å}^{-1}$, $\\hbar\\omega = Dk^2 = 280\\times(0.20)^2 = 11.2\\text{ meV}$, corresponding to $\\nu = \\omega/(2\\pi) = 2.71\\text{ THz}$. (2) At $T = 300\\text{ K}$, $k_B T = 25.85\\text{ meV}$, so $\\frac{k_B T}{4\\pi D} = \\frac{25.85}{4\\pi\\times 280} = 7.35\\times 10^{-3}\\text{ Å}^{-2}$. The thermal magnon density is $n_{\\text{mag}} = \\zeta(3/2)(7.35\\times 10^{-3})^{3/2} = 2.612\\times 6.30\\times 10^{-4} = 1.65\\times 10^{-3}\\text{ Å}^{-3} = 1.65\\times 10^{27}\\text{ m}^{-3}$. With atomic density $n = 0.0850\\text{ Å}^{-3}$ and $2.22\\,\\mu_B$/atom ($S_{\\text{eff}} = 1.11$, $nS_{\\text{eff}} = 0.0944\\text{ Å}^{-3}$), the fractional reduction is $\\frac{\\Delta M(300\\text{ K})}{M(0)} = \\frac{1.65\\times 10^{-3}}{0.0944} = 1.74\\%$, in close agreement with the experimental $\\approx 2.0\\%$ drop (the small remainder coming from $k^4$ dispersion curvature and $T^{5/2}$ corrections).",
+    "numbers": "Measured spin-wave stiffness $D$: Co $\\approx 500\\text{ meV}\\cdot\\text{Å}^2$, Ni $\\approx 400\\text{ meV}\\cdot\\text{Å}^2$, Fe $\\approx 280\\text{ meV}\\cdot\\text{Å}^2$, YIG $\\approx 500\\text{ meV}\\cdot\\text{Å}^2$, EuO $\\approx 9\\text{ meV}\\cdot\\text{Å}^2$; magnon frequencies span GHz (long-wavelength dipolar waves) to tens of THz (zone-boundary exchange waves).",
+    "history": "Felix Bloch introduced ferromagnetic spin waves and derived the $T^{3/2}$ law in 1930, demonstrating the dominance of collective excitations over single-spin flips at low temperatures. Holstein and Primakoff formulated the bosonic operator representation in 1940, and Bertram Brockhouse first directly mapped a magnon dispersion curve via inelastic neutron scattering in magnetite in 1957.",
+    "applications": "Magnonics exploits coherent spin waves in low-damping magnetic insulators such as YIG to build microwave delay lines, filters, wave-based logic gates, and spin-Seebeck thermoelectric converters that transport spin angular momentum without electron Joule heating.",
+    "misconceptions": [
+     "Misconception: Like acoustic phonons, magnons always have a linear long-wavelength dispersion $\\omega \\propto k$. Correction: Ferromagnetic magnons have a quadratic dispersion $\\omega \\propto k^2$ at small $k$ (producing the $T^{3/2}$ law); it is antiferromagnetic magnons and acoustic phonons that disperse linearly.",
+     "Misconception: Creating one magnon flips a single atom's spin completely upside down by $180^\\circ$. Correction: A magnon is a delocalized wave shared across the entire crystal in which every spin tilts by a tiny angle and precesses coherently, reducing the total spin of the whole crystal by exactly $1$.",
+     "Misconception: Bloch's $T^{3/2}$ law remains accurate all the way up to the Curie temperature $T_C$. Correction: The law relies on the small-$k$ quadratic approximation and non-interacting magnons, holding accurately only at low temperatures (typically $T \\lesssim 0.2\\,T_C$) before zone-boundary curvature, magnon–magnon scattering, and critical fluctuations take over."
+    ],
+    "quiz": [
+     {
+      "q": "How does the quadratic long-wavelength dispersion $\\hbar\\omega = Dk^2$ of 3D ferromagnetic magnons determine their low-temperature heat capacity $C_{\\text{mag}}$?",
+      "options": [
+       "$C_{\\text{mag}} \\propto T$",
+       "$C_{\\text{mag}} \\propto T^{3/2}$",
+       "$C_{\\text{mag}} \\propto T^3$",
+       "$C_{\\text{mag}} \\propto e^{-\\Delta/(k_B T)}$"
+      ],
+      "answer": 1,
+      "explain": "In 3D, $\\omega \\propto k^2$ gives a density of states $g(\\omega) \\propto \\omega^{1/2}$, yielding thermal energy $U \\propto T^{5/2}$ and heat capacity $C_{\\text{mag}} = \\partial U/\\partial T \\propto T^{3/2}$."
+     },
+     {
+      "q": "Why do thermally excited magnons destroy long-range ferromagnetic order at any $T > 0$ in a 2D isotropic Heisenberg ferromagnet?",
+      "options": [
+       "Because 2D magnons obey Fermi–Dirac statistics",
+       "Because the 2D integral $\\int k\\,dk/(e^{Dk^2/(k_B T)} - 1)$ diverges logarithmically as $k \\to 0$, producing infinitely many long-wavelength excitations",
+       "Because the exchange constant $J$ must be negative in 2D",
+       "Because zone-boundary magnons have zero energy in 2D"
+      ],
+      "answer": 1,
+      "explain": "In $d = 2$, the integrand behaves as $k\\,dk/k^2 = dk/k$ near $k = 0$, causing an infrared logarithmic divergence that destroys isotropic 2D ferromagnetic order at any $T > 0$."
+     },
+     {
+      "q": "What happens to the ferromagnetic magnon dispersion and low-$T$ demagnetization when a strong static external magnetic field $B$ is applied?",
+      "options": [
+       "The dispersion shifts upward by a Zeeman gap $\\hbar\\omega_0 = g\\mu_B B$, exponentially suppressing thermal demagnetization when $k_B T \\ll g\\mu_B B$",
+       "The dispersion switches from quadratic to linear ($\\omega \\propto k$)",
+       "The spin-wave stiffness $D$ becomes negative",
+       "Magnetization decay accelerates to a $T^{1/2}$ law"
+      ],
+      "answer": 0,
+      "explain": "An external field opens a uniform-precession Zeeman gap $\\hbar\\omega_0 = g\\mu_B B$ at $k = 0$, exponentially suppressing magnon population at temperatures well below the gap."
+     }
+    ]
+   }
+  }
+ }
+}

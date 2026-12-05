@@ -1,0 +1,1150 @@
+{
+ "topic": {
+  "cyclotron_orbits": {
+   "zh": {
+    "summary": "在均匀磁场中，布洛赫电子沿等能面与垂直磁场平面的交线作周期性回旋运动，其回旋频率与共振吸收峰直接揭示载流子的回旋有效质量与能带各向异性。",
+    "analogy": "把电子在磁场中的运动想象成在固定斜坡的环形赛道上骑自行车：侧向坡度（洛伦兹力）始终垂直于行进方向，只改变方向不做功，因此车手能量守恒、沿等高线转圈。但这个类比在两个关键处失效：第一，晶体中的“等高线”不是实空间地形，而是倒空间（$k$ 空间）的等能面，形状可以严重偏离圆形；第二，当电子能量接近布里渊区边界时，周期晶格的布拉格反射会使速度与波矢不再同向，甚至让空穴沿相反方向旋转。",
+    "principle": [
+     "在纯磁场（$\\mathbf{E}=0$）的半经典输运图像中，布洛赫电子的波矢遵循洛伦兹力方程 $\\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{v}_{\\mathbf{k}}\\times\\mathbf{B})$，其中群速度 $\\mathbf{v}_{\\mathbf{k}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$。由于 $\\dot{\\mathbf{k}}$ 同时垂直于 $\\mathbf{v}_{\\mathbf{k}}$ 与 $\\mathbf{B}$，立刻得到两个守恒量：一是 $\\dot{\\varepsilon} = \\hbar\\mathbf{v}_{\\mathbf{k}}\\cdot\\dot{\\mathbf{k}} = 0$，磁场不做功，电子始终停留在同一等能面上；二是 $\\dot{k}_{\\parallel} = 0$，平行于磁场方向的波矢分量保持不变。因此，电子在倒空间中的轨道正是等能面 $\\varepsilon(\\mathbf{k})=\\text{const}$ 与垂直于 $\\mathbf{B}$ 的平面 $k_{\\parallel}=\\text{const}$ 的交线。",
+     "将运动方程沿时间积分并投影到垂直于 $\\mathbf{B}$ 的平面，可发现电子在实空间中的横向轨迹 $\\mathbf{r}_{\\perp}(t)$ 与倒空间轨道 $\\mathbf{k}_{\\perp}(t)$ 几何上完全相似：只需将倒空间轨道绕磁场方向旋转 $90^\\circ$ 并按磁长度平方 $\\ell_B^2 = \\hbar/(eB)$ 缩放即可。对于闭合轨道，电子绕行一周的周期 $T_c$ 正比于等能面截面积对能量的微商 $\\partial A/\\partial\\varepsilon$，由此定义回旋有效质量 $m_c^*$ 与回旋角频率 $\\omega_c = eB/m_c^*$。只有当能带为各向同性抛物线时，$m_c^*$ 才退化为常数有效质量；对硅、锗的椭球能谷，旋转磁场方向会改变截面形状，使 $m_c^*$ 随磁场夹角 $\\theta$ 连续变化。",
+     "当外加频率为 $\\omega$ 的交变微波电场垂直于静磁场 $\\mathbf{B}$ 时，若满足共振条件 $\\omega = \\omega_c$，电子在每半圈都与交变电场同相加速，从微波场强烈吸收能量，这就是回旋共振（cyclotron resonance）。在交互动画中，拖动磁场强度 $B$ 滑块可以看到实空间轨道半径按 $1/B$ 收缩、角频率线性加快，当 $\\omega_c$ 扫过微波频率 $\\omega$ 时吸收曲线出现尖锐峰值；增大散射率（缩短弛豫时间 $\\tau$）会让电子尚未转完一圈就发生碰撞，共振峰迅速展宽并淹没；改变磁场与晶轴的夹角 $\\theta$，则可直观看到椭球能谷截面积变化导致共振峰位移动甚至劈裂。",
+     "半经典回旋图像建立在若干明确前提之上：磁场需弱到不诱发带间磁击穿（magnetic breakdown），且在量子效应（朗道量子化）尚未主导之前适用（通常在高温或高量子数极限下）。在半导体中，载流子浓度较低，微波可穿透整个样品，直接观察到单峰 $\\omega=\\omega_c$；但在良金属中，趋肤深度 $\\delta$ 远小于回旋半径 $r_c$，需要让磁场平行于样品表面，电子每转一圈才掠入趋肤层接受一次微波脉冲加速，从而在 $\\omega = n\\omega_c$（$n=1,2,3,\\dots$）处出现一系列次谐波峰，称为阿兹别尔–卡纳（Azbel–Kaner）回旋共振。"
+    ],
+    "equations": [
+     {
+      "name": "半经典磁场运动方程",
+      "tex": "\\hbar\\frac{d\\mathbf{k}}{dt} = -e\\,\\mathbf{v}_{\\mathbf{k}} \\times \\mathbf{B}, \\qquad \\mathbf{v}_{\\mathbf{k}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})",
+      "meaning": "描述无电场时布洛赫波包在均匀磁场中的倒空间演化；要求磁场缓慢变化且不引起带间隧穿（磁击穿）。",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "布洛赫波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{v}_{\\mathbf{k}}",
+        "布洛赫电子群速度",
+        "\\text{m/s}"
+       ],
+       [
+        "\\mathbf{B}",
+        "磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "\\varepsilon(\\mathbf{k})",
+        "能带色散关系",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "实空间与倒空间轨道映射",
+      "tex": "\\Delta\\mathbf{r}_{\\perp} = \\frac{\\hbar}{eB}\\,(\\Delta\\mathbf{k}_{\\perp} \\times \\hat{\\mathbf{B}})",
+      "meaning": "垂直于磁场的实空间轨道投影与倒空间轨道形状完全相同，仅旋转 $90^\\circ$ 并按因子 $\\hbar/(eB)$ 缩放；对任意色散关系的闭合或开放轨道均成立。",
+      "vars": [
+       [
+        "\\Delta\\mathbf{r}_{\\perp}",
+        "垂直于磁场的实空间位移",
+        "\\text{m}"
+       ],
+       [
+        "\\Delta\\mathbf{k}_{\\perp}",
+        "垂直于磁场的波矢变化",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\hat{\\mathbf{B}}",
+        "磁场方向单位矢量",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "肖克利回旋有效质量与回旋频率",
+      "tex": "m_c^* = \\frac{\\hbar^2}{2\\pi}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_{\\parallel}}, \\qquad \\omega_c = \\frac{eB}{m_c^*}",
+      "meaning": "将任意闭合等能面轨道的回旋周期与截面积随能量的变化率联系起来；仅适用于闭合轨道且半经典近似成立。",
+      "vars": [
+       [
+        "m_c^*",
+        "回旋有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "A",
+        "垂直磁场平面的倒空间轨道截面积",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "\\omega_c",
+        "回旋角频率",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "椭球等能面的回旋质量",
+      "tex": "\\left(\\frac{1}{m_c^*}\\right)^2 = \\frac{\\cos^2\\theta}{m_t^2} + \\frac{\\sin^2\\theta}{m_l m_t}",
+      "meaning": "适用于具有旋转对称椭球能谷的半导体（如 Si、Ge 导带底），给出回旋质量随磁场与椭球长轴夹角的变化规律。",
+      "vars": [
+       [
+        "m_l",
+        "纵向有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "m_t",
+        "横向有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "\\theta",
+        "磁场与椭球长轴的夹角",
+        "\\text{rad}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从半经典运动方程 $\\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{v}_{\\mathbf{k}}\\times\\mathbf{B})$ 出发，令 $\\mathbf{B} = B\\hat{\\mathbf{z}}$，并注意到 $\\dot{\\mathbf{k}}\\cdot\\mathbf{v}_{\\mathbf{k}} = 0$ 与 $\\dot{k}_z = 0$，因此轨道位于等能面 $\\varepsilon(\\mathbf{k})=\\varepsilon$ 与平面 $k_z = \\text{const}$ 的交线上。",
+     "取轨道上弧长微元 $dk_{\\perp}$，波矢沿轨道的速率为 $|\\dot{\\mathbf{k}}| = \\frac{eB}{\\hbar} v_{\\perp}$，其中 $v_{\\perp}$ 是群速度在垂直于 $\\mathbf{B}$ 平面内的投影大小。",
+     "因此闭合轨道的回旋周期为 $T_c = \\oint \\frac{dk_{\\perp}}{|\\dot{\\mathbf{k}}|} = \\frac{\\hbar}{eB}\\oint \\frac{dk_{\\perp}}{v_{\\perp}}$。",
+     "考虑同一 $k_z$ 平面内两条相邻等能线 $\\varepsilon$ 与 $\\varepsilon + d\\varepsilon$，它们在法线方向的局部间距为 $\\Delta k_n = \\frac{d\\varepsilon}{|\\nabla_{\\mathbf{k}_{\\perp}}\\varepsilon|} = \\frac{d\\varepsilon}{\\hbar v_{\\perp}}$，由此得 $\\frac{1}{v_{\\perp}} = \\hbar\\frac{\\Delta k_n}{d\\varepsilon}$。",
+     "代入周期积分并注意到环路积分 $\\oint \\Delta k_n\\,dk_{\\perp} = dA$ 正是两等能线之间的环形面积微元，得到 $T_c = \\frac{\\hbar^2}{eB}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_z}$。",
+     "由 $\\omega_c = \\frac{2\\pi}{T_c} = \\frac{eB}{m_c^*}$ 立即读出回旋有效质量 $m_c^* = \\frac{\\hbar^2}{2\\pi}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_z}$。对自由电子，$A = \\pi k_{\\perp}^2 = \\frac{2\\pi m}{\\hbar^2}(\\varepsilon - \\frac{\\hbar^2 k_z^2}{2m})$，故 $\\frac{\\partial A}{\\partial\\varepsilon} = \\frac{2\\pi m}{\\hbar^2}$，精确还原 $m_c^* = m$。"
+    ],
+    "example": "硅（Si）导带底有 6 个沿 $\\langle 100\\rangle$ 方向的等价旋转椭球能谷，其纵向与横向有效质量分别为 $m_l = 0.98\\,m_e$ 和 $m_t = 0.19\\,m_e$。现用频率 $f = 24.0\\text{ GHz}$（$\\omega = 2\\pi f = 1.508\\times 10^{11}\\text{ rad/s}$）的微波沿 $[100]$ 晶向施加静磁场 $\\mathbf{B}$ 测量回旋共振。沿 $\\pm x$ 轴的 2 个能谷满足 $\\theta = 0^\\circ$，回旋质量为 $m_{c1}^* = m_t = 0.19\\,m_e$，对应共振磁场 $B_1 = \\frac{\\omega m_{c1}^*}{e} = \\frac{1.508\\times 10^{11} \\times 0.19 \\times 9.109\\times 10^{-31}}{1.602\\times 10^{-19}} = 0.163\\text{ T}$。沿 $\\pm y, \\pm z$ 轴的 4 个能谷满足 $\\theta = 90^\\circ$，回旋质量为 $m_{c2}^* = \\sqrt{m_l m_t} = \\sqrt{0.98\\times 0.19}\\,m_e = 0.432\\,m_e$，对应第二个共振峰 $B_2 = \\frac{0.432}{0.19}\\times 0.163\\text{ T} = 0.370\\text{ T}$。在 $4\\text{ K}$ 高纯硅中若弛豫时间 $\\tau = 50\\text{ ps}$，则 $\\omega_c\\tau = 7.54 \\gg 1$，两个共振峰清晰分离。",
+    "numbers": "自由电子回旋频率系数 $f_c/B = e/(2\\pi m_e) \\approx 28.0\\text{ GHz/T}$；常见半导体有效质量 $m_c^* \\sim 0.01\\text{–}1\\,m_e$，在 $B \\sim 0.1\\text{–}1\\text{ T}$ 下共振频率落在微波至毫米波段（$10\\text{–}100\\text{ GHz}$），要求低温（$T \\lesssim 4\\text{ K}$）以实现 $\\omega_c\\tau \\gg 1$。",
+    "history": "1950 年肖克利（W. Shockley）预言半导体中的回旋共振可直接测定能带有效质量；1953 至 1955 年，德雷塞尔豪斯（G. Dresselhaus）、基普（A. F. Kip）与基特尔（C. Kittel）在液氦温度下成功观测到锗和硅的电子与轻/重空穴回旋共振，首次以实验精度直接绘制出半导体的多能谷与翘曲价带结构。1956 年阿兹别尔（M. Ya. Azbel）与卡纳（E. A. Kaner）将其推广至趋肤效应显著的金属。",
+    "applications": "回旋共振是精确标定半导体（Si、Ge、GaAs、石墨烯及二维过渡金属硫族化合物）有效质量张量和能带非抛物性的核心谱学手段，也是远红外/太赫兹可调谐固体激光器与磁光传感器的物理基础。",
+    "misconceptions": [
+     "误区：回旋共振吸收峰出现是因为磁场加速了电子。纠正：静磁场洛伦兹力始终垂直于速度，永不做功；真正向电子注入能量的是与回旋运动同频共振的交变微波电场。",
+     "误区：回旋有效质量 $m_c^*$ 一定等于某一个晶轴方向的带边有效质量，或者等于电子的静态惯性质量。纠正：$m_c^*$ 是沿整条闭合轨道的平均量，由 $\\partial A/\\partial\\varepsilon$ 决定；即使在抛物线椭球谷中，沿非主轴方向的 $m_c^*$ 也是 $m_l$ 与 $m_t$ 的几何混合，在石墨烯等线性色散体系中甚至正比于费米能 $E_F/v_F^2$。",
+     "误区：任何金属或半导体在室温下只要加磁场就能看到明显的回旋共振峰。纠正：清晰共振要求电子在散射前至少完成数圈回旋（$\\omega_c\\tau \\gg 1$）；室温下声子散射极强（$\\tau \\sim 10^{-14}\\text{ s}$），除非使用极高磁场或太赫兹高频，否则共振峰会被完全展宽抹平。"
+    ],
+    "quiz": [
+     {
+      "q": "在纯均匀磁场中，布洛赫电子实空间轨道在垂直于磁场平面内的投影与倒空间轨道之间是什么关系？",
+      "options": [
+       "两者大小相等且方向完全一致",
+       "形状完全相同，旋转 $90^\\circ$ 并按因子 $\\hbar/(eB)$ 缩放",
+       "实空间轨道永远是圆，与倒空间形状无关",
+       "两者面积互为倒数且旋转 $180^\\circ$"
+      ],
+      "answer": 1,
+      "explain": "由 $\\hbar\\dot{\\mathbf{k}} = -e\\dot{\\mathbf{r}}\\times\\mathbf{B}$ 两边叉乘 $\\hat{\\mathbf{B}}$ 并积分，直接得 $\\Delta\\mathbf{r}_{\\perp} = \\frac{\\hbar}{eB}(\\Delta\\mathbf{k}_{\\perp}\\times\\hat{\\mathbf{B}})$，故实空间横向轨道是将 $k$ 空间轨道旋转 $90^\\circ$ 并乘以 $\\hbar/(eB)$ 得到的相似图形。"
+     },
+     {
+      "q": "为什么经典的半导体回旋共振实验通常必须在液氦温度与高纯单晶中进行？",
+      "options": [
+       "低温下磁场才能对电子做正功",
+       "低温下自由电子质量 $m_e$ 会显著减小",
+       "需要抑制声子与杂质散射以满足 $\\omega_c\\tau \\gg 1$，使共振吸收峰足够尖锐",
+       "只有低温下洛伦兹力才垂直于电子速度"
+      ],
+      "answer": 2,
+      "explain": "只有当电子在两次碰撞之间能完成多圈回旋（$\\omega_c\\tau \\gg 1$）时，共振吸收的线宽 $\\Delta\\omega \\sim 1/\\tau$ 才远小于共振频率 $\\omega_c$，从而呈现清晰的吸收峰。"
+     },
+     {
+      "q": "当静磁场沿硅单晶的 $[100]$ 方向施加时，导带电子的回旋共振谱会出现几个共振峰？",
+      "options": [
+       "2 个，分别对应与磁场夹角为 $0^\\circ$ 的 2 个能谷和夹角为 $90^\\circ$ 的 4 个能谷",
+       "1 个，因为硅是立方晶体，所有方向有效质量相同",
+       "6 个，因为硅有 6 个导带极小值",
+       "3 个，分别对应 $x, y, z$ 三个主轴"
+      ],
+      "answer": 0,
+      "explain": "硅导带的 6 个椭球能谷沿 $\\pm x, \\pm y, \\pm z$ 分布；当 $\\mathbf{B}\\parallel[100]$ 时，沿 $\\pm x$ 的 2 个能谷给出 $m_{c1}^*=m_t$，沿 $\\pm y, \\pm z$ 的 4 个能谷给出 $m_{c2}^*=\\sqrt{m_l m_t}$，因此观测到 2 个电子共振峰。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a uniform magnetic field, a Bloch electron orbits along the intersection of a constant-energy surface with a plane perpendicular to the field, and its cyclotron resonance directly reveals its cyclotron effective mass and band anisotropy.",
+    "analogy": "Picture a cyclist riding on a banked velodrome: the normal force from the banking (like the Lorentz force) always acts perpendicular to the velocity, curving the path without doing work so the rider stays on a contour of constant energy. The analogy breaks down in two essential ways: first, the \"contours\" live in reciprocal ($\\mathbf{k}$) space rather than real space and can be strongly non-circular; second, near Brillouin-zone boundaries, Bragg reflection reverses the curvature of the band so hole-like carriers orbit in the opposite direction.",
+    "principle": [
+     "In the semiclassical picture with zero electric field ($\\mathbf{E}=0$), a Bloch electron's wavevector evolves via the Lorentz equation $\\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{v}_{\\mathbf{k}}\\times\\mathbf{B})$, where $\\mathbf{v}_{\\mathbf{k}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$. Because $\\dot{\\mathbf{k}}$ is perpendicular to both $\\mathbf{v}_{\\mathbf{k}}$ and $\\mathbf{B}$, two quantities are strictly conserved: energy ($\\dot{\\varepsilon} = \\hbar\\mathbf{v}_{\\mathbf{k}}\\cdot\\dot{\\mathbf{k}} = 0$) and the wavevector component parallel to the field ($\\dot{k}_{\\parallel} = 0$). The $\\mathbf{k}$-space trajectory is therefore the slice where the constant-energy surface $\\varepsilon(\\mathbf{k})=\\text{const}$ intersects a plane of fixed $k_{\\parallel}$.",
+     "Integrating the equation of motion shows that the electron's real-space projection $\\mathbf{r}_{\\perp}(t)$ perpendicular to $\\mathbf{B}$ is geometrically identical to its $\\mathbf{k}$-space orbit, simply rotated by $90^\\circ$ about $\\mathbf{B}$ and scaled by $\\ell_B^2 = \\hbar/(eB)$. For any closed orbit, the orbital period $T_c$ is proportional to the energy derivative of the enclosed $\\mathbf{k}$-space area, $(\\partial A/\\partial\\varepsilon)_{k_\\parallel}$, defining the cyclotron effective mass $m_c^*$ and cyclotron frequency $\\omega_c = eB/m_c^*$. Only for an isotropic parabolic band does $m_c^*$ equal a direction-independent constant; in ellipsoidal valleys such as Si or Ge, rotating $\\mathbf{B}$ tilts the slice and continuously shifts $m_c^*(\\theta)$.",
+     "When a weak microwave electric field of frequency $\\omega$ is applied perpendicular to $\\mathbf{B}$, carriers absorb power resonantly whenever $\\omega = \\omega_c$, receiving an in-phase kick every half-cycle—the phenomenon of cyclotron resonance. In the interactive animation, sweeping the magnetic field slider $B$ shrinks the real-space orbit as $1/B$ while increasing $\\omega_c$ linearly, producing a sharp absorption peak as $\\omega_c$ crosses the drive frequency $\\omega$; increasing the scattering rate (reducing $\\tau$) broadens and washes out the peak once $\\omega_c\\tau \\lesssim 1$; tilting the field angle $\\theta$ reshapes the ellipsoidal cross-section and shifts or splits the resonance peaks.",
+     "This semiclassical framework assumes a uniform field weak enough to avoid interband magnetic breakdown and operates in the high-quantum-number regime before discrete Landau-level effects dominate. In lightly doped semiconductors, microwaves penetrate the entire crystal and excite the fundamental resonance $\\omega = \\omega_c$. In good metals, however, the electromagnetic skin depth $\\delta$ is much smaller than the cyclotron radius $r_c$; by aligning $\\mathbf{B}$ parallel to the sample surface, orbiting electrons dip into the skin layer once per period and experience pulsed acceleration, generating harmonics at $\\omega = n\\omega_c$ ($n = 1, 2, 3, \\dots$) known as Azbel–Kaner cyclotron resonance."
+    ],
+    "equations": [
+     {
+      "name": "Semiclassical equation of motion",
+      "tex": "\\hbar\\frac{d\\mathbf{k}}{dt} = -e\\,\\mathbf{v}_{\\mathbf{k}} \\times \\mathbf{B}, \\qquad \\mathbf{v}_{\\mathbf{k}} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})",
+      "meaning": "Governs the $\\mathbf{k}$-space trajectory of a Bloch wavepacket in a pure magnetic field; valid within a single band when magnetic breakdown is negligible.",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "Bloch wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{v}_{\\mathbf{k}}",
+        "Bloch group velocity",
+        "\\text{m/s}"
+       ],
+       [
+        "\\mathbf{B}",
+        "magnetic flux density",
+        "\\text{T}"
+       ],
+       [
+        "\\varepsilon(\\mathbf{k})",
+        "band dispersion relation",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Real-space to k-space orbit mapping",
+      "tex": "\\Delta\\mathbf{r}_{\\perp} = \\frac{\\hbar}{eB}\\,(\\Delta\\mathbf{k}_{\\perp} \\times \\hat{\\mathbf{B}})",
+      "meaning": "Shows that the real-space trajectory projected perpendicular to $\\mathbf{B}$ is the $\\mathbf{k}$-space orbit rotated by $90^\\circ$ and scaled by $\\hbar/(eB)$; holds for arbitrary closed or open orbits.",
+      "vars": [
+       [
+        "\\Delta\\mathbf{r}_{\\perp}",
+        "real-space displacement perpendicular to B",
+        "\\text{m}"
+       ],
+       [
+        "\\Delta\\mathbf{k}_{\\perp}",
+        "wavevector change perpendicular to B",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\hat{\\mathbf{B}}",
+        "unit vector along B",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Shockley cyclotron effective mass",
+      "tex": "m_c^* = \\frac{\\hbar^2}{2\\pi}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_{\\parallel}}, \\qquad \\omega_c = \\frac{eB}{m_c^*}",
+      "meaning": "Relates the cyclotron period of any closed orbit to how rapidly its $\\mathbf{k}$-space cross-sectional area grows with energy; valid for closed semiclassical orbits.",
+      "vars": [
+       [
+        "m_c^*",
+        "cyclotron effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "A",
+        "k-space orbit area perpendicular to B",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "\\omega_c",
+        "cyclotron angular frequency",
+        "\\text{rad/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Ellipsoidal-valley cyclotron mass",
+      "tex": "\\left(\\frac{1}{m_c^*}\\right)^2 = \\frac{\\cos^2\\theta}{m_t^2} + \\frac{\\sin^2\\theta}{m_l m_t}",
+      "meaning": "Gives the angular variation of $m_c^*$ for a prolate or oblate ellipsoidal pocket (e.g., Si or Ge conduction band) as $\\mathbf{B}$ tilts relative to the longitudinal axis.",
+      "vars": [
+       [
+        "m_l",
+        "longitudinal effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "m_t",
+        "transverse effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "\\theta",
+        "angle between B and longitudinal axis",
+        "\\text{rad}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the semiclassical equation $\\hbar\\dot{\\mathbf{k}} = -e(\\mathbf{v}_{\\mathbf{k}}\\times\\mathbf{B})$ with $\\mathbf{B} = B\\hat{\\mathbf{z}}$. Since $\\dot{\\mathbf{k}}\\cdot\\mathbf{v}_{\\mathbf{k}} = 0$ and $\\dot{k}_z = 0$, the trajectory stays on the intersection of $\\varepsilon(\\mathbf{k}) = \\varepsilon$ with the plane $k_z = \\text{const}$.",
+     "Along an arc element $dk_{\\perp}$ of this contour, the speed in $\\mathbf{k}$-space is $|\\dot{\\mathbf{k}}| = \\frac{eB}{\\hbar} v_{\\perp}$, where $v_{\\perp}$ is the component of $\\mathbf{v}_{\\mathbf{k}}$ perpendicular to $\\mathbf{B}$.",
+     "The cyclotron period for one closed revolution is $T_c = \\oint \\frac{dk_{\\perp}}{|\\dot{\\mathbf{k}}|} = \\frac{\\hbar}{eB}\\oint \\frac{dk_{\\perp}}{v_{\\perp}}$.",
+     "Consider two neighbouring constant-energy contours $\\varepsilon$ and $\\varepsilon + d\\varepsilon$ in the same $k_z$ plane. Their perpendicular separation is $\\Delta k_n = \\frac{d\\varepsilon}{|\\nabla_{\\mathbf{k}_{\\perp}}\\varepsilon|} = \\frac{d\\varepsilon}{\\hbar v_{\\perp}}$, so $\\frac{1}{v_{\\perp}} = \\hbar\\frac{\\Delta k_n}{d\\varepsilon}$.",
+     "Substitute this into $T_c$ and recognize that $\\oint \\Delta k_n\\,dk_{\\perp} = dA$ is the differential area between the two contours, yielding $T_c = \\frac{\\hbar^2}{eB}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_z}$.",
+     "Identifying $\\omega_c = \\frac{2\\pi}{T_c} = \\frac{eB}{m_c^*}$ gives $m_c^* = \\frac{\\hbar^2}{2\\pi}\\left(\\frac{\\partial A}{\\partial\\varepsilon}\\right)_{k_z}$. For a free electron, $A = \\pi k_{\\perp}^2 = \\frac{2\\pi m}{\\hbar^2}(\\varepsilon - \\frac{\\hbar^2 k_z^2}{2m})$, so $\\partial A/\\partial\\varepsilon = 2\\pi m/\\hbar^2$ and $m_c^* = m$. "
+    ],
+    "example": "Silicon's conduction band has six equivalent prolate ellipsoidal valleys along $\\langle 100\\rangle$ with $m_l = 0.98\\,m_e$ and $m_t = 0.19\\,m_e$. Apply a $24.0\\text{ GHz}$ microwave field ($\\omega = 2\\pi f = 1.508\\times 10^{11}\\text{ rad/s}$) with $\\mathbf{B}\\parallel [100]$. The two valleys along $\\pm x$ have $\\theta = 0^\\circ$, giving $m_{c1}^* = m_t = 0.19\\,m_e$ and a resonance field $B_1 = \\frac{\\omega m_{c1}^*}{e} = \\frac{1.508\\times 10^{11} \\times 0.19 \\times 9.109\\times 10^{-31}}{1.602\\times 10^{-19}} = 0.163\\text{ T}$. The four valleys along $\\pm y, \\pm z$ have $\\theta = 90^\\circ$, giving $m_{c2}^* = \\sqrt{m_l m_t} = \\sqrt{0.98\\times 0.19}\\,m_e = 0.432\\,m_e$ and a second peak at $B_2 = (0.432/0.19)\\times 0.163\\text{ T} = 0.370\\text{ T}$. In high-purity Si at $4\\text{ K}$ with $\\tau = 50\\text{ ps}$, $\\omega_c\\tau = 7.54 \\gg 1$, so both peaks are sharply resolved.",
+    "numbers": "Free-electron cyclotron ratio $f_c/B = e/(2\\pi m_e) \\approx 28.0\\text{ GHz/T}$; typical semiconductors have $m_c^* \\sim 0.01\\text{–}1\\,m_e$, putting resonances at $10\\text{–}100\\text{ GHz}$ for $B \\sim 0.1\\text{–}1\\text{ T}$ at cryogenic temperatures ($T \\lesssim 4\\text{ K}$, $\\omega_c\\tau \\gg 1$).",
+    "history": "William Shockley proposed in 1950 that cyclotron resonance in semiconductors could directly measure band effective masses. Between 1953 and 1955, G. Dresselhaus, A. F. Kip, and C. Kittel observed electron and light/heavy-hole cyclotron resonance in Ge and Si at liquid-helium temperatures, providing the first direct experimental map of multi-valley and warped semiconductor bands; M. Ya. Azbel and E. A. Kaner extended the method to metals in 1956.",
+    "applications": "Cyclotron resonance remains the gold-standard spectroscopic probe of effective-mass tensors and band non-parabolicity in semiconductors, 2D materials (graphene, TMDs), and heterostructures, and underpins tunable terahertz/far-infrared magneto-optical devices.",
+    "misconceptions": [
+     "Misconception: The static magnetic field accelerates electrons at resonance to produce absorption. Correction: A static magnetic field does zero work; the absorbed energy comes entirely from the oscillating microwave electric field synchronized with the orbital period.",
+     "Misconception: The cyclotron mass $m_c^*$ equals a single principal-axis effective mass or the bare electron mass. Correction: $m_c^*$ is an orbital average defined by $\\partial A/\\partial\\varepsilon$; for an arbitrary field angle it mixes $m_l$ and $m_t$, and in linearly dispersing graphene it even scales with Fermi energy as $E_F/v_F^2$.",
+     "Misconception: Cyclotron resonance is easily observed at room temperature in any conductor. Correction: Resolving the peak requires $\\omega_c\\tau \\gg 1$; room-temperature phonon scattering ($\\tau \\sim 10^{-14}\\text{ s}$) smears out the resonance unless ultra-high magnetic fields and terahertz frequencies are used."
+    ],
+    "quiz": [
+     {
+      "q": "How is the real-space projection of a Bloch electron's cyclotron orbit perpendicular to $\\mathbf{B}$ related to its $\\mathbf{k}$-space orbit?",
+      "options": [
+       "It has the exact same size and orientation",
+       "It has the exact same shape, rotated by $90^\\circ$ and scaled by $\\hbar/(eB)$",
+       "It is always a circle regardless of the band dispersion",
+       "It has reciprocal area and is rotated by $180^\\circ$"
+      ],
+      "answer": 1,
+      "explain": "Taking the cross product of $\\hbar\\dot{\\mathbf{k}} = -e\\dot{\\mathbf{r}}\\times\\mathbf{B}$ with $\\hat{\\mathbf{B}}$ and integrating yields $\\Delta\\mathbf{r}_{\\perp} = \\frac{\\hbar}{eB}(\\Delta\\mathbf{k}_{\\perp}\\times\\hat{\\mathbf{B}})$, a $90^\\circ$ rotation and scaling by $\\hbar/(eB)$."
+     },
+     {
+      "q": "Why must classic semiconductor cyclotron resonance experiments be run at liquid-helium temperatures in high-purity crystals?",
+      "options": [
+       "A magnetic field can only do positive work at low temperature",
+       "The bare electron mass $m_e$ decreases significantly on cooling",
+       "To suppress phonon and impurity scattering so $\\omega_c\\tau \\gg 1$ and the resonance peak is sharp",
+       "Because the Lorentz force is perpendicular to velocity only at low temperature"
+      ],
+      "answer": 2,
+      "explain": "Sharp resonance requires carriers to complete multiple orbits before scattering ($\\omega_c\\tau \\gg 1$), making the linewidth $\\Delta\\omega \\sim 1/\\tau$ much narrower than $\\omega_c$."
+     },
+     {
+      "q": "With $\\mathbf{B}$ aligned along the $[100]$ axis of silicon, how many distinct electron cyclotron resonance peaks appear?",
+      "options": [
+       "Two, coming from the 2 valleys at $\\theta = 0^\\circ$ and the 4 valleys at $\\theta = 90^\\circ$",
+       "One, because cubic symmetry makes all valleys isotropic",
+       "Six, one for each conduction-band minimum",
+       "Three, one for each Cartesian axis"
+      ],
+      "answer": 0,
+      "explain": "Silicon's six $\\langle 100\\rangle$ ellipsoidal valleys split into 2 valleys parallel to $\\mathbf{B}$ ($m_{c1}^*=m_t$) and 4 valleys perpendicular to $\\mathbf{B}$ ($m_{c2}^*=\\sqrt{m_l m_t}$), yielding two peaks."
+     }
+    ]
+   }
+  },
+  "magnetoresistance": {
+   "zh": {
+    "summary": "虽然单带各向同性自由电子模型的横向磁阻严格为零，但真实金属中多带载流子的竞争（双带模型）与跨越布里渊区的开放轨道会破坏霍尔抵消，产生饱和或按 $B^2$ 无限制增长的显著磁阻。",
+    "analogy": "把一条单向多车道高速路想象成单带金属：横风（洛伦兹力）把所有车往右推，只要把路面倾斜一个恰到好处的倾角（霍尔电场），就能让所有车依然笔直前行，通行效率（电阻）丝毫不受影响。但如果高速路上同时跑着向相反方向或以不同速度行驶的两类车（电子与空穴），同一个路面倾角不可能同时抵消两者的侧向受力，于是两类车都在车道间来回偏移、相互干扰，整体通行阻力迅速上升；然而这个类比无法涵盖“开放轨道”这种纯粹源于周期晶格倒空间拓扑的量子能带现象。",
+    "principle": [
+     "横向磁阻定义为垂直磁场下电阻率的相对变化 $\\Delta\\rho/\\rho_0 = [\\rho_{xx}(B) - \\rho_{xx}(0)]/\\rho_{xx}(0)$。一个看似反直觉却极为关键的结论是：在单带、各向同性且弛豫时间 $\\tau$ 为常数的德鲁德–索末菲模型中，横向磁阻**严格为零**。尽管单个电导率分量 $\\sigma_{xx}(B) = \\sigma_0/[1+(\\omega_c\\tau)^2]$ 随磁场按 $B^{-2}$ 衰减，但非对角霍尔电导 $\\sigma_{xy}$ 同步增长，对电导率张量求逆后恰好给出 $\\rho_{xx}(B) = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2) = 1/\\sigma_0 = \\rho_0$。物理上，横向积累的霍尔电场 $E_y$ 对所有同速载流子精确抵消了洛伦兹力，使纵向漂移速度不受磁场影响。",
+     "一旦金属中存在两类迁移率不同或电荷相反的载流子（如电子与空穴共存的双带金属），总电导率是两带电导率张量之和 $\\boldsymbol{\\sigma} = \\boldsymbol{\\sigma}_e + \\boldsymbol{\\sigma}_h$。此时单一的霍尔电场无法同时平衡电子与空穴所受的相反方向洛伦兹力，导致两者各自产生横向漂移电流（总横向电流为零但分电流不为零），进而再受洛伦兹力反向阻滞纵向运动，产生正磁阻。在弱场下 $\\Delta\\rho/\\rho_0 \\propto B^2$；而在强场下（$\\mu B \\gg 1$）出现戏剧性分叉：若 $n_e \\neq n_h$（非补偿金属），霍尔项最终占优，磁阻趋于饱和常数；若 $n_e = n_h$（补偿金属，如 Bi、W、Zn 及外尔半金属 $\\text{WTe}_2$），霍尔分母项彻底抵消，磁阻退化为极其简洁的 $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$，呈无饱和二次方暴涨！",
+     "即使在单价非补偿金属（如铜 Cu、银 Ag、金 Au）中，实验也常在特定磁场取向下测到不饱和的 $B^2$ 磁阻，其根源在于费米面的**开放轨道**（open orbits）。当费米面通过“颈部”与布里渊区边界相连并在周期延拓空间形成连通网络时，特定磁场方向的横截面会切出一条无限延伸的开放轨道。沿实空间开放轨道方向，电子不再局限于有限回旋半径内，该方向电导率保持 $\\sigma_{yy} \\sim O(\\sigma_0)$ 而非 $B^{-2}$，而与之垂直的方向 $\\sigma_{xx} \\sim B^{-2}$、$\\sigma_{xy} \\sim B^{-1}$。张量求逆表明：只要电流 $\\mathbf{J}$ 与实空间开放轨道存在垂直分量（即沿 $k$ 空间开放轨道方向），$\\rho_{xx} \\propto B^2$ 就永不饱和。",
+     "在交互动画中，调节空穴/电子浓度比 $n_h/n_e$ 滑块到 $1.00$，你可以亲眼看到原本弯折趋平的 $\\rho_{xx}(B)$ 曲线瞬间解开束缚、呈抛物线直线飙升；略微偏离补偿点（例如 $0.90$）则会立刻在高场重新压平饱和。切换到费米面取向视图并旋转磁场角度 $\\theta$，当截面恰好穿过铜的 $[111]$ 颈部形成贯通多个布里渊区的开放轨道时，磁阻极图上会突然刺出尖锐的“毛刺”峰，而在其余闭合轨道角度下则维持平稳饱和。需注意，上述经典磁阻理论采用弛豫时间近似且忽略低温下的量子干涉（弱局域化）与舒布尼科夫–德哈斯（SdH）量子振荡。"
+    ],
+    "equations": [
+     {
+      "name": "二维电导与电阻张量反演",
+      "tex": "\\rho_{xx}(B) = \\frac{\\sigma_{xx}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}, \\qquad \\rho_{xy}(B) = \\frac{-\\sigma_{xy}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}",
+      "meaning": "各向同性平面或垂直于高对称磁场轴时的张量求逆关系；单带模型中 $\\sigma_{xx}=\\sigma_0/(1+\\omega_c^2\\tau^2)$、$\\sigma_{xy}=-\\sigma_0\\omega_c\\tau/(1+\\omega_c^2\\tau^2)$ 代入后立刻给出 $\\rho_{xx}=\\rho_0$（零磁阻）。",
+      "vars": [
+       [
+        "\\rho_{xx}",
+        "纵向电阻率",
+        "\\Omega\\cdot\\text{m}"
+       ],
+       [
+        "\\sigma_{xx}",
+        "纵向电导率",
+        "\\text{S/m}"
+       ],
+       [
+        "\\sigma_{xy}",
+        "霍尔电导率",
+        "\\text{S/m}"
+       ]
+      ]
+     },
+     {
+      "name": "双带模型横向磁阻公式",
+      "tex": "\\frac{\\Delta\\rho}{\\rho_0} = \\frac{n_e n_h \\mu_e \\mu_h (\\mu_e + \\mu_h)^2 B^2}{(n_e \\mu_e + n_h \\mu_h)^2 + \\mu_e^2 \\mu_h^2 (n_e - n_h)^2 B^2}",
+      "meaning": "电子与空穴两带共存且各自具常数迁移率时的精确横向磁阻；$n_e \\neq n_h$ 时高场饱和，$n_e = n_h$ 时无饱和增长。",
+      "vars": [
+       [
+        "n_e, n_h",
+        "电子与空穴载流子浓度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "电子与空穴迁移率",
+        "\\text{m}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "B",
+        "垂直磁感应强度",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "补偿金属的极巨磁阻极限",
+      "tex": "\\frac{\\Delta\\rho}{\\rho_0} = \\mu_e \\mu_h B^2 \\qquad (n_e = n_h)",
+      "meaning": "当电子与空穴浓度严格相等时，高场霍尔抵消失效，磁阻严格按 $B^2$ 增长而不饱和（忽略量子极限与磁场依赖散射）。",
+      "vars": [
+       [
+        "\\Delta\\rho/\\rho_0",
+        "相对磁阻",
+        "1"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "电子与空穴迁移率",
+        "\\text{m}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "B",
+        "磁感应强度",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "科勒定则（Kohler's Rule）",
+      "tex": "\\frac{\\Delta\\rho(B)}{\\rho_0} = F\\!\\left(\\frac{B}{\\rho_0}\\right)",
+      "meaning": "当单一散射机制主导且各向异性与温度无关时，不同温度或纯度样品的磁阻曲线可折叠到同一关于 $B/\\rho_0 \\propto \\omega_c\\tau$ 的普适函数 $F$ 上。",
+      "vars": [
+       [
+        "\\rho_0",
+        "零场电阻率",
+        "\\Omega\\cdot\\text{m}"
+       ],
+       [
+        "F",
+        "仅依赖能带几何的标度函数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "用复数记法表示垂直于 $\\mathbf{B}=B\\hat{\\mathbf{z}}$ 的平面内电流与电场：$J = J_x + iJ_y$、$E = E_x + iE_y$。对电子（电荷 $-e$，迁移率 $\\mu_e = e\\tau_e/m_e^*$），由稳态漂移方程 $\\mathbf{v}_e = -\\mu_e(\\mathbf{E} + \\mathbf{v}_e\\times\\mathbf{B})$ 得复电导 $\\tilde{\\sigma}_e = \\frac{\\sigma_e}{1 - i\\mu_e B}$，其中 $\\sigma_e = n_e e \\mu_e$。",
+     "同理，对空穴（电荷 $+e$，迁移率 $\\mu_h = e\\tau_h/m_h^*$），洛伦兹偏转方向相反，复电导为 $\\tilde{\\sigma}_h = \\frac{\\sigma_h}{1 + i\\mu_h B}$，其中 $\\sigma_h = n_h e \\mu_h$。",
+     "将两带并联相加得总复电导 $\\tilde{\\sigma} = \\tilde{\\sigma}_e + \\tilde{\\sigma}_h = \\frac{(\\sigma_e + \\sigma_h) + i(\\sigma_e\\mu_h - \\sigma_h\\mu_e)B}{(1 - i\\mu_e B)(1 + i\\mu_h B)}$，注意到虚部系数 $\\sigma_e\\mu_h - \\sigma_h\\mu_e = e\\mu_e\\mu_h(n_e - n_h)$ 正比于净载流子差。",
+     "取倒数求复电阻率 $\\tilde{\\rho} = 1/\\tilde{\\sigma} = \\frac{(1 + \\mu_e\\mu_h B^2) + i(\\mu_h - \\mu_e)B}{(\\sigma_e + \\sigma_h) + i e\\mu_e\\mu_h(n_e - n_h)B}$，其实部即为纵向电阻率 $\\rho_{xx}(B) = \\text{Re}(\\tilde{\\rho})$。",
+     "整理实部得 $\\rho_{xx}(B) = \\frac{(\\sigma_e + \\sigma_h) + (\\sigma_e\\mu_h^2 + \\sigma_h\\mu_e^2)B^2}{(\\sigma_e + \\sigma_h)^2 + [e\\mu_e\\mu_h(n_e - n_h)B]^2}$。",
+     "减去零场电阻率 $\\rho_0 = 1/(\\sigma_e + \\sigma_h)$ 并化简分子，交叉项恰好配成完全平方 $\\sigma_e\\sigma_h(\\mu_e + \\mu_h)^2 B^2$，从而得到双带磁阻公式 $\\frac{\\Delta\\rho}{\\rho_0} = \\frac{n_e n_h \\mu_e\\mu_h (\\mu_e + \\mu_h)^2 B^2}{(n_e\\mu_e + n_h\\mu_h)^2 + \\mu_e^2\\mu_h^2(n_e - n_h)^2 B^2}$。",
+     "考察两个极限：当 $n_e = n_h$ 时分母 $B^2$ 项消去，直接给出 $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$（不饱和）；当 $n_e \\neq n_h$ 且 $B\\to\\infty$ 时，趋于饱和值 $\\frac{n_e n_h(\\mu_e + \\mu_h)^2}{\\mu_e\\mu_h(n_e - n_h)^2}$。"
+    ],
+    "example": "考虑一种低温高纯双带导体，电子与空穴迁移率分别为 $\\mu_e = 0.80\\text{ m}^2/(\\text{V}\\cdot\\text{s})$ 与 $\\mu_h = 0.50\\text{ m}^2/(\\text{V}\\cdot\\text{s})$，外加横向磁场 $B = 5.0\\text{ T}$。（1）若完全补偿（$n_e = n_h$）：$\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2 = 0.80\\times 0.50\\times 5.0^2 = 10.0$，电阻暴涨至零场的 $11$ 倍（磁阻 $1000\\%$）；若升至 $B = 10\\text{ T}$，磁阻继续跃升至 $40.0$（$4000\\%$）。（2）若非补偿且 $n_h = 0.50\\,n_e$：分子因子 $n_e n_h \\mu_e\\mu_h(\\mu_e+\\mu_h)^2 B^2 = 0.50\\times 0.40\\times 1.69\\times 25\\,n_e^2 = 8.45\\,n_e^2$，分母为 $(0.80 + 0.25)^2 n_e^2 + 0.16\\times 0.25\\times 25\\,n_e^2 = (1.1025 + 1.00)\\,n_e^2 = 2.1025\\,n_e^2$，故在 $5.0\\text{ T}$ 处 $\\Delta\\rho/\\rho_0 = 8.45/2.1025 = 4.02$（$402\\%$）；升至 $10\\text{ T}$ 时仅增至 $6.62$，并逐渐逼近高场饱和极限 $8.45$。",
+    "numbers": "简单碱金属（Na、K）高场磁阻很小（常不足数个百分点）；补偿半金属 Bi 在 $4\\text{ K}, 10\\text{ T}$ 下磁阻可达 $10^5\\%$，层状外尔半金属 $\\text{WTe}_2$ 在 $4.5\\text{ K}, 60\\text{ T}$ 下高达 $1.3\\times 10^7\\%$ 且无饱和迹象。",
+    "history": "1856 年开尔文勋爵（W. Thomson）首次在铁和镍中发现磁阻效应；1929 年卡皮查（P. Kapitza）在强脉冲磁场下发现铋等金属反常的非饱和线性/二次磁阻。1956 年利夫希茨（I. M. Lifshitz）、阿兹别尔与卡加诺夫（M. I. Kaganov）建立了强场磁阻的完整拓扑理论，首次阐明费米面连通性（补偿性与开放轨道）如何完全决定高场磁阻是否饱和。",
+    "applications": "高场磁阻角度扫描是识别金属费米面开放轨道和载流子补偿度的经典输运工具；而基于自旋相关散射的巨磁阻（GMR）与隧穿磁阻（TMR）虽机理不同，却与传统洛伦兹磁阻共同构成了现代磁场传感器和磁存储读头的技术基石。",
+    "misconceptions": [
+     "误区：因为磁场使电子轨迹弯曲，所以任何自由电子气在垂直磁场中电阻都会明显增大。纠正：在单带各向同性常弛豫时间模型中，横向霍尔电场完美抵消了洛伦兹力，磁阻严格为零；看到磁阻说明存在多带载流子、各向异性散射或复杂费米面。",
+     "误区：只要电流和磁场垂直，开放轨道就会让金属电阻在所有电流方向上都按 $B^2$ 无限增长。纠正：不饱和的 $B^2$ 磁阻仅在电流与**实空间开放轨道**有垂直分量时出现；若电流恰好平行于实空间开放轨道（即垂直于 $k$ 空间开放轨道），电阻依然饱和。",
+     "误区：巨磁阻（GMR）和普通金属的双带磁阻是同一种物理机制。纠正：普通磁阻（OMR）源于洛伦兹力轨道效应，通常为正磁阻；而铁磁多层膜中的 GMR 源于电子自旋相关的界面散射，加磁场使磁矩平行排列后电阻反而显著**降低**（负磁阻）。"
+    ],
+    "quiz": [
+     {
+      "q": "在单带、各向同性且弛豫时间 $\\tau$ 为常数的自由电子模型中，横向磁阻 $\\Delta\\rho/\\rho_0$ 为零的物理原因是什么？",
+      "options": [
+       "横向建立的霍尔电场精确抵消了所有电子所受的洛伦兹力，纵向漂移速度不变",
+       "磁场在单带金属中无法对电子施加洛伦兹力",
+       "电导率分量 $\\sigma_{xx}$ 不随磁场变化",
+       "电子在强磁场中停止与晶格发生散射"
+      ],
+      "answer": 0,
+      "explain": "尽管 $\\sigma_{xx}(B)$ 随 $B$ 下降，但在开路横向边界条件下积累的霍尔电场 $E_y$ 对所有同速载流子恰好平衡了洛伦兹力，使 $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2) = \\rho_0$ 保持不变。"
+     },
+     {
+      "q": "在电子与空穴浓度严格相等（$n_e = n_h$）的补偿金属双带模型中，高磁场下横向磁阻如何变化？",
+      "options": [
+       "严格保持为零",
+       "按 $B^2$ 增长后迅速饱和到一个常数",
+       "按 $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$ 持续二次方增长且不饱和",
+       "随磁场增大而单调减小（负磁阻）"
+      ],
+      "answer": 2,
+      "explain": "当 $n_e = n_h$ 时，双带磁阻分母中的 $B^2$ 项（正比于 $(n_e - n_h)^2$）严格为零，结果化简为 $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$，呈无饱和二次方增长。"
+     },
+     {
+      "q": "在强磁场下旋转铜（Cu）单晶，多数角度磁阻趋于饱和，但某些特定窄角度会突然出现不饱和的 $B^2$ 尖峰。这一现象源于什么？",
+      "options": [
+       "铜在特定角度下突然转变为超导体",
+       "磁场切片穿过费米面颈部形成跨越周期布里渊区的开放轨道",
+       "铜的价电子数随磁场角度发生突变",
+       "室温声子在这些角度被完全冻结"
+      ],
+      "answer": 1,
+      "explain": "铜虽是单价非补偿金属，但其费米面通过 $\\langle 111\\rangle$ 颈部相互连通；当磁场处于特定取向时出现开放轨道，破坏闭合回旋抵消并产生沿相应方向的非饱和 $B^2$ 磁阻尖峰。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "While the isotropic single-band free-electron model predicts identically zero transverse magnetoresistance, real metals exhibit large saturating or non-saturating $B^2$ magnetoresistance whenever multiple carrier bands compete or open orbits span the Brillouin zone.",
+    "analogy": "Imagine a one-way highway in a crosswind (the Lorentz force): banking the road at just the right tilt (the Hall electric field) keeps every car driving straight with zero extra drag—that is why a single-band metal has zero magnetoresistance. Now put two opposite-moving or different-speed streams of traffic (electrons and holes) on the same road: no single bank angle can balance both streams at once, so both drift sideways and impede forward flow, causing resistance to surge. This picture breaks down for open orbits, which have no traffic counterpart because they arise from Bloch-band periodicity across Brillouin zones.",
+    "principle": [
+     "Transverse magnetoresistance (MR) measures the relative rise in longitudinal resistivity when a magnetic field is applied perpendicular to the current, $\\Delta\\rho/\\rho_0 = [\\rho_{xx}(B) - \\rho_{xx}(0)]/\\rho_{xx}(0)$. A classic surprise of solid-state physics is that an isotropic single-band Drude–Sommerfeld metal with constant relaxation time $\\tau$ has **identically zero** magnetoresistance. Although $\\sigma_{xx}(B) = \\sigma_0/[1 + (\\omega_c\\tau)^2]$ drops as $B^{-2}$, the off-diagonal Hall conductivity $\\sigma_{xy}$ grows simultaneously so that matrix inversion yields $\\rho_{xx}(B) = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2) = 1/\\sigma_0 = \\rho_0$. Physically, the transverse Hall field $E_y$ exactly cancels the Lorentz force on every electron simultaneously.",
+     "When two carrier species with different mobilities or opposite charges (electrons and holes) conduct in parallel, their conductivity tensors add: $\\boldsymbol{\\sigma} = \\boldsymbol{\\sigma}_e + \\boldsymbol{\\sigma}_h$. A single Hall field can no longer cancel the opposite Lorentz forces on electrons and holes simultaneously; each species develops an equal and opposite transverse drift current, which in turn experiences a backward Lorentz force that opposes the longitudinal current. At low fields $\\Delta\\rho/\\rho_0 \\propto B^2$, while at high fields ($\\mu B \\gg 1$) two dramatically different regimes emerge: if $n_e \\neq n_h$ (uncompensated), MR saturates to a finite plateau; if $n_e = n_h$ (compensated metals such as Bi, W, Zn, or the Weyl semimetal $\\text{WTe}_2$), the Hall denominator vanishes identically and MR obeys $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$ without saturation.",
+     "Even in uncompensated monovalent metals such as Cu, Ag, and Au, high-field measurements show sharp spikes of non-saturating $B^2$ magnetoresistance along specific crystal directions. These originate from **open orbits**: because the Fermi surface necks touch the hexagonal $\\{111\\}$ Brillouin-zone faces, certain orientations of $\\mathbf{B}$ slice continuous trajectories extending indefinitely across repeated zones. Along the real-space open-orbit direction, electrons are not confined to a cyclotron radius, so $\\sigma_{yy}$ stays $O(\\sigma_0)$ while $\\sigma_{xx} \\sim B^{-2}$ and $\\sigma_{xy} \\sim B^{-1}$. Inverting the tensor yields $\\rho_{xx} \\propto B^2$—unbounded quadratic growth whenever the current has a component perpendicular to the real-space open orbit (i.e., parallel to the $\\mathbf{k}$-space open orbit).",
+     "In the interactive animation, sliding the carrier ratio $n_h/n_e$ to exact compensation ($1.00$) releases the flattening $\\rho_{xx}(B)$ curve into a steep, unbounded parabola, whereas nudging it slightly away from $1.00$ restores high-field saturation. Switching to the Fermi-surface rotation mode and sweeping the field angle $\\theta$ reveals sharp \"whisker\" peaks of $B^2$ resistance whenever the slicing plane opens an infinite trajectory through the zone necks, contrasting with flat saturation at generic closed-orbit angles. Note that this semiclassical treatment assumes the relaxation-time approximation and neglects low-temperature quantum interference (weak localization) and Shubnikov–de Haas oscillations."
+    ],
+    "equations": [
+     {
+      "name": "2D conductivity-to-resistivity inversion",
+      "tex": "\\rho_{xx}(B) = \\frac{\\sigma_{xx}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}, \\qquad \\rho_{xy}(B) = \\frac{-\\sigma_{xy}}{\\sigma_{xx}^2 + \\sigma_{xy}^2}",
+      "meaning": "Relates the measurable resistivity tensor to the additive conductivity tensor in a plane perpendicular to $\\mathbf{B}$; inserting the single-band Drude forms gives $\\rho_{xx}(B) = \\rho_0$ (zero MR).",
+      "vars": [
+       [
+        "\\rho_{xx}",
+        "longitudinal resistivity",
+        "\\Omega\\cdot\\text{m}"
+       ],
+       [
+        "\\sigma_{xx}",
+        "longitudinal conductivity",
+        "\\text{S/m}"
+       ],
+       [
+        "\\sigma_{xy}",
+        "Hall conductivity",
+        "\\text{S/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Two-band transverse magnetoresistance",
+      "tex": "\\frac{\\Delta\\rho}{\\rho_0} = \\frac{n_e n_h \\mu_e \\mu_h (\\mu_e + \\mu_h)^2 B^2}{(n_e \\mu_e + n_h \\mu_h)^2 + \\mu_e^2 \\mu_h^2 (n_e - n_h)^2 B^2}",
+      "meaning": "Exact semiclassical MR for coexisting electron and hole bands with constant mobilities; saturates when $n_e \\neq n_h$ and grows quadratically without bound when $n_e = n_h$.",
+      "vars": [
+       [
+        "n_e, n_h",
+        "electron and hole carrier densities",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "electron and hole mobilities",
+        "\\text{m}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "B",
+        "transverse magnetic flux density",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Compensated-metal limit",
+      "tex": "\\frac{\\Delta\\rho}{\\rho_0} = \\mu_e \\mu_h B^2 \\qquad (n_e = n_h)",
+      "meaning": "Special case of exact electron–hole compensation where the Hall denominator vanishes, producing non-saturating quadratic extreme magnetoresistance (neglecting quantum-limit effects).",
+      "vars": [
+       [
+        "\\Delta\\rho/\\rho_0",
+        "relative magnetoresistance",
+        "1"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "electron and hole mobilities",
+        "\\text{m}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "B",
+        "magnetic flux density",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Kohler's rule",
+      "tex": "\\frac{\\Delta\\rho(B)}{\\rho_0} = F\\!\\left(\\frac{B}{\\rho_0}\\right)",
+      "meaning": "States that MR curves across different temperatures or purities collapse onto a single universal function $F$ of $B/\\rho_0 \\propto \\omega_c\\tau$ when one scattering mechanism with uniform $\\tau$ dominates.",
+      "vars": [
+       [
+        "\\rho_0",
+        "zero-field resistivity",
+        "\\Omega\\cdot\\text{m}"
+       ],
+       [
+        "F",
+        "band-dependent scaling function",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Represent in-plane vectors perpendicular to $\\mathbf{B}=B\\hat{\\mathbf{z}}$ as complex numbers $J = J_x + iJ_y$ and $E = E_x + iE_y$. From the steady-state electron drift equation $\\mathbf{v}_e = -\\mu_e(\\mathbf{E} + \\mathbf{v}_e\\times\\mathbf{B})$, the electron complex conductivity is $\\tilde{\\sigma}_e = \\frac{\\sigma_e}{1 - i\\mu_e B}$ with $\\sigma_e = n_e e \\mu_e$.",
+     "For holes of charge $+e$ and mobility $\\mu_h$, the Lorentz deflection has the opposite sign, giving $\\tilde{\\sigma}_h = \\frac{\\sigma_h}{1 + i\\mu_h B}$ with $\\sigma_h = n_h e \\mu_h$.",
+     "Add the parallel channels: $\\tilde{\\sigma} = \\tilde{\\sigma}_e + \\tilde{\\sigma}_h = \\frac{(\\sigma_e + \\sigma_h) + i(\\sigma_e\\mu_h - \\sigma_h\\mu_e)B}{(1 - i\\mu_e B)(1 + i\\mu_h B)}$, where $\\sigma_e\\mu_h - \\sigma_h\\mu_e = e\\mu_e\\mu_h(n_e - n_h)$ tracks carrier imbalance.",
+     "Invert to obtain the complex resistivity $\\tilde{\\rho} = 1/\\tilde{\\sigma} = \\frac{(1 + \\mu_e\\mu_h B^2) + i(\\mu_h - \\mu_e)B}{(\\sigma_e + \\sigma_h) + i e\\mu_e\\mu_h(n_e - n_h)B}$, whose real part is $\\rho_{xx}(B)$.",
+     "Extracting the real part gives $\\rho_{xx}(B) = \\frac{(\\sigma_e + \\sigma_h) + (\\sigma_e\\mu_h^2 + \\sigma_h\\mu_e^2)B^2}{(\\sigma_e + \\sigma_h)^2 + [e\\mu_e\\mu_h(n_e - n_h)B]^2}$.",
+     "Subtract $\\rho_0 = 1/(\\sigma_e + \\sigma_h)$ and divide by $\\rho_0$; the cross terms in the numerator collapse into the perfect square $\\sigma_e\\sigma_h(\\mu_e + \\mu_h)^2 B^2$, yielding $\\frac{\\Delta\\rho}{\\rho_0} = \\frac{n_e n_h \\mu_e\\mu_h (\\mu_e + \\mu_h)^2 B^2}{(n_e\\mu_e + n_h\\mu_h)^2 + \\mu_e^2\\mu_h^2(n_e - n_h)^2 B^2}$.",
+     "Take the two limits: for $n_e = n_h$, the denominator's $B^2$ term vanishes and $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$ (unbounded); for $n_e \\neq n_h$ as $B\\to\\infty$, MR saturates at $\\frac{n_e n_h(\\mu_e + \\mu_h)^2}{\\mu_e\\mu_h(n_e - n_h)^2}$."
+    ],
+    "example": "Consider a clean two-band cryogenic conductor with $\\mu_e = 0.80\\text{ m}^2/(\\text{V}\\cdot\\text{s})$ and $\\mu_h = 0.50\\text{ m}^2/(\\text{V}\\cdot\\text{s})$ at $B = 5.0\\text{ T}$. (1) Perfectly compensated ($n_e = n_h$): $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2 = 0.80\\times 0.50\\times 5.0^2 = 10.0$ (a $1000\\%$ increase, $\\rho = 11\\,\\rho_0$), rising to $40.0$ ($4000\\%$) at $10\\text{ T}$. (2) Uncompensated with $n_h = 0.50\\,n_e$: the numerator is $0.50\\times 0.40\\times 1.69\\times 25\\,n_e^2 = 8.45\\,n_e^2$, and the denominator is $(0.80 + 0.25)^2 n_e^2 + 0.16\\times 0.25\\times 25\\,n_e^2 = 2.1025\\,n_e^2$, giving $\\Delta\\rho/\\rho_0 = 8.45/2.1025 = 4.02$ ($402\\%$) at $5.0\\text{ T}$; at $10\\text{ T}$ it reaches only $6.62$, approaching its high-field saturation ceiling of $8.45$.",
+    "numbers": "Simple alkali metals (Na, K) show weak MR (often a few percent); compensated Bi reaches $\\sim 10^5\\%$ at $4\\text{ K}, 10\\text{ T}$, while layered $\\text{WTe}_2$ reaches $1.3\\times 10^7\\%$ at $4.5\\text{ K}, 60\\text{ T}$ without saturating.",
+    "history": "Lord Kelvin (William Thomson) first observed magnetoresistance in iron and nickel in 1856, and Pyotr Kapitza uncovered striking non-saturating MR in bismuth in pulsed high fields in 1929. In 1956, I. M. Lifshitz, M. Ya. Azbel, and M. I. Kaganov formulated the complete high-field topological theory showing how Fermi-surface compensation and open orbits dictate whether MR saturates.",
+    "applications": "Angle-dependent high-field magnetoresistance is a workhorse probe of Fermi-surface connectivity and carrier compensation in metals and topological semimetals, while spin-dependent giant and tunneling magnetoresistance (GMR/TMR)—though distinct in mechanism—power modern magnetic sensors and hard-drive read heads.",
+    "misconceptions": [
+     "Misconception: Bending electron trajectories in a magnetic field always increases the electrical resistance of a free-electron gas. Correction: In an isotropic single-band model with constant $\\tau$, the Hall field cancels the Lorentz force exactly and $\\Delta\\rho/\\rho_0 = 0$; nonzero MR signals multiple bands, anisotropic scattering, or non-spherical Fermi surfaces.",
+     "Misconception: When an open orbit exists, the resistance grows as $B^2$ for every current direction perpendicular to $\\mathbf{B}$. Correction: Unbounded $B^2$ growth occurs only when the current has a component perpendicular to the real-space open orbit (parallel to the $\\mathbf{k}$-space open orbit); current strictly parallel to the real-space open orbit still saturates.",
+     "Misconception: Giant magnetoresistance (GMR) is just a stronger version of ordinary two-band magnetoresistance. Correction: Ordinary orbital MR is caused by the Lorentz force and is typically positive, whereas GMR in ferromagnetic multilayers stems from spin-dependent scattering and lowers resistance (negative MR) when the magnetic layers align."
+    ],
+    "quiz": [
+     {
+      "q": "Why is the transverse magnetoresistance $\\Delta\\rho/\\rho_0$ identically zero in the isotropic single-band free-electron model with constant $\\tau$?",
+      "options": [
+       "The transverse Hall electric field cancels the Lorentz force on every electron simultaneously, leaving longitudinal drift unchanged",
+       "A magnetic field exerts no Lorentz force inside a single-band metal",
+       "The longitudinal conductivity $\\sigma_{xx}$ is independent of $B$",
+       "Lattice scattering vanishes once a magnetic field is applied"
+      ],
+      "answer": 0,
+      "explain": "Even though $\\sigma_{xx}(B)$ falls as $B^{-2}$, open-circuit transverse boundary conditions build up a Hall field $E_y$ that cancels the Lorentz force identically for all carriers, giving $\\rho_{xx} = \\sigma_{xx}/(\\sigma_{xx}^2 + \\sigma_{xy}^2) = \\rho_0$."
+     },
+     {
+      "q": "In the two-band model of a perfectly compensated metal ($n_e = n_h$), how does transverse magnetoresistance behave at high magnetic fields?",
+      "options": [
+       "It remains identically zero",
+       "It rises as $B^2$ and then saturates at a finite value",
+       "It grows quadratically as $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$ without saturating",
+       "It turns negative and decreases with field"
+      ],
+      "answer": 2,
+      "explain": "When $n_e = n_h$, the $(n_e - n_h)^2 B^2$ term in the denominator vanishes identically, leaving $\\Delta\\rho/\\rho_0 = \\mu_e\\mu_h B^2$ with no saturation."
+     },
+     {
+      "q": "When a strong magnetic field is rotated around a copper single crystal, sharp peaks of non-saturating $B^2$ magnetoresistance appear at special narrow angles. What causes them?",
+      "options": [
+       "Copper becomes superconducting at those angles",
+       "Open orbits spanning repeated Brillouin zones through the Fermi-surface necks",
+       "The valence electron count of copper changes with field angle",
+       "Phonon scattering freezes out along those crystal axes"
+      ],
+      "answer": 1,
+      "explain": "Copper's Fermi surface necks connect across the $\\{111\\}$ zone boundaries; at special field orientations, the constant-$k_\\parallel$ slice forms an open orbit that prevents cyclotron cancellation and yields non-saturating $B^2$ resistance."
+     }
+    ]
+   }
+  },
+  "landau_levels": {
+   "zh": {
+    "summary": "量子力学中，均匀磁场把垂直于磁场方向的电子连续动能坍缩为一系列等间距、宏观简并的一维谐振子能级——朗道能级，每级简并度恰好等于穿过样品的磁通量子数。",
+    "analogy": "把无磁场时的二维电子态想象成一块铺满细沙的平坦广场（态密度处处均匀）；施加垂直磁场就像把细沙全部扫进一条条等间距的平行沟槽里（朗道能级），沟槽之间空无一物，而每条沟槽都堆满了原本属于相邻能量区间的全部沙粒，且磁场越强、沟槽间距越大、每条沟槽容纳的沙粒也越多。但这个类比忽略了量子波动性与规范自由度：每个朗道态并非定域在一条细线上，而是宽度为磁长度 $\\ell_B$ 的谐振子波包，且沿磁场方向（三维情形）电子仍可自由运动形成一维色散子带。",
+    "principle": [
+     "在强磁场或极低温下，经典连续回旋轨道必须进行量子化处理。将最小耦合动量 $\\hat{\\mathbf{p}} \\to \\hat{\\mathbf{p}} + e\\mathbf{A}$ 代入有效质量薛定谔方程，并选取朗道规范（Landau gauge）$\\mathbf{A} = (0, Bx, 0)$，由于哈密顿量不显含 $y$ 和 $z$，平面波因子 $e^{i(k_y y + k_z z)}$ 可直接分离，剩下的 $x$ 方向方程严格等价于一个中心位于导心坐标 $x_0 = -k_y\\ell_B^2$、角频率为 $\\omega_c = eB/m^*$ 的一维量子谐振子，其中 $\\ell_B = \\sqrt{\\hbar/(eB)}$ 称为**磁长度**（magnetic length）。",
+     "因此，垂直于磁场的动能被量子化为离散的**朗道能级**（Landau levels）$E_n = \\hbar\\omega_c(n + \\frac{1}{2})$（$n = 0,1,2,\\dots$），再加上沿磁场方向的自由动能 $\\frac{\\hbar^2 k_z^2}{2m^*}$ 以及自旋塞曼劈裂 $\\pm\\frac{1}{2}g^*\\mu_B B$。引人注目的是，能量本征值完全不依赖 $k_y$（即不依赖导心位置 $x_0$），导致每个朗道能级拥有巨大的**宏观简并度**：对面积为 $L_x L_y$ 的二维样品，要求导心落于样品内 $0 \\le x_0 \\le L_x$，即得单自旋态数 $N_{\\text{deg}} = \\frac{eB L_x L_y}{h} = \\frac{\\Phi}{\\Phi_0}$，恰好等于总磁通量 $\\Phi$ 与单电子磁通量子 $\\Phi_0 = h/e$ 之比！值得注意的是，单位面积简并度 $n_L = eB/h$ 与有效质量 $m^*$ 完全无关。",
+     "在二维电子气中，原本平坦的常数态密度坍缩成一列等距的 $\\delta$ 函数尖峰（实际晶体中因杂质散射展宽为宽度 $\\Gamma \\sim \\hbar/(2\\tau)$ 的钟形峰），占据的朗道能级数由**填充因子** $\\nu = n_{2D}/(eB/h)$ 衡量；在三维金属中，每个朗道能级沿 $k_z$ 展开成一根“朗道管”（Landau tube），态密度在每个子带底 $E_n$ 处呈现 $1/\\sqrt{E - E_n}$ 范霍夫奇点。正是这种将均匀态聚拢成高能零点能级的过程，产生了自由电子气的轨道**朗道抗磁性**（$\\chi_L = -\\frac{1}{3}\\chi_P$；在有效质量极小的铋中按 $(m_e/m^*)^2$ 强烈放大）。",
+     "在交互动画中，调大磁场 $B$ 时你可以同时观察到两个联动变化：一是朗道能级间距 $\\hbar\\omega_c$ 线性拉宽，能级逐一向上穿过费米能 $E_F$；二是每个能级的简并度（峰高/柱宽）同步增大，于是较低能级“吞下”更多电子，填充因子 $\\nu$ 减小。增大温度 $T$ 或无序展宽 $\\Gamma$ 会使相邻朗道峰逐渐重叠模糊——实验上清晰分辨朗道能级必须同时满足 $\\hbar\\omega_c \\gg k_B T$ 与 $\\omega_c\\tau \\gg 1$。上述单电子朗道图像忽略了强电子–电子相互作用；在极高纯度二维电子气中，强相互作用会在分数填充因子下催生出分数量子霍尔效应等强关联新物态。"
+    ],
+    "equations": [
+     {
+      "name": "朗道能级本征能量（含塞曼项）",
+      "tex": "E_{n, k_z, \\sigma} = \\hbar\\omega_c\\!\\left(n + \\frac{1}{2}\\right) + \\frac{\\hbar^2 k_z^2}{2m^*} + \\sigma\\frac{1}{2}g^*\\mu_B B",
+      "meaning": "各向同性抛物线能带中非相互作用电子在均匀磁场下的精确能谱；二维体系中去掉 $k_z$ 项，强无序或非抛物线能带（如石墨烯 $E_n \\propto \\sqrt{nB}$）需修正。",
+      "vars": [
+       [
+        "n",
+        "朗道能级量子数（0, 1, 2, ...）",
+        "1"
+       ],
+       [
+        "\\omega_c",
+        "回旋角频率 eB/m^*",
+        "\\text{rad/s}"
+       ],
+       [
+        "g^*",
+        "有效朗德 g 因子",
+        "1"
+       ],
+       [
+        "\\sigma",
+        "自旋指标（\\pm 1）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "磁长度",
+      "tex": "\\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "朗道能级最低态波函数的空间特征尺度，与材料和有效质量无关，纯由磁场强度决定。",
+      "vars": [
+       [
+        "\\ell_B",
+        "磁长度",
+        "\\text{m}"
+       ],
+       [
+        "B",
+        "磁感应强度",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "单自旋朗道能级面简并度与填充因子",
+      "tex": "n_L = \\frac{eB}{h} = \\frac{1}{2\\pi\\ell_B^2}, \\qquad \\nu = \\frac{n_{2D}}{n_L} = \\frac{h\\,n_{2D}}{eB}",
+      "meaning": "每个自旋分辨朗道能级单位面积容纳的量子态数等于单位面积内的磁通量子数；当 $\\nu$ 为整数时，二维电子气进入整数量子霍尔平台。",
+      "vars": [
+       [
+        "n_L",
+        "单自旋朗道能级面简并度",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "\\nu",
+        "朗道能级填充因子",
+        "1"
+       ],
+       [
+        "n_{2D}",
+        "二维电子面密度",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出均匀磁场 $\\mathbf{B} = B\\hat{\\mathbf{z}}$ 中电子的最小耦合哈密顿量 $\\hat{H} = \\frac{1}{2m^*}(\\hat{\\mathbf{p}} + e\\mathbf{A})^2$（暂不计自旋）。",
+     "选择朗道规范 $\\mathbf{A} = (0, Bx, 0)$，验证 $\\nabla\\times\\mathbf{A} = B\\hat{\\mathbf{z}}$，哈密顿量展开为 $\\hat{H} = \\frac{\\hat{p}_x^2}{2m^*} + \\frac{(\\hat{p}_y + eBx)^2}{2m^*} + \\frac{\\hat{p}_z^2}{2m^*}$。",
+     "因 $\\hat{H}$ 不显含 $y$ 和 $z$，$\\hat{p}_y, \\hat{p}_z$ 守恒，设波函数为 $\\psi(x,y,z) = e^{i(k_y y + k_z z)}\\phi(x)$。",
+     "代入薛定谔方程得 $\\left[-\\frac{\\hbar^2}{2m^*}\\frac{d^2}{dx^2} + \\frac{1}{2}m^*\\omega_c^2(x - x_0)^2\\right]\\phi(x) = \\left(E - \\frac{\\hbar^2 k_z^2}{2m^*}\\right)\\phi(x)$，其中 $\\omega_c = \\frac{eB}{m^*}$，导心 $x_0 = -\\frac{\\hbar k_y}{eB} = -k_y\\ell_B^2$。",
+     "这是一维量子谐振子方程，立得离散能谱 $E_{n,k_z} = \\hbar\\omega_c(n + \\frac{1}{2}) + \\frac{\\hbar^2 k_z^2}{2m^*}$（$n = 0,1,2,\\dots$），且能量与 $k_y$ 无关。",
+     "在尺寸 $L_x\\times L_y$ 的样品上沿 $y$ 取周期边界条件 $k_y = \\frac{2\\pi}{L_y}j$，要求导心位于样品内 $0 \\le x_0 \\le L_x$，给出允许的 $k_y$ 范围 $\\Delta k_y = L_x/\\ell_B^2$，从而单自旋总态数 $N_{\\text{deg}} = \\frac{L_y}{2\\pi}\\Delta k_y = \\frac{L_x L_y}{2\\pi\\ell_B^2} = \\frac{eB L_x L_y}{h} = \\frac{\\Phi}{\\Phi_0}$。"
+    ],
+    "example": "考虑典型的 $\\text{GaAs}/\\text{AlGaAs}$ 二维电子气（2DEG）：$m^* = 0.067\\,m_e$，面密度 $n_{2D} = 2.0\\times 10^{15}\\text{ m}^{-2}$，置于垂直磁场 $B = 4.0\\text{ T}$ 中。首先求磁长度：$\\ell_B = \\sqrt{\\frac{1.055\\times 10^{-34}}{1.602\\times 10^{-19}\\times 4.0}} = 12.8\\text{ nm}$。接着求朗道能级间距：$\\omega_c = \\frac{eB}{m^*} = \\frac{1.602\\times 10^{-19}\\times 4.0}{0.067\\times 9.109\\times 10^{-31}} = 1.050\\times 10^{13}\\text{ rad/s}$，故 $\\hbar\\omega_c = 1.107\\times 10^{-21}\\text{ J} = 6.91\\text{ meV}$（对应特征温度 $\\hbar\\omega_c/k_B \\approx 80\\text{ K}$，在 $4.2\\text{ K}$ 液氦温度下 $k_B T = 0.36\\text{ meV} \\ll \\hbar\\omega_c$，能级极为清晰）。单自旋面简并度 $n_L = \\frac{eB}{h} = \\frac{1.602\\times 10^{-19}\\times 4.0}{6.626\\times 10^{-34}} = 9.67\\times 10^{14}\\text{ m}^{-2}$，因此填充因子 $\\nu = n_{2D}/n_L = 2.07 \\approx 2$（当磁场微调至 $4.14\\text{ T}$ 时恰好 $\\nu = 2$，$n=0$ 朗道能级的双自旋态完全填满）。",
+    "numbers": "磁长度 $\\ell_B \\approx 25.7\\text{ nm}/\\sqrt{B[\\text{T}]}$；自由电子朗道间距 $\\hbar\\omega_c/B = 0.116\\text{ meV/T}$（$1.34\\text{ K/T}$），在 GaAs（$m^*=0.067\\,m_e$）中放大至 $1.73\\text{ meV/T}$；面简并度 $n_L/B = e/h = 2.42\\times 10^{14}\\text{ m}^{-2}\\text{T}^{-1}$。",
+    "history": "1930 年列夫·朗道（L. D. Landau）在研究自由电子气的抗磁性时首次求解出磁场中电子的量子能级并解释了轨道抗磁性（经典玻尔–范鲁文定理预言其严格为零）。半个世纪后，1980 年冯·克利青（K. von Klitzing）在硅 MOSFET 二维电子气的朗道能级间隙中发现了整数量子霍尔效应，使朗道量子化成为现代拓扑凝聚态物理的起点。",
+    "applications": "朗道量子化是整数量子霍尔电阻标准（$R_K = h/e^2$，现用于国际单位制欧姆与千克复现）的物理根基，也是扫描隧道谱（STS）探测二维材料与拓扑半金属能带色散的强力工具。",
+    "misconceptions": [
+     "误区：朗道能级的简并度取决于电子有效质量 $m^*$，所以轻电子材料的朗道能级能装下更多电子。纠正：有效质量只影响能级**间距** $\\hbar\\omega_c = \\hbar eB/m^*$；单自旋面简并度 $n_L = eB/h$ 是纯粹的几何与磁通量子比，与 $m^*$ 完全无关。",
+     "误区：选择不同的磁矢势规范（例如对称规范代替朗道规范）会改变朗道能级的能量或简并度。纠正：规范变换只改变波函数的基矢表示（例如从长条形变为同心环形），作为物理可观测量的能谱 $E_n$ 与总简并度 $N_{\\text{deg}} = \\Phi/\\Phi_0$ 严格规范不变。",
+     "误区：所有材料中的朗道能级都严格等间距地按 $B$ 线性增长。纠正：等间距 $E_n = \\hbar\\omega_c(n+1/2)$ 仅适用于抛物线色散；在单层石墨烯等无质量狄拉克费米子体系中，朗道能级遵循非等距的 $E_n = \\text{sgn}(n)\\,v_F\\sqrt{2e\\hbar B |n|}$，且存在受拓扑保护的零能朗道能级 $E_0 = 0$。"
+    ],
+    "quiz": [
+     {
+      "q": "单个自旋分辨朗道能级的单位面积简并度 $n_L = eB/h$ 如何依赖于电子的有效质量 $m^*$？",
+      "options": [
+       "与 $m^*$ 成正比",
+       "与 $m^*$ 成反比",
+       "与 $m^*$ 完全无关，仅取决于磁感应强度 $B$ 与磁通量子 $h/e$",
+       "与 $\\sqrt{m^*}$ 成正比"
+      ],
+      "answer": 2,
+      "explain": "$n_L = eB/h = 1/(2\\pi\\ell_B^2)$ 仅由穿过单位面积的磁通量子数决定，与有效质量 $m^*$ 无关；$m^*$ 只影响能级间距 $\\hbar\\omega_c$。"
+     },
+     {
+      "q": "在载流子面密度 $n_{2D}$ 固定的二维电子气中，逐渐增大垂直磁场 $B$ 时，朗道能级间距与填充因子 $\\nu$ 如何变化？",
+      "options": [
+       "间距 $\\hbar\\omega_c$ 线性增大，每级容量增大，填充因子 $\\nu$ 减小",
+       "间距减小，填充因子 $\\nu$ 增大",
+       "间距不变，仅塞曼劈裂增大",
+       "间距增大，填充因子 $\\nu$ 也同步增大"
+      ],
+      "answer": 0,
+      "explain": "随 $B$ 增大，$\\hbar\\omega_c \\propto B$ 线性拉宽，单级面简并度 $n_L = eB/h$ 也线性增大，因此固定数量的电子只需占据更少的能级，$\\nu = h n_{2D}/(eB)$ 减小。"
+     },
+     {
+      "q": "在朗道规范 $\\mathbf{A}=(0, Bx, 0)$ 下，为什么朗道能级的能量不依赖于波矢分量 $k_y$？",
+      "options": [
+       "因为电子沿 $y$ 方向速度恒为零",
+       "因为 $k_y$ 只能取 $0$ 一个值",
+       "因为自旋塞曼能恰好抵消了 $k_y$ 的动能",
+       "因为改变 $k_y$ 只平移有效谐振子的导心位置 $x_0 = -k_y\\ell_B^2$，不改变谐振子势阱的曲率与频率"
+      ],
+      "answer": 3,
+      "explain": "在有效一维方程 $\\frac{1}{2}m^*\\omega_c^2(x - x_0)^2$ 中，$k_y$ 仅决定势阱中心 $x_0 = -k_y\\ell_B^2$ 的空间位置，而不影响谐振子本征能量 $\\hbar\\omega_c(n+1/2)$，这正是宏观简并度的来源。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In quantum mechanics, a uniform magnetic field collapses the continuous kinetic energy perpendicular to the field into a ladder of equally spaced, macroscopically degenerate harmonic-oscillator states—Landau levels—each holding one state per magnetic flux quantum.",
+    "analogy": "Picture a uniform 2D electron gas at zero field as sand spread evenly across a flat courtyard (constant density of states). Turning on a perpendicular magnetic field sweeps all the sand into evenly spaced parallel ridges (Landau levels), leaving empty gaps in between; increasing the field widens the spacing and piles even more sand onto each ridge. The analogy breaks down in two quantum ways: each state is not a sharp line but a Gaussian-like wavepacket of width $\\ell_B$, and in 3D the electrons remain free to glide along the field direction, turning each discrete level into a 1D subband.",
+    "principle": [
+     "At high magnetic fields and low temperatures, semiclassical cyclotron orbits must be quantized. Inserting the minimal-coupling momentum $\\hat{\\mathbf{p}} \\to \\hat{\\mathbf{p}} + e\\mathbf{A}$ into the effective-mass Schrödinger equation in the Landau gauge $\\mathbf{A} = (0, Bx, 0)$ leaves $y$ and $z$ absent from the Hamiltonian. Separating out plane waves $e^{i(k_y y + k_z z)}$ reduces the $x$-motion to an exact 1D quantum harmonic oscillator of frequency $\\omega_c = eB/m^*$ centered at the guiding center $x_0 = -k_y\\ell_B^2$, where $\\ell_B = \\sqrt{\\hbar/(eB)}$ is the **magnetic length**.",
+     "The transverse kinetic energy is therefore quantized into discrete **Landau levels** $E_n = \\hbar\\omega_c(n + \\frac{1}{2})$ ($n = 0, 1, 2, \\dots$), supplemented by free parallel motion $\\frac{\\hbar^2 k_z^2}{2m^*}$ and spin Zeeman splitting $\\pm\\frac{1}{2}g^*\\mu_B B$. Crucially, the energy is completely independent of $k_y$ (i.e., independent of where the guiding center sits), creating massive **macroscopic degeneracy**: requiring $0 \\le x_0 \\le L_x$ in an area $L_x L_y$ yields $N_{\\text{deg}} = \\frac{eB L_x L_y}{h} = \\frac{\\Phi}{\\Phi_0}$ states per spin—precisely one state per magnetic flux quantum $\\Phi_0 = h/e$. Remarkably, the areal degeneracy $n_L = eB/h$ is completely independent of the effective mass $m^*$.",
+     "In a 2D electron gas, the flat zero-field density of states collapses into discrete peaks broadened by disorder to width $\\Gamma \\sim \\hbar/(2\\tau)$, and the number of filled spin-resolved levels is given by the **filling factor** $\\nu = n_{2D}/(eB/h)$. In 3D metals, each Landau level disperses along $k_z$ to form a \"Landau tube\" in $\\mathbf{k}$-space, producing $1/\\sqrt{E - E_n}$ van Hove singularities at every subband bottom. Bundling continuous states into higher zero-point energies also produces orbital **Landau diamagnetism** ($\\chi_L = -\\frac{1}{3}\\chi_P$ for free electrons, enhanced as $(m_e/m^*)^2$ in low-mass semimetals like Bi).",
+     "In the interactive animation, increasing the magnetic field slider $B$ does two things simultaneously: the level spacing $\\hbar\\omega_c$ expands linearly so levels march upward past the Fermi energy $E_F$, and the degeneracy (capacity) of each level grows so lower levels absorb more electrons and the filling factor $\\nu$ drops. Raising temperature $T$ or disorder broadening $\\Gamma$ smears adjacent peaks together; resolving Landau levels experimentally requires both $\\hbar\\omega_c \\gg k_B T$ and $\\omega_c\\tau \\gg 1$. Note that this single-particle picture ignores electron–electron interactions, which in ultra-clean 2D electron gases open new strongly correlated gaps at fractional filling factors (the fractional quantum Hall effect)."
+    ],
+    "equations": [
+     {
+      "name": "Landau-level spectrum with Zeeman splitting",
+      "tex": "E_{n, k_z, \\sigma} = \\hbar\\omega_c\\!\\left(n + \\frac{1}{2}\\right) + \\frac{\\hbar^2 k_z^2}{2m^*} + \\sigma\\frac{1}{2}g^*\\mu_B B",
+      "meaning": "Exact single-particle spectrum for an isotropic parabolic band in a uniform magnetic field; omit the $k_z$ term in 2D, and modify for non-parabolic bands such as Dirac cones in graphene ($E_n \\propto \\sqrt{nB}$).",
+      "vars": [
+       [
+        "n",
+        "Landau-level index (0, 1, 2, ...)",
+        "1"
+       ],
+       [
+        "\\omega_c",
+        "cyclotron angular frequency eB/m^*",
+        "\\text{rad/s}"
+       ],
+       [
+        "g^*",
+        "effective Landé g-factor",
+        "1"
+       ],
+       [
+        "\\sigma",
+        "spin projection (\\pm 1)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Magnetic length",
+      "tex": "\\ell_B = \\sqrt{\\frac{\\hbar}{eB}}",
+      "meaning": "Fundamental spatial spread of the lowest Landau-level wavefunction; universal and independent of material parameters or effective mass.",
+      "vars": [
+       [
+        "\\ell_B",
+        "magnetic length",
+        "\\text{m}"
+       ],
+       [
+        "B",
+        "magnetic flux density",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Areal degeneracy and filling factor",
+      "tex": "n_L = \\frac{eB}{h} = \\frac{1}{2\\pi\\ell_B^2}, \\qquad \\nu = \\frac{n_{2D}}{n_L} = \\frac{h\\,n_{2D}}{eB}",
+      "meaning": "Number of states per unit area per spin in each Landau level equals the flux-quantum density; integer $\\nu$ marks the plateaus of the integer quantum Hall effect.",
+      "vars": [
+       [
+        "n_L",
+        "areal degeneracy per spin",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "\\nu",
+        "Landau-level filling factor",
+        "1"
+       ],
+       [
+        "n_{2D}",
+        "2D electron sheet density",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the spinless minimal-coupling Hamiltonian for an electron in $\\mathbf{B} = B\\hat{\\mathbf{z}}$: $\\hat{H} = \\frac{1}{2m^*}(\\hat{\\mathbf{p}} + e\\mathbf{A})^2$.",
+     "Choose the Landau gauge $\\mathbf{A} = (0, Bx, 0)$ (verifying $\\nabla\\times\\mathbf{A} = B\\hat{\\mathbf{z}}$), giving $\\hat{H} = \\frac{\\hat{p}_x^2}{2m^*} + \\frac{(\\hat{p}_y + eBx)^2}{2m^*} + \\frac{\\hat{p}_z^2}{2m^*}$.",
+     "Because $y$ and $z$ do not appear explicitly, $\\hat{p}_y$ and $\\hat{p}_z$ commute with $\\hat{H}$; adopt the separable ansatz $\\psi(x,y,z) = e^{i(k_y y + k_z z)}\\phi(x)$.",
+     "Substituting into $\\hat{H}\\psi = E\\psi$ yields $\\left[-\\frac{\\hbar^2}{2m^*}\\frac{d^2}{dx^2} + \\frac{1}{2}m^*\\omega_c^2(x - x_0)^2\\right]\\phi(x) = \\left(E - \\frac{\\hbar^2 k_z^2}{2m^*}\\right)\\phi(x)$, where $\\omega_c = \\frac{eB}{m^*}$ and $x_0 = -\\frac{\\hbar k_y}{eB} = -k_y\\ell_B^2$.",
+     "Recognizing the 1D harmonic oscillator gives $E_{n,k_z} = \\hbar\\omega_c(n + \\frac{1}{2}) + \\frac{\\hbar^2 k_z^2}{2m^*}$ ($n = 0,1,2,\\dots$), independent of $k_y$.",
+     "Apply periodic boundary conditions along $y$ ($k_y = 2\\pi j/L_y$) and confine the guiding center inside the sample ($0 \\le x_0 \\le L_x$), giving $\\Delta k_y = L_x/\\ell_B^2$ and hence $N_{\\text{deg}} = \\frac{L_y}{2\\pi}\\Delta k_y = \\frac{L_x L_y}{2\\pi\\ell_B^2} = \\frac{eB L_x L_y}{h} = \\frac{\\Phi}{\\Phi_0}$ states per spin."
+    ],
+    "example": "Take a $\\text{GaAs}/\\text{AlGaAs}$ 2D electron gas with $m^* = 0.067\\,m_e$ and sheet density $n_{2D} = 2.0\\times 10^{15}\\text{ m}^{-2}$ in a perpendicular field $B = 4.0\\text{ T}$. The magnetic length is $\\ell_B = \\sqrt{\\frac{1.055\\times 10^{-34}}{1.602\\times 10^{-19}\\times 4.0}} = 12.8\\text{ nm}$. The cyclotron frequency is $\\omega_c = \\frac{1.602\\times 10^{-19}\\times 4.0}{0.067\\times 9.109\\times 10^{-31}} = 1.050\\times 10^{13}\\text{ rad/s}$, yielding a level spacing $\\hbar\\omega_c = 1.107\\times 10^{-21}\\text{ J} = 6.91\\text{ meV}$ (equivalent to $80\\text{ K}$, far larger than $k_B T = 0.36\\text{ meV}$ at $4.2\\text{ K}$). Each spin-resolved level has areal degeneracy $n_L = \\frac{eB}{h} = \\frac{1.602\\times 10^{-19}\\times 4.0}{6.626\\times 10^{-34}} = 9.67\\times 10^{14}\\text{ m}^{-2}$, so the filling factor is $\\nu = n_{2D}/n_L = 2.07 \\approx 2$ (at $B = 4.14\\text{ T}$, $\\nu = 2$ exactly, completely filling both spin branches of the $n=0$ level).",
+    "numbers": "Magnetic length $\\ell_B \\approx 25.7\\text{ nm}/\\sqrt{B[\\text{T}]}$; Landau spacing $\\hbar\\omega_c/B = 0.116\\text{ meV/T}$ ($1.34\\text{ K/T}$) for bare $m_e$, rising to $1.73\\text{ meV/T}$ in GaAs ($m^* = 0.067\\,m_e$); areal degeneracy $n_L/B = e/h = 2.42\\times 10^{14}\\text{ m}^{-2}\\text{T}^{-1}$.",
+    "history": "Lev Landau derived the quantized magnetic energy levels in 1930 to explain the orbital diamagnetism of conduction electrons, which classical statistical mechanics (the Bohr–van Leeuwen theorem) erroneously predicts to vanish. Fifty years later, Klaus von Klitzing's 1980 discovery of the integer quantum Hall effect in a Si MOSFET turned Landau-level gaps into the cornerstone of topological condensed-matter physics.",
+    "applications": "Landau quantization underlies the quantum Hall resistance standard ($R_K = h/e^2$, now used to define the SI ohm and kilogram) and enables scanning tunneling spectroscopy (STS) to map band dispersions in graphene, semiconductors, and topological semimetals.",
+    "misconceptions": [
+     "Misconception: A smaller effective mass $m^*$ increases how many electrons fit into each Landau level. Correction: Effective mass sets only the energy spacing $\\hbar\\omega_c = \\hbar eB/m^*$; the areal degeneracy per spin $n_L = eB/h$ depends solely on magnetic flux density and is completely independent of $m^*$.",
+     "Misconception: Switching from the Landau gauge to the symmetric gauge alters the Landau-level energies or degeneracy. Correction: Changing gauge merely rotates the basis of degenerate wavefunctions (from strips to concentric rings); both the energy ladder and total degeneracy $\\Phi/\\Phi_0$ are strictly gauge-invariant.",
+     "Misconception: Landau levels are always equally spaced and linear in $B$ in every solid. Correction: Equal spacing $E_n = \\hbar\\omega_c(n+1/2)$ holds only for parabolic bands; massless Dirac electrons in monolayer graphene follow $E_n = \\text{sgn}(n)\\,v_F\\sqrt{2e\\hbar B |n|}$, including a topologically protected $n=0$ level pinned at zero energy."
+    ],
+    "quiz": [
+     {
+      "q": "How does the areal degeneracy per spin $n_L = eB/h$ of a single Landau level depend on the electron effective mass $m^*$?",
+      "options": [
+       "It is directly proportional to $m^*$",
+       "It is inversely proportional to $m^*$",
+       "It is completely independent of $m^*$, depending only on $B$ and the flux quantum $h/e$",
+       "It scales as $\\sqrt{m^*}$"
+      ],
+      "answer": 2,
+      "explain": "$n_L = eB/h = 1/(2\\pi\\ell_B^2)$ counts magnetic flux quanta per unit area and contains no material parameters; $m^*$ enters only the level spacing $\\hbar\\omega_c$."
+     },
+     {
+      "q": "As you increase the perpendicular field $B$ on a 2D electron gas at fixed density $n_{2D}$, what happens to the Landau-level spacing and the filling factor $\\nu$?",
+      "options": [
+       "The spacing $\\hbar\\omega_c$ grows linearly, each level holds more states, and $\\nu$ decreases",
+       "The spacing shrinks while $\\nu$ increases",
+       "The spacing stays constant and only Zeeman splitting grows",
+       "Both the spacing and $\\nu$ increase linearly with $B$"
+      ],
+      "answer": 0,
+      "explain": "Increasing $B$ widens $\\hbar\\omega_c \\propto B$ and boosts $n_L = eB/h$, allowing the fixed electron density to pack into fewer levels so $\\nu = h n_{2D}/(eB)$ drops."
+     },
+     {
+      "q": "In the Landau gauge $\\mathbf{A} = (0, Bx, 0)$, why are the Landau-level energies independent of $k_y$?",
+      "options": [
+       "Because electrons cannot move along $y$",
+       "Because $k_y$ is restricted to zero",
+       "Because Zeeman splitting cancels the $k_y$ kinetic energy",
+       "Because changing $k_y$ only shifts the guiding center $x_0 = -k_y\\ell_B^2$ without altering the harmonic oscillator's frequency"
+      ],
+      "answer": 3,
+      "explain": "In the effective 1D potential $\\frac{1}{2}m^*\\omega_c^2(x - x_0)^2$, $k_y$ sets only the center coordinate $x_0$ while leaving the oscillator frequency $\\omega_c$ and energy eigenvalues unchanged."
+     }
+    ]
+   }
+  },
+  "de_haas_van_alphen": {
+   "zh": {
+    "summary": "在低温高纯金属中，朗道管随磁场膨胀并依次扫过费米面极值截面，导致磁化强度随倒磁场 $1/B$ 作周期性振荡，通过昂萨格关系即可直接“卡尺般”测绘三维费米面的精确几何形状。",
+    "analogy": "把三维费米面想象成一只浸在半透明液槽里的葫芦，把朗道管想象成一组半径随 $B$ 不断扩大的同心圆筒波纹：每当一根圆筒刚好掠过葫芦最粗的“腰部”或最细的“颈部”时，大片表面同时与圆筒相切，激起一次醒目的水花（磁化率振荡），数出波纹掠过的频率就能反推出葫芦腰部与颈部的截面积。但这个类比略去了背后的量子力学实质：这些同心圆筒存在于倒空间而非实空间，且截面积量子化源自磁通量子的玻尔–索末菲相位条件，振荡振幅还会受费米–狄拉克热展宽与杂质量子寿命衰减。",
+    "principle": [
+     "当对低温高纯金属施加逐渐增大的磁场 $B$ 时，三维倒空间中的电子态凝聚到一系列平行于 $\\mathbf{B}$ 的同心“朗道管”上。由昂萨格（Onsager）半经典量子化关系，第 $n$ 根朗道管的横截面积严格满足 $A_k = (n + \\gamma)\\frac{2\\pi eB}{\\hbar}$（抛物线电子 $\\gamma = 1/2$）。随着 $B$ 增大，各朗道管按比例向外膨胀并依次扫出费米面。每当一根朗道管恰好穿出费米面边界，管内大量原本高能量的电子重新分配到内部朗道管，引起体系自由能与磁化强度 $M = -\\partial\\Omega/\\partial B$ 的周期性起伏——这就是**德哈斯–范阿尔芬（dHvA）效应**（若测量电阻率的相应振荡，则称为舒布尼科夫–德哈斯效应，SdH）。",
+     "对于三维费米面，不同 $k_{\\parallel}$ 切片的截面积 $A_k(k_{\\parallel})$ 一般各不相同，彼此的振荡相位会相互抵消；唯有在截面积取极大或极小的**极值截面**（extremal cross-section，满足 $\\partial A_k/\\partial k_{\\parallel} = 0$）附近，大量相邻切片具有几乎相同的面积而发生相长干涉，主导实验信号。由此立刻得出极其优美的结果：磁化强度并非随 $B$ 等距振荡，而是随**倒磁场 $1/B$** 严格等周期振荡，振荡频率 $F = [\\Delta(1/B)]^{-1} = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$ **只取决于费米面极值截面积 $A_{\\text{ext}}$**，与有效质量、散射细节全无关系！",
+     "通过围绕不同晶轴旋转磁场方向并做 $M(1/B)$ 的傅里叶变换（FFT），就能读出各个方向的极值截面积（例如铜的“腹”轨道、“颈”轨道与“狗骨”轨道），从而完整重构三维费米面。此外，利夫希茨–科塞维奇（Lifshitz–Kosevich）公式指出，振荡振幅还受三个乘性衰减因子调制：热衰减因子 $R_T = X/\\sinh X$（其中 $X = 2\\pi^2 k_B T m_c^*/(\\hbar eB)$）可精确测定每条轨道的回旋有效质量 $m_c^*$；丁格尔（Dingle）因子 $R_D = \\exp(-\\pi/\\omega_c\\tau_q)$ 给出杂质散射对应的量子寿命 $\\tau_q$；相位偏置 $\\gamma = \\frac{1}{2} - \\frac{\\Phi_B}{2\\pi}$ 还能直接探测拓扑材料中的贝里相位 $\\Phi_B$！",
+     "在交互动画中，横向对比 $M(B)$ 与 $M(1/B)$ 曲线会立刻发现前者在低场越挤越密、而后者呈现完美的等间距正弦波；旋转磁场角度 $\\theta$ 扫过铜费米面时，右侧的 FFT 频谱中对应“腹”与“颈”的频率峰会随截面积实时移动；调高温度 $T$ 或丁格尔温度 $T_D$ 时，低场（大 $1/B$）处的振荡最先被指数衰减抹平，直观展示为何 dHvA 实验必须在极低温、高纯单晶与强磁场下进行。注意，上述半经典昂萨格–LK 理论在量子极限（仅剩 $n=0$ 或 $1$ 个朗道管时，化学势本身大幅振荡）或强磁击穿耦合相邻轨道时需要修正。"
+    ],
+    "equations": [
+     {
+      "name": "昂萨格截面积量子化关系",
+      "tex": "A_k(\\varepsilon, k_{\\parallel}) = \\left(n + \\gamma\\right)\\frac{2\\pi eB}{\\hbar}",
+      "meaning": "给出垂直磁场平面内第 $n$ 根朗道管的倒空间截面积；半经典大 $n$ 极限下对任意能带几何成立，抛物线电子 $\\gamma = 1/2$，含 $\\pi$ 贝里相位的狄拉克费米子 $\\gamma = 0$。",
+      "vars": [
+       [
+        "A_k",
+        "倒空间朗道管横截面积",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "n",
+        "朗道管量子数",
+        "1"
+       ],
+       [
+        "\\gamma",
+        "相位常数（\\frac{1}{2} - \\Phi_B/2\\pi）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "dHvA 振荡周期与频率",
+      "tex": "\\Delta\\!\\left(\\frac{1}{B}\\right) = \\frac{2\\pi e}{\\hbar\\,A_{\\text{ext}}}, \\qquad F = \\frac{1}{\\Delta(1/B)} = \\frac{\\hbar}{2\\pi e}\\,A_{\\text{ext}}",
+      "meaning": "振荡对 $1/B$ 严格周期，频率 $F$（单位为特斯拉）直接正比于费米面垂直磁场方向的极值截面积 $A_{\\text{ext}}$。",
+      "vars": [
+       [
+        "\\Delta(1/B)",
+        "倒磁场振荡周期",
+        "\\text{T}^{-1}"
+       ],
+       [
+        "F",
+        "dHvA 振荡频率",
+        "\\text{T}"
+       ],
+       [
+        "A_{\\text{ext}}",
+        "费米面极值截面积",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     },
+     {
+      "name": "利夫希茨–科塞维奇衰减因子",
+      "tex": "R_T = \\frac{X}{\\sinh X}, \\quad X = \\frac{2\\pi^2 k_B T m_c^*}{\\hbar eB}; \\qquad R_D = \\exp\\!\\left(-\\frac{\\pi}{\\omega_c\\tau_q}\\right)",
+      "meaning": "热展宽（$R_T$）与无序散射（$R_D$）对基频振幅的衰减规律；适用于弱相互作用费米液体且化学势近似固定。",
+      "vars": [
+       [
+        "R_T",
+        "热衰减因子",
+        "1"
+       ],
+       [
+        "R_D",
+        "丁格尔散射衰减因子",
+        "1"
+       ],
+       [
+        "\\tau_q",
+        "量子散射寿命",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对闭合实空间回旋轨道应用玻尔–索末菲半经典量子化条件 $\\oint \\mathbf{p}\\cdot d\\mathbf{r} = \\oint (\\hbar\\mathbf{k} - e\\mathbf{A})\\cdot d\\mathbf{r} = (n + \\gamma)h$。",
+     "利用半经典映射 $\\mathbf{r}_{\\perp}$ 与 $\\mathbf{k}_{\\perp}$ 的关系 $\\hbar\\mathbf{k}_{\\perp} = -e\\mathbf{r}_{\\perp}\\times\\mathbf{B}$ 代入第一项，可得 $\\oint \\hbar\\mathbf{k}\\cdot d\\mathbf{r} = 2e\\Phi$，而由斯托克斯定理 $\\oint (-e\\mathbf{A})\\cdot d\\mathbf{r} = -e\\Phi$，其中 $\\Phi = B A_r$ 是实空间轨道包围的磁通量。",
+     "两项相加给出直观的**磁通量子化**：$\\Phi = B A_r = (n + \\gamma)\\frac{h}{e} = (n + \\gamma)\\Phi_0$。",
+     "因为实空间与倒空间轨道按 $\\ell_B^2 = \\hbar/(eB)$ 缩放，两者面积满足 $A_r = \\left(\\frac{\\hbar}{eB}\\right)^2 A_k$。",
+     "代入磁通量子化关系消去 $A_r$，立刻得到昂萨格关系 $A_k = (n + \\gamma)\\frac{2\\pi eB}{\\hbar}$。",
+     "设磁场取 $B_n$ 与 $B_{n+1}$ 时，第 $n$ 根和第 $n+1$ 根朗道管先后经过同一个费米面极值截面 $A_{\\text{ext}}$，即 $\\frac{1}{B_n} = (n+\\gamma)\\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$ 与 $\\frac{1}{B_{n+1}} = (n+1+\\gamma)\\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$。",
+     "两式相减即得 dHvA 的 $1/B$ 恒定周期 $\\Delta\\left(\\frac{1}{B}\\right) = \\frac{1}{B_{n+1}} - \\frac{1}{B_n} = \\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$，及频率 $F = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$。"
+    ],
+    "example": "在液氦温度下沿 $[111]$ 晶向测量高纯单晶铜（Cu）的 dHvA 振荡，傅里叶谱清晰显示出两个闭合极值轨道频率：颈部轨道 $F_{\\text{neck}} = 2180\\text{ T}$ 与腹部轨道 $F_{\\text{belly}} = 5.82\\times 10^4\\text{ T}$。由 $\\frac{\\hbar}{2\\pi e} = 1.048\\times 10^{-16}\\text{ T}\\cdot\\text{m}^2$，直接求得颈部截面积 $A_{\\text{neck}} = F_{\\text{neck}} / (1.048\\times 10^{-16}) = 2.08\\times 10^{19}\\text{ m}^{-2}$，对应有效颈半径 $k_{\\text{neck}} = \\sqrt{A_{\\text{neck}}/\\pi} = 2.57\\times 10^9\\text{ m}^{-1}$（约为自由电子球半径 $k_F^{\\text{free}} = 1.36\\times 10^{10}\\text{ m}^{-1}$ 的 $19\\%$），周期 $\\Delta(1/B)_{\\text{neck}} = 4.59\\times 10^{-4}\\text{ T}^{-1}$；腹部截面积 $A_{\\text{belly}} = 5.56\\times 10^{20}\\text{ m}^{-2}$，腹颈面积比 $A_{\\text{belly}}/A_{\\text{neck}} = 26.7 \\approx 27$。若颈轨道回旋质量 $m_c^* = 0.46\\,m_e$，在 $B = 10\\text{ T}, T = 2.0\\text{ K}$ 时 $\\hbar\\omega_c = 2.52\\text{ meV}$、$X = 2\\pi^2 k_B T/(\\hbar\\omega_c) = 1.35$，热衰减因子 $R_T = 1.35/\\sinh(1.35) = 0.75$（信号强烈）；若升温至 $10\\text{ K}$，则 $X = 6.76$，$R_T = 0.016$，振荡几乎完全消失。",
+    "numbers": "典型金属 dHvA 频率横跨数个量级：半金属铋约 $1\\text{–}30\\text{ T}$，铜颈部 $2.18\\times 10^3\\text{ T}$、腹部 $5.82\\times 10^4\\text{ T}$；典型实验条件 $T \\sim 0.1\\text{–}4\\text{ K}$、$B \\sim 5\\text{–}35\\text{ T}$、残余电阻比 $\\text{RRR} > 100$。",
+    "history": "1930 年德哈斯（W. J. de Haas）与范阿尔芬（P. M. van Alphen）在莱顿低温实验室意外发现铋单晶的磁化率随磁场周期振荡，同年舒布尼科夫与德哈斯在电阻率中看到同类振荡。1952 年拉斯·昂萨格（L. Onsager）以两页极简论文给出截面积量子化公式，1955 年利夫希茨与科塞维奇推导出完整的振幅理论；此后皮帕德（A. B. Pippard）与舍恩伯格（D. Shoenberg）等人借此精确绘出了周期表中几乎所有纯金属的费米面。",
+    "applications": "量子振荡（dHvA 与 SdH）至今仍是测定高温超导体（如 YBCO）、重费米子化合物、拓扑半金属（通过朗道扇图提取非平庸贝里相位）以及二维莫尔超晶格费米面与有效质量的最权威体相实验手段。",
+    "misconceptions": [
+     "误区：dHvA 振荡是随磁场强度 $B$ 等间距周期出现的。纠正：磁化强度随**倒磁场 $1/B$** 严格等周期振荡；若画在 $B$ 轴上，低场端振荡极其密集，高场端则越来越稀疏。",
+     "误区：只要测到金属的 dHvA 频率 $F$，就能立刻算出电子的有效质量 $m_c^*$。纠正：频率 $F = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$ 只包含费米面的纯几何截面积，完全不含有效质量；要测 $m_c^*$ 必须在不同温度下测量振幅，利用利夫希茨–科塞维奇热衰减因子 $R_T(T)$ 拟合得出。",
+     "误区：三维费米面上的每一个 $k_{\\parallel}$ 截面都会在 dHvA 频谱中产生独立的频率峰。纠正：非极值截面的面积随 $k_{\\parallel}$ 连续变化，其振荡相位相互抵消；只有满足 $\\partial A_k/\\partial k_{\\parallel} = 0$ 的极大或极小截面因驻相相长干涉才会在实验谱中显现。"
+    ],
+    "quiz": [
+     {
+      "q": "在德哈斯–范阿尔芬（dHvA）实验中，金属的磁化强度随哪一个物理量呈严格等周期振荡？",
+      "options": [
+       "磁感应强度 $B$",
+       "倒磁场 $1/B$",
+       "磁感应强度的平方 $B^2$",
+       "绝对温度 $T$"
+      ],
+      "answer": 1,
+      "explain": "由昂萨格关系 $A_{\\text{ext}} = (n+\\gamma)\\frac{2\\pi eB}{\\hbar}$ 可知，相邻朗道管掠过费米面极值截面满足 $\\Delta(1/B) = \\frac{2\\pi e}{\\hbar A_{\\text{ext}}} = \\text{const}$，故随 $1/B$ 严格周期振荡。"
+     },
+     {
+      "q": "三维费米面的众多垂直磁场截面中，哪些截面主导了实验观测到的 dHvA 振荡？",
+      "options": [
+       "截面积取极大或极小的极值截面（$\\partial A_k/\\partial k_{\\parallel} = 0$），因相邻切片同相叠加",
+       "只有穿过 $k_{\\parallel} = 0$ 的赤道面，与形状无关",
+       "截面积随 $k_{\\parallel}$ 变化最快的截面",
+       "只有与布里渊区边界相切的开放轨道"
+      ],
+      "answer": 0,
+      "explain": "在极值截面附近，面积对 $k_{\\parallel}$ 一阶导数为零，大量相邻切片贡献相同振荡相位而相长干涉，非极值切片则因相位迅速变化而相互抵消。"
+     },
+     {
+      "q": "在 dHvA 实验中，如何测定某一条特定费米面轨道的回旋有效质量 $m_c^*$？",
+      "options": [
+       "直接把振荡频率 $F$ 除以磁场 $B$",
+       "仅通过零温下振荡的相位截距 $\\gamma$ 读出",
+       "测量固定磁场下振荡振幅随温度的变化，并用热衰减因子 $R_T = X/\\sinh X$ 拟合",
+       "测量样品的零场电阻率 $\\rho_0$"
+      ],
+      "answer": 2,
+      "explain": "振荡频率 $F$ 只给出极值面积 $A_{\\text{ext}}$；回旋质量 $m_c^*$ 通过 $X = 2\\pi^2 k_B T m_c^*/(\\hbar eB)$ 进入利夫希茨–科塞维奇热衰减因子 $R_T$，由变温振幅拟合精确提取。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a clean metal at low temperature, Landau tubes expand with increasing magnetic field and sweep past extremal cross-sections of the Fermi surface, causing the magnetization to oscillate periodically in $1/B$ and acting as a precision caliper for mapping 3D Fermi surfaces.",
+    "analogy": "Imagine a 3D Fermi surface as a gourd submerged in a tank, and the Landau tubes as concentric ripples expanding outward as $B$ increases: each time a ripple grazes the widest \"belly\" or narrowest \"neck\" of the gourd, a large swath of surface aligns with it at once and sends up a prominent splash (a magnetization oscillation), letting you deduce both cross-sectional areas from the splash rate. The analogy misses the quantum mechanics underneath: the tubes live in $\\mathbf{k}$-space rather than real space, their areas are fixed by Bohr–Sommerfeld flux quantization, and thermal Fermi–Dirac smearing plus impurity scattering exponentially damp the oscillations.",
+    "principle": [
+     "When a magnetic field $B$ is swept upward on a clean metal at low temperature, 3D Bloch states condense onto concentric \"Landau tubes\" parallel to $\\mathbf{B}$. By Lars Onsager's semiclassical quantization relation, the $n$-th tube encloses a $\\mathbf{k}$-space cross-sectional area $A_k = (n + \\gamma)\\frac{2\\pi eB}{\\hbar}$ (with $\\gamma = 1/2$ for ordinary parabolic bands). As $B$ rises, the tubes expand proportionally and pass sequentially through the Fermi surface. Each exit redistributes electrons from the vacated tube into lower tubes, causing periodic oscillations in the free energy and magnetization $M = -\\partial\\Omega/\\partial B$—the **de Haas–van Alphen (dHvA) effect** (its electrical-resistivity counterpart is the Shubnikov–de Haas, or SdH, effect).",
+     "For a general 3D Fermi surface, slices at different $k_{\\parallel}$ have different areas $A_k(k_{\\parallel})$ whose oscillations dephase and cancel—except near **extremal cross-sections** where $\\partial A_k/\\partial k_{\\parallel} = 0$, where many neighbouring slices share nearly the same area and interfere constructively. Consequently, magnetization oscillates strictly periodically in **inverse field $1/B$**, with a frequency $F = [\\Delta(1/B)]^{-1} = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$ (measured in Tesla) that depends **solely** on the geometric extremal area $A_{\\text{ext}}$, completely independent of effective mass or scattering details.",
+     "Rotating $\\mathbf{B}$ across crystal axes and taking the Fourier transform (FFT) of $M(1/B)$ tracks every extremal area—such as the \"belly\", \"neck\", and \"dog's bone\" orbits in copper—allowing full 3D reconstruction of the Fermi surface. Beyond geometry, the Lifshitz–Kosevich (LK) formula governs the oscillation amplitude through three damping factors: thermal smearing $R_T = X/\\sinh X$ (with $X = 2\\pi^2 k_B T m_c^*/(\\hbar eB)$) yields the orbit-resolved cyclotron mass $m_c^*$; the Dingle factor $R_D = \\exp(-\\pi/\\omega_c\\tau_q)$ extracts the quantum scattering lifetime $\\tau_q$; and the phase offset $\\gamma = \\frac{1}{2} - \\frac{\\Phi_B}{2\\pi}$ reveals nontrivial Berry phases $\\Phi_B$ in topological metals.",
+     "In the interactive animation, comparing $M(B)$ against $M(1/B)$ makes the $1/B$ periodicity unmistakable: oscillations crowd tightly at low $B$ on a linear-field axis but become a crisp uniform sinusoid versus $1/B$. Rotating the field angle $\\theta$ across copper's Fermi surface shifts the \"belly\" and \"neck\" peaks in the live FFT spectrum in real time, while raising temperature $T$ or the Dingle temperature $T_D$ rapidly damps the low-field (large-$1/B$) oscillations first. Note that the standard Onsager–LK picture assumes weak interactions, many occupied tubes ($n \\gg 1$ so the chemical potential is nearly fixed), and negligible magnetic breakdown between adjacent orbits."
+    ],
+    "equations": [
+     {
+      "name": "Onsager area quantization",
+      "tex": "A_k(\\varepsilon, k_{\\parallel}) = \\left(n + \\gamma\\right)\\frac{2\\pi eB}{\\hbar}",
+      "meaning": "Quantizes the $\\mathbf{k}$-space cross-sectional area of the $n$-th Landau tube for arbitrary band geometry in the semiclassical ($n \\gg 1$) regime; $\\gamma = 1/2$ for parabolic bands and $\\gamma = 0$ for Dirac fermions with $\\pi$ Berry phase.",
+      "vars": [
+       [
+        "A_k",
+        "k-space area of Landau tube",
+        "\\text{m}^{-2}"
+       ],
+       [
+        "n",
+        "Landau-tube integer index",
+        "1"
+       ],
+       [
+        "\\gamma",
+        "phase offset (\\frac{1}{2} - \\Phi_B/2\\pi)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "dHvA period and frequency",
+      "tex": "\\Delta\\!\\left(\\frac{1}{B}\\right) = \\frac{2\\pi e}{\\hbar\\,A_{\\text{ext}}}, \\qquad F = \\frac{1}{\\Delta(1/B)} = \\frac{\\hbar}{2\\pi e}\\,A_{\\text{ext}}",
+      "meaning": "Gives the exact $1/B$ period and frequency $F$ (in Tesla) in terms of the Fermi surface's extremal cross-sectional area perpendicular to $\\mathbf{B}$.",
+      "vars": [
+       [
+        "\\Delta(1/B)",
+        "oscillation period in inverse field",
+        "\\text{T}^{-1}"
+       ],
+       [
+        "F",
+        "dHvA oscillation frequency",
+        "\\text{T}"
+       ],
+       [
+        "A_{\\text{ext}}",
+        "extremal Fermi-surface area",
+        "\\text{m}^{-2}"
+       ]
+      ]
+     },
+     {
+      "name": "Lifshitz–Kosevich damping factors",
+      "tex": "R_T = \\frac{X}{\\sinh X}, \\quad X = \\frac{2\\pi^2 k_B T m_c^*}{\\hbar eB}; \\qquad R_D = \\exp\\!\\left(-\\frac{\\pi}{\\omega_c\\tau_q}\\right)",
+      "meaning": "Describes thermal ($R_T$) and impurity-broadening ($R_D$) suppression of the fundamental oscillation amplitude in a Fermi liquid with nearly constant chemical potential.",
+      "vars": [
+       [
+        "R_T",
+        "thermal damping factor",
+        "1"
+       ],
+       [
+        "R_D",
+        "Dingle scattering damping factor",
+        "1"
+       ],
+       [
+        "\\tau_q",
+        "quantum scattering lifetime",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Apply Bohr–Sommerfeld semiclassical quantization to a closed real-space cyclotron orbit using canonical momentum $\\mathbf{p} = \\hbar\\mathbf{k} - e\\mathbf{A}$: $\\oint (\\hbar\\mathbf{k} - e\\mathbf{A})\\cdot d\\mathbf{r} = (n + \\gamma)h$.",
+     "Substitute the semiclassical orbit relation $\\hbar\\mathbf{k}_{\\perp} = -e\\mathbf{r}_{\\perp}\\times\\mathbf{B}$ into the first integral to obtain $\\oint \\hbar\\mathbf{k}\\cdot d\\mathbf{r} = 2e\\Phi$, while Stokes's theorem gives $\\oint (-e\\mathbf{A})\\cdot d\\mathbf{r} = -e\\Phi$, where $\\Phi = B A_r$ is the flux enclosed by the real-space orbit.",
+     "Combining both terms yields magnetic flux quantization through the real-space orbit: $\\Phi = B A_r = (n + \\gamma)\\frac{h}{e} = (n + \\gamma)\\Phi_0$.",
+     "Use the scaling between real-space and $\\mathbf{k}$-space orbits ($\\Delta r_{\\perp} = \\frac{\\hbar}{eB}\\Delta k_{\\perp}$) to relate their areas: $A_r = \\left(\\frac{\\hbar}{eB}\\right)^2 A_k$.",
+     "Eliminate $A_r$ to arrive at Onsager's relation: $A_k = (n + \\gamma)\\frac{2\\pi eB}{\\hbar}$.",
+     "Let successive tubes $n$ and $n+1$ cross the same extremal Fermi-surface area $A_{\\text{ext}}$ at fields $B_n$ and $B_{n+1}$, so $\\frac{1}{B_n} = (n+\\gamma)\\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$ and $\\frac{1}{B_{n+1}} = (n+1+\\gamma)\\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$.",
+     "Subtracting gives the constant inverse-field period $\\Delta\\left(\\frac{1}{B}\\right) = \\frac{1}{B_{n+1}} - \\frac{1}{B_n} = \\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$ and frequency $F = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$."
+    ],
+    "example": "For a pure copper single crystal with $\\mathbf{B}\\parallel [111]$ at liquid-helium temperature, the FFT of $M(1/B)$ reveals two prominent closed extremal orbits: the neck at $F_{\\text{neck}} = 2180\\text{ T}$ and the belly at $F_{\\text{belly}} = 5.82\\times 10^4\\text{ T}$. Using $\\frac{\\hbar}{2\\pi e} = 1.048\\times 10^{-16}\\text{ T}\\cdot\\text{m}^2$, the neck area is $A_{\\text{neck}} = 2180 / (1.048\\times 10^{-16}) = 2.08\\times 10^{19}\\text{ m}^{-2}$, giving an effective radius $k_{\\text{neck}} = \\sqrt{A_{\\text{neck}}/\\pi} = 2.57\\times 10^9\\text{ m}^{-1}$ (about $19\\%$ of Cu's free-electron radius $1.36\\times 10^{10}\\text{ m}^{-1}$) and period $\\Delta(1/B)_{\\text{neck}} = 4.59\\times 10^{-4}\\text{ T}^{-1}$. The belly area is $A_{\\text{belly}} = 5.56\\times 10^{20}\\text{ m}^{-2}$, yielding the classic ratio $A_{\\text{belly}}/A_{\\text{neck}} = 26.7 \\approx 27$. For the neck orbit ($m_c^* = 0.46\\,m_e$) at $B = 10\\text{ T}$ and $T = 2.0\\text{ K}$, $\\hbar\\omega_c = 2.52\\text{ meV}$, $X = 2\\pi^2 k_B T/(\\hbar\\omega_c) = 1.35$, and $R_T = 1.35/\\sinh(1.35) = 0.75$ (strong signal); warming to $10\\text{ K}$ pushes $X = 6.76$ and $R_T = 0.016$, nearly erasing the oscillations.",
+    "numbers": "dHvA frequencies span orders of magnitude—from $1\\text{–}30\\text{ T}$ in semimetallic Bi to $2.18\\times 10^3\\text{ T}$ (neck) and $5.82\\times 10^4\\text{ T}$ (belly) in Cu; measurements typically require $T \\sim 0.1\\text{–}4\\text{ K}$, $B \\sim 5\\text{–}35\\text{ T}$, and clean crystals ($\\text{RRR} > 100$).",
+    "history": "In 1930, W. J. de Haas and P. M. van Alphen unexpectedly observed oscillatory magnetic susceptibility in bismuth at Leiden, the same year Shubnikov and de Haas saw matching resistivity oscillations. Lars Onsager's celebrated two-page 1952 paper linked the $1/B$ period directly to extremal Fermi-surface areas, and I. M. Lifshitz and A. M. Kosevich completed the amplitude theory in 1955—enabling A. B. Pippard, D. Shoenberg, and others to map the Fermi surfaces of nearly every elemental metal.",
+    "applications": "Quantum oscillations (dHvA and SdH) remain the premier bulk probe of Fermi surfaces, effective masses, and Berry phases in unconventional superconductors (such as cuprates like YBCO), heavy-fermion compounds, topological semimetals, and moiré 2D materials.",
+    "misconceptions": [
+     "Misconception: dHvA oscillations are evenly spaced when plotted against magnetic field $B$. Correction: They are strictly periodic in inverse field $1/B$; plotted versus $B$, the ripples pack densely at low field and stretch further apart at high field.",
+     "Misconception: Measuring the dHvA frequency $F$ immediately determines the carrier effective mass $m_c^*$. Correction: $F = \\frac{\\hbar}{2\\pi e}A_{\\text{ext}}$ is purely geometric and independent of mass; $m_c^*$ is extracted separately from how the oscillation amplitude decays with temperature via the Lifshitz–Kosevich factor $R_T(T)$.",
+     "Misconception: Every cross-sectional slice of a 3D Fermi surface produces its own peak in the dHvA spectrum. Correction: Non-extremal slices vary continuously in area with $k_{\\parallel}$ and cancel by destructive interference; only extremal slices ($\\partial A_k/\\partial k_{\\parallel} = 0$) add constructively via stationary phase."
+    ],
+    "quiz": [
+     {
+      "q": "In a de Haas–van Alphen measurement, the magnetization oscillates with a constant period as a function of which variable?",
+      "options": [
+       "Magnetic flux density $B$",
+       "Inverse magnetic field $1/B$",
+       "Magnetic field squared $B^2$",
+       "Absolute temperature $T$"
+      ],
+      "answer": 1,
+      "explain": "Onsager's relation $A_{\\text{ext}} = (n+\\gamma)\\frac{2\\pi eB}{\\hbar}$ implies that consecutive Landau tubes cross $A_{\\text{ext}}$ at equal intervals $\\Delta(1/B) = \\frac{2\\pi e}{\\hbar A_{\\text{ext}}}$."
+     },
+     {
+      "q": "Which cross-sections of a 3D Fermi surface dominate the observed de Haas–van Alphen oscillations?",
+      "options": [
+       "Extremal cross-sections perpendicular to $\\mathbf{B}$ where $\\partial A_k/\\partial k_{\\parallel} = 0$, due to constructive stationary-phase interference",
+       "Only the $k_{\\parallel} = 0$ plane, regardless of surface geometry",
+       "Slices where $A_k$ varies most rapidly with $k_{\\parallel}$",
+       "Only open orbits touching the Brillouin-zone boundary"
+      ],
+      "answer": 0,
+      "explain": "Near an extremal area ($\\partial A_k/\\partial k_{\\parallel} = 0$), many neighbouring $k_{\\parallel}$ slices share virtually the same area and add in phase, whereas non-extremal slices cancel out."
+     },
+     {
+      "q": "How is the cyclotron effective mass $m_c^*$ of a specific orbit determined from dHvA oscillations?",
+      "options": [
+       "By dividing the oscillation frequency $F$ by $B$",
+       "From the zero-temperature phase offset $\\gamma$ alone",
+       "By fitting the temperature dependence of the oscillation amplitude to the Lifshitz–Kosevich thermal damping factor $R_T = X/\\sinh X$",
+       "From the zero-field residual resistivity $\\rho_0$"
+      ],
+      "answer": 2,
+      "explain": "The frequency $F$ measures only the extremal area $A_{\\text{ext}}$, whereas $m_c^*$ enters $X = 2\\pi^2 k_B T m_c^*/(\\hbar eB)$ in the thermal damping factor $R_T$ and is extracted from temperature-dependent amplitude fits."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "magnetotransport": {
+   "zh": "磁场对运动电子施加不做功的洛伦兹力，使其沿等能面作回旋运动，从而成为剖析固体能带与费米面最犀利的探针。在半经典尺度下，霍尔效应、回旋共振以及由多带竞争和开放轨道引发的磁阻揭示了载流子的电荷符号、有效质量与费米面连通性；进入低温强场量子极限后，连续能谱坍缩为离散的朗道能级，进而通过德哈斯–范阿尔芬等量子振荡精密“测绘”出金属三维费米面的几何全貌。",
+   "en": "A magnetic field deflects Bloch electrons via the workless Lorentz force, turning them into precision probes of band structure and Fermi-surface topology. Semiclassically, the Hall effect, cyclotron resonance, and magnetoresistance from multiband compensation or open orbits expose carrier sign, effective mass, and Fermi-surface connectivity; in the low-temperature quantum regime, the continuous spectrum collapses into discrete Landau levels, powering de Haas–van Alphen oscillations that map 3D Fermi surfaces with remarkable precision."
+  }
+ }
+}

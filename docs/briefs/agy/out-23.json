@@ -1,0 +1,1250 @@
+{
+ "topic": {
+  "sc_tunneling": {
+   "zh": {
+    "summary": "超导隧道谱通过测量超导结的微分电导 $dI/dV$ 直接揭示巴丁–库珀–施里弗 (BCS) 准粒子态密度中的超导能隙 $2\\Delta$ 与能隙边缘的相干峰。",
+    "analogy": "可以把正常金属–绝缘层–超导体 (NIS) 结想象成两间被极窄门缝隔开的电影院：门缝窄到观众只能靠量子隧穿“穿墙”过去，正常金属侧的座位密密麻麻排到费米面，而超导体侧在费米面附近空出了一整片“禁坐区”（宽 $2\\Delta$），原本属于禁坐区的座位全部挤到了禁区边缘。只有当你把正常金属侧的“地板”抬高超过 $\\Delta$（施加偏压 $eV>\\Delta$）时，观众才会突然涌入边缘密集的座位，引起电流陡增。这个类比的局限在于：经典观众只守恒个数，而超导准粒子是电子与空穴的相干叠加（博戈留波夫准粒子），且超导体的“座位排布”本身还受温度和强电声耦合动态调制。",
+    "principle": [
+     "在超导体的微观 BCS 理论中，费米面附近的电子配对形成库珀对凝聚体，拆散一对库珀对至少需要 $2\\Delta$ 的能量，因此单粒子（准粒子）激发谱出现能量禁带 $E_k = \\sqrt{\\xi_k^2 + \\Delta^2} \\ge \\Delta$。由于总态数守恒，原先位于 $|\\xi_k| < \\Delta$ 的单电子态并没有消失，而是被推挤到能隙边缘 $|E| = \\Delta$ 处堆积，形成平方根奇异的相干峰（coherence peaks）。1960 年贾埃弗 (Giaever) 证明，利用仅约 $1\\text{–}2\\,\\text{nm}$ 厚的氧化层势垒构成隧道结，单粒子弹性隧穿电流对偏压的导数就能把这一态密度“画”出来。",
+     "处理单粒子隧穿最直观的图像是“半导体模型”：把超导体的准粒子态密度 $N_s(E)$ 对称地画在化学势上下，费米–狄拉克分布函数 $f(E)$ 决定各能级的占据概率。在弹性隧穿、隧穿矩阵元 $|T|^2$ 与能量无关的近似下，由费米黄金定则可得正常态电导为 $G_{nn} = R_n^{-1}$ 的 NIS 结微分电导 $dI_{ns}/dV$，它等于 $N_s(E)/N(0)$ 与热展宽核 $(-\\partial f/\\partial E)$ 的卷积。在 $T \\to 0$ 极限下，该核退化为 $\\delta(E - eV)$，于是归一化微分电导 $(1/G_{nn})(dI_{ns}/dV)$ 直接复现超导准粒子态密度。在交互动画中拖动偏压 $V$ 滑块，你会看到正常金属的费米面相对超导能隙上下平移，跨过 $eV = \\pm\\Delta$ 时 $dI/dV$ 骤然冲上尖峰；调高温度 $T$ 时，热展宽核变宽（半高宽约 $3.53 k_B T$）且 $\\Delta(T)$ 随温度收缩，结果是相干峰迅速变矮变钝、零偏压电导抬升，直至 $T \\to T_c$ 退化为平直的欧姆直线。",
+     "若势垒两侧均为超导体（SIS 结，能隙分别为 $\\Delta_1$ 和 $\\Delta_2$，设 $\\Delta_2 > \\Delta_1$），则零温时必须施加 $eV = \\Delta_1 + \\Delta_2$ 才能让一侧占据的准粒子态对齐另一侧的空态，电流在此处发生阶跃突变。当温度在 $0 < T < T_{c1}$ 之间时，较小能隙一侧会出现少量热激发准粒子，在 $eV = \\Delta_2 - \\Delta_1$ 处两处平方根奇异峰恰好重合，产生对数发散的电流尖峰，随后在 $\\Delta_2 - \\Delta_1 < eV < \\Delta_1 + \\Delta_2$ 区间反而出现负微分电阻 ($dI/dV < 0$)。在动画中切换至 SIS 模式并微调温度滑块，可以清晰地观察到这一热激活次峰如何从无到有再随温度升高而增大。",
+     "弱耦合 BCS 模型假设配对相互作用瞬时且各向同性，预言能隙内态密度严格为零且 $2\\Delta(0)/(k_B T_c) \\approx 3.53$。但真实材料往往偏离这一理想极限：有限准粒子寿命会引入戴恩斯 (Dynes) 展宽 $\\Gamma$（使相干峰不再发散并产生微弱隙内电导）；在 Pb、Hg 等强耦合超导体中，声子延迟效应不仅把 $2\\Delta(0)/(k_B T_c)$ 推高到 $4.3$ 以上，还在 $eV > \\Delta$ 的 $d^2I/dV^2$ 谱中留下对应纵声学 (LA) 与横声学 (TA) 声子峰的精细凹陷；而在铜氧化物等 $d$ 波非常规超导体中，能隙存在节点，$dI/dV$ 在低偏压呈现“V 形”线性行为而非平底“U 形”。"
+    ],
+    "equations": [
+     {
+      "name": "BCS 准粒子态密度",
+      "tex": "\\frac{N_s(E)}{N(0)} = \\operatorname{Re}\\!\\left(\\frac{|E|}{\\sqrt{E^2 - \\Delta^2}}\\right)",
+      "meaning": "给出各向同性弱耦合 BCS 超导体相对正常态费米面态密度 $N(0)$ 的归一化准粒子态密度：在 $|E| < \\Delta$ 时严格为零，在 $|E| > \\Delta$ 时等于 $|E|/\\sqrt{E^2 - \\Delta^2}$ 并在能隙边缘 $|E| \\to \\Delta^+$ 处发散。适用于无杂质散射展宽的理想 $s$ 波超导体；存在有限准粒子寿命时需作替换 $E \\to E - i\\Gamma$（Dynes 模型）。",
+      "vars": [
+       [
+        "N_s(E)",
+        "超导态准粒子态密度",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "N(0)",
+        "正常态费米面单自旋电子态密度",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "E",
+        "相对费米能量的准粒子能量",
+        "\\text{eV}\\text{ 或 }\\text{J}"
+       ],
+       [
+        "\\Delta",
+        "超导能隙参数（全能隙为 2\\Delta）",
+        "\\text{meV}\\text{ 或 }\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "单粒子弹性隧穿电流",
+      "tex": "I(V) = \\frac{G_{nn}}{e} \\int_{-\\infty}^{\\infty} \\frac{N_1(E - eV)}{N_1(0)} \\frac{N_2(E)}{N_2(0)} \\left[f(E - eV) - f(E)\\right] dE",
+      "meaning": "普遍适用于 NN、NIS 和 SIS 结的准粒子隧穿电流公式。前提是势垒足够厚以忽略高阶多粒子隧穿（安德烈夫反射）、隧穿过程弹性且矩阵元 $|T|^2$ 在 $\\text{meV}$ 能量窗口内可视为常数。",
+      "vars": [
+       [
+        "I(V)",
+        "偏压 V 下的单粒子隧穿电流",
+        "\\text{A}"
+       ],
+       [
+        "G_{nn}",
+        "两侧均为正常态时的结电导 1/R_n",
+        "\\text{S}"
+       ],
+       [
+        "N_1, N_2",
+        "两侧电极的准粒子态密度",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "f(E)",
+        "费米–狄拉克分布函数 [\\exp(E/k_B T)+1]^{-1}",
+        "1"
+       ],
+       [
+        "V",
+        "施加在隧道结两端的偏置电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "NIS 结微分电导",
+      "tex": "\\frac{dI_{ns}}{dV} = G_{nn} \\int_{-\\infty}^{\\infty} \\frac{N_s(E)}{N(0)} \\left(-\\frac{\\partial f(E - eV)}{\\partial E}\\right) dE",
+      "meaning": "NIS 结的微分电导是超导态密度与费米函数导数核的卷积。热展宽核的半高全宽约为 $3.53 k_B T$；当 $k_B T \\ll \\Delta$ 时直接测量 $N_s(eV)/N(0)$。忽略了非弹性声子辅助隧穿与势垒随偏压的微小变化。",
+      "vars": [
+       [
+        "dI_{ns}/dV",
+        "NIS 结微分电导",
+        "\\text{S}"
+       ],
+       [
+        "G_{nn}",
+        "正常态电导",
+        "\\text{S}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "低温极限与 SIS 特征电压",
+      "tex": "\\left.\\frac{1}{G_{nn}}\\frac{dI_{ns}}{dV}\\right|_{T\\to 0} = \\frac{N_s(eV)}{N(0)}, \\qquad eV_{\\text{step}}^{\\text{SIS}} = \\Delta_1 + \\Delta_2",
+      "meaning": "零温极限下 NIS 归一化微分电导直接给出准粒子态密度；SIS 结则在 $eV = \\Delta_1 + \\Delta_2$ 出现剧烈电流跃升（有限温度下另在 $eV = |\\Delta_2 - \\Delta_1|$ 出现热激活尖峰）。",
+      "vars": [
+       [
+        "V_{\\text{step}}^{\\text{SIS}}",
+        "SIS 结电流突变电压",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta_1, \\Delta_2",
+        "两侧超导体的能隙参数",
+        "\\text{meV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从费米黄金定则出发，两个电极之间由有效隧穿哈密顿量 $H_T = \\sum_{k,q} (T_{kq} c_k^\\dagger d_q + \\text{h.c.})$ 引起的净粒子流为 $I = \\frac{4\\pi e}{\\hbar} |T|^2 \\int_{-\\infty}^{\\infty} N_1(E - eV) N_2(E) [f(E - eV) - f(E)]\\,dE$，其中因子 $2$ 来自自旋简并，偏压 $V$ 使电极 1 的化学势升高 $eV$。",
+     "当两侧均处于正常态且在费米面附近 $N_j(E) \\approx N_j(0)$ 时，积分 $\\int [f(E - eV) - f(E)]\\,dE = eV$，从而得到欧姆定律 $I_{nn} = G_{nn} V$，其中正常态电导 $G_{nn} = \\frac{4\\pi e^2}{\\hbar} |T|^2 N_1(0) N_2(0)$。",
+     "将 $G_{nn}$ 代回一般公式即可消去未知的 $|T|^2$，得到以归一化态密度表达的 $I(V)$ 积分式。",
+     "对于超导态，由准粒子色散 $E = \\sqrt{\\xi^2 + \\Delta^2}$ 及态数守恒 $N_s(E)\\,dE = N(0)\\,d\\xi$（考虑正负 $\\xi$ 两支并注意 $E>\\Delta$ 时 $|\\xi| = \\sqrt{E^2 - \\Delta^2}$），求导得 $d\\xi/dE = E/\\sqrt{E^2 - \\Delta^2}$，即得 BCS 态密度 $N_s(E)/N(0) = |E|/\\sqrt{E^2 - \\Delta^2}\\,\\Theta(|E|-\\Delta)$。",
+     "对 NIS 结取 $N_1(E)/N_1(0) = 1$ 并对 $V$ 求导，利用 $\\frac{\\partial f(E-eV)}{\\partial (eV)} = -\\frac{\\partial f(E-eV)}{\\partial E}$，立即导出微分电导卷积公式。",
+     "在 $T \\to 0$ 极限下，$-\\partial f(E - eV)/\\partial E \\to \\delta(E - eV)$，积分坍缩，从而 $(1/G_{nn})(dI_{ns}/dV) = N_s(eV)/N(0)$。"
+    ],
+    "example": "考虑经典的 $\\text{Al}/\\text{Al}_2\\text{O}_3/\\text{Pb}$ 隧道结，正常态电阻 $R_n = 100\\,\\Omega$（$G_{nn} = 10\\,\\text{mS}$），置于 $T = 1.6\\,\\text{K}$。由于 $T_{c,\\text{Al}} = 1.18\\,\\text{K} < 1.6\\,\\text{K} < T_{c,\\text{Pb}} = 7.19\\,\\text{K}$，此时 Al 为正常金属、Pb 为超导体，构成 NIS 结。实验拟合得 Pb 的能隙 $\\Delta_{\\text{Pb}} \\approx 1.36\\,\\text{meV}$。计算：（1）热展宽半高宽为 $3.53 k_B T = 3.53 \\times (8.617 \\times 10^{-5}\\,\\text{eV/K}) \\times 1.6\\,\\text{K} = 3.53 \\times 0.138\\,\\text{meV} \\approx 0.49\\,\\text{meV}$，因此相干峰略微展宽并稍移向高于 $1.36\\,\\text{mV}$ 处；（2）检验无量纲比值：$k_B T_{c,\\text{Pb}} = 8.617 \\times 10^{-5} \\times 7.19 = 0.620\\,\\text{meV}$，故 $2\\Delta_{\\text{Pb}}/(k_B T_c) = 2.72 / 0.620 \\approx 4.39 > 3.53$，定量表明 Pb 属于强耦合超导体；（3）在远高于能隙的偏压 $V = 2.0\\,\\text{mV}$ 处（取低温近似），归一化微分电导为 $2.0 / \\sqrt{2.0^2 - 1.36^2} = 2.0 / \\sqrt{2.150} \\approx 1.36$，对应 $dI/dV \\approx 13.6\\,\\text{mS}$；（4）若进一步降温至 $0.5\\,\\text{K}$（Al 进入超导态，$\\Delta_{\\text{Al}} \\approx 0.18\\,\\text{meV}$），结转为 SIS 结，将在 $V = (1.36 + 0.18)\\,\\text{mV} = 1.54\\,\\text{mV}$ 出现陡峭电流跃升，并在 $V = (1.36 - 0.18)\\,\\text{mV} = 1.18\\,\\text{mV}$ 出现热激活次峰。",
+    "numbers": "传统超导体能隙 $\\Delta(0)$ 约 $0.1\\text{–}2\\,\\text{meV}$（Al $\\approx 0.18\\,\\text{meV}$，Sn $\\approx 0.58\\,\\text{meV}$，Pb $\\approx 1.36\\,\\text{meV}$，Nb $\\approx 1.50\\,\\text{meV}$）；高温铜氧化物超导体（如 YBCO、Bi-2212）可达 $20\\text{–}45\\,\\text{meV}$。氧化势垒厚度通常为 $1\\text{–}2\\,\\text{nm}$，典型低温测量温区 $0.05\\text{–}4\\,\\text{K}$。",
+    "history": "1960 年，通用电气公司的伊瓦尔·贾埃弗 (Ivar Giaever) 仅用简单的蒸发铝膜、自然氧化层和铅膜，就通过测量 $I\\text{–}V$ 曲线直接绘出了 BCS 能隙与相干峰，为 BCS 理论提供了迄今最直观的实验验证，并因此分享 1973 年诺贝尔物理学奖。随后麦克米兰 (McMillan) 与罗厄尔 (Rowell) 在 1965 年利用隧道谱二阶导数 $d^2I/dV^2$ 反演出 Pb 的电声耦合谱函数 $\\alpha^2(\\omega)F(\\omega)$，成为声子配对机制的决定性证据。",
+    "applications": "超导隧道谱及其现代空间分辨版本——低温扫描隧道谱 (STS)——被广泛用于测定非常规超导体的能隙对称性、磁通涡旋芯中的束缚态以及探索拓扑超导马约拉纳零能模；SIS 结的陡峭非线性还被用于射电天文中的亚毫米波混频器（如 ALMA 望远镜接收机）。",
+    "misconceptions": [
+     "误区：超导能隙 $2\\Delta$ 和半导体带隙一样，都是由晶格周期势布拉格反射造成的。纠正：半导体带隙固定在布里渊区边界，与电子密度和温度基本无关；超导能隙则永远以费米面为中心打开，源于费米面附近电子的配对凝聚，随温度升高而在 $T_c$ 处连续闭合。",
+     "误区：只要施加电压 $eV < \\Delta$，NIS 结就绝对没有电流，哪怕温度接近 $T_c$。纠正：仅在 $T \\to 0$ 时隙内电流才指数趋零；在有限温度下，费米分布的热尾会激发准粒子跨越能隙，使零偏压电导随 $\\exp(-\\Delta/k_B T)$ 明显抬升。",
+     "误区：单粒子隧道谱测到的就是约瑟夫森超导电流。纠正：贾埃弗隧道谱测量的是拆散库珀对后产生的单个准粒子的耗散电流（需 $eV \\ge \\Delta$ 或 $\\Delta_1+\\Delta_2$ 才显著），而约瑟夫森效应是库珀对在零电压下无耗散的相干隧穿，二者出现在同一器件的不同偏压与势垒厚度区间。"
+    ],
+    "quiz": [
+     {
+      "q": "在极低温 ($k_B T \\ll \\Delta$) 下测量一个理想 NIS 结的 $I\\text{–}V$ 特性，其归一化微分电导 $(1/G_{nn})(dI/dV)$ 直接反映的是：",
+      "options": [
+       "超导体的声子态密度",
+       "超导体的准粒子态密度 $N_s(eV)/N(0)$",
+       "库珀对凝聚体密度 $n_s$",
+       "势垒高度随电压的指数变化"
+      ],
+      "answer": 1,
+      "explain": "当 $T \\to 0$ 时，$-\\partial f(E-eV)/\\partial E \\to \\delta(E-eV)$，NIS 结微分电导卷积公式坍缩为 $(1/G_{nn})(dI_{ns}/dV) = N_s(eV)/N(0)$。"
+     },
+     {
+      "q": "一个由两种不同超导体（$\\Delta_1 = 0.2\\,\\text{meV}$、$\\Delta_2 = 1.4\\,\\text{meV}$）组成的 SIS 结在有限低温 $0 < T < T_{c1}$ 下测量时，电流陡然跃升和热激活次峰分别出现在什么电压处？",
+      "options": [
+       "$0.2\\,\\text{mV}$ 和 $1.4\\,\\text{mV}$",
+       "$1.6\\,\\text{mV}$ 和 $1.2\\,\\text{mV}$",
+       "$0.8\\,\\text{mV}$ 和 $0.6\\,\\text{mV}$",
+       "$3.2\\,\\text{mV}$ 和 $2.4\\,\\text{mV}$"
+      ],
+      "answer": 1,
+      "explain": "SIS 结的电流主跃升发生在 $eV = \\Delta_1 + \\Delta_2 = 1.6\\,\\text{meV}$，而有限温度下的热激活尖峰发生在两侧相干峰对齐的 $eV = |\\Delta_2 - \\Delta_1| = 1.2\\,\\text{meV}$。"
+     },
+     {
+      "q": "强耦合超导体（如 Pb）的隧道谱二阶导数 $d^2I/dV^2$ 在偏压略高于 $\\Delta/e$ 处出现微小结构，它揭示了什么物理信息？",
+      "options": [
+       "杂质原子的局域磁矩能级",
+       "晶格声子谱与电声耦合函数 $\\alpha^2(\\omega)F(\\omega)$",
+       "样品尺寸引起的量子限域效应",
+       "正常金属电极的费米面形状"
+      ],
+      "answer": 1,
+      "explain": "在强耦合埃利亚什伯格 (Eliashberg) 理论中，能隙函数 $\\Delta(\\omega)$ 具有频散与虚部，因此高于 $\\Delta$ 的隧道谱精细结构直接编码了参与配对的声子频谱 $\\alpha^2(\\omega)F(\\omega)$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Superconducting tunnelling spectroscopy directly maps the Bardeen–Cooper–Schrieffer (BCS) quasiparticle density of states—revealing both the energy gap $2\\Delta$ and its edge coherence peaks—through the differential conductance $dI/dV$ of a tunnel junction.",
+    "analogy": "Picture a normal-metal–insulator–superconductor (NIS) junction as two cinemas separated by a razor-thin wall through which patrons can only quantum-tunnel. The normal metal has seats packed uniformly up to the Fermi level, whereas the superconductor clears a forbidden aisle of width $2\\Delta$ right around the Fermi level and piles all displaced seats right along the edges of the aisle. Only when you lift the normal metal's floor by more than $\\Delta$ (applying bias $eV > \\Delta$) do patrons suddenly flood into the crowded edge seats, causing a sharp current surge. The analogy breaks down because superconducting quasiparticles are coherent superpositions of electrons and holes (Bogoliubov quasiparticles), and the gap itself shrinks dynamically with temperature and carries subtle phonon-mediated frequency structure.",
+    "principle": [
+     "In the microscopic BCS theory of superconductivity, electrons near the Fermi surface bind into a condensate of Cooper pairs, requiring at least $2\\Delta$ to break a pair. Single-particle (quasiparticle) excitations therefore obey $E_k = \\sqrt{\\xi_k^2 + \\Delta^2} \\ge \\Delta$, opening a gap around the Fermi energy. Because total state count is conserved, the states removed from $|\\xi_k| < \\Delta$ pile up at $|E| = \\Delta$, creating square-root-divergent coherence peaks. In 1960 Ivar Giaever demonstrated that elastic single-particle tunnelling across a $1\\text{–}2\\,\\text{nm}$ oxide barrier turns a simple current–voltage measurement into a direct spectrometer of this density of states.",
+     "Quasiparticle tunnelling is most transparently analysed in the semiconductor picture, where $N_s(E)$ is plotted symmetrically above and below the chemical potential and populated by the Fermi–Dirac distribution $f(E)$. Assuming elastic tunnelling with an energy-independent matrix element $|T|^2$, Fermi's golden rule shows that the differential conductance $dI_{ns}/dV$ of an NIS junction is the convolution of the normalised density of states $N_s(E)/N(0)$ with the thermal smearing kernel $-\\partial f(E-eV)/\\partial E$ (whose FWHM is $3.53 k_B T$). As $T \\to 0$, this kernel collapses to $\\delta(E - eV)$, so $(1/G_{nn})(dI_{ns}/dV)$ directly traces $N_s(eV)/N(0)$. In the interactive animation, sweeping the bias $V$ slides the normal-metal Fermi level across the gap and triggers a sharp peak at $eV = \\pm\\Delta$; raising the temperature $T$ both broadens the thermal kernel and shrinks $\\Delta(T)$, rounding the coherence peaks and filling in sub-gap conductance until the curve flattens into a straight ohmic line at $T_c$.",
+     "When both electrodes are superconducting (an SIS junction with gaps $\\Delta_2 > \\Delta_1$), zero-temperature tunnelling remains blocked until $eV = \\Delta_1 + \\Delta_2$, where filled states on one side align with empty states on the other and the current jumps discontinuously. At finite temperature $0 < T < T_{c1}$, thermally excited quasiparticles align the two coherence peaks at $eV = \\Delta_2 - \\Delta_1$, producing a logarithmic current cusp followed by a region of negative differential resistance ($dI/dV < 0$) between $\\Delta_2 - \\Delta_1$ and $\\Delta_1 + \\Delta_2$. Toggling the animation to SIS mode and warming $T$ slightly lets you watch this thermal cusp emerge and grow.",
+     "Weak-coupling BCS theory assumes an instantaneous, isotropic attraction, predicting zero sub-gap conductance and $2\\Delta(0)/(k_B T_c) \\approx 3.53$. Real superconductors display informative departures: finite quasiparticle lifetimes introduce a Dynes broadening $\\Gamma$ that caps the coherence peaks; strong-coupling metals such as Pb and Hg exhibit $2\\Delta(0)/(k_B T_c) > 4.3$ together with fine dips in $d^2I/dV^2$ above $\\Delta$ caused by retarded electron–phonon interactions (revealing TA and LA phonon peaks in $\\alpha^2(\\omega)F(\\omega)$); and unconventional $d$-wave cuprates possess gap nodes, turning the flat U-shaped sub-gap spectrum into a V-shaped linear conductance."
+    ],
+    "equations": [
+     {
+      "name": "BCS Quasiparticle Density of States",
+      "tex": "\\frac{N_s(E)}{N(0)} = \\operatorname{Re}\\!\\left(\\frac{|E|}{\\sqrt{E^2 - \\Delta^2}}\\right)",
+      "meaning": "Normalised quasiparticle density of states relative to the normal-state Fermi-level value $N(0)$: it vanishes strictly for $|E| < \\Delta$, equals $|E|/\\sqrt{E^2 - \\Delta^2}$ for $|E| > \\Delta$, and diverges at $|E| \\to \\Delta^+$. Valid for clean, isotropic weak-coupling $s$-wave superconductors; finite lifetime broadening is modelled via $E \\to E - i\\Gamma$ (Dynes formula).",
+      "vars": [
+       [
+        "N_s(E)",
+        "superconducting quasiparticle density of states",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "N(0)",
+        "normal-state single-spin DOS at the Fermi level",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "E",
+        "quasiparticle energy relative to the Fermi level",
+        "\\text{eV}\\text{ or }\\text{J}"
+       ],
+       [
+        "\\Delta",
+        "superconducting gap parameter (full gap is 2\\Delta)",
+        "\\text{meV}\\text{ or }\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Elastic Single-Particle Tunnelling Current",
+      "tex": "I(V) = \\frac{G_{nn}}{e} \\int_{-\\infty}^{\\infty} \\frac{N_1(E - eV)}{N_1(0)} \\frac{N_2(E)}{N_2(0)} \\left[f(E - eV) - f(E)\\right] dE",
+      "meaning": "General quasiparticle tunnelling current applicable to NN, NIS, and SIS junctions. Assumes low barrier transparency (neglecting Andreev reflection), elastic tunnelling, and a tunnelling matrix element $|T|^2$ constant across the $\\text{meV}$ bias window.",
+      "vars": [
+       [
+        "I(V)",
+        "quasiparticle tunnelling current at bias V",
+        "\\text{A}"
+       ],
+       [
+        "G_{nn}",
+        "normal-state junction conductance 1/R_n",
+        "\\text{S}"
+       ],
+       [
+        "N_1, N_2",
+        "quasiparticle densities of states of electrodes 1 and 2",
+        "\\text{J}^{-1}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "f(E)",
+        "Fermi–Dirac occupation function [\\exp(E/k_B T)+1]^{-1}",
+        "1"
+       ],
+       [
+        "V",
+        "applied bias voltage across the junction",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "NIS Differential Conductance",
+      "tex": "\\frac{dI_{ns}}{dV} = G_{nn} \\int_{-\\infty}^{\\infty} \\frac{N_s(E)}{N(0)} \\left(-\\frac{\\partial f(E - eV)}{\\partial E}\\right) dE",
+      "meaning": "Expresses NIS differential conductance as the convolution of the BCS density of states with the thermal derivative of the Fermi function (FWHM $\\approx 3.53 k_B T$). Valid under the same low-transparency elastic-tunnelling assumptions; ignores inelastic phonon-assisted processes.",
+      "vars": [
+       [
+        "dI_{ns}/dV",
+        "NIS differential conductance",
+        "\\text{S}"
+       ],
+       [
+        "G_{nn}",
+        "normal-state conductance",
+        "\\text{S}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J}\\cdot\\text{K}^{-1}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Zero-Temperature Limit & SIS Step Voltage",
+      "tex": "\\left.\\frac{1}{G_{nn}}\\frac{dI_{ns}}{dV}\\right|_{T\\to 0} = \\frac{N_s(eV)}{N(0)}, \\qquad eV_{\\text{step}}^{\\text{SIS}} = \\Delta_1 + \\Delta_2",
+      "meaning": "In the $T \\to 0$ limit the normalised NIS conductance directly reads out the quasiparticle density of states, while an SIS junction exhibits an abrupt current step at $eV = \\Delta_1 + \\Delta_2$ (plus a thermally activated cusp at $|\\Delta_2 - \\Delta_1|$ for $0 < T < T_{c1}$).",
+      "vars": [
+       [
+        "V_{\\text{step}}^{\\text{SIS}}",
+        "SIS sharp current-onset voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta_1, \\Delta_2",
+        "gap parameters of the two superconductors",
+        "\\text{meV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "From Fermi's golden rule for the tunnelling Hamiltonian $H_T = \\sum_{k,q} (T_{kq} c_k^\\dagger d_q + \\text{h.c.})$, the net elastic current between electrodes 1 and 2 biased by $V$ is $I = \\frac{4\\pi e}{\\hbar}|T|^2 \\int_{-\\infty}^{\\infty} N_1(E-eV) N_2(E)[f(E-eV)-f(E)]\\,dE$, where the factor of 2 accounts for spin.",
+     "In the normal state, $N_j(E) \\approx N_j(0)$ near the Fermi level and $\\int [f(E-eV)-f(E)]\\,dE = eV$, giving Ohm's law $I_{nn} = G_{nn} V$ with $G_{nn} = \\frac{4\\pi e^2}{\\hbar}|T|^2 N_1(0) N_2(0)$.",
+     "Substituting $G_{nn}$ back into the general current eliminates the unknown $|T|^2$ and yields the normalised-DOS integral for $I(V)$.",
+     "For the BCS state, equating state counts $N_s(E)\\,dE = N(0)\\,d\\xi$ along the dispersion $E = \\sqrt{\\xi^2 + \\Delta^2}$ (for $|E|>\\Delta$, $|\\xi| = \\sqrt{E^2-\\Delta^2}$) gives $d\\xi/dE = E/\\sqrt{E^2 - \\Delta^2}$, yielding $N_s(E)/N(0) = |E|/\\sqrt{E^2 - \\Delta^2}\\,\\Theta(|E|-\\Delta)$.",
+     "Setting $N_1(E)/N_1(0) = 1$ for an NIS junction and differentiating with respect to $V$, using $\\partial f(E-eV)/\\partial(eV) = -\\partial f(E-eV)/\\partial E$, produces the thermal-convolution formula for $dI_{ns}/dV$.",
+     "Taking $T \\to 0$ turns $-\\partial f(E-eV)/\\partial E$ into $\\delta(E-eV)$, collapsing the integral to $(1/G_{nn})(dI_{ns}/dV) = N_s(eV)/N(0)$."
+    ],
+    "example": "Consider a classic $\\text{Al}/\\text{Al}_2\\text{O}_3/\\text{Pb}$ tunnel junction with normal-state resistance $R_n = 100\\,\\Omega$ ($G_{nn} = 10\\,\\text{mS}$) measured at $T = 1.6\\,\\text{K}$. Since $T_{c,\\text{Al}} = 1.18\\,\\text{K} < 1.6\\,\\text{K} < T_{c,\\text{Pb}} = 7.19\\,\\text{K}$, Al is normal and Pb is superconducting (NIS regime), with fitted gap $\\Delta_{\\text{Pb}} = 1.36\\,\\text{meV}$. (1) Thermal smearing FWHM: $3.53 k_B T = 3.53 \\times (8.617 \\times 10^{-5}\\,\\text{eV/K}) \\times 1.6\\,\\text{K} = 3.53 \\times 0.138\\,\\text{meV} \\approx 0.49\\,\\text{meV}$, visibly rounding the coherence peak and shifting its maximum slightly above $1.36\\,\\text{mV}$. (2) Coupling ratio: $k_B T_{c,\\text{Pb}} = 0.620\\,\\text{meV}$, so $2\\Delta_{\\text{Pb}}/(k_B T_c) = 2.72 / 0.620 \\approx 4.39 > 3.53$, confirming Pb is a strong-coupling superconductor. (3) Above-gap conductance at $V = 2.0\\,\\text{mV}$ (low-$T$ limit): $(dI/dV)/G_{nn} = 2.0/\\sqrt{2.0^2 - 1.36^2} = 2.0/\\sqrt{2.150} \\approx 1.36$, giving $dI/dV \\approx 13.6\\,\\text{mS}$. (4) Cooling further to $0.5\\,\\text{K}$ makes Al superconducting ($\\Delta_{\\text{Al}} \\approx 0.18\\,\\text{meV}$), turning the device into an SIS junction with a sharp current jump at $V = 1.36 + 0.18 = 1.54\\,\\text{mV}$ and a thermally activated cusp at $V = 1.36 - 0.18 = 1.18\\,\\text{mV}$.",
+    "numbers": "Conventional gaps $\\Delta(0)$ lie in the $0.1\\text{–}2\\,\\text{meV}$ range (Al $\\approx 0.18\\,\\text{meV}$, Sn $\\approx 0.58\\,\\text{meV}$, Pb $\\approx 1.36\\,\\text{meV}$, Nb $\\approx 1.50\\,\\text{meV}$), while high-$T_c$ cuprates reach $20\\text{–}45\\,\\text{meV}$. Oxide barriers are typically $1\\text{–}2\\,\\text{nm}$ thick, measured at $0.05\\text{–}4\\,\\text{K}$.",
+    "history": "In 1960 Ivar Giaever at General Electric evaporated a thin Al/Al$_2$O$_3$/Pb junction and directly resolved the BCS energy gap and coherence peaks from simple $I\\text{–}V$ curves, earning a share of the 1973 Nobel Prize in Physics. Soon afterwards, McMillan and Rowell (1965) inverted subtle $d^2I/dV^2$ structures in Pb to reconstruct the Eliashberg electron–phonon spectral function $\\alpha^2(\\omega)F(\\omega)$, cementing phonons as the pairing glue in conventional superconductors.",
+    "applications": "Scanning tunnelling spectroscopy (STS) extends Giaever's method to atomic spatial resolution, mapping gap symmetry in unconventional superconductors, vortex-core bound states, and candidate Majorana zero modes; the razor-sharp SIS current step also powers quantum-limited submillimetre heterodyne mixers in radio telescopes such as ALMA.",
+    "misconceptions": [
+     "Misconception: The superconducting gap $2\\Delta$ is a band gap caused by Bragg reflection from the crystal lattice, just like in silicon. Correction: A semiconductor band gap sits at Brillouin-zone boundaries regardless of doping, whereas the superconducting gap always opens symmetrically around the Fermi energy due to Cooper pairing and closes continuously at $T_c$.",
+     "Misconception: An NIS junction conducts strictly zero current for $|eV| < \\Delta$ at any temperature below $T_c$. Correction: Strict zero sub-gap current holds only as $T \\to 0$; at finite $T$, thermally excited quasiparticles produce a sub-gap conductance that grows exponentially as $\\exp(-\\Delta/k_B T)$.",
+     "Misconception: Giaever tunnelling spectroscopy measures the Josephson supercurrent. Correction: Giaever spectroscopy detects dissipative single-particle (quasiparticle) tunnelling that turns on near $\\Delta/e$ or $(\\Delta_1+\\Delta_2)/e$, whereas the Josephson effect is dissipationless zero-voltage tunnelling of coherent Cooper pairs."
+    ],
+    "quiz": [
+     {
+      "q": "In the ultra-low-temperature limit ($k_B T \\ll \\Delta$), the normalised differential conductance $(1/G_{nn})(dI/dV)$ of an ideal NIS tunnel junction directly measures:",
+      "options": [
+       "The phonon density of states of the superconductor",
+       "The superconducting quasiparticle density of states $N_s(eV)/N(0)$",
+       "The Cooper-pair condensate density $n_s$",
+       "The voltage dependence of the oxide barrier height"
+      ],
+      "answer": 1,
+      "explain": "As $T \\to 0$, the thermal smearing kernel $-\\partial f(E-eV)/\\partial E$ becomes $\\delta(E-eV)$, so $(1/G_{nn})(dI_{ns}/dV)$ collapses directly to $N_s(eV)/N(0)$."
+     },
+     {
+      "q": "An SIS junction formed by two superconductors with $\\Delta_1 = 0.2\\,\\text{meV}$ and $\\Delta_2 = 1.4\\,\\text{meV}$ is measured at a finite temperature $0 < T < T_{c1}$. At what bias voltages do the sharp current jump and the thermally activated cusp appear, respectively?",
+      "options": [
+       "$0.2\\,\\text{mV}$ and $1.4\\,\\text{mV}$",
+       "$1.6\\,\\text{mV}$ and $1.2\\,\\text{mV}$",
+       "$0.8\\,\\text{mV}$ and $0.6\\,\\text{mV}$",
+       "$3.2\\,\\text{mV}$ and $2.4\\,\\text{mV}$"
+      ],
+      "answer": 1,
+      "explain": "The abrupt current step occurs when filled and empty gap edges meet at $eV = \\Delta_1 + \\Delta_2 = 1.6\\,\\text{meV}$, while thermally excited quasiparticles align the two coherence peaks at $eV = |\\Delta_2 - \\Delta_1| = 1.2\\,\\text{meV}$."
+     },
+     {
+      "q": "What physical information is encoded in the small fine-structure dips of $d^2I/dV^2$ observed above $eV = \\Delta$ in strong-coupling superconductors such as Pb?",
+      "options": [
+       "Magnetic impurity energy levels in the oxide barrier",
+       "The electron–phonon coupling spectral function $\\alpha^2(\\omega)F(\\omega)$",
+       "Quantum-confinement subbands of the thin film",
+       "The Fermi-surface geometry of the normal electrode"
+      ],
+      "answer": 1,
+      "explain": "In strong-coupling Eliashberg theory, retarded phonon exchange makes $\\Delta(\\omega)$ complex and frequency-dependent, imprinting the phonon peaks of $\\alpha^2(\\omega)F(\\omega)$ directly onto $d^2I/dV^2$ above the gap."
+     }
+    ]
+   }
+  },
+  "flux_quantization": {
+   "zh": {
+    "summary": "由于超导凝聚体的宏观波函数必须单值，穿过超导环的磁通类量（厚壁时即磁通本身）只能取磁通量子 $\\Phi_0 = h/(2e)$ 的整数倍，直接证明了载流子是电荷为 $2e$ 的库珀对。",
+    "analogy": "可以把超导环中所有库珀对共享的宏观相位想象成一条首尾相连的拉链或围绕圆环铺设的波浪轨道：绕环走一圈回到起点，波峰必须恰好与波峰对齐，因此整圈容纳的波长数目只能是整数 $n = 0, \\pm 1, \\pm 2, \\dots$，不能出现“半个波”的错位。外磁场就像沿圆环吹过的顺风，会改变波的局部相位步长，环内只能通过调整持续超导电流来凑足最接近的整数圈，从而把磁通锁定在一级级分立台阶上。但这个类比的局限在于：它没有体现磁矢势 $\\mathbf{A}$ 的规范自由度，且在环壁薄于伦敦穿透深度 $\\lambda_L$ 时，被严格量子化的是包含超流项的“磁通类量 (fluxoid)”，而非单纯的磁通量 $\\Phi$。",
+    "principle": [
+     "在超导态下，宏观数量的库珀对凝聚到同一个量子态，可用单一宏观复序参量（宏观波函数）$\\Psi(\\mathbf{r}) = \\sqrt{n_s^*(\\mathbf{r})}\\,e^{i\\theta(\\mathbf{r})}$ 描述，其中 $n_s^* = n_s/2$ 为库珀对数密度，$q^* = -2e$、$m^* = 2m$ 分别为配对的有效电荷与质量。将量子力学概率流公式应用于带电凝聚体，可得规范不变的超导电流密度 $\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}(\\hbar\\nabla\\theta - q^*\\mathbf{A})$。在单连通超导体内部（或伦敦规范下），取旋度即可回到伦敦方程，并得到穿透深度 $\\lambda_L = \\sqrt{m^*/(\\mu_0 {q^*}^2 n_s^*)} = \\sqrt{m/(\\mu_0 e^2 n_s)}$。注意 $\\lambda_L$ 中因子 $2$ 恰好全部消去，因此迈斯纳效应本身无法区分载流子电荷是 $e$ 还是 $2e$。",
+     "考虑一个中空超导圆环或圆筒（多连通区域），在超导材料内部沿环绕孔洞的闭合路径 $C$ 积分。因为宏观波函数 $\\Psi(\\mathbf{r})$ 在空间每一点都必须单值，相位 $\\theta(\\mathbf{r})$ 绕行一周的变化只能是 $2\\pi$ 的整数倍：$\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = 2\\pi n$。结合斯托克斯定理 $\\oint_C \\mathbf{A}\\cdot d\\mathbf{l} = \\Phi$，便得到伦敦**磁通类量 (fluxoid)** $\\Phi' = \\Phi + \\mu_0 \\lambda_L^2 \\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} = n\\Phi_0$ 的严格量子化，其中磁通量子 $\\Phi_0 = h/|q^*| = h/(2e) \\approx 2.068 \\times 10^{-15}\\,\\text{Wb}$。",
+     "当环壁厚度 $d \\gg \\lambda_L$ 时，迈斯纳屏蔽使电流仅局限于距表面几个 $\\lambda_L$ 的薄层内，因此总可以在环壁深处选取一条 $\\mathbf{J}_s = 0$ 的闭合路径 $C$。此时磁通类量退化为孔洞内的真实磁通量 $\\Phi = n\\Phi_0$。在交互动画中缓慢调节冷却时的外磁场 $B_{\\text{ext}}$，你会看到俘获磁通 $\\Phi$ 不再随外场线性增加，而是呈现每隔 $\\Phi_0$ 跳升一次的“阶梯”曲线，环壁内侧的屏蔽超流在半整数磁通处发生反向并驱动相位缠绕数 $n$ 跳变。",
+     "反之，若环壁厚度 $d \\lesssim \\lambda_L$（如 1962 年利特尔–帕克斯 (Little–Parks) 薄壁圆筒实验），壁内任何闭合路径上 $\\mathbf{J}_s$ 都不为零，此时纯磁通 $\\Phi$ 可以连续变化而不再是 $\\Phi_0$ 的整数倍，但磁通类量 $\\Phi'$ 仍严格等于 $n\\Phi_0$。这迫使环中出现正比于 $(n - \\Phi/\\Phi_0)$ 的周期性持续超流，其动能周期性地压低超导转变温度 $T_c(\\Phi)$，形成周期为 $\\Phi_0 = h/(2e)$ 的 $T_c$ 振荡。拖动动画中的壁厚 $d/\\lambda_L$ 滑块，可以看到从厚壁“严格磁通阶梯”到薄壁“磁通类量守恒与 $T_c$ 周期振荡”的平滑过渡。"
+    ],
+    "equations": [
+     {
+      "name": "规范不变超导电流",
+      "tex": "\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}\\left(\\hbar\\nabla\\theta - q^*\\mathbf{A}\\right)",
+      "meaning": "给出由宏观序参量相位梯度与磁矢势共同决定的无耗散超导电流密度，在稳恒、局域伦敦/金兹堡–朗道近似下成立。取 $|q^*| = 2e$、$m^* = 2m$、$n_s^* = n_s/2$。",
+      "vars": [
+       [
+        "\\mathbf{J}_s",
+        "超导电流密度",
+        "\\text{A}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "q^*, m^*",
+        "库珀对有效电荷 (-2e) 与质量 (2m)",
+        "\\text{C},\\;\\text{kg}"
+       ],
+       [
+        "n_s^*",
+        "库珀对数密度 (n_s/2)",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\theta",
+        "宏观波函数相位",
+        "\\text{rad}"
+       ],
+       [
+        "\\mathbf{A}",
+        "磁矢势 (\\mathbf{B}=\\nabla\\times\\mathbf{A})",
+        "\\text{T}\\cdot\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "磁通类量 (Fluxoid) 量子化",
+      "tex": "\\Phi' \\equiv \\Phi + \\mu_0 \\lambda_L^2 \\oint_C \\mathbf{J}_s \\cdot d\\mathbf{l} = n\\Phi_0, \\qquad n \\in \\mathbb{Z}",
+      "meaning": "对任意壁厚超导环普遍成立的严格量子化条件，仅要求环路处处保持超导且宏观波函数单值。当环壁厚度 $d \\gg \\lambda_L$ 时，取路径 $C$ 位于壁内深处（$\\mathbf{J}_s \\approx 0$），简化为磁通量子化 $\\Phi = n\\Phi_0$。",
+      "vars": [
+       [
+        "\\Phi'",
+        "伦敦磁通类量",
+        "\\text{Wb}"
+       ],
+       [
+        "\\Phi",
+        "穿过闭合路径 C 所围面积的磁通量",
+        "\\text{Wb}"
+       ],
+       [
+        "\\lambda_L",
+        "伦敦穿透深度",
+        "\\text{m}"
+       ],
+       [
+        "n",
+        "相位缠绕整数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "超导磁通量子",
+      "tex": "\\Phi_0 = \\frac{h}{2e} \\approx 2.0678 \\times 10^{-15}\\,\\text{Wb}",
+      "meaning": "单个超导磁通量子的大小，由普朗克常数 $h$ 与库珀对电荷大小 $2e$ 决定，与具体材料、温度、晶体结构和有效质量 $m^*$ 完全无关。",
+      "vars": [
+       [
+        "\\Phi_0",
+        "超导磁通量子",
+        "\\text{Wb}\\;(\\text{T}\\cdot\\text{m}^2)"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "e",
+        "元电荷大小",
+        "\\text{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "假设超导凝聚体由单值宏观波函数 $\\Psi(\\mathbf{r}) = \\sqrt{n_s^*} e^{i\\theta(\\mathbf{r})}$ 描述，对带电粒子（电荷 $q^*$、质量 $m^*$）在电磁场中的量子力学概率流 $\\mathbf{J}_s = \\frac{q^*}{2m^*}[\\Psi^*(-i\\hbar\\nabla - q^*\\mathbf{A})\\Psi + \\text{c.c.}]$ 求值，得到 $\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}(\\hbar\\nabla\\theta - q^*\\mathbf{A})$。",
+     "利用伦敦穿透深度定义 $\\frac{1}{\\mu_0 \\lambda_L^2} = \\frac{(q^*)^2 n_s^*}{m^*}$，将上式改写为 $\\hbar\\nabla\\theta = q^*(\\mu_0 \\lambda_L^2 \\mathbf{J}_s + \\mathbf{A})$。",
+     "在超导环体内沿环绕孔洞的闭合曲线 $C$ 作线积分：$\\hbar\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = q^*\\left(\\mu_0 \\lambda_L^2 \\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} + \\oint_C \\mathbf{A}\\cdot d\\mathbf{l}\\right)$。",
+     "由 $\\Psi(\\mathbf{r})$ 单值性，绕行一周相位只能改变 $2\\pi$ 的整数倍，即 $\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = 2\\pi n$ ($n \\in \\mathbb{Z}$)；同时由斯托克斯定理 $\\oint_C \\mathbf{A}\\cdot d\\mathbf{l} = \\iint_S \\mathbf{B}\\cdot d\\mathbf{S} = \\Phi$。",
+     "两边同除以 $q^*$ 并利用 $2\\pi\\hbar = h$ 及 $|q^*| = 2e$（将负号吸收进整数 $n$ 的符号中），即得磁通类量量子化 $\\Phi + \\mu_0 \\lambda_L^2 \\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} = n\\frac{h}{2e} = n\\Phi_0$。",
+     "当环壁厚度 $d \\gg \\lambda_L$ 时，可将 $C$ 置于距内外表面均远大于 $\\lambda_L$ 的深度处，此处迈斯纳屏蔽使 $\\mathbf{J}_s \\propto e^{-d/(2\\lambda_L)} \\approx 0$，从而直接得出磁通量子化 $\\Phi = n\\Phi_0$。"
+    ],
+    "example": "参考 1961 年迪弗与费尔班克 (Deaver & Fairbank) 的实验参数：考虑一个空心锡 (Sn) 圆筒，内半径 $r = 6.5\\,\\mu\\text{m}$，壁厚 $d = 1.5\\,\\mu\\text{m}$。锡的伦敦穿透深度 $\\lambda_L \\approx 50\\,\\text{nm}$，由于 $d/\\lambda_L \\approx 30 \\gg 1$，壁内深处 $\\mathbf{J}_s \\approx 0$，孔洞磁通严格量子化。计算：（1）孔洞截面积 $A = \\pi r^2 = \\pi \\times (6.5 \\times 10^{-6}\\,\\text{m})^2 = 1.327 \\times 10^{-10}\\,\\text{m}^2$；（2）每增加一个磁通量子对应的轴向磁场增量 $\\Delta B = \\Phi_0 / A = (2.068 \\times 10^{-15}\\,\\text{Wb}) / (1.327 \\times 10^{-10}\\,\\text{m}^2) = 1.56 \\times 10^{-5}\\,\\text{T} = 15.6\\,\\mu\\text{T}$（约为地磁场的三分之一）；（3）若在 $B_{\\text{ext}} = 50\\,\\mu\\text{T}$（近似地磁场）下将该圆筒冷却进入超导态，外磁通比值为 $\\Phi_{\\text{ext}}/\\Phi_0 = 50 / 15.58 = 3.21$，系统取能量最低的最近整数 $n = 3$，俘获磁通 $\\Phi = 3\\Phi_0 = 6.20 \\times 10^{-15}\\,\\text{Wb}$，多余的 $0.21\\Phi_0$ 由内壁持续屏蔽超流抵消。若换作半径 $r = 0.7\\,\\mu\\text{m}$ 的薄壁 Al 圆筒做利特尔–帕克斯实验，则截面积 $A = 1.539 \\times 10^{-12}\\,\\text{m}^2$，$T_c(B)$ 振荡周期为 $\\Delta B = \\Phi_0/A = 1.34\\,\\text{mT}$。",
+    "numbers": "磁通量子 $\\Phi_0 = h/(2e) = 2.067833848 \\times 10^{-15}\\,\\text{Wb} = 20.68\\,\\text{G}\\cdot\\mu\\text{m}^2$；在 $1\\,\\mu\\text{m}^2$ 环孔上对应磁场约 $2.07\\,\\text{mT}$，在 $1\\,\\text{mm}^2$ 环孔上仅约 $2.07\\,\\text{nT}$。",
+    "history": "1950 年弗里茨·伦敦 (Fritz London) 基于宏观量子观首次预言了超导环中的磁通类量量子化，但当时假定载流子为单电子而给出 $h/e$；昂萨格 (Onsager) 随后指出若载流子配对则应为 $h/(2e)$。1961 年，斯坦福的迪弗–费尔班克 (Deaver & Fairbank) 小组（用锡圆筒）与慕尼黑的多尔–内鲍尔 (Doll & Näbauer) 小组（用铅圆筒）同时独立测得台阶高度严格为 $h/(2e)$，成为库珀对存在的最直接宏观证据。",
+    "applications": "磁通量子化是超导量子干涉仪 (SQUID) 极高磁场灵敏度的物理根基，也是超导磁通量子比特 (flux qubit) 和单磁通量子 (RSFQ) 超高速低功耗数字逻辑电路存储与传递信息的基本单元。",
+    "misconceptions": [
+     "误区：任何超导环里穿过孔洞的磁通量 $\\Phi$ 都严格等于 $n\\Phi_0$。纠正：只有壁厚远大于 $\\lambda_L$ 时才几乎严格成立；当壁厚 $d \\lesssim \\lambda_L$ 时，严格量子化的是磁通类量 $\\Phi' = \\Phi + \\mu_0 \\lambda_L^2 \\oint \\mathbf{J}_s\\cdot d\\mathbf{l}$，单纯的磁通量 $\\Phi$ 可偏离 $n\\Phi_0$。",
+     "误区：磁通量子化是迈斯纳效应的简单推论，说明超导环排斥一切磁通。纠正：迈斯纳效应只排斥超导材料“内部”的磁场；超导环的孔洞可以稳定俘获非零磁通 $n\\Phi_0$（哪怕撤掉外场也不会消失），这源于宏观波函数的多连通拓扑约束。",
+     "误区：如果超导环用有效质量更大的材料制成，磁通量子 $\\Phi_0$ 也会随之改变。纠正：在推导中有效质量 $m^*$ 和穿透深度 $\\lambda_L$ 在厚壁极限下完全消去，$\\Phi_0 = h/(2e)$ 只取决于基本物理常数 $h$ 和 $2e$，具有严格的普适性。"
+    ],
+    "quiz": [
+     {
+      "q": "1961 年 Deaver–Fairbank 与 Doll–Näbauer 实验测得超导圆筒的磁通台阶为 $h/(2e)$ 而非 $h/e$，这最直接证明了什么？",
+      "options": [
+       "超导电子的有效质量是自由电子的两倍",
+       "超导凝聚体中的基本载流子是电荷量为 $2e$ 的电子对（库珀对）",
+       "超导体的伦敦穿透深度增大了两倍",
+       "磁场在超导体表面发生二次谐波反射"
+      ],
+      "answer": 1,
+      "explain": "磁通量子 $\\Phi_0 = h/|q^*|$ 仅由基本载流子电荷 $|q^*|$ 决定；实验测得 $h/(2e)$ 直接证明了 $|q^*| = 2e$，即库珀配对。"
+     },
+     {
+      "q": "对于壁厚 $d \\ll \\lambda_L$ 的极薄壁超导圆筒（如 Little–Parks 实验），以下哪种说法正确？",
+      "options": [
+       "磁通量子变为 $h/e$",
+       "孔洞内的纯磁通 $\\Phi$ 仍严格锁定在 $n\\Phi_0$",
+       "严格量子化的是磁通类量 $\\Phi'$，持续超流的动能随 $\\Phi/\\Phi_0$ 周期变化并引起 $T_c$ 振荡",
+       "由于电流无法完全屏蔽磁场，超导态完全消失"
+      ],
+      "answer": 2,
+      "explain": "薄壁情形下环壁内处处 $\\mathbf{J}_s \\neq 0$，严格量子化的是 $\\Phi' = \\Phi + \\mu_0\\lambda_L^2\\oint \\mathbf{J}_s\\cdot d\\mathbf{l} = n\\Phi_0$，由此产生的持续超流在半整数磁通处最大，导致 $T_c$ 以 $\\Phi_0$ 为周期振荡。"
+     },
+     {
+      "q": "一个厚壁超导环的内孔面积为 $100\\,\\mu\\text{m}^2$，在 $B_{\\text{ext}} = 50\\,\\mu\\text{T}$ 的轴向磁场中降温进入超导态后，环内最可能俘获多少个磁通量子？",
+      "options": [
+       "$n = 1$",
+       "$n = 2$",
+       "$n = 3$",
+       "$n = 5$"
+      ],
+      "answer": 1,
+      "explain": "外磁通 $\\Phi_{\\text{ext}} = B_{\\text{ext}} A = (50 \\times 10^{-6}\\,\\text{T})(100 \\times 10^{-12}\\,\\text{m}^2) = 5.0 \\times 10^{-15}\\,\\text{Wb}$。除以 $\\Phi_0 \\approx 2.068 \\times 10^{-15}\\,\\text{Wb}$ 得 $2.42$，最近的整数为 $n = 2$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Single-valuedness of the macroscopic superconducting wavefunction quantises the fluxoid—and for thick-walled rings, the enclosed magnetic flux itself—in integer multiples of $\\Phi_0 = h/(2e)$, providing direct macroscopic proof of charge-$2e$ Cooper pairs.",
+    "analogy": "Imagine the shared phase of all Cooper pairs around a superconducting ring as a closed zipper or a continuous train of waves running around a circular track: after one full lap the crest must meet a crest, so only an integer number of wavelengths $n = 0, \\pm 1, \\pm 2, \\dots$ can fit without tearing the wave. An applied magnetic field acts like a tailwind shifting the local phase step, forcing the ring to circulate just enough persistent supercurrent to snap onto the nearest integer lap—locking the trapped flux onto discrete stairs. Where the analogy breaks is gauge invariance (the role of the vector potential $\\mathbf{A}$) and thin walls: when the wall is thinner than the London penetration depth $\\lambda_L$, what stays quantised is the combined fluxoid (flux plus supercurrent), not the bare magnetic flux $\\Phi$ alone.",
+    "principle": [
+     "In the superconducting state, a macroscopic population of Cooper pairs occupies a single coherent quantum state described by a complex order parameter $\\Psi(\\mathbf{r}) = \\sqrt{n_s^*(\\mathbf{r})}\\,e^{i\\theta(\\mathbf{r})}$, with pair density $n_s^* = n_s/2$, effective charge $q^* = -2e$, and mass $m^* = 2m$. Evaluating the gauge-invariant quantum probability current yields the supercurrent density $\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}(\\hbar\\nabla\\theta - q^*\\mathbf{A})$. Taking the curl in a simply connected bulk recovers the London equation with penetration depth $\\lambda_L = \\sqrt{m^*/(\\mu_0 {q^*}^2 n_s^*)} = \\sqrt{m/(\\mu_0 e^2 n_s)}$. Crucially, every factor of 2 cancels out of $\\lambda_L$, so Meissner screening alone cannot distinguish charge-$2e$ pairs from single electrons.",
+     "Now consider a multiply connected superconducting ring or hollow cylinder, and integrate around a closed contour $C$ lying entirely inside the superconductor and encircling the bore. Because $\\Psi(\\mathbf{r})$ must be single-valued everywhere, the phase $\\theta(\\mathbf{r})$ can wind only by an integer multiple of $2\\pi$: $\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = 2\\pi n$. Applying Stokes' theorem $\\oint_C \\mathbf{A}\\cdot d\\mathbf{l} = \\Phi$ immediately establishes exact quantisation of the London **fluxoid** $\\Phi' = \\Phi + \\mu_0\\lambda_L^2 \\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} = n\\Phi_0$, where the magnetic flux quantum is $\\Phi_0 = h/|q^*| = h/(2e) \\approx 2.068 \\times 10^{-15}\\,\\text{Wb}$.",
+     "When the wall thickness satisfies $d \\gg \\lambda_L$, Meissner screening confines $\\mathbf{J}_s$ exponentially close to the inner and outer surfaces, so one can draw the contour $C$ deep in the wall where $\\mathbf{J}_s \\approx 0$. The supercurrent line integral vanishes and the magnetic flux itself becomes quantised: $\\Phi = n\\Phi_0$. As you sweep the cooling field $B_{\\text{ext}}$ in the interactive animation, the trapped flux climbs in flat steps spaced by $\\Phi_0$ rather than linearly, while the inner-wall screening current reverses at every half-integer flux $(n + 1/2)\\Phi_0$ where the winding number $n$ jumps.",
+     "When the wall is thin ($d \\lesssim \\lambda_L$), as in the 1962 Little–Parks hollow-cylinder experiment, $\\mathbf{J}_s$ cannot vanish on any encircling path. Bare flux $\\Phi$ is then no longer restricted to integer multiples of $\\Phi_0$, yet the fluxoid $\\Phi'$ stays strictly locked to $n\\Phi_0$. This forces a persistent supercurrent proportional to $(n - \\Phi/\\Phi_0)$ whose kinetic energy periodically depresses the transition temperature $T_c(\\Phi)$ with period $\\Phi_0 = h/(2e)$. Sliding the wall-thickness knob $d/\\lambda_L$ in the animation smoothly interpolates between thick-wall flux steps and thin-wall fluxoid quantisation with periodic $T_c$ oscillations."
+    ],
+    "equations": [
+     {
+      "name": "Gauge-Invariant Supercurrent Density",
+      "tex": "\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}\\left(\\hbar\\nabla\\theta - q^*\\mathbf{A}\\right)",
+      "meaning": "Relates the dissipationless supercurrent to the phase gradient of the macroscopic order parameter and the vector potential $\\mathbf{A}$, valid in the local London/Ginzburg–Landau regime with $q^* = -2e$, $m^* = 2m$, and $n_s^* = n_s/2$.",
+      "vars": [
+       [
+        "\\mathbf{J}_s",
+        "supercurrent density",
+        "\\text{A}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "q^*, m^*",
+        "Cooper-pair charge (-2e) and mass (2m)",
+        "\\text{C},\\;\\text{kg}"
+       ],
+       [
+        "n_s^*",
+        "Cooper-pair number density (n_s/2)",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\theta",
+        "phase of the macroscopic order parameter",
+        "\\text{rad}"
+       ],
+       [
+        "\\mathbf{A}",
+        "magnetic vector potential (\\mathbf{B}=\\nabla\\times\\mathbf{A})",
+        "\\text{T}\\cdot\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Fluxoid Quantisation",
+      "tex": "\\Phi' \\equiv \\Phi + \\mu_0 \\lambda_L^2 \\oint_C \\mathbf{J}_s \\cdot d\\mathbf{l} = n\\Phi_0, \\qquad n \\in \\mathbb{Z}",
+      "meaning": "Exact topological quantisation holding for any superconducting ring regardless of wall thickness, provided the loop remains superconducting everywhere. Reduces to bare flux quantisation $\\Phi = n\\Phi_0$ when wall thickness $d \\gg \\lambda_L$ allows a contour with $\\mathbf{J}_s = 0$.",
+      "vars": [
+       [
+        "\\Phi'",
+        "London fluxoid",
+        "\\text{Wb}"
+       ],
+       [
+        "\\Phi",
+        "magnetic flux enclosed by contour C",
+        "\\text{Wb}"
+       ],
+       [
+        "\\lambda_L",
+        "London penetration depth",
+        "\\text{m}"
+       ],
+       [
+        "n",
+        "integer phase-winding number",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Superconducting Flux Quantum",
+      "tex": "\\Phi_0 = \\frac{h}{2e} \\approx 2.0678 \\times 10^{-15}\\,\\text{Wb}",
+      "meaning": "Fundamental unit of quantised magnetic flux in a superconductor, set solely by Planck's constant $h$ and the Cooper-pair charge $2e$, independent of material, temperature, or effective mass.",
+      "vars": [
+       [
+        "\\Phi_0",
+        "superconducting magnetic flux quantum",
+        "\\text{Wb}\\;(\\text{T}\\cdot\\text{m}^2)"
+       ],
+       [
+        "h",
+        "Planck's constant",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "e",
+        "elementary charge magnitude",
+        "\\text{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Represent the condensate by a single-valued macroscopic wavefunction $\\Psi(\\mathbf{r}) = \\sqrt{n_s^*} e^{i\\theta(\\mathbf{r})}$ and evaluate the quantum current $\\mathbf{J}_s = \\frac{q^*}{2m^*}[\\Psi^*(-i\\hbar\\nabla - q^*\\mathbf{A})\\Psi + \\text{c.c.}]$ to obtain $\\mathbf{J}_s = \\frac{q^* n_s^*}{m^*}(\\hbar\\nabla\\theta - q^*\\mathbf{A})$.",
+     "Substitute the London penetration depth relation $\\frac{1}{\\mu_0\\lambda_L^2} = \\frac{(q^*)^2 n_s^*}{m^*}$ to isolate the phase gradient: $\\hbar\\nabla\\theta = q^*(\\mu_0\\lambda_L^2 \\mathbf{J}_s + \\mathbf{A})$.",
+     "Integrate around a closed contour $C$ inside the superconducting wall encircling the hole: $\\hbar\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = q^*\\left(\\mu_0\\lambda_L^2\\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} + \\oint_C \\mathbf{A}\\cdot d\\mathbf{l}\\right)$.",
+     "Single-valuedness of $\\Psi(\\mathbf{r})$ requires $\\oint_C \\nabla\\theta\\cdot d\\mathbf{l} = 2\\pi n$ ($n \\in \\mathbb{Z}$), while Stokes' theorem gives $\\oint_C \\mathbf{A}\\cdot d\\mathbf{l} = \\iint_S \\mathbf{B}\\cdot d\\mathbf{S} = \\Phi$.",
+     "Dividing by $q^*$ and using $2\\pi\\hbar = h$ and $|q^*| = 2e$ (absorbing the sign into $n$) yields fluxoid quantisation: $\\Phi + \\mu_0\\lambda_L^2 \\oint_C \\mathbf{J}_s\\cdot d\\mathbf{l} = n\\frac{h}{2e} = n\\Phi_0$.",
+     "For a thick wall ($d \\gg \\lambda_L$), choosing $C$ deep in the interior where Meissner screening suppresses $\\mathbf{J}_s \\propto e^{-d/(2\\lambda_L)} \\to 0$ gives bare magnetic flux quantisation $\\Phi = n\\Phi_0$."
+    ],
+    "example": "Inspired by the 1961 Deaver–Fairbank experiment, take a hollow tin (Sn) cylinder of inner radius $r = 6.5\\,\\mu\\text{m}$ and wall thickness $d = 1.5\\,\\mu\\text{m}$. Since $\\lambda_L \\approx 50\\,\\text{nm}$ for Sn, $d/\\lambda_L \\approx 30 \\gg 1$, ensuring $\\mathbf{J}_s \\approx 0$ deep in the wall. (1) Bore area: $A = \\pi r^2 = \\pi (6.5 \\times 10^{-6}\\,\\text{m})^2 = 1.327 \\times 10^{-10}\\,\\text{m}^2$. (2) Axial field step per flux quantum: $\\Delta B = \\Phi_0/A = (2.068 \\times 10^{-15}\\,\\text{Wb}) / (1.327 \\times 10^{-10}\\,\\text{m}^2) = 1.56 \\times 10^{-5}\\,\\text{T} = 15.6\\,\\mu\\text{T}$ (about one-third of Earth's magnetic field). (3) Cooling the cylinder through $T_c$ in $B_{\\text{ext}} = 50\\,\\mu\\text{T}$ yields $\\Phi_{\\text{ext}}/\\Phi_0 = 50/15.58 = 3.21$; minimising energy selects the nearest integer $n = 3$, trapping $\\Phi = 3\\Phi_0 = 6.20 \\times 10^{-15}\\,\\text{Wb}$ while screening currents cancel the remaining $0.21\\Phi_0$. By contrast, a thin-walled Al cylinder of radius $r = 0.7\\,\\mu\\text{m}$ ($A = 1.539 \\times 10^{-12}\\,\\text{m}^2$) in a Little–Parks experiment exhibits $T_c(B)$ oscillations with period $\\Delta B = \\Phi_0/A = 1.34\\,\\text{mT}$.",
+    "numbers": "The flux quantum is $\\Phi_0 = h/(2e) = 2.067833848 \\times 10^{-15}\\,\\text{Wb} = 20.68\\,\\text{G}\\cdot\\mu\\text{m}^2$, corresponding to $2.07\\,\\text{mT}$ over $1\\,\\mu\\text{m}^2$ or $2.07\\,\\text{nT}$ over $1\\,\\text{mm}^2$.",
+    "history": "Fritz London predicted fluxoid quantisation in 1950 from a macroscopic quantum picture, initially proposing $h/e$; Lars Onsager later argued that paired electrons would halve the unit to $h/(2e)$. In 1961 Bascom Deaver & William Fairbank (Stanford, using tin) and Robert Doll & Martin Näbauer (Munich, using lead) independently measured steps of $h/(2e)$, delivering the cleanest macroscopic proof of Cooper pairing.",
+    "applications": "Flux quantisation underpins ultra-sensitive SQUID magnetometers, defines the computational states of superconducting flux qubits, and forms the bit unit of rapid single-flux-quantum (RSFQ) cryogenic digital electronics.",
+    "misconceptions": [
+     "Misconception: The bare magnetic flux $\\Phi$ through any superconducting ring is always strictly an integer multiple of $\\Phi_0$. Correction: Exact quantisation applies to the fluxoid $\\Phi' = \\Phi + \\mu_0\\lambda_L^2\\oint \\mathbf{J}_s\\cdot d\\mathbf{l}$; bare flux $\\Phi$ equals $n\\Phi_0$ only when the wall is much thicker than $\\lambda_L$.",
+     "Misconception: Flux quantisation is simply the Meissner effect keeping all magnetic flux out of a ring. Correction: The Meissner effect expels magnetic fields from the bulk material, whereas a multiply connected ring can persistently trap nonzero flux $n\\Phi_0$ inside its hole even after the external field is removed.",
+     "Misconception: A superconductor with a heavier effective mass $m^*$ has a different flux quantum $\\Phi_0$. Correction: Both $m^*$ and $\\lambda_L$ drop out of $\\Phi_0 = h/(2e)$, which depends purely on fundamental constants and the pair charge $2e$."
+    ],
+    "quiz": [
+     {
+      "q": "What did the 1961 Deaver–Fairbank and Doll–Näbauer measurements of flux steps equal to $h/(2e)$ rather than $h/e$ directly prove?",
+      "options": [
+       "Superconducting electrons have twice the bare electron mass",
+       "The charge carriers of the superconducting condensate are electron pairs of charge $2e$",
+       "The London penetration depth is doubled in hollow cylinders",
+       "Magnetic fields undergo second-harmonic reflection at a superconductor surface"
+      ],
+      "answer": 1,
+      "explain": "Because $\\Phi_0 = h/|q^*|$ depends solely on the condensate carrier charge $|q^*|$, observing $h/(2e)$ directly established $|q^*| = 2e$ (Cooper pairs)."
+     },
+     {
+      "q": "Which statement accurately describes a thin-walled superconducting cylinder with wall thickness $d \\ll \\lambda_L$ (the Little–Parks regime)?",
+      "options": [
+       "The flux quantum changes from $h/(2e)$ to $h/e$",
+       "The bare magnetic flux $\\Phi$ remains strictly locked to $n\\Phi_0$",
+       "The fluxoid $\\Phi'$ stays quantised at $n\\Phi_0$, forcing a periodic supercurrent whose kinetic energy oscillates $T_c$ with period $\\Phi_0$",
+       "Superconductivity is destroyed because screening is incomplete"
+      ],
+      "answer": 2,
+      "explain": "With $d \\ll \\lambda_L$, $\\mathbf{J}_s$ is nonzero throughout the wall; fluxoid quantisation forces $\\mathbf{J}_s \\propto (n - \\Phi/\\Phi_0)$, periodically suppressing $T_c$ with period $\\Phi_0$."
+     },
+     {
+      "q": "A thick-walled superconducting ring of bore area $100\\,\\mu\\text{m}^2$ is cooled into the superconducting state in an axial field $B_{\\text{ext}} = 50\\,\\mu\\text{T}$. How many flux quanta $n$ are most likely trapped?",
+      "options": [
+       "$n = 1$",
+       "$n = 2$",
+       "$n = 3$",
+       "$n = 5$"
+      ],
+      "answer": 1,
+      "explain": "The applied flux is $\\Phi_{\\text{ext}} = (50 \\times 10^{-6}\\,\\text{T})(100 \\times 10^{-12}\\,\\text{m}^2) = 5.0 \\times 10^{-15}\\,\\text{Wb} \\approx 2.42\\,\\Phi_0$, so the ring snaps to the nearest integer $n = 2$."
+     }
+    ]
+   }
+  },
+  "josephson": {
+   "zh": {
+    "summary": "两个弱耦合超导体之间的宏观相位差 $\\varphi$ 驱动零电压直流超流 $I_s = I_c \\sin\\varphi$ 并在有限电压下以频率 $2eV/h$ 振荡；将两个约瑟夫森结并联成环即构成可分辨百万分之一磁通量子的超导量子干涉仪 (SQUID)。",
+    "analogy": "可以把约瑟夫森结看作一对用轻质弹簧连在一起的巨型摆钟（每个超导体的宏观相位对应一个摆角）：即使两侧高度完全相同（零电压），只要两个摆角存在固定夹角 $\\varphi$，弹簧就能持续传递稳定的力矩（直流超流），直到夹角达到 $90^\\circ$ 时达到最大承载 $I_c$。如果强行让一侧比另一侧持续转得更快（施加恒定电压 $V$），夹角不断匀速旋转，弹簧的推力便正负交替高频振荡（交流约瑟夫森效应）。这个类比的局限在于：经典弹簧是机械势能，而约瑟夫森耦合源自库珀对跨越纳米绝缘势垒的量子相位相干隧穿，且当电压高于 $2\\Delta/e$ 时还会打开耗散性的单粒子准粒子通道。",
+    "principle": [
+     "1962 年，年仅 22 岁的剑桥研究生布莱恩·约瑟夫森 (Brian Josephson) 预言：当两块超导体由极薄绝缘层（约 $1\\text{–}2\\,\\text{nm}$）、普通金属桥或微缩窄口构成“弱连接 (weak link)”时，不必拆散库珀对，库珀对就能作为一个整体以宏观相干方式直接隧穿过去。此时超导电流完全由两侧宏观波函数的规范不变相位差 $\\varphi$ 决定，遵循**直流约瑟夫森关系** $I_s = I_c \\sin\\varphi$，即使结两端电压严格为零，也可流过高达临界电流 $I_c$ 的无耗散电流。",
+     "若在结两端维持恒定直流电压 $V$，两侧库珀对的能量差为 $2eV$，由薛定谔相位演化立即导出**交流约瑟夫森关系** $\\frac{d\\varphi}{dt} = \\frac{2e}{\\hbar}V = \\frac{2\\pi}{\\Phi_0}V$。于是相位线性增长 $\\varphi(t) = \\varphi_0 + \\omega_J t$，超导电流以极高频率 $f_J = (2e/h)V \\approx 483.6\\,\\text{GHz/mV}$ 正弦振荡。当向结照射频率为 $f_{\\text{rf}}$ 的微波时，交流振荡与微波发生锁相，在 $I\\text{–}V$ 曲线上产生一系列完全平坦的恒压台阶——**夏皮罗台阶 (Shapiro steps)**，$V_n = n(h f_{\\text{rf}}/2e)$，其电压值只取决于基本常数与频率，与材料细节无关。在交互动画中调节偏置电流 $I/I_c$：当 $I < I_c$ 时相位停留在静态平衡点、电压为零；一旦 $I > I_c$，相位开始沿“倾斜搓衣板”势连续滚动，瞬间出现高频交流振荡与非零直流电压；打开微波幅值与频率滑块，则可看到清晰锁相的夏皮罗台阶。",
+     "把两个对称约瑟夫森结（各具临界电流 $I_{c0}$）并联接入同一个超导环中，便构成了**直流超导量子干涉仪 (DC SQUID)**。在环自感可忽略 ($2L I_{c0} \\ll \\Phi_0$) 的理想极限下，环路波函数单值性把两个结的规范不变相位差绑定为 $\\gamma_1 - \\gamma_2 = 2\\pi(\\Phi/\\Phi_0)$。两支超流叠加后像光学双缝一样发生相长与相消干涉，使总临界电流随穿过环孔的磁通 $\\Phi$ 呈周期调制：$I_c(\\Phi) = 2 I_{c0} |\\cos(\\pi\\Phi/\\Phi_0)|$。在动画中拖动外磁通 $\\Phi/\\Phi_0$ 滑块，你会看到总临界电流在整数磁通处达到峰值 $2I_{c0}$、在半整数磁通处归零，两支结的相位矢量从同向同步旋转为反向相消。",
+     "真实约瑟夫森结还带有结电容 $C$ 与并联有效电阻 $R$，其完整动力学由电阻–电容并联结 (RCSJ) 模型描述，相当于一个质量正比于 $C$、阻尼反比于 $R$ 的粒子在倾斜搓衣板势 $U(\\varphi) = -E_J\\cos\\varphi - (\\hbar I/2e)\\varphi$ 中运动：当斯图尔特–麦坎伯参数 $\\beta_c = 2e I_c R^2 C/\\hbar > 1$（欠阻尼）时，$I\\text{–}V$ 曲线会出现明显回滞，而 SQUID 应用通常通过并联分流电阻使 $\\beta_c < 1$ 以消除回滞。此外，在真实 DC SQUID 中，有限环路电感 $L$ 会导致 $I_c(\\Phi_{\\text{ext}})$ 的极小值不再降至零，同时单个宽结自身还会叠加夫琅禾费衍射包络 $|\\sin(\\pi\\Phi_J/\\Phi_0)/(\\pi\\Phi_J/\\Phi_0)|$。"
+    ],
+    "equations": [
+     {
+      "name": "直流与交流约瑟夫森方程",
+      "tex": "I_s = I_c \\sin\\varphi, \\qquad \\frac{d\\varphi}{dt} = \\frac{2e}{\\hbar}V = \\frac{2\\pi}{\\Phi_0}V",
+      "meaning": "分别给出弱连接处的零电压超流与有限电压下的相位演化速率。适用于弱耦合隧道结（相位差 $\\varphi$ 应替换为规范不变相位差 $\\gamma$）；在零温相同 $s$ 波 BCS 超导结中，安贝高卡–巴拉托夫 (Ambegaokar–Baratoff) 公式给出 $I_c R_n = \\pi\\Delta(0)/(2e)$。",
+      "vars": [
+       [
+        "I_s",
+        "约瑟夫森超导电流",
+        "\\text{A}"
+       ],
+       [
+        "I_c",
+        "结临界电流",
+        "\\text{A}"
+       ],
+       [
+        "\\varphi",
+        "两侧宏观波函数规范不变相位差",
+        "\\text{rad}"
+       ],
+       [
+        "V",
+        "结两端直流或瞬时电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "约瑟夫森耦合能与夏皮罗台阶",
+      "tex": "E_J = \\frac{\\hbar I_c}{2e} = \\frac{\\Phi_0 I_c}{2\\pi}, \\qquad V_n = n\\frac{h f_{\\text{rf}}}{2e} = n\\Phi_0 f_{\\text{rf}}",
+      "meaning": "约瑟夫森势能为 $U_J(\\varphi) = E_J(1 - \\cos\\varphi)$，要求 $E_J \\gg k_B T$ 才能避免热涨落破坏相位锁定；夏皮罗台阶电压 $V_n$ 为第 $n$ 级锁相恒压平台，仅由微波频率 $f_{\\text{rf}}$ 与基本常数决定。",
+      "vars": [
+       [
+        "E_J",
+        "约瑟夫森耦合能",
+        "\\text{J}\\text{ 或 }\\text{eV}"
+       ],
+       [
+        "V_n",
+        "第 n 级夏皮罗台阶电压",
+        "\\text{V}"
+       ],
+       [
+        "f_{\\text{rf}}",
+        "外加微波辐射频率",
+        "\\text{Hz}"
+       ],
+       [
+        "n",
+        "锁相台阶整数序数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "DC SQUID 临界电流调制",
+      "tex": "I_c(\\Phi) = 2 I_{c0} \\left|\\cos\\!\\left(\\frac{\\pi \\Phi}{\\Phi_0}\\right)\\right|",
+      "meaning": "两个相同约瑟夫森结并联成环后的最大无耗散电流随环内磁通 $\\Phi$ 的量子干涉图样。假设两结对称且屏蔽参数 $\\beta_L = 2L I_{c0}/\\Phi_0 \\ll 1$（忽略环路自感磁通）。",
+      "vars": [
+       [
+        "I_c(\\Phi)",
+        "DC SQUID 总临界电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{c0}",
+        "单个约瑟夫森结的临界电流",
+        "\\text{A}"
+       ],
+       [
+        "\\Phi",
+        "穿过 SQUID 环孔的磁通量",
+        "\\text{Wb}"
+       ],
+       [
+        "\\Phi_0",
+        "超导磁通量子 h/(2e)",
+        "\\text{Wb}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "采用费曼的双能级耦合凝聚体模型，设势垒两侧宏观波函数为 $\\Psi_1 = \\sqrt{n_1}e^{i\\theta_1}$ 与 $\\Psi_2 = \\sqrt{n_2}e^{i\\theta_2}$，通过实耦合常数 $K$ 满足耦合薛定谔方程 $i\\hbar\\dot{\\Psi}_1 = E_1\\Psi_1 + K\\Psi_2$、$i\\hbar\\dot{\\Psi}_2 = E_2\\Psi_2 + K\\Psi_1$，其中外加电压使能量差 $E_1 - E_2 = 2eV$。",
+     "将极坐标形式代入 $\\Psi_1$ 方程并分离实部与虚部，定义 $\\varphi = \\theta_2 - \\theta_1$，得 $\\dot{n}_1 = \\frac{2K}{\\hbar}\\sqrt{n_1 n_2}\\sin\\varphi$ 与 $-\\hbar\\dot{\\theta}_1 = E_1 + K\\sqrt{n_2/n_1}\\cos\\varphi$。",
+     "类似地从 $\\Psi_2$ 方程得 $\\dot{n}_2 = -\\frac{2K}{\\hbar}\\sqrt{n_1 n_2}\\sin\\varphi$ 与 $-\\hbar\\dot{\\theta}_2 = E_2 + K\\sqrt{n_1/n_2}\\cos\\varphi$。",
+     "外电路补充电荷维持 $n_1 = n_2 = n_s^*$，则流过结的库珀对电流 $I_s = 2e\\dot{n}_1\\mathcal{V} = I_c \\sin\\varphi$，其中临界电流 $I_c \\propto \\frac{4eK n_s^*}{\\hbar}$，即直流约瑟夫森方程。",
+     "将两实部方程相减，含 $\\cos\\varphi$ 项相消，立即得 $\\hbar\\dot{\\varphi} = \\hbar(\\dot{\\theta}_2 - \\dot{\\theta}_1) = E_1 - E_2 = 2eV$，即交流约瑟夫森方程 $\\dot{\\varphi} = (2e/\\hbar)V$。",
+     "对于 DC SQUID，在环路中沿闭合路径积分相位单值性得 $\\gamma_1 - \\gamma_2 = 2\\pi\\Phi/\\Phi_0 \\pmod{2\\pi}$；于是总超流 $I_s = I_{c0}(\\sin\\gamma_1 + \\sin\\gamma_2) = 2I_{c0}\\cos(\\pi\\Phi/\\Phi_0)\\sin\\left(\\frac{\\gamma_1+\\gamma_2}{2}\\right)$，对平均相位取极大值即得 $I_c(\\Phi) = 2I_{c0}|\\cos(\\pi\\Phi/\\Phi_0)|$。"
+    ],
+    "example": "考察一个典型的 $\\text{Nb}/\\text{AlO}_x/\\text{Nb}$ 约瑟夫森结，低温能隙 $\\Delta(0) = 1.50\\,\\text{meV}$，正常态电阻 $R_n = 10\\,\\Omega$。（1）由安贝高卡–巴拉托夫公式，零温临界电流 $I_c = \\frac{\\pi\\Delta(0)}{2e R_n} = \\frac{\\pi \\times 1.50 \\times 10^{-3}\\,\\text{V}}{2 \\times 10\\,\\Omega} = 236\\,\\mu\\text{A}$；（2）约瑟夫森耦合能 $E_J = \\frac{\\Phi_0 I_c}{2\\pi} = \\frac{2.068 \\times 10^{-15} \\times 2.356 \\times 10^{-4}}{2\\pi} = 7.75 \\times 10^{-20}\\,\\text{J} \\approx 0.484\\,\\text{eV}$，折合等效温度 $E_J/k_B \\approx 5620\\,\\text{K} \\gg 4.2\\,\\text{K}$，热涨落完全可忽略；（3）若用 $f_{\\text{rf}} = 70\\,\\text{GHz}$ 的微波照射该结，第一级夏皮罗台阶电压为 $V_1 = \\Phi_0 f_{\\text{rf}} = (2.0678 \\times 10^{-15}\\,\\text{Wb})(70 \\times 10^9\\,\\text{Hz}) = 144.75\\,\\mu\\text{V}$（将 $7000$ 个结串联即可构建 $1.013\\,\\text{V}$ 的量子电压基准）；（4）若用此类结组成环孔面积 $A = 1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$ 的 DC SQUID，其磁场周期 $\\Delta B = \\Phi_0/A = 2.07\\,\\text{nT}$；配合锁相读出分辨 $10^{-6}\\,\\Phi_0/\\sqrt{\\text{Hz}}$ 时，磁场分辨率高达 $\\delta B \\approx 2\\,\\text{fT}/\\sqrt{\\text{Hz}}$，足以探测人脑微弱的脑磁信号（$50\\text{–}500\\,\\text{fT}$）。",
+    "numbers": "约瑟夫森常数 $K_J = 2e/h = 483.5978484\\,\\text{GHz/mV}$；常见结临界电流 $I_c \\sim 10\\,\\text{nA}\\text{–}1\\,\\text{mA}$；商用 DC SQUID 磁通噪声低至 $10^{-6}\\,\\Phi_0/\\sqrt{\\text{Hz}}$，对应磁场灵敏度可达 $\\text{fT}/\\sqrt{\\text{Hz}}$ 量级。",
+    "history": "1962 年，布莱恩·约瑟夫森 (Brian Josephson) 在剑桥大学理论预言了库珀对的零电压与交流隧穿效应，最初甚至遭到巴丁质疑；但仅一年后安德森 (P. W. Anderson) 与罗厄尔 (J. M. Rowell) 便在实验上观测到直流约瑟夫森电流，紧接着夏皮罗 (S. Shapiro) 观测到微波台阶，雅克列维奇 (Jaklevic) 等人在 1964 年演示了首个 DC SQUID。约瑟夫森由此荣获 1973 年诺贝尔物理学奖。",
+    "applications": "约瑟夫森结阵列定义了国际单位制 (SI) 中的量子电压标准（伏特）；DC SQUID 是地球上最灵敏的磁强计，用于脑磁图 (MEG)、物性测量系统 (MPMS) 和地质勘探；非线性约瑟夫森电感更是现代超导量子计算机（如 transmon 量子比特）不可替代的核心元件。",
+    "misconceptions": [
+     "误区：只要在约瑟夫森结上加一个很小的直流电压 $V$，流过的就是纯直流超流。纠正：任何非零直流电压 $V$ 都会让相位以 $\\dot{\\varphi} = 2eV/\\hbar$ 旋转，使库珀对超流变成高频交流（$483.6\\,\\text{GHz/mV}$），直流分量反而来自准粒子或并联电阻的耗散电流。",
+     "误区：约瑟夫森结的临界电流 $I_c$ 越大，它对单电子隧穿的势垒就越厚。纠正：恰恰相反，库珀对隧穿要求势垒极薄（通常 $1\\text{–}2\\,\\text{nm}$），$I_c \\propto G_{nn} = 1/R_n$ 随势垒厚度指数衰减。",
+     "误区：SQUID 只能测量整数个磁通量子 $\\Phi_0$，分辨率受限于 $\\Phi_0$。纠正：SQUID 的临界电流和输出电压随 $\\Phi$ 连续平滑周期变化，通过磁通锁定环路工作在斜率最陡处，可以分辨低至 $10^{-6}\\,\\Phi_0$ 的微小磁通变化。"
+    ],
+    "quiz": [
+     {
+      "q": "当在一个约瑟夫森结两端维持 $V = 10\\,\\mu\\text{V}$ 的恒定直流电压时，结中超导电流的振荡频率最接近：",
+      "options": [
+       "$4.84\\,\\text{MHz}$",
+       "$4.84\\,\\text{GHz}$",
+       "$48.4\\,\\text{GHz}$",
+       "$484\\,\\text{GHz}$"
+      ],
+      "answer": 1,
+      "explain": "由交流约瑟夫森关系 $f_J = (2e/h)V \\approx (483.6\\,\\text{GHz/mV}) \\times 0.010\\,\\text{mV} \\approx 4.84\\,\\text{GHz}$。"
+     },
+     {
+      "q": "在理想对称、自感可忽略的 DC SQUID 中，穿过环孔的磁通量 $\\Phi$ 等于以下哪个值时，总临界电流 $I_c(\\Phi)$ 降为零？",
+      "options": [
+       "$\\Phi = \\Phi_0$",
+       "$\\Phi = \\frac{1}{2}\\Phi_0$",
+       "$\\Phi = 2\\Phi_0$",
+       "$\\Phi = \\frac{1}{4}\\Phi_0$"
+      ],
+      "answer": 1,
+      "explain": "由 $I_c(\\Phi) = 2I_{c0}|\\cos(\\pi\\Phi/\\Phi_0)|$，当 $\\Phi = (n + 1/2)\\Phi_0$（特别是 $\\Phi_0/2$）时，两结相位差为 $\\pi$，两支超流完全相消，$I_c = 0$。"
+     },
+     {
+      "q": "为什么微波照射约瑟夫森结产生的夏皮罗台阶能够用作国际电压基准？",
+      "options": [
+       "台阶电压与超导能隙 $\\Delta(T)$ 成正比，易于标定",
+       "台阶电压 $V_n = n(h/2e)f_{\\text{rf}}$ 仅取决于基本物理常数与可极高精度测量的微波频率，与结材料、尺寸和温度无关",
+       "台阶只在室温下出现，无需低温设备",
+       "台阶电流不受外磁场影响"
+      ],
+      "answer": 1,
+      "explain": "夏皮罗台阶的位置严格锁定在 $V_n = n\\Phi_0 f_{\\text{rf}}$，不依赖材料的能隙、杂质、几何尺寸或工作温度，仅由普朗克常数、元电荷和原子钟级精度的频率决定。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The macroscopic phase difference $\\varphi$ across a weak superconducting link drives a zero-voltage supercurrent $I_s = I_c \\sin\\varphi$ that oscillates at $2eV/h$ under a voltage $V$; wiring two junctions in parallel around a loop creates a SQUID capable of resolving $10^{-6}\\,\\Phi_0$.",
+    "analogy": "Think of a Josephson junction as two giant pendulums linked by a light torsion spring, where each pendulum's angle represents one superconductor's macroscopic phase. Even when both sides sit at the same height (zero voltage), twisting one pendulum ahead of the other by $\\varphi$ transmits a steady torque (DC supercurrent) up to a maximum $I_c$ at $90^\\circ$. Force one side to spin continuously faster (a constant voltage $V$) and the spring's push alternates back and forth at high frequency (AC Josephson effect). The analogy breaks because the coupling comes from coherent quantum tunnelling of Cooper pairs rather than a mechanical spring, and biases above $2\\Delta/e$ open an extra dissipative channel of broken-pair quasiparticles.",
+    "principle": [
+     "In 1962, 22-year-old Cambridge graduate student Brian Josephson predicted that when two superconductors are joined by a weak link—such as a $1\\text{–}2\\,\\text{nm}$ insulating barrier, a short normal-metal bridge, or a constriction—Cooper pairs can tunnel coherently without breaking apart. The resulting dissipationless supercurrent depends solely on the gauge-invariant phase difference $\\varphi$ across the barrier via the **DC Josephson relation** $I_s = I_c \\sin\\varphi$, permitting a steady current up to the critical current $I_c$ at strictly zero voltage.",
+     "Maintaining a constant DC voltage $V$ across the junction creates a Cooper-pair energy difference of $2eV$, driving the phase forward according to the **AC Josephson relation** $d\\varphi/dt = (2e/\\hbar)V = (2\\pi/\\Phi_0)V$. The phase winds linearly as $\\varphi(t) = \\varphi_0 + \\omega_J t$, making the supercurrent oscillate sinusoidally at $f_J = (2e/h)V \\approx 483.6\\,\\text{GHz/mV}$. Irradiating the junction with microwaves of frequency $f_{\\text{rf}}$ phase-locks this oscillation to harmonics of the drive, carving perfectly flat constant-voltage **Shapiro steps** at $V_n = n(h f_{\\text{rf}}/2e)$ onto the $I\\text{–}V$ curve. In the interactive animation, nudging the bias current $I/I_c$ below $1$ holds the phase stationary at zero voltage; pushing $I > I_c$ sends the phase rolling down a tilted-washboard potential, generating high-frequency AC oscillations and a nonzero DC voltage, while turning on the RF drive locks flat Shapiro steps into place.",
+     "Connecting two identical Josephson junctions (each with critical current $I_{c0}$) in parallel around a superconducting loop forms a **DC SQUID** (Superconducting Quantum Interference Device). In the negligible loop-inductance limit ($\\beta_L = 2L I_{c0}/\\Phi_0 \\ll 1$), single-valuedness of the wavefunction around the loop locks the difference between the two gauge-invariant junction phases to the enclosed magnetic flux: $\\gamma_1 - \\gamma_2 = 2\\pi(\\Phi/\\Phi_0)$. Just like light passing through a double slit, the two supercurrents interfere constructively and destructively, modulating the maximum zero-voltage current periodically as $I_c(\\Phi) = 2 I_{c0} |\\cos(\\pi\\Phi/\\Phi_0)|$. Sweeping the external flux knob $\\Phi/\\Phi_0$ in the animation rotates the two junction phase phasors from parallel ($I_c = 2I_{c0}$ at integer $\\Phi_0$) to antiparallel ($I_c = 0$ at half-integer $\\Phi_0$).",
+     "Real junctions also carry shunt capacitance $C$ and resistance $R$, governed by the resistively and capacitively shunted junction (RCSJ) model—equivalent to a damped particle of mass $\\propto C$ moving in the tilted-washboard potential $U(\\varphi) = -E_J\\cos\\varphi - (\\hbar I/2e)\\varphi$. Underdamped tunnel junctions (Stewart–McCumber parameter $\\beta_c = 2e I_c R^2 C/\\hbar > 1$) display hysteretic $I\\text{–}V$ curves, so SQUIDs add resistive shunts to keep $\\beta_c < 1$. Furthermore, finite loop inductance $L$ prevents $I_c(\\Phi_{\\text{ext}})$ from dipping completely to zero, and magnetic flux $\\Phi_J$ penetrating each finite-width junction superimposes a single-slit Fraunhofer envelope $|\\sin(\\pi\\Phi_J/\\Phi_0)/(\\pi\\Phi_J/\\Phi_0)|$."
+    ],
+    "equations": [
+     {
+      "name": "DC & AC Josephson Relations",
+      "tex": "I_s = I_c \\sin\\varphi, \\qquad \\frac{d\\varphi}{dt} = \\frac{2e}{\\hbar}V = \\frac{2\\pi}{\\Phi_0}V",
+      "meaning": "Describe zero-voltage pair tunnelling and voltage-driven phase precession across a weak link (with $\\varphi$ understood as the gauge-invariant phase difference $\\gamma$). For identical $s$-wave BCS tunnel junctions at $T = 0$, the Ambegaokar–Baratoff formula gives $I_c R_n = \\pi\\Delta(0)/(2e)$.",
+      "vars": [
+       [
+        "I_s",
+        "Josephson supercurrent",
+        "\\text{A}"
+       ],
+       [
+        "I_c",
+        "junction critical current",
+        "\\text{A}"
+       ],
+       [
+        "\\varphi",
+        "gauge-invariant phase difference",
+        "\\text{rad}"
+       ],
+       [
+        "V",
+        "voltage across the junction",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Josephson Coupling Energy & Shapiro Steps",
+      "tex": "E_J = \\frac{\\hbar I_c}{2e} = \\frac{\\Phi_0 I_c}{2\\pi}, \\qquad V_n = n\\frac{h f_{\\text{rf}}}{2e} = n\\Phi_0 f_{\\text{rf}}",
+      "meaning": "The junction stores phase energy $U_J(\\varphi) = E_J(1 - \\cos\\varphi)$ (stable against thermal phase slips when $E_J \\gg k_B T$). Under microwave irradiation at $f_{\\text{rf}}$, phase locking creates exact constant-voltage plateaus at $V_n$.",
+      "vars": [
+       [
+        "E_J",
+        "Josephson coupling energy",
+        "\\text{J}\\text{ or }\\text{eV}"
+       ],
+       [
+        "V_n",
+        "voltage of the nth Shapiro step",
+        "\\text{V}"
+       ],
+       [
+        "f_{\\text{rf}}",
+        "applied microwave frequency",
+        "\\text{Hz}"
+       ],
+       [
+        "n",
+        "integer step index",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "DC SQUID Critical-Current Interference",
+      "tex": "I_c(\\Phi) = 2 I_{c0} \\left|\\cos\\!\\left(\\frac{\\pi \\Phi}{\\Phi_0}\\right)\\right|",
+      "meaning": "Periodic quantum-interference modulation of the maximum supercurrent of two identical parallel junctions enclosing flux $\\Phi$. Valid for symmetric junctions and small loop self-inductance ($\\beta_L = 2L I_{c0}/\\Phi_0 \\ll 1$).",
+      "vars": [
+       [
+        "I_c(\\Phi)",
+        "total DC SQUID critical current",
+        "\\text{A}"
+       ],
+       [
+        "I_{c0}",
+        "single-junction critical current",
+        "\\text{A}"
+       ],
+       [
+        "\\Phi",
+        "magnetic flux enclosed by the SQUID loop",
+        "\\text{Wb}"
+       ],
+       [
+        "\\Phi_0",
+        "superconducting flux quantum h/(2e)",
+        "\\text{Wb}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model the two weakly coupled condensates using Feynman's two-state equations $i\\hbar\\dot{\\Psi}_1 = E_1\\Psi_1 + K\\Psi_2$ and $i\\hbar\\dot{\\Psi}_2 = E_2\\Psi_2 + K\\Psi_1$, with $\\Psi_j = \\sqrt{n_j}e^{i\\theta_j}$, real tunnelling amplitude $K$, and voltage-induced energy offset $E_1 - E_2 = 2eV$.",
+     "Substitute the polar form into the equation for $\\Psi_1$, define $\\varphi = \\theta_2 - \\theta_1$, and separate real and imaginary parts to get $\\dot{n}_1 = \\frac{2K}{\\hbar}\\sqrt{n_1 n_2}\\sin\\varphi$ and $-\\hbar\\dot{\\theta}_1 = E_1 + K\\sqrt{n_2/n_1}\\cos\\varphi$.",
+     "Analogously, the equation for $\\Psi_2$ yields $\\dot{n}_2 = -\\frac{2K}{\\hbar}\\sqrt{n_1 n_2}\\sin\\varphi$ and $-\\hbar\\dot{\\theta}_2 = E_2 + K\\sqrt{n_1/n_2}\\cos\\varphi$.",
+     "With external leads maintaining $n_1 = n_2 = n_s^*$, the pair current $I_s = 2e\\dot{n}_1\\mathcal{V}$ becomes $I_s = I_c \\sin\\varphi$, where $I_c \\propto 4eK n_s^*/\\hbar$—the DC Josephson relation.",
+     "Subtracting the two real-part equations cancels the $\\cos\\varphi$ terms and leaves $\\hbar\\dot{\\varphi} = \\hbar(\\dot{\\theta}_2 - \\dot{\\theta}_1) = E_1 - E_2 = 2eV$, giving the AC Josephson relation $\\dot{\\varphi} = (2e/\\hbar)V$.",
+     "For a DC SQUID loop, wavefunction single-valuedness fixes $\\gamma_1 - \\gamma_2 = 2\\pi\\Phi/\\Phi_0 \\pmod{2\\pi}$; summing the two currents gives $I_s = I_{c0}(\\sin\\gamma_1 + \\sin\\gamma_2) = 2I_{c0}\\cos(\\pi\\Phi/\\Phi_0)\\sin\\left(\\frac{\\gamma_1+\\gamma_2}{2}\\right)$, whose maximum over the average phase is $I_c(\\Phi) = 2I_{c0}|\\cos(\\pi\\Phi/\\Phi_0)|$."
+    ],
+    "example": "Take a standard $\\text{Nb}/\\text{AlO}_x/\\text{Nb}$ Josephson junction with $\\Delta(0) = 1.50\\,\\text{meV}$ and normal-state resistance $R_n = 10\\,\\Omega$. (1) Ambegaokar–Baratoff critical current: $I_c = \\frac{\\pi\\Delta(0)}{2e R_n} = \\frac{\\pi \\times 1.50 \\times 10^{-3}\\,\\text{V}}{2 \\times 10\\,\\Omega} = 236\\,\\mu\\text{A}$. (2) Josephson coupling energy: $E_J = \\frac{\\Phi_0 I_c}{2\\pi} = \\frac{(2.068 \\times 10^{-15})(2.356 \\times 10^{-4})}{2\\pi} = 7.75 \\times 10^{-20}\\,\\text{J} \\approx 0.484\\,\\text{eV}$, equivalent to $E_J/k_B \\approx 5620\\,\\text{K} \\gg 4.2\\,\\text{K}$, so thermal phase fluctuations are negligible. (3) Under $f_{\\text{rf}} = 70\\,\\text{GHz}$ microwave drive, the first Shapiro step sits at $V_1 = \\Phi_0 f_{\\text{rf}} = (2.0678 \\times 10^{-15}\\,\\text{Wb})(70 \\times 10^9\\,\\text{Hz}) = 144.75\\,\\mu\\text{V}$ (wiring $7000$ junctions in series generates a $1.013\\,\\text{V}$ primary voltage standard). (4) Incorporating such junctions into a DC SQUID loop of area $A = 1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$ produces a field period $\\Delta B = \\Phi_0/A = 2.07\\,\\text{nT}$; resolving $10^{-6}\\,\\Phi_0/\\sqrt{\\text{Hz}}$ gives $\\delta B \\approx 2\\,\\text{fT}/\\sqrt{\\text{Hz}}$, sensitive enough to record human brain magnetic fields (MEG, $50\\text{–}500\\,\\text{fT}$).",
+    "numbers": "Josephson constant $K_J = 2e/h = 483.5978484\\,\\text{GHz/mV}$; typical junction $I_c \\sim 10\\,\\text{nA}\\text{–}1\\,\\text{mA}$; commercial DC SQUID flux noise reaches $10^{-6}\\,\\Phi_0/\\sqrt{\\text{Hz}}$ (field sensitivity down to $\\sim\\text{fT}/\\sqrt{\\text{Hz}}$).",
+    "history": "Brian Josephson predicted coherent Cooper-pair tunnelling in 1962 while a 22-year-old PhD student at Cambridge, initially meeting scepticism from John Bardeen himself. Within a year, Anderson and Rowell observed the DC Josephson effect, Shapiro demonstrated microwave-induced voltage steps, and Jaklevic et al. (1964) built the first DC SQUID; Josephson won a share of the 1973 Nobel Prize in Physics.",
+    "applications": "Arrays of thousands of Josephson junctions realise the SI volt standard; DC SQUIDs remain the most sensitive magnetometers on Earth for magnetoencephalography (MEG), materials magnetometry (MPMS), and geophysical surveys; and the dissipationless nonlinear inductance of Josephson junctions forms the heart of transmon superconducting qubits.",
+    "misconceptions": [
+     "Misconception: Applying a small DC voltage $V$ across a Josephson junction produces a steady DC supercurrent. Correction: Any nonzero DC voltage winds the phase at $2eV/\\hbar$, turning the pair supercurrent into a high-frequency AC oscillation ($483.6\\,\\text{GHz/mV}$) with zero time average; any DC current at $V\\neq 0$ flows through dissipative quasiparticle or shunt channels.",
+     "Misconception: A larger critical current $I_c$ requires a thicker insulating barrier. Correction: Coherent pair tunnelling decays exponentially with barrier thickness; large $I_c$ requires an ultra-thin ($1\\text{–}2\\,\\text{nm}$) high-transparency barrier ($I_c \\propto 1/R_n$).",
+     "Misconception: A SQUID can only resolve magnetic flux in discrete integer steps of $\\Phi_0$. Correction: Because $I_c(\\Phi)$ and the readout voltage vary smoothly and periodically with $\\Phi$, locking onto the steepest slope of the modulation curve resolves flux changes down to $\\sim 10^{-6}\\,\\Phi_0$."
+    ],
+    "quiz": [
+     {
+      "q": "If a steady DC voltage of $V = 10\\,\\mu\\text{V}$ is maintained across a Josephson junction, what is the oscillation frequency of the AC supercurrent?",
+      "options": [
+       "$4.84\\,\\text{MHz}$",
+       "$4.84\\,\\text{GHz}$",
+       "$48.4\\,\\text{GHz}$",
+       "$484\\,\\text{GHz}$"
+      ],
+      "answer": 1,
+      "explain": "By the AC Josephson relation, $f_J = (2e/h)V \\approx (483.6\\,\\text{GHz/mV}) \\times 0.010\\,\\text{mV} \\approx 4.84\\,\\text{GHz}$."
+     },
+     {
+      "q": "For an ideal symmetric DC SQUID with negligible loop inductance, at which enclosed flux $\\Phi$ does the total critical current $I_c(\\Phi)$ drop to zero?",
+      "options": [
+       "$\\Phi = \\Phi_0$",
+       "$\\Phi = \\frac{1}{2}\\Phi_0$",
+       "$\\Phi = 2\\Phi_0$",
+       "$\\Phi = \\frac{1}{4}\\Phi_0$"
+      ],
+      "answer": 1,
+      "explain": "From $I_c(\\Phi) = 2I_{c0}|\\cos(\\pi\\Phi/\\Phi_0)|$, half-integer flux quanta such as $\\Phi_0/2$ put the two junctions $\\pi$ out of phase, causing complete destructive interference."
+     },
+     {
+      "q": "Why are microwave-induced Shapiro steps in Josephson junctions used to realise the international standard of voltage?",
+      "options": [
+       "Their voltage scales directly with the superconducting gap $\\Delta(T)$",
+       "Their voltage $V_n = n(h/2e)f_{\\text{rf}}$ depends solely on fundamental constants and an atomic-clock-locked frequency, independent of material, geometry, or temperature",
+       "They operate at room temperature without cryogenics",
+       "Their current height is unaffected by magnetic fields"
+      ],
+      "answer": 1,
+      "explain": "Shapiro steps occur strictly at $V_n = n\\Phi_0 f_{\\text{rf}}$, linking voltage directly to frequency through $h/(2e)$ with no material-dependent corrections."
+     }
+    ]
+   }
+  },
+  "type_ii": {
+   "zh": {
+    "summary": "当金兹堡–朗道参数 $\\kappa = \\lambda/\\xi > 1/\\sqrt{2}$ 时，正常–超导界面能转为负值，第二类超导体在 $H_{c1}$ 与 $H_{c2}$ 之间允许磁场以携单磁通量子 $\\Phi_0$ 的阿布里科索夫磁通涡旋晶格形式穿入，从而在数十特斯拉强场下仍保持超导电性。",
+    "analogy": "可以把磁场穿透超导体想象成雨水渗进一块防水海绵：第一类超导体像表面张力极大的荷叶，要么彻底挡住水流（完全迈斯纳态），要么一旦超过临界水压就整片塌陷湿透；而第二类超导体拥有“负的表面张力”——制造界面反而省能量，因此超过下临界场 $H_{c1}$ 后，它主动把磁场切分成一根根细如发丝的“漩涡细管”（磁通涡旋），每根细管中心是普通态芯柱、外围环绕超导漩涡电流，彼此排斥并自发排成规则的正三角形阵列，直到磁场强到 $H_{c2}$ 把所有芯柱挤成一片才彻底失超。这个类比的局限在于：每根涡旋携带的磁通量不是任意的，而是严格量子化的单个 $\\Phi_0 = h/(2e)$，且涡旋受电流洛伦兹力驱动移动时会产生耗散，必须靠晶格缺陷“钉扎”才能承载无损大电流。",
+    "principle": [
+     "金兹堡–朗道 (GL) 理论用复序参量 $\\Psi(\\mathbf{r})$ 及其梯度能、凝聚能和磁能描述临界温度 $T_c$ 附近的超导体，自然引出两个核心特征尺度：**相干长度** $\\xi(T)$（序参量振幅 $|\\Psi|$ 能够变化的最小尺度）与**磁穿透深度** $\\lambda(T)$（磁场与超流衰减的尺度）。两者的无量纲比值 $\\kappa = \\lambda(T)/\\xi(T)$ 称为**金兹堡–朗道参数**，在 $T_c$ 附近几乎与温度无关。",
+     "考察处于热力学临界场 $H_c$ 中的平面正常态–超导态 (N–S) 界面：在宽度约 $\\xi$ 的过渡区内，超导序参量被压制，损失凝聚能 $\\sim +\\frac{1}{2}\\mu_0 H_c^2 \\xi$；与此同时，磁场得以穿透约 $\\lambda$ 的深度，节省了排磁能 $\\sim -\\frac{1}{2}\\mu_0 H_c^2 \\lambda$。两者权衡决定界面能 $\\sigma_{ns} \\sim \\frac{1}{2}\\mu_0 H_c^2(\\xi - \\lambda)$ 的正负。严格求解 GL 方程表明，分界点恰好在 $\\kappa = 1/\\sqrt{2} \\approx 0.707$：当 $\\kappa < 1/\\sqrt{2}$ 时 $\\sigma_{ns} > 0$，系统倾向极小化界面面积，属于**第一类超导体**（如 Al、Sn、Pb），在 $H_c$ 处发生一级相变直接失超；当 $\\kappa > 1/\\sqrt{2}$ 时 $\\sigma_{ns} < 0$，系统反而偏爱最大化 N–S 界面，属于**第二类超导体**（如纯 Nb 以及几乎所有超导合金与高温超导体）。",
+     "在第二类超导体中，磁场演化被两个临界场划分为三个区域。低于**下临界场** $H_{c1}$ 时仍处于完全迈斯纳态；在 $H_{c1} < H < H_{c2}$ 之间进入**混合态（涡旋态）**：磁通以彼此排斥的量子化磁通线（阿布里科索夫涡旋）形式穿入，每条涡旋中心是半径约 $\\xi$ 的正常态芯（$|\\Psi| \\to 0$，相位绕芯旋转 $2\\pi$），外围在半径约 $\\lambda$ 范围内环绕屏蔽超流并承载恰好一个磁通量子 $\\Phi_0 = h/(2e)$。为了极小化涡旋间排斥能，涡旋自发排列成周期为 $a_\\triangle \\approx 1.075\\sqrt{\\Phi_0/B}$ 的正三角形晶格。随着磁场升高，涡旋越挤越密，直至**上临界场** $B_{c2} = \\Phi_0/(2\\pi\\xi^2) = \\sqrt{2}\\kappa B_c$ 时正常芯彼此完全重叠，超导态通过二级相变消失。在交互动画中调节 $\\kappa$ 滑块跨过 $1/\\sqrt{2}$，即可看到 $M(H)$ 磁化曲线从陡峭跌落的第一类形态分裂出宽广的第二类混合态尾巴；拖动外场 $H$ 从 $H_{c1}$ 增至 $H_{c2}$，可以直观观察涡旋逐根涌入、三角晶格不断收紧直至涡旋芯融合的全过程。",
+     "第二类超导体的实用瓶颈在于**磁通流阻与钉扎**：在混合态通入传输电流 $\\mathbf{J}$ 时，每根涡旋单位长度受到洛伦兹力 $\\mathbf{f}_L = \\mathbf{J} \\times \\mathbf{\\Phi}_0$。在完美洁净的晶体中，任何微小电流都会推动涡旋运动，按法拉第电磁感应产生电场 $\\mathbf{E} = \\mathbf{B} \\times \\mathbf{v}_v$，导致能量耗散与有限电阻！因此，工程实用超导线材（如 NbTi、$\\text{Nb}_3\\text{Sn}$）必须刻意引入纳米析出相、位错或晶界作为**磁通钉扎中心 (pinning centers)**（在涡旋芯落于缺陷处时节省凝聚能），只有当电流超过临界电流密度 $J_c$ 使洛伦兹力战胜钉扎力时才会出现电阻。在动画中增大无序/钉扎滑块，可以看到原本在传输电流下漂移的涡旋被牢牢“钉”在缺陷势阱中，维持真正的零电阻态。需要说明，GL 理论严格推导自 $T \\to T_c$ 的弱空间变化极限，在极低温高场下还须考虑泡利顺磁极限（钱德拉塞卡–克洛格斯顿极限）及高温超导体中显著的热涨落导致的“涡旋晶格熔化”。"
+    ],
+    "equations": [
+     {
+      "name": "金兹堡–朗道自由能密度",
+      "tex": "f_s - f_n = \\alpha|\\Psi|^2 + \\frac{\\beta}{2}|\\Psi|^4 + \\frac{1}{2m^*}\\left|(-i\\hbar\\nabla - q^*\\mathbf{A})\\Psi\\right|^2 + \\frac{\\mathbf{B}^2}{2\\mu_0}",
+      "meaning": "描述 $T_c$ 附近超导序参量空间变化与磁场耦合的唯象自由能密度（戈尔科夫证明其可由 BCS 理论导出）。要求 $T$ 接近 $T_c$（$\\alpha = \\alpha_0(T-T_c) < 0$、$\\beta > 0$）且序参量与场在比零温相干长度更长的尺度上缓慢变化。",
+      "vars": [
+       [
+        "f_s - f_n",
+        "超导态相对正常态自由能密度差",
+        "\\text{J}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "\\Psi",
+        "复超导序参量",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\alpha, \\beta",
+        "金兹堡–朗道唯象展开系数",
+        "\\text{J},\\;\\text{J}\\cdot\\text{m}^3"
+       ],
+       [
+        "\\mathbf{B}",
+        "局域磁感应强度",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "相干长度、穿透深度与 GL 参数",
+      "tex": "\\xi(T) = \\sqrt{\\frac{\\hbar^2}{2m^*|\\alpha|}}, \\quad \\lambda(T) = \\sqrt{\\frac{m^*\\beta}{\\mu_0 (q^*)^2|\\alpha|}}, \\quad \\kappa = \\frac{\\lambda(T)}{\\xi(T)}",
+      "meaning": "给出两个特征长度及其无量纲比值 $\\kappa$。$\\kappa < 1/\\sqrt{2}$ 为第一类超导体（$\\sigma_{ns} > 0$），$\\kappa > 1/\\sqrt{2}$ 为第二类超导体（$\\sigma_{ns} < 0$）；两者均按 $(1 - T/T_c)^{-1/2}$ 发散，因此 $\\kappa$ 近似与温度无关。",
+      "vars": [
+       [
+        "\\xi(T)",
+        "金兹堡–朗道相干长度（涡旋芯半径）",
+        "\\text{m}"
+       ],
+       [
+        "\\lambda(T)",
+        "磁穿透深度（涡旋电流扩展尺度）",
+        "\\text{m}"
+       ],
+       [
+        "\\kappa",
+        "金兹堡–朗道参数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "上、下临界场与热力学临界场",
+      "tex": "B_{c2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\sqrt{2}\\,\\kappa\\, B_c, \\qquad B_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa \\quad (\\kappa \\gg 1)",
+      "meaning": "$B_{c2}$ 为正常涡旋芯重叠导致超导消失的上临界场（忽略泡利顺磁极限的轨道上临界场）；$B_{c1}$ 为首条孤立涡旋进入的门槛场（精确解在 $\\ln\\kappa$ 后还有约 $+0.5$ 的芯能修正）。热力学临界场满足 $B_c = \\Phi_0/(2\\sqrt{2}\\pi\\lambda\\xi)$。",
+      "vars": [
+       [
+        "B_{c2}",
+        "上临界磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "B_{c1}",
+        "下临界磁感应强度",
+        "\\text{T}"
+       ],
+       [
+        "B_c",
+        "热力学临界场 \\mu_0 H_c",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "涡旋三角晶格间距与洛伦兹力",
+      "tex": "a_\\triangle = \\left(\\frac{2}{\\sqrt{3}}\\frac{\\Phi_0}{B}\\right)^{1/2}, \\qquad \\mathbf{f}_L = \\mathbf{J} \\times \\mathbf{\\Phi}_0",
+      "meaning": "给出平均磁感应强度 $B$ 下的阿布里科索夫正三角形涡旋晶格常数 $a_\\triangle$，以及传输电流密度 $\\mathbf{J}$ 作用在单位长度涡旋线上的驱动力 $\\mathbf{f}_L$（方向垂直于电流与磁场）。",
+      "vars": [
+       [
+        "a_\\triangle",
+        "正三角形涡旋晶格最近邻间距",
+        "\\text{m}"
+       ],
+       [
+        "\\mathbf{f}_L",
+        "单位长度涡旋所受洛伦兹力",
+        "\\text{N}\\cdot\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{J}",
+        "传输超导电流密度",
+        "\\text{A}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "\\mathbf{\\Phi}_0",
+        "沿涡旋轴向的磁通量子矢量",
+        "\\text{Wb}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对金兹堡–朗道自由能泛函 $\\int (f_s - f_n)\\,d^3r$ 关于 $\\Psi^*$ 变分，得到第一金兹堡–朗道方程：$\\frac{1}{2m^*}(-i\\hbar\\nabla - q^*\\mathbf{A})^2\\Psi + \\alpha\\Psi + \\beta|\\Psi|^2\\Psi = 0$。",
+     "在均匀零场中 $|\\Psi|^2 = |\\Psi_\\infty|^2 = |\\alpha|/\\beta$，凝聚能密度 $\\frac{B_c^2}{2\\mu_0} = \\frac{\\alpha^2}{2\\beta}$；令梯度项与 $|\\alpha|\\Psi$ 量级相等定义相干长度 $\\xi = \\sqrt{\\hbar^2/(2m^*|\\alpha|)}$，并由 $\\lambda = \\sqrt{m^*\\beta/(\\mu_0 {q^*}^2|\\alpha|)}$ 可验证恒等式 $B_c = \\Phi_0/(2\\sqrt{2}\\pi\\lambda\\xi)$。",
+     "考察接近上临界场 $B_{c2}$ 处超导刚刚成核的情形，此时 $|\\Psi|$ 极小，可略去非线性项 $\\beta|\\Psi|^2\\Psi$，得到线性化 GL 方程 $\\frac{1}{2m^*}(-i\\hbar\\nabla - q^*\\mathbf{A})^2\\Psi = |\\alpha|\\Psi$。",
+     "选朗道规范 $\\mathbf{A} = (0, Bx, 0)$，该方程与电荷为 $|q^*| = 2e$ 的粒子在均匀磁场 $B$ 中的朗道能级薛定谔方程完全同构，最低本征值为 $E_0 = \\frac{1}{2}\\hbar\\omega_c^* = \\frac{\\hbar (2e) B}{2m^*}$。",
+     "令最低本征值等于 $|\\alpha| = \\frac{\\hbar^2}{2m^*\\xi^2}$，解得能维持非零解的最大磁场 $B_{c2} = \\frac{\\hbar}{2e\\xi^2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\sqrt{2}\\kappa B_c$；由此立即可见，只有当 $\\kappa > 1/\\sqrt{2}$ 时 $B_{c2}$ 才大于 $B_c$，界面能转负并出现混合态。",
+     "对于高 $\\kappa$ 孤立涡旋，在 $\\xi \\ll r \\ll \\lambda$ 区间积分环流磁场与动能得单位长度线能 $\\varepsilon_\\ell \\approx \\frac{\\Phi_0^2}{4\\pi\\mu_0\\lambda^2}\\ln\\kappa$；当引入一根涡旋使吉布斯自由能 $\\Delta G = \\varepsilon_\\ell - \\Phi_0 H$ 由正变负时，即得下临界场 $B_{c1} = \\mu_0 H_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa$。"
+    ],
+    "example": "考察大型强子对撞机 (LHC) 偏转磁体及核磁共振成像 (MRI) 广泛使用的第二类超导合金 **NbTi**（$T_c \\approx 9.5\\,\\text{K}$），在 $T = 2\\,\\text{K}$ 附近取 $\\xi = 5.0\\,\\text{nm}$、$\\lambda = 250\\,\\text{nm}$。（1）金兹堡–朗道参数：$\\kappa = \\lambda/\\xi = 250 / 5.0 = 50 \\gg 1/\\sqrt{2} \\approx 0.707$，属于强第二类超导体。（2）上临界场：$B_{c2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\frac{2.068 \\times 10^{-15}\\,\\text{Wb}}{2\\pi (5.0 \\times 10^{-9}\\,\\text{m})^2} = 13.2\\,\\text{T}$。（3）热力学临界场：$B_c = B_{c2}/(\\sqrt{2}\\kappa) = 13.16 / (\\sqrt{2} \\times 50) = 0.186\\,\\text{T}$——可见第二类行为把临界场放大了约 $70$ 倍！（4）下临界场（$\\ln 50 = 3.912$）：$B_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa = \\frac{2.068 \\times 10^{-15}}{4\\pi (2.5 \\times 10^{-7})^2} \\times 3.912 \\approx 10.3\\,\\text{mT}$（计入芯能修正约 $11.6\\,\\text{mT}$）。（5）在 LHC 偶极磁体工作场 $B = 8.3\\,\\text{T}$ 下，三角涡旋晶格间距为 $a_\\triangle = 1.075\\sqrt{\\Phi_0/B} = 1.075\\sqrt{2.068 \\times 10^{-15} / 8.3} \\approx 17.0\\,\\text{nm}$。对比可知 $2\\xi = 10\\,\\text{nm} < a_\\triangle = 17\\,\\text{nm} \\ll \\lambda = 250\\,\\text{nm}$：此时相邻涡旋的磁场早已高度交叠，但正常芯仍保持分离。",
+    "numbers": "典型第一类金属：Al ($\\kappa \\approx 0.03$，$B_c \\approx 10.5\\,\\text{mT}$)、Pb ($\\kappa \\approx 0.4$，$B_c \\approx 80\\,\\text{mT}$)；典型第二类材料：纯 Nb ($\\kappa \\approx 1.0$，$B_{c2} \\approx 0.4\\,\\text{T}$)、NbTi ($\\kappa \\approx 50$，$B_{c2} \\approx 14\\,\\text{T}$)、$\\text{Nb}_3\\text{Sn}$ ($B_{c2} \\approx 25\\text{–}30\\,\\text{T}$)、YBCO ($\\kappa \\sim 50\\text{–}100$，$B_{c2} > 100\\,\\text{T}$)。",
+    "history": "1950 年金兹堡与朗道 (Ginzburg & Landau) 建立了唯象超导理论并注意到 $\\kappa = 1/\\sqrt{2}$ 处的界面能变号；1957 年阿布里科索夫 (Alexei Abrikosov) 求解 $\\kappa > 1/\\sqrt{2}$ 的 GL 方程，预言了规则排列的量子化磁通涡旋晶格（后经小幅修正确认为正三角形晶格），并在 1967 年由埃斯曼与特劳布勒 (Essmann & Träuble) 用比特磁粉装饰法在电镜下直接拍到照片。金兹堡与阿布里科索夫因此共享 2003 年诺贝尔物理学奖。",
+    "applications": "几乎所有高场超导应用都依赖强钉扎第二类超导体：医院 MRI 磁体与欧洲核子中心 LHC 超导磁体（NbTi 与 $\\text{Nb}_3\\text{Sn}$）、核聚变托卡马克装置（ITER 及高温超导 REBCO 磁体）、高场核磁共振谱仪 (NMR) 以及磁悬浮列车。",
+    "misconceptions": [
+     "误区：第二类超导体在混合态 ($H_{c1} < H < H_{c2}$) 中磁通穿透了样品，所以它此时不再有零电阻。纠正：只要涡旋被晶格缺陷有效“钉扎”住不发生移动，传输电流就能绕过正常芯无耗散流通，依然保持严格零电阻；只有涡旋开始流动时才会产生磁通流阻。",
+     "误区：为了获得最高的临界电流密度 $J_c$，应该把第二类超导线材做得越纯净、越无缺陷越好。纠正：恰恰相反！极致纯净的晶体缺少钉扎中心，微小电流就会推动涡旋产生电阻；工程上通过冷加工引入纳米级 $\\alpha\\text{-Ti}$ 析出相和位错网来强力钉扎涡旋，反而大幅提高 $J_c$。",
+     "误区：只要磁场超过 $H_{c1}$，超导体的完全抗磁性（迈斯纳屏蔽）就彻底消失了。纠正：在 $H_{c1} < H < H_{c2}$ 之间，磁化强度 $M$ 依然为负（仍存在显著抗磁屏蔽，只是幅值随 $H$ 增大而逐步减小），直到 $H = H_{c2}$ 时才连续归零。"
+    ],
+    "quiz": [
+     {
+      "q": "金兹堡–朗道理论中，区分第一类与第二类超导体的临界参数值 $\\kappa = \\lambda/\\xi$ 为：",
+      "options": [
+       "$\\kappa = 1$",
+       "$\\kappa = 1/\\sqrt{2} \\approx 0.707$",
+       "$\\kappa = \\sqrt{2} \\approx 1.414$",
+       "$\\kappa = 2\\pi$"
+      ],
+      "answer": 1,
+      "explain": "当 $\\kappa = 1/\\sqrt{2}$ 时，正常–超导界面能 $\\sigma_{ns}$ 恰好变号且 $B_{c2} = \\sqrt{2}\\kappa B_c = B_c$；$\\kappa > 1/\\sqrt{2}$ 界面能为负，进入第二类超导体。"
+     },
+     {
+      "q": "在第二类超导体的混合态中，每一条阿布里科索夫磁通涡旋的芯半径尺度和所携带的磁通量分别是：",
+      "options": [
+       "半径约 $\\lambda$，磁通量任意连续",
+       "半径约 $\\xi$，磁通量严格为单个 $\\Phi_0 = h/(2e)$",
+       "半径约 $\\xi$，磁通量为 $h/e$",
+       "半径约 $\\lambda$，磁通量随外磁场线性增大"
+      ],
+      "answer": 1,
+      "explain": "涡旋中心序参量在相干长度 $\\xi$ 尺度内降为零，外围环流在 $\\lambda$ 尺度上屏蔽磁场，拓扑相位绕行 $2\\pi$ 保证每条稳定涡旋携带恰好一个磁通量子 $\\Phi_0 = h/(2e)$。"
+     },
+     {
+      "q": "为什么工程用高场超导线材（如 NbTi）必须刻意引入纳米析出相或晶界等微观缺陷？",
+      "options": [
+       "为了增大电子平均自由程以提高 $T_c$",
+       "为了将第一类超导体变成铁磁体",
+       "为了提供磁通钉扎中心，阻止传输电流的洛伦兹力推动涡旋运动而产生耗散电阻",
+       "为了增大磁通量子 $\\Phi_0$ 的数值"
+      ],
+      "answer": 2,
+      "explain": "涡旋在洛伦兹力 $\\mathbf{f}_L = \\mathbf{J}\\times\\mathbf{\\Phi}_0$ 下移动会产生感应电场 $\\mathbf{E} = \\mathbf{B}\\times\\mathbf{v}_v$ 导致耗散；微观缺陷作为势阱钉扎涡旋，是高场无损输运大电流的关键。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When the Ginzburg–Landau parameter $\\kappa = \\lambda/\\xi$ exceeds $1/\\sqrt{2}$, the normal–superconducting interface energy turns negative, allowing a Type-II superconductor between $H_{c1}$ and $H_{c2}$ to admit magnetic flux as an Abrikosov lattice of single-$\\Phi_0$ vortices while preserving superconductivity up to tens of tesla.",
+    "analogy": "Picture magnetic flux trying to invade a superconductor like rain pressing against a waterproof membrane. A Type-I superconductor acts like a high-surface-tension lotus leaf—it repels water completely (full Meissner state) until a threshold pressure suddenly floods the entire surface. A Type-II superconductor has negative surface tension: creating interface area actually lowers energy, so above $H_{c1}$ it splits the field into slender whirlpool tubes (vortices), each with a normal core surrounded by swirling supercurrents that repel one another into a neat hexagonal grid until $H_{c2}$ crowds the cores together. The analogy breaks because every vortex carries a strictly quantised flux $\\Phi_0 = h/(2e)$, and under a transport current the vortices experience a Lorentz force that generates resistance unless microscopic defects pin them in place.",
+    "principle": [
+     "Ginzburg–Landau (GL) theory describes a superconductor near $T_c$ through a complex order parameter $\\Psi(\\mathbf{r})$ balancing condensation energy, gradient energy, and magnetic field energy. Two fundamental length scales emerge naturally: the **coherence length** $\\xi(T)$, the shortest distance over which $|\\Psi|$ can vary, and the **penetration depth** $\\lambda(T)$, over which magnetic fields and supercurrents decay. Their dimensionless ratio $\\kappa = \\lambda(T)/\\xi(T)$ is the **Ginzburg–Landau parameter**, which stays nearly constant near $T_c$.",
+     "Consider a planar normal–superconducting (N–S) interface at the thermodynamic critical field $H_c$. Suppressing $|\\Psi|$ over a thickness $\\sim \\xi$ forfeits condensation energy $\\sim +\\frac{1}{2}\\mu_0 H_c^2 \\xi$, whereas letting the magnetic field penetrate a distance $\\sim \\lambda$ saves expulsion energy $\\sim -\\frac{1}{2}\\mu_0 H_c^2 \\lambda$. Their balance sets the sign of the interface energy $\\sigma_{ns} \\sim \\frac{1}{2}\\mu_0 H_c^2(\\xi - \\lambda)$. Solving the GL equations exactly fixes the crossover at $\\kappa = 1/\\sqrt{2} \\approx 0.707$: materials with $\\kappa < 1/\\sqrt{2}$ have $\\sigma_{ns} > 0$ and are **Type-I** (e.g. Al, Sn, Pb), undergoing an abrupt first-order jump to the normal state at $H_c$; materials with $\\kappa > 1/\\sqrt{2}$ have $\\sigma_{ns} < 0$ and are **Type-II** (e.g. pure Nb, superconducting alloys, and high-$T_c$ cuprates), favouring maximal N–S interface area.",
+     "Type-II superconductors exhibit three magnetic regimes separated by two critical fields. Below the **lower critical field** $H_{c1}$, flux is completely expelled (Meissner state). Between $H_{c1}$ and $H_{c2}$ lies the **mixed (vortex) state**: magnetic flux penetrates as quantised Abrikosov vortices, each consisting of a normal core of radius $\\sim \\xi$ (where $|\\Psi| \\to 0$ and the phase winds by $2\\pi$) ringed by circulating supercurrents out to $\\sim \\lambda$ carrying exactly one flux quantum $\\Phi_0 = h/(2e)$. Mutual repulsion arranges the vortices into a triangular (hexagonal) lattice of spacing $a_\\triangle \\approx 1.075\\sqrt{\\Phi_0/B}$. At the **upper critical field** $B_{c2} = \\Phi_0/(2\\pi\\xi^2) = \\sqrt{2}\\kappa B_c$, the normal cores overlap completely and superconductivity vanishes via a second-order transition. In the interactive animation, sliding $\\kappa$ past $1/\\sqrt{2}$ splits the sharp Type-I magnetisation drop into a long Type-II mixed-state tail, while sweeping $H$ from $H_{c1}$ to $H_{c2}$ shows vortices entering, packing into a tightening hexagonal lattice, and finally merging.",
+     "Practical high-field performance depends critically on **flux pinning**. A transport current $\\mathbf{J}$ exerts a Lorentz force per unit length $\\mathbf{f}_L = \\mathbf{J} \\times \\mathbf{\\Phi}_0$ on each vortex. In an ideally clean crystal, even a tiny current sets vortices in motion at velocity $\\mathbf{v}_v$, inducing an electric field $\\mathbf{E} = \\mathbf{B} \\times \\mathbf{v}_v$ and dissipating energy (flux-flow resistance). Useful magnet wires such as NbTi and $\\text{Nb}_3\\text{Sn}$ therefore intentionally embed nanoscale precipitates, dislocations, or grain boundaries as **pinning centres** that trap vortex cores, maintaining zero resistance up to a high critical current density $J_c$. Increasing the disorder/pinning slider in the animation freezes drifting vortices onto defect sites and restores dissipationless flow. Note that GL theory is strictly derived near $T_c$ for slowly varying fields; at very high fields Pauli paramagnetic pair-breaking (the Chandrasekhar–Clogston limit) and, in high-$T_c$ cuprates, thermal vortex-lattice melting also become crucial."
+    ],
+    "equations": [
+     {
+      "name": "Ginzburg–Landau Free Energy Density",
+      "tex": "f_s - f_n = \\alpha|\\Psi|^2 + \\frac{\\beta}{2}|\\Psi|^4 + \\frac{1}{2m^*}\\left|(-i\\hbar\\nabla - q^*\\mathbf{A})\\Psi\\right|^2 + \\frac{\\mathbf{B}^2}{2\\mu_0}",
+      "meaning": "Phenomenological free-energy functional near $T_c$ (derived microscopically from BCS theory by Gor'kov) with $\\alpha = \\alpha_0(T - T_c) < 0$ and $\\beta > 0$. Valid close to $T_c$ where $|\\Psi|$ is small and fields vary slowly compared to the zero-temperature coherence length.",
+      "vars": [
+       [
+        "f_s - f_n",
+        "free-energy density difference relative to normal state",
+        "\\text{J}\\cdot\\text{m}^{-3}"
+       ],
+       [
+        "\\Psi",
+        "complex superconducting order parameter",
+        "\\text{m}^{-3/2}"
+       ],
+       [
+        "\\alpha, \\beta",
+        "Ginzburg–Landau expansion coefficients",
+        "\\text{J},\\;\\text{J}\\cdot\\text{m}^3"
+       ],
+       [
+        "\\mathbf{B}",
+        "local magnetic flux density",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Coherence Length, Penetration Depth & GL Parameter",
+      "tex": "\\xi(T) = \\sqrt{\\frac{\\hbar^2}{2m^*|\\alpha|}}, \\quad \\lambda(T) = \\sqrt{\\frac{m^*\\beta}{\\mu_0 (q^*)^2|\\alpha|}}, \\quad \\kappa = \\frac{\\lambda(T)}{\\xi(T)}",
+      "meaning": "Defines the core-size scale $\\xi$, the screening scale $\\lambda$, and the Type-I/Type-II classifier $\\kappa$: $\\kappa < 1/\\sqrt{2}$ is Type-I ($\\sigma_{ns} > 0$) and $\\kappa > 1/\\sqrt{2}$ is Type-II ($\\sigma_{ns} < 0$). Because both lengths diverge as $(1 - T/T_c)^{-1/2}$, $\\kappa$ is nearly temperature-independent.",
+      "vars": [
+       [
+        "\\xi(T)",
+        "Ginzburg–Landau coherence length (vortex core radius)",
+        "\\text{m}"
+       ],
+       [
+        "\\lambda(T)",
+        "magnetic penetration depth",
+        "\\text{m}"
+       ],
+       [
+        "\\kappa",
+        "Ginzburg–Landau parameter",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Upper, Lower & Thermodynamic Critical Fields",
+      "tex": "B_{c2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\sqrt{2}\\,\\kappa\\, B_c, \\qquad B_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa \\quad (\\kappa \\gg 1)",
+      "meaning": "$B_{c2}$ is the orbital upper critical field where vortex cores overlap (ignoring Pauli limiting); $B_{c1}$ is the onset field for the first isolated vortex (refined by adding $\\approx 0.5$ to $\\ln\\kappa$ for core energy). The thermodynamic critical field satisfies $B_c = \\Phi_0/(2\\sqrt{2}\\pi\\lambda\\xi)$.",
+      "vars": [
+       [
+        "B_{c2}",
+        "upper critical field",
+        "\\text{T}"
+       ],
+       [
+        "B_{c1}",
+        "lower critical field",
+        "\\text{T}"
+       ],
+       [
+        "B_c",
+        "thermodynamic critical field \\mu_0 H_c",
+        "\\text{T}"
+       ]
+      ]
+     },
+     {
+      "name": "Triangular Vortex Spacing & Lorentz Force",
+      "tex": "a_\\triangle = \\left(\\frac{2}{\\sqrt{3}}\\frac{\\Phi_0}{B}\\right)^{1/2}, \\qquad \\mathbf{f}_L = \\mathbf{J} \\times \\mathbf{\\Phi}_0",
+      "meaning": "Gives the nearest-neighbour spacing $a_\\triangle$ of the hexagonal Abrikosov vortex lattice at average induction $B$, and the Lorentz driving force per unit length $\\mathbf{f}_L$ exerted by a transport current $\\mathbf{J}$ on each flux line.",
+      "vars": [
+       [
+        "a_\\triangle",
+        "triangular vortex-lattice spacing",
+        "\\text{m}"
+       ],
+       [
+        "\\mathbf{f}_L",
+        "Lorentz force per unit length on a vortex",
+        "\\text{N}\\cdot\\text{m}^{-1}"
+       ],
+       [
+        "\\mathbf{J}",
+        "transport supercurrent density",
+        "\\text{A}\\cdot\\text{m}^{-2}"
+       ],
+       [
+        "\\mathbf{\\Phi}_0",
+        "flux-quantum vector along the vortex axis",
+        "\\text{Wb}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Minimising the Ginzburg–Landau free energy $\\int (f_s - f_n)\\,d^3r$ with respect to $\\Psi^*$ gives the first GL equation: $\\frac{1}{2m^*}(-i\\hbar\\nabla - q^*\\mathbf{A})^2\\Psi + \\alpha\\Psi + \\beta|\\Psi|^2\\Psi = 0$.",
+     "In zero field, $|\\Psi_\\infty|^2 = |\\alpha|/\\beta$ and the condensation energy is $B_c^2/(2\\mu_0) = \\alpha^2/(2\\beta)$; combining the definitions of $\\xi = \\sqrt{\\hbar^2/(2m^*|\\alpha|)}$ and $\\lambda = \\sqrt{m^*\\beta/(\\mu_0 {q^*}^2|\\alpha|)}$ yields the exact GL identity $B_c = \\Phi_0/(2\\sqrt{2}\\pi\\lambda\\xi)$.",
+     "Just below the upper critical field $B_{c2}$, $|\\Psi|$ is infinitesimally small, so dropping the cubic term $\\beta|\\Psi|^2\\Psi$ leaves the linearised GL equation $\\frac{1}{2m^*}(-i\\hbar\\nabla - q^*\\mathbf{A})^2\\Psi = |\\alpha|\\Psi$.",
+     "In the Landau gauge $\\mathbf{A} = (0, Bx, 0)$, this is identical to the Schrödinger equation for a particle of charge $|q^*| = 2e$ and mass $m^*$ in a uniform field $B$, whose lowest Landau level has energy $E_0 = \\frac{1}{2}\\hbar\\omega_c^* = \\frac{\\hbar(2e)B}{2m^*}$.",
+     "Equating $E_0$ to $|\\alpha| = \\frac{\\hbar^2}{2m^*\\xi^2}$ yields the highest field supporting superconductivity: $B_{c2} = \\frac{\\hbar}{2e\\xi^2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\sqrt{2}\\kappa B_c$, showing directly that $B_{c2} > B_c$ precisely when $\\kappa > 1/\\sqrt{2}$.",
+     "For an isolated vortex at $\\kappa \\gg 1$, integrating the kinetic and magnetic energy between $r = \\xi$ and $r = \\lambda$ gives line energy $\\varepsilon_\\ell \\approx \\frac{\\Phi_0^2}{4\\pi\\mu_0\\lambda^2}\\ln\\kappa$; setting the Gibbs free-energy change $\\Delta G = \\varepsilon_\\ell - \\Phi_0 H = 0$ yields $B_{c1} = \\mu_0 H_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa$."
+    ],
+    "example": "Consider **NbTi** ($T_c \\approx 9.5\\,\\text{K}$), the workhorse Type-II alloy of MRI scanners and the LHC dipole magnets, taking $\\xi = 5.0\\,\\text{nm}$ and $\\lambda = 250\\,\\text{nm}$ near $T = 2\\,\\text{K}$. (1) GL parameter: $\\kappa = \\lambda/\\xi = 250 / 5.0 = 50 \\gg 1/\\sqrt{2} \\approx 0.707$, deep in the Type-II regime. (2) Upper critical field: $B_{c2} = \\frac{\\Phi_0}{2\\pi\\xi^2} = \\frac{2.068 \\times 10^{-15}\\,\\text{Wb}}{2\\pi(5.0 \\times 10^{-9}\\,\\text{m})^2} = 13.2\\,\\text{T}$. (3) Thermodynamic critical field: $B_c = B_{c2}/(\\sqrt{2}\\kappa) = 13.16 / (\\sqrt{2} \\times 50) = 0.186\\,\\text{T}$—Type-II vortex formation boosts the operating field roughly $70$-fold! (4) Lower critical field ($\\ln 50 = 3.912$): $B_{c1} \\approx \\frac{\\Phi_0}{4\\pi\\lambda^2}\\ln\\kappa = \\frac{2.068 \\times 10^{-15}}{4\\pi(2.5 \\times 10^{-7})^2} \\times 3.912 \\approx 10.3\\,\\text{mT}$ (or $\\approx 11.6\\,\\text{mT}$ with the core-energy term). (5) At the LHC dipole field $B = 8.3\\,\\text{T}$, the triangular vortex spacing is $a_\\triangle = 1.075\\sqrt{\\Phi_0/B} = 1.075\\sqrt{2.068 \\times 10^{-15}/8.3} \\approx 17.0\\,\\text{nm}$. Note the hierarchy $2\\xi = 10\\,\\text{nm} < a_\\triangle = 17\\,\\text{nm} \\ll \\lambda = 250\\,\\text{nm}$: neighbouring vortex fields overlap strongly, yet the normal cores remain distinct.",
+    "numbers": "Type-I metals: Al ($\\kappa \\approx 0.03$, $B_c \\approx 10.5\\,\\text{mT}$), Pb ($\\kappa \\approx 0.4$, $B_c \\approx 80\\,\\text{mT}$). Type-II materials: pure Nb ($\\kappa \\approx 1.0$, $B_{c2} \\approx 0.4\\,\\text{T}$), NbTi ($\\kappa \\approx 50$, $B_{c2} \\approx 14\\,\\text{T}$), $\\text{Nb}_3\\text{Sn}$ ($B_{c2} \\approx 25\\text{–}30\\,\\text{T}$), YBCO ($\\kappa \\sim 50\\text{–}100$, $B_{c2} > 100\\,\\text{T}$).",
+    "history": "Vitaly Ginzburg and Lev Landau formulated their phenomenological theory in 1950 and noted that the N–S surface energy changes sign at $\\kappa = 1/\\sqrt{2}$. In 1957 Alexei Abrikosov solved the GL equations for $\\kappa > 1/\\sqrt{2}$ and predicted a periodic lattice of quantised flux vortices, which Essmann and Träuble directly imaged in 1967 using Bitter magnetic decoration; Ginzburg and Abrikosov shared the 2003 Nobel Prize in Physics.",
+    "applications": "Essentially all high-field superconducting magnets rely on strongly pinned Type-II superconductors: hospital MRI scanners, CERN's LHC dipoles (NbTi and $\\text{Nb}_3\\text{Sn}$), nuclear fusion tokamaks (ITER and high-$T_c$ REBCO coils), high-field NMR spectrometers, and maglev trains.",
+    "misconceptions": [
+     "Misconception: Because magnetic flux penetrates a Type-II superconductor in the mixed state ($H_{c1} < H < H_{c2}$), it loses zero electrical resistance. Correction: As long as vortices are pinned by crystal defects and cannot move, supercurrent flows around the normal cores with strictly zero resistance; dissipation appears only when vortices depin and flow.",
+     "Misconception: To maximise the critical current density $J_c$, a Type-II superconducting wire should be made as pure and defect-free as possible. Correction: Pure defect-free crystals offer no pinning, so tiny currents drive flux-flow resistance; industrial wires deliberately introduce nanoscale precipitates and dislocation networks to anchor vortices and maximise $J_c$.",
+     "Misconception: Once $H$ exceeds $H_{c1}$, diamagnetic screening disappears immediately. Correction: Between $H_{c1}$ and $H_{c2}$ the magnetisation $M$ remains negative (partial Meissner screening persists) and drops smoothly to zero only at $H_{c2}$."
+    ],
+    "quiz": [
+     {
+      "q": "In Ginzburg–Landau theory, what critical value of $\\kappa = \\lambda/\\xi$ separates Type-I from Type-II superconductors?",
+      "options": [
+       "$\\kappa = 1$",
+       "$\\kappa = 1/\\sqrt{2} \\approx 0.707$",
+       "$\\kappa = \\sqrt{2} \\approx 1.414$",
+       "$\\kappa = 2\\pi$"
+      ],
+      "answer": 1,
+      "explain": "At $\\kappa = 1/\\sqrt{2}$, the N–S interface energy changes sign and $B_{c2} = \\sqrt{2}\\kappa B_c = B_c$; for $\\kappa > 1/\\sqrt{2}$, negative surface energy stabilises the Type-II vortex state."
+     },
+     {
+      "q": "What are the core radius scale and enclosed magnetic flux of each Abrikosov vortex in the mixed state?",
+      "options": [
+       "Radius $\\sim \\lambda$ and arbitrary continuous flux",
+       "Radius $\\sim \\xi$ and strictly one flux quantum $\\Phi_0 = h/(2e)$",
+       "Radius $\\sim \\xi$ and flux $h/e$",
+       "Radius $\\sim \\lambda$ and flux growing linearly with applied field"
+      ],
+      "answer": 1,
+      "explain": "The order parameter drops to zero over the coherence length $\\xi$ while circulating currents extend over $\\lambda$, and a $2\\pi$ phase winding quantises each vortex to exactly $\\Phi_0 = h/(2e)$."
+     },
+     {
+      "q": "Why are nanoscale precipitates and grain boundaries deliberately engineered into practical high-field Type-II wires such as NbTi?",
+      "options": [
+       "To lengthen the electron mean free path and raise $T_c$",
+       "To convert the superconductor into a ferromagnet",
+       "To act as pinning centres that prevent the transport current's Lorentz force from moving vortices and causing dissipation",
+       "To enlarge the magnetic flux quantum $\\Phi_0$"
+      ],
+      "answer": 2,
+      "explain": "Moving vortices under $\\mathbf{f}_L = \\mathbf{J} \\times \\mathbf{\\Phi}_0$ generate an electric field $\\mathbf{E} = \\mathbf{B} \\times \\mathbf{v}_v$ and resistive heating; pinning vortices on defects is essential for high-$J_c$ zero-resistance operation."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1334 @@
+{
+ "topic": {
+  "wiedemann_franz": {
+   "zh": {
+    "summary": "金属中电子热导率 $\\kappa_e$ 与电导率 $\\sigma$ 之比正比于绝对温度 $T$，其比例系数洛伦兹数 $L_0 = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2$ 在弹性散射主导时是一个与具体金属无关的普适常数。",
+    "analogy": "可以把导电的自由电子想象成一群同时送外卖（携带热能）又送信件（携带电荷）的快递员：只要限制他们跑动速度的交通拥堵（散射机制）对两项任务完全相同，送餐效率与送信效率之比就只取决于每个快递员按温度携带的能量份额，而与快递员总数和拥堵程度无关。然而，这一类比在中低温区间会失效——此时小角度的声子散射就像路人随手拿走了外卖却几乎不改变快递员的前进方向，导致传热受阻比导电受阻更严重，两项任务的“拥堵程度”不再相同。",
+    "principle": [
+     "在金属中，自由电子既是电荷的载流子，也是热能的主要搬运者。从德鲁德（Drude）模型与玻尔兹曼（Boltzmann）输运理论出发，在弛豫时间近似（relaxation-time approximation）和独立电子近似下，电导率 $\\sigma$ 与电子热导率 $\\kappa_e$ 均正比于电子密度 $n$ 与弛豫时间 $\\tau$ 之积、反比于有效质量 $m$。因此，当二者受同一种弹性散射支配（$\\tau_{\\mathrm{th}} = \\tau_{\\mathrm{el}}$）时，比值 $\\kappa_e / (\\sigma T)$ 会将所有依赖具体材料的参数（$n, m, \\tau$）精确消去，只留下由基本物理常数决定的洛伦兹数 $L_0$。",
+     "经典的德鲁德模型虽然最早给出 $\\kappa/(\\sigma T) \\propto (k_B/e)^2$，却建立在两个互相抵消的巨大错误之上：经典统计高估了电子热容 $c_e$ 约两个数量级（$T_F/T \\sim 10^2$），同时又以热速度平方 $3k_B T/m$ 取代费米速度平方 $v_F^2$，低估了电子动能约两个数量级。索末菲（Sommerfeld）引入费米–狄拉克统计后，在 $T \\ll T_F$ 的简并条件下指出只有费米面附近宽度约 $k_B T$ 内的电子参与输运与热容，准确推导出 $L_0 = \\frac{\\pi^2}{3}(k_B/e)^2 \\approx 2.44 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$。",
+     "在交互动画中拖动温度 $T$（相对于德拜温度 $\\Theta_D$）和杂质无序度滑块，可以清晰看到维德曼–弗兰兹定律的适用边界与失效区：在高温区（$T \\gtrsim \\Theta_D$），热激发的声子动量足以造成大角度散射，且单声子能量 $\\hbar\\omega_D \\ll k_B T$ 可视为准弹性散射，因而 $L(T)/L_0 \\to 1$；在极低温区（$T \\to 0$），声子被冻结，弹性杂质散射主导，$L(T)/L_0$ 再次回到 $1$。",
+     "但在中等温度区（约 $0.05\\,\\Theta_D \\lesssim T \\lesssim 0.5\\,\\Theta_D$），曲线会出现明显的下凹谷（$L(T) < L_0$）。这是因为此时主导散射的是小波矢声子：吸收或发射一个能量 $\\sim k_B T$ 的声子就能把费米面上方的“热电子”翻转到费米面下方的“冷态”（“竖直”能量弛豫过程），高效地衰减热流；但小角度偏转几乎不改变电子动量方向（电流弛豫受几何因子 $1-\\cos\\theta \\propto (T/\\Theta_D)^2$ 抑制，“水平”过程效率低），从而 $\\tau_{\\mathrm{th}} < \\tau_{\\mathrm{el}}$。增大杂质浓度滑块会削弱该低谷，因为弹性杂质散射的比重上升。此外，在绝缘体、半导体中晶格声子热导 $\\kappa_{\\mathrm{ph}}$ 占主导，或在非费米液体、电子流体力学区间（如电荷中性点附近的石墨烯），该定律也会显著偏离 $L_0$。"
+    ],
+    "equations": [
+     {
+      "name": "维德曼–弗兰兹定律",
+      "tex": "\\frac{\\kappa_e}{\\sigma T} = L_0 = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2",
+      "meaning": "电子热导率与电导率及绝对温度的比值为普适洛伦兹数；适用于简并金属（$T \\ll T_F$）中弹性或准弹性散射主导、且晶格热导可忽略的情形。",
+      "vars": [
+       [
+        "\\kappa_e",
+        "电子热导率",
+        "\\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}"
+       ],
+       [
+        "\\sigma",
+        "电导率",
+        "\\mathrm{S\\cdot m^{-1}}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "L_0",
+        "索末菲洛伦兹数",
+        "\\mathrm{W\\cdot\\Omega\\cdot K^{-2}}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "索末菲电子热导率",
+      "tex": "\\kappa_e = \\frac{1}{3} c_e v_F^2 \\tau(E_F) = \\frac{\\pi^2 n k_B^2 T \\tau(E_F)}{3 m}",
+      "meaning": "气体分子动理论与简并费米气体热容结合给出的金属电子热导率；依赖费米面处的弛豫时间 $\\tau(E_F)$ 与自由电子近似。",
+      "vars": [
+       [
+        "c_e",
+        "单位体积电子热容",
+        "\\mathrm{J\\cdot m^{-3}\\cdot K^{-1}}"
+       ],
+       [
+        "v_F",
+        "费米速度",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\tau(E_F)",
+        "费米面处弛豫时间",
+        "\\mathrm{s}"
+       ],
+       [
+        "n",
+        "传导电子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m",
+        "电子有效质量",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "德鲁德经典洛伦兹数",
+      "tex": "L_{\\mathrm{Drude}} = \\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2 \\approx 1.11 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}",
+      "meaning": "由经典麦克斯韦–玻尔兹曼统计（$c_e = \\frac{3}{2}nk_B$，$\\langle v^2\\rangle = 3k_B T/m$）导出的结果，约为正确量子值 $L_0$ 的一半。",
+      "vars": [
+       [
+        "L_{\\mathrm{Drude}}",
+        "经典德鲁德洛伦兹数",
+        "\\mathrm{W\\cdot\\Omega\\cdot K^{-2}}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从弛豫时间近似下的自由电子电导率出发：$\\sigma = \\frac{n e^2 \\tau(E_F)}{m}$，其中 $\\tau(E_F)$ 为费米能级处的输运弛豫时间。",
+     "由三维输运动理学公式，电子热导率可写为 $\\kappa_e = \\frac{1}{3} c_e v_F \\ell = \\frac{1}{3} c_e v_F^2 \\tau_{\\mathrm{th}}(E_F)$，其中平均自由程 $\\ell = v_F \\tau_{\\mathrm{th}}(E_F)$，参与传热的电子速度均为费米速度 $v_F$。",
+     "代入索末菲模型在 $T \\ll T_F$ 下的单位体积电子热容：$c_e = \\frac{\\pi^2}{2} n k_B \\frac{T}{T_F}$。",
+     "利用费米温度与费米速度的关系 $k_B T_F = E_F = \\frac{1}{2} m v_F^2$，化简得 $c_e = \\frac{\\pi^2 n k_B^2 T}{m v_F^2}$。",
+     "将 $c_e$ 代入热导率公式，速度平方 $v_F^2$ 消去：$\\kappa_e = \\frac{1}{3} \\left(\\frac{\\pi^2 n k_B^2 T}{m v_F^2}\\right) v_F^2 \\tau_{\\mathrm{th}}(E_F) = \\frac{\\pi^2 n k_B^2 T \\tau_{\\mathrm{th}}(E_F)}{3 m}$。",
+     "在弹性散射假设下取 $\\tau_{\\mathrm{th}}(E_F) = \\tau(E_F)$，将 $\\kappa_e$ 与 $\\sigma$ 相除，$n$、$m$ 与 $\\tau(E_F)$ 全部抵消：$\\frac{\\kappa_e}{\\sigma T} = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 = L_0 \\approx 2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$。"
+    ],
+    "example": "室温 $T = 300\\ \\mathrm{K}$ 下，纯铜（Cu）的电阻率为 $\\rho = 1.68 \\times 10^{-8}\\ \\mathrm{\\Omega\\cdot m}$，对应电导率 $\\sigma = 1/\\rho = 5.95 \\times 10^7\\ \\mathrm{S/m}$。用维德曼–弗兰兹定律估算其电子热导率：$\\kappa_e = L_0 \\sigma T = (2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}) \\times (5.95 \\times 10^7\\ \\mathrm{S/m}) \\times 300\\ \\mathrm{K} \\approx 436\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$。实验测得 $300\\ \\mathrm{K}$ 时铜的总热导率为 $\\kappa \\approx 401\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$（对应实验洛伦兹数 $L \\approx 2.25 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$），略低于理论值，正是因为铜的德拜温度 $\\Theta_D \\approx 343\\ \\mathrm{K}$，室温下仍存在一定程度的非弹性声子散射使 $\\tau_{\\mathrm{th}}$ 略小于 $\\tau_{\\mathrm{el}}$。",
+    "numbers": "理论洛伦兹数 $L_0 = 2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$；室温实测值：Cu $2.25$、Ag $2.31$、Au $2.35$、Al $2.20$、Pb $2.47$（单位均为 $10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$）；高纯金属在 $T \\sim 0.1\\,\\Theta_D$ 处 $L(T)$ 可降至 $0.3\\text{--}0.5\\,L_0$。",
+    "history": "1853年，古斯塔夫·维德曼（Gustav Wiedemann）与鲁道夫·弗兰兹（Rudolph Franz）在实验上发现，同一温度下不同金属的热导率与电导率之比几乎相同；1872年，路德维格·洛伦兹（Ludvig Lorenz）进一步确定该比值正比于绝对温度 $T$。1900年德鲁德用经典电子气理论给出近似解释（其原始推导中因电导率多出一个因子 $1/2$ 反而巧合地得到 $2.23 \\times 10^{-8}$），直到1927–1928年索末菲引入量子费米–狄拉克统计，才彻底揭示了普适常数 $L_0$ 的量子本质。",
+    "applications": "在工程与凝聚态实验中，该定律常用于由易测的电导率快速估算金属薄膜或合金的电子热导率，进而从总热导 $\\kappa = \\kappa_e + \\kappa_{\\mathrm{ph}}$ 中分离出晶格热导贡献；在热电材料优化（提高优值 $ZT = S^2 \\sigma T / \\kappa$）中，维德曼–弗兰兹定律构成了提高 $\\sigma$ 时难以同步压低 $\\kappa_e$ 的基本物理制约。",
+    "misconceptions": [
+     "误区：维德曼–弗兰兹定律表明任何材料的热导率都与电导率成正比。纠正：该定律仅适用于电子导热占绝对主导的金属；在绝缘体（如金刚石，$\\kappa \\approx 2000\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$ 而 $\\sigma \\approx 0$）和大多数半导体中，声子导热 $\\kappa_{\\mathrm{ph}}$ 占主导，总比值 $\\kappa/(\\sigma T)$ 远大于 $L_0$。",
+     "误区：温度越低，维德曼–弗兰兹定律偏离越大，最终在 $T \\to 0$ 时完全失效。纠正：恰恰相反，该定律在中等低温（$T \\sim 0.1\\,\\Theta_D$）偏离最大，而在 $T \\to 0$ 的剩余电阻区，由于声子冻结、弹性杂质散射重新主导，$L(T)$ 会重新收敛回 $L_0$。",
+     "误区：德鲁德经典模型算出的洛伦兹数与实验接近，说明室温金属中的电子近似服从经典统计。纠正：这只是经典模型两个数量级约 $10^2$ 的误差（高估热容、低估电子速度平方）在乘积中意外相消的结果；电子在室温下高度简并（$T \\ll T_F \\sim 10^4\\text{--}10^5\\ \\mathrm{K}$），必须用费米–狄拉克统计描述。"
+    ],
+    "quiz": [
+     {
+      "q": "在索末菲自由电子模型中，为何洛伦兹数 $L_0 = \\kappa_e / (\\sigma T)$ 与金属的载流子浓度 $n$、有效质量 $m$ 和弛豫时间 $\\tau$ 都无关？",
+      "options": [
+       "因为在弹性散射近似下，$\\kappa_e$ 与 $\\sigma$ 均正比于 $n\\tau/m$，相除时与材料相关的参数完全消去",
+       "因为金属中的电子在室温下不发生任何散射",
+       "因为金属中声子负责导电，电子只负责导热",
+       "因为所有金属的费米能级 $E_F$ 数值完全相同"
+      ],
+      "answer": 0,
+      "explain": "由 $\\kappa_e = \\pi^2 n k_B^2 T \\tau / (3m)$ 与 $\\sigma = n e^2 \\tau / m$ 相除，当热流与电流具有相同弛豫时间时，$n$、$m$ 与 $\\tau$ 全部抵消，只剩基本常数。"
+     },
+     {
+      "q": "纯金属在中等低温区（$0.05\\,\\Theta_D \\lesssim T \\lesssim 0.5\\,\\Theta_D$）实验测得的洛伦兹数 $L(T)$ 与 $L_0$ 相比呈现什么趋势？原因是什么？",
+      "options": [
+       "$L(T) > L_0$，因为声子散射只增大电阻不阻碍导热",
+       "$L(T) < L_0$，因为小角度非弹性电子–声子散射能高效弛豫热流，却几乎不改变电流动量",
+       "$L(T) = L_0$，在所有非零温度下严格成立",
+       "$L(T)$ 趋于无穷大，因为电导率变为零"
+      ],
+      "answer": 1,
+      "explain": "中等低温下小波矢声子可改变电子能量 $\\sim k_B T$（破坏热流），但散射角很小，对动量弛豫贡献受 $1-\\cos\\theta$ 抑制，因此 $\\tau_{\\mathrm{th}} < \\tau_{\\mathrm{el}}$，导致 $L(T) < L_0$。"
+     },
+     {
+      "q": "德鲁德经典电子论为何在忽略量子统计的情况下仍得到了与实验同量级的洛伦兹数？",
+      "options": [
+       "经典统计与量子统计给出的电子热容完全一致",
+       "经典理论对电子热容的高估与对电子速度平方的低估在 $c_e \\langle v^2 \\rangle$ 中近似相互抵消",
+       "德鲁德模型计入了布洛赫能带与倒格矢散射",
+       "室温金属中的传导电子本质上是经典理想气体"
+      ],
+      "answer": 1,
+      "explain": "经典理论高估 $c_e$ 约 $T_F/T \\sim 100$ 倍，同时以 $3k_B T/m$ 代替 $v_F^2$ 低估速度平方约 $100$ 倍，两者在热导率乘积中几乎抵消。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In metals, the ratio of electronic thermal conductivity $\\kappa_e$ to electrical conductivity $\\sigma$ is proportional to absolute temperature $T$, with a universal Lorenz number $L_0 = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2$ whenever elastic scattering dominates.",
+    "analogy": "Picture conduction electrons as couriers who simultaneously deliver parcels (electric charge) and hot meals (thermal energy). As long as traffic jams (scattering) slow down both deliveries equally, the ratio of heat-delivery rate to charge-delivery rate depends only on the thermal energy carried per courier—not on how many couriers exist or how dense the traffic is. This picture breaks down at intermediate temperatures, where small-angle phonon collisions act like bystanders snatching a courier's hot meal without deflecting their direction of travel, impeding heat flow far more strongly than electrical current.",
+    "principle": [
+     "In a metal, the same conduction electrons transport both electric charge and heat. Within the Boltzmann transport framework under the independent-electron and relaxation-time approximations, both $\\sigma$ and $\\kappa_e$ scale as $n\\tau/m$. Whenever a single elastic relaxation time governs both currents ($\\tau_{\\mathrm{th}} = \\tau_{\\mathrm{el}}$), taking the ratio $\\kappa_e/(\\sigma T)$ cancels all material-specific quantities ($n$, $m$, $\\tau$), leaving the universal Lorenz number $L_0$.",
+     "Paul Drude's 1900 classical model famously came close to the observed ratio only through a remarkable cancellation of two massive errors: classical equipartition overestimates the electronic heat capacity $c_e$ by a factor $\\sim T_F/T \\sim 10^2$, while substituting the thermal velocity squared $3k_B T/m$ for $v_F^2$ underestimates the kinetic factor by the same factor. Arnold Sommerfeld resolved this by applying Fermi–Dirac statistics ($T \\ll T_F$): only electrons within $\\sim k_B T$ of the Fermi surface carry heat and charge, yielding the exact quantum value $L_0 = \\frac{\\pi^2}{3}(k_B/e)^2 \\approx 2.44 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$.",
+     "As you sweep the temperature slider $T/\\Theta_D$ and disorder slider in the interactive visualization, you directly map the validity regimes of the law. At high temperatures ($T \\gtrsim \\Theta_D$), thermally excited zone-boundary phonons cause large-angle scattering while their energy $\\hbar\\omega_D \\ll k_B T$ makes collisions quasi-elastic, so $L(T)/L_0 \\to 1$. At very low temperatures ($T \\to 0$), phonons freeze out and elastic impurity scattering takes over, restoring $L(T)/L_0 \\to 1$.",
+     "At intermediate temperatures ($0.05\\,\\Theta_D \\lesssim T \\lesssim 0.5\\,\\Theta_D$), however, $L(T)/L_0$ exhibits a pronounced dip. Small-wavevector phonons of energy $\\sim k_B T$ readily scatter an electron vertically across the Fermi surface from a hot state above $E_F$ to a cold state below $E_F$, strongly degrading heat flow; yet the small scattering angle barely alters electron momentum (weighted by $1 - \\cos\\theta \\propto (T/\\Theta_D)^2$), so electrical current is much less affected ($\\tau_{\\mathrm{th}} < \\tau_{\\mathrm{el}}$). Raising the impurity slider fills in this dip by restoring elastic scattering. The law also fails in insulators and semiconductors where lattice phonon conduction $\\kappa_{\\mathrm{ph}}$ dominates, and in strongly correlated non-Fermi liquids or hydrodynamic electron fluids where quasiparticles break down or momentum-conserving electron–electron collisions decouple charge and heat transport."
+    ],
+    "equations": [
+     {
+      "name": "Wiedemann–Franz Law",
+      "tex": "\\frac{\\kappa_e}{\\sigma T} = L_0 = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2",
+      "meaning": "Ratio of electronic thermal conductivity to electrical conductivity times temperature equals the universal Lorenz number; valid for degenerate metals ($T \\ll T_F$) when elastic or quasi-elastic scattering dominates and lattice thermal conductivity is negligible.",
+      "vars": [
+       [
+        "\\kappa_e",
+        "Electronic thermal conductivity",
+        "\\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}"
+       ],
+       [
+        "\\sigma",
+        "Electrical conductivity",
+        "\\mathrm{S\\cdot m^{-1}}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "L_0",
+        "Sommerfeld Lorenz number",
+        "\\mathrm{W\\cdot\\Omega\\cdot K^{-2}}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Sommerfeld Electronic Thermal Conductivity",
+      "tex": "\\kappa_e = \\frac{1}{3} c_e v_F^2 \\tau(E_F) = \\frac{\\pi^2 n k_B^2 T \\tau(E_F)}{3 m}",
+      "meaning": "Kinetic-theory thermal conductivity using the degenerate Fermi-gas heat capacity; assumes free electrons and a single relaxation time $\\tau(E_F)$ at the Fermi surface.",
+      "vars": [
+       [
+        "c_e",
+        "Electronic heat capacity per unit volume",
+        "\\mathrm{J\\cdot m^{-3}\\cdot K^{-1}}"
+       ],
+       [
+        "v_F",
+        "Fermi velocity",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "\\tau(E_F)",
+        "Relaxation time at the Fermi level",
+        "\\mathrm{s}"
+       ],
+       [
+        "n",
+        "Conduction electron density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "m",
+        "Electron effective mass",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Classical Drude Lorenz Number",
+      "tex": "L_{\\mathrm{Drude}} = \\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2 \\approx 1.11 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}",
+      "meaning": "Result of classical Maxwell–Boltzmann kinetic theory ($c_e = \\frac{3}{2} n k_B$, $\\langle v^2\\rangle = 3k_B T/m$), roughly half the exact quantum value $L_0$.",
+      "vars": [
+       [
+        "L_{\\mathrm{Drude}}",
+        "Classical Drude Lorenz number",
+        "\\mathrm{W\\cdot\\Omega\\cdot K^{-2}}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the free-electron electrical conductivity in the relaxation-time approximation: $\\sigma = \\frac{n e^2 \\tau(E_F)}{m}$, where $\\tau(E_F)$ is the momentum relaxation time at the Fermi level.",
+     "Write the electronic thermal conductivity from 3D kinetic theory for carriers moving at the Fermi speed $v_F$: $\\kappa_e = \\frac{1}{3} c_e v_F \\ell = \\frac{1}{3} c_e v_F^2 \\tau_{\\mathrm{th}}(E_F)$, with mean free path $\\ell = v_F \\tau_{\\mathrm{th}}(E_F)$.",
+     "Substitute the Sommerfeld electronic heat capacity per unit volume for $T \\ll T_F$: $c_e = \\frac{\\pi^2}{2} n k_B \\frac{T}{T_F}$.",
+     "Use $k_B T_F = E_F = \\frac{1}{2} m v_F^2$ to rewrite $c_e = \\frac{\\pi^2 n k_B^2 T}{m v_F^2}$.",
+     "Insert $c_e$ into $\\kappa_e$, canceling $v_F^2$: $\\kappa_e = \\frac{1}{3}\\left(\\frac{\\pi^2 n k_B^2 T}{m v_F^2}\\right) v_F^2 \\tau_{\\mathrm{th}}(E_F) = \\frac{\\pi^2 n k_B^2 T \\tau_{\\mathrm{th}}(E_F)}{3 m}$.",
+     "Assuming elastic scattering so that $\\tau_{\\mathrm{th}}(E_F) = \\tau(E_F)$, divide $\\kappa_e$ by $\\sigma T$; $n$, $m$, and $\\tau(E_F)$ cancel identically to give $\\frac{\\kappa_e}{\\sigma T} = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 = L_0 \\approx 2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$."
+    ],
+    "example": "At $T = 300\\ \\mathrm{K}$, pure copper (Cu) has electrical resistivity $\\rho = 1.68 \\times 10^{-8}\\ \\mathrm{\\Omega\\cdot m}$, or $\\sigma = 1/\\rho = 5.95 \\times 10^7\\ \\mathrm{S/m}$. Predicting its electronic thermal conductivity via the Wiedemann–Franz law gives $\\kappa_e = L_0 \\sigma T = (2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}})(5.95 \\times 10^7\\ \\mathrm{S/m})(300\\ \\mathrm{K}) \\approx 436\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$. The measured total thermal conductivity of Cu at $300\\ \\mathrm{K}$ is $\\kappa \\approx 401\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$ ($L_{\\mathrm{exp}} \\approx 2.25 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$); the modest shortfall arises because $300\\ \\mathrm{K}$ is still slightly below copper's Debye temperature $\\Theta_D \\approx 343\\ \\mathrm{K}$, leaving some inelastic electron–phonon scattering that makes $\\tau_{\\mathrm{th}} < \\tau_{\\mathrm{el}}$.",
+    "numbers": "Sommerfeld value $L_0 = 2.443 \\times 10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$; room-temperature experimental $L$ (in $10^{-8}\\ \\mathrm{W\\cdot\\Omega\\cdot K^{-2}}$): Cu $2.25$, Ag $2.31$, Au $2.35$, Al $2.20$, Pb $2.47$; in pure metals near $T \\sim 0.1\\,\\Theta_D$, $L(T)$ can drop to $0.3\\text{--}0.5\\,L_0$.",
+    "history": "In 1853, Gustav Wiedemann and Rudolph Franz discovered empirically that $\\kappa/\\sigma$ is nearly identical across different metals at the same temperature; in 1872, Ludvig Lorenz showed that the ratio scales linearly with absolute temperature $T$. Paul Drude offered a classical explanation in 1900 (an extra factor of $1/2$ in his conductivity gave $2.23 \\times 10^{-8}$ by coincidence), and Arnold Sommerfeld established the rigorous quantum derivation of $L_0$ using Fermi–Dirac statistics in 1927–1928.",
+    "applications": "Experimentalists routinely use the Wiedemann–Franz law to estimate the electronic contribution $\\kappa_e$ from straightforward electrical measurements and thereby extract the lattice thermal conductivity $\\kappa_{\\mathrm{ph}} = \\kappa - \\kappa_e$. In thermoelectric materials design (maximizing $ZT = S^2 \\sigma T / \\kappa$), the law sets a fundamental trade-off because raising $\\sigma$ unavoidably raises $\\kappa_e$.",
+    "misconceptions": [
+     "Misconception: The Wiedemann–Franz law applies to all solids. Correction: It describes electronic heat transport in metals; in electrical insulators (such as diamond, with $\\kappa \\approx 2000\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$ and $\\sigma \\approx 0$) and most semiconductors, phonons carry the bulk of the heat, so $\\kappa/(\\sigma T) \\gg L_0$.",
+     "Misconception: Violations of the law grow worse all the way down to $T = 0$. Correction: The deviation is largest at intermediate temperatures ($T \\sim 0.1\\,\\Theta_D$); as $T \\to 0$, phonons freeze out and elastic impurity scattering dominates, so $L(T)$ recovers to $L_0$.",
+     "Misconception: Drude's near-agreement with experiment proves conduction electrons obey classical statistics at room temperature. Correction: Drude's result benefited from a fortuitous cancellation between overestimating $c_e$ by $\\sim 10^2$ and underestimating $\\langle v^2\\rangle$ by $\\sim 10^2$; metal electrons are deeply degenerate ($T \\ll T_F \\sim 10^4\\text{--}10^5\\ \\mathrm{K}$)."
+    ],
+    "quiz": [
+     {
+      "q": "In the Sommerfeld free-electron model, why is the Lorenz number $L_0 = \\kappa_e / (\\sigma T)$ independent of carrier density $n$, effective mass $m$, and relaxation time $\\tau$?",
+      "options": [
+       "Under elastic scattering, both $\\kappa_e$ and $\\sigma$ scale as $n\\tau/m$, so material-dependent parameters cancel in the ratio",
+       "Electrons in metals do not undergo scattering at room temperature",
+       "Phonons carry electrical current while electrons carry heat",
+       "All metals share the exact same Fermi energy $E_F$"
+      ],
+      "answer": 0,
+      "explain": "Dividing $\\kappa_e = \\pi^2 n k_B^2 T \\tau / (3m)$ by $\\sigma T = n e^2 \\tau T / m$ cancels $n$, $m$, and $\\tau$ whenever $\\tau_{\\mathrm{th}} = \\tau_{\\mathrm{el}}$."
+     },
+     {
+      "q": "At intermediate temperatures ($0.05\\,\\Theta_D \\lesssim T \\lesssim 0.5\\,\\Theta_D$), how does the experimental Lorenz ratio $L(T)$ of a pure metal compare with $L_0$, and why?",
+      "options": [
+       "$L(T) > L_0$ because phonons increase electrical resistance without affecting heat flow",
+       "$L(T) < L_0$ because small-angle inelastic electron–phonon scattering relaxes heat current more effectively than electrical current",
+       "$L(T) = L_0$ strictly at every nonzero temperature",
+       "$L(T)$ diverges because $\\sigma$ drops to zero"
+      ],
+      "answer": 1,
+      "explain": "Small-wavevector phonons of energy $\\sim k_B T$ relax thermal energy efficiently via vertical transitions across $E_F$, whereas momentum relaxation is suppressed by the small-angle factor $(1 - \\cos\\theta)$, making $\\tau_{\\mathrm{th}} < \\tau_{\\mathrm{el}}$."
+     },
+     {
+      "q": "Why did Drude's classical free-electron gas accidentally yield a Lorenz number within roughly a factor of two of the quantum value $L_0$?",
+      "options": [
+       "Classical and quantum electronic heat capacities are equal",
+       "Overestimating electronic heat capacity $c_e$ and underestimating squared carrier speed $\\langle v^2\\rangle$ nearly cancel in the product $c_e\\langle v^2\\rangle$",
+       "Drude included band-structure effects and Umklapp scattering",
+       "Conduction electrons behave as a classical ideal gas at room temperature"
+      ],
+      "answer": 1,
+      "explain": "Classical equipartition overestimates $c_e$ by $\\sim T_F/T \\sim 100$ while underestimating $\\langle v^2\\rangle$ relative to $v_F^2$ by the same factor; the two errors cancel in $\\kappa_e \\propto c_e \\langle v^2\\rangle \\tau$."
+     }
+    ]
+   }
+  },
+  "hall_effect": {
+   "zh": {
+    "summary": "当载流导体置于垂直于电流方向的磁场中时，洛伦兹力使载流子向侧边偏转并建立横向霍尔电场，其符号直接揭示载流子电性，幅值可精确测定载流子浓度。",
+    "analogy": "想象一条宽阔的双向河流中有一群顺流而下的小船（电流），此时刮起一阵垂直于河岸的侧风（洛伦兹力），把小船推向同一侧河岸；随着小船在一侧堆积，水面形成倾斜的侧向坡度（霍尔电场），直到斜坡的推力恰好抵消侧风，后续小船就能再次笔直前行。但如果河里同时存在带负电和带正电两类小船（电子与空穴共存），它们都被推向同一侧岸边，电荷正负相互抵消，这一简单单船类比就不再足以给出霍尔电压的符号。",
+    "principle": [
+     "考虑一块沿 $x$ 方向通有电流密度 $J_x$、宽为 $w$（沿 $y$ 方向）、厚为 $t$（沿 $z$ 方向）的均匀导体薄片，施加沿 $+z$ 方向的匀强磁场 $\\mathbf{B} = B_z \\hat{\\mathbf{z}}$。电荷为 $q$、漂移速度为 $v_x$ 的载流子受到沿 $y$ 方向的磁洛伦兹力 $F_{B,y} = q(\\mathbf{v} \\times \\mathbf{B})_y = -q v_x B_z$。无论载流子是电子（$q=-e, v_x<0$）还是空穴（$q=+e, v_x>0$），在 $J_x = nqv_x > 0$ 且 $B_z > 0$ 时，磁力都把它们推向同一侧（$-y$ 边界）！",
+     "正因为电子与空穴被推向同一侧边界，$-y$ 侧积累的电荷电性直接取决于载流子的符号：电子主导时 $-y$ 侧带负电，建立沿 $-y$ 方向的霍尔电场 $E_y < 0$；空穴主导时 $-y$ 侧带正电，建立沿 $+y$ 方向的霍尔电场 $E_y > 0$。当横向静电斥力与磁洛伦兹力完全平衡（$J_y = 0$）时，有 $E_y = v_x B_z = \\frac{J_x B_z}{nq}$，于是霍尔系数 $R_H \\equiv \\frac{E_y}{J_x B_z} = \\frac{1}{nq}$ 同时测定了载流子符号与浓度 $n$。",
+     "在交互动画中调节磁场 $B_z$、载流子浓度 $n$ 与载流子类型（电子/空穴）滑块时，可以观察到：切换电子与空穴时，粒子偏转方向相同，但侧边电荷极性与霍尔电压表指针立即反转；增大 $B_z$ 或减小 $n$（例如从金属切到掺杂半导体），侧向电场与霍尔角 $\\theta_H$ 显著增大，而载流子稳态轨迹始终保持沿 $x$ 方向直线漂移。",
+     "单一自由电子德鲁德模型假定所有载流子具有相同有效质量、各向同性费米面和与能量无关的弛豫时间 $\\tau$，并预言纵向磁阻为零（$\\rho_{xx}(B) = \\rho_0$）。这一简单图像在真实固体中会在两方面失效：其一，当电子与空穴两类载流子共存（如本征半导体、半金属或许多多价金属）时，$R_H$ 取决于两类载流子浓度与迁移率平方的竞争，甚至会出现正霍尔系数（如室温下的 Zn、Be、Cd）或随磁场增大而变号（如 Al 在高场 $\\omega_c\\tau \\gg 1$ 下由负转正）；其二，半导体中能量相关的散射引入量级接近 $1$ 的霍尔因子 $r_H = \\langle\\tau^2\\rangle/\\langle\\tau\\rangle^2$，且多能带或各向异性费米面会产生显著的纵向磁阻。"
+    ],
+    "equations": [
+     {
+      "name": "霍尔电场与霍尔系数",
+      "tex": "E_y = R_H J_x B_z, \\qquad R_H = \\frac{1}{n q}",
+      "meaning": "稳态（$J_y = 0$）下横向霍尔电场与电流密度、磁场的线性关系；单载流子、各向同性弛豫时间近似下 $R_H = -1/(ne)$（电子）或 $+1/(pe)$（空穴）。",
+      "vars": [
+       [
+        "E_y",
+        "横向霍尔电场",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "R_H",
+        "霍尔系数",
+        "\\mathrm{m^3\\cdot C^{-1}}"
+       ],
+       [
+        "J_x",
+        "纵向电流密度",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "B_z",
+        "垂直磁感应强度",
+        "\\mathrm{T}"
+       ],
+       [
+        "n",
+        "载流子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "q",
+        "单个载流子电荷量（$-e$ 或 $+e$）",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "霍尔电压",
+      "tex": "V_H = E_y w = \\frac{R_H I B_z}{t}",
+      "meaning": "跨越样品宽度 $w$ 测得的霍尔电压（按 $V(-y)-V(+y) = E_y w$ 约定）；宽度 $w$ 消去，电压反比于样品厚度 $t$。",
+      "vars": [
+       [
+        "V_H",
+        "霍尔电压",
+        "\\mathrm{V}"
+       ],
+       [
+        "w",
+        "样品宽度",
+        "\\mathrm{m}"
+       ],
+       [
+        "I",
+        "总电流",
+        "\\mathrm{A}"
+       ],
+       [
+        "t",
+        "样品厚度",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "霍尔角与霍尔迁移率",
+      "tex": "\\tan\\theta_H = \\frac{E_y}{E_x} = R_H \\sigma B_z = \\omega_c \\tau, \\qquad \\mu_H = |R_H|\\sigma",
+      "meaning": "总电场偏离电流方向的霍尔角 $\\theta_H$ 直接反映回旋频率与弛豫时间之积 $\\omega_c\\tau$（$\\omega_c = qB_z/m^*$）；结合电导率测量可直接给出霍尔迁移率 $\\mu_H$。",
+      "vars": [
+       [
+        "\\theta_H",
+        "霍尔角",
+        "\\mathrm{rad}"
+       ],
+       [
+        "E_x",
+        "纵向驱动电场",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "\\sigma",
+        "电导率",
+        "\\mathrm{S\\cdot m^{-1}}"
+       ],
+       [
+        "\\omega_c",
+        "回旋角频率",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\tau",
+        "输运弛豫时间",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\mu_H",
+        "霍尔迁移率",
+        "\\mathrm{m^2\\cdot V^{-1}\\cdot s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "弱场双载流子霍尔系数",
+      "tex": "R_H = \\frac{p \\mu_h^2 - n \\mu_e^2}{e (p \\mu_h + n \\mu_e)^2}",
+      "meaning": "电子与空穴共存时在弱场条件（$\\omega_c\\tau \\ll 1$）下的霍尔系数；迁移率高的载流子按平方权重占优，可解释多价金属与半导体中的符号反转。",
+      "vars": [
+       [
+        "n, p",
+        "电子与空穴浓度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "电子与空穴迁移率",
+        "\\mathrm{m^2\\cdot V^{-1}\\cdot s^{-1}}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出弛豫时间近似下含磁场的稳态德鲁德运动方程：$m^* \\frac{d\\mathbf{v}}{dt} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B}) - \\frac{m^* \\mathbf{v}}{\\tau} = 0$。",
+     "设 $\\mathbf{B} = (0, 0, B_z)$，展开 $x$、$y$ 分量：$q E_x + q v_y B_z = \\frac{m^* v_x}{\\tau}$，$q E_y - q v_x B_z = \\frac{m^* v_y}{\\tau}$。",
+     "在开路横向边界的稳态条件下，横向电流为零，即 $J_y = n q v_y = 0 \\Rightarrow v_y = 0$。",
+     "将 $v_y = 0$ 代入 $y$ 分量方程，立即得到横向电场平衡条件：$E_y = v_x B_z$（同时由 $x$ 分量得 $E_x = \\frac{m^* v_x}{q\\tau} = \\frac{J_x}{\\sigma}$，可见单载流子模型中纵向电阻率 $\\rho_{xx} = E_x/J_x$ 与 $B_z$ 无关）。",
+     "代入电流密度定义 $J_x = n q v_x \\Rightarrow v_x = \\frac{J_x}{nq}$，得到 $E_y = \\frac{J_x B_z}{nq}$，故霍尔系数 $R_H = \\frac{E_y}{J_x B_z} = \\frac{1}{nq}$。",
+     "利用 $J_x = I/(wt)$ 与 $V_H = E_y w$，消去宽度 $w$ 得可测量的霍尔电压公式：$V_H = \\frac{R_H I B_z}{t}$。"
+    ],
+    "example": "取一片厚 $t = 0.10\\ \\mathrm{mm} = 1.0 \\times 10^{-4}\\ \\mathrm{m}$ 的铜片（自由电子密度 $n = 8.47 \\times 10^{28}\\ \\mathrm{m^{-3}}$），通以电流 $I = 10\\ \\mathrm{A}$，置于 $B_z = 1.0\\ \\mathrm{T}$ 的垂直磁场中。自由电子霍尔系数为 $R_H = -\\frac{1}{ne} = -\\frac{1}{(8.47 \\times 10^{28}\\ \\mathrm{m^{-3}})(1.602 \\times 10^{-19}\\ \\mathrm{C})} = -7.37 \\times 10^{-11}\\ \\mathrm{m^3/C}$（室温实验值为 $-5.5 \\times 10^{-11}\\ \\mathrm{m^3/C}$，差异来自铜的颈状非球形费米面）。此时霍尔电压仅为 $V_H = \\frac{R_H I B_z}{t} = \\frac{(-7.37 \\times 10^{-11})(10)(1.0)}{1.0 \\times 10^{-4}} = -7.4\\ \\mathrm{\\mu V}$。相比之下，同样厚度的 n 型硅片（$n = 1.0 \\times 10^{22}\\ \\mathrm{m^{-3}}$），即使电流仅 $I = 1.0\\ \\mathrm{mA}$、$B_z = 1.0\\ \\mathrm{T}$，其 $R_H = -6.24 \\times 10^{-4}\\ \\mathrm{m^3/C}$，霍尔电压高达 $V_H = -6.2\\ \\mathrm{mV}$，灵敏度高出数个量级。",
+    "numbers": "室温 $R_H$（单位 $10^{-10}\\ \\mathrm{m^3\\cdot C^{-1}}$）：Na $-2.50$、Cu $-0.55$、Al $-0.35$（高场下转为 $+1.0$）、Zn $+0.33$、Be $+2.44$；掺杂半导体（$n \\sim 10^{21}\\text{--}10^{24}\\ \\mathrm{m^{-3}}$）的 $|R_H| \\sim 10^{-5}\\text{--}10^{-2}\\ \\mathrm{m^3\\cdot C^{-1}}$。",
+    "history": "1879年，约翰斯·霍普金斯大学研究生埃德温·霍尔（Edwin H. Hall）在检验麦克斯韦关于磁场作用于导体而非电流本身的论断时，在金箔上首次测得横向电压——这甚至比汤姆孙发现电子（1897年）早了18年。金属 Zn、Be 等呈现正霍尔系数的反常现象长期无法用经典理论解释，直到1929–1931年派尔斯与海森堡借助能带论提出“空穴”概念才迎刃而解；一个世纪后，冯·克利青（1980年）在二维电子气中发现了整数量子霍尔效应，开创了拓扑物态研究。",
+    "applications": "霍尔测量是半导体工业与材料实验室表征载流子类型、浓度与迁移率的标准手段（如范德堡法）；基于高灵敏度半导体（InSb、GaAs、Si）的霍尔传感器广泛用于磁场测量、无刷电机转子定位、汽车转速传感与无接触电流钳表。",
+    "misconceptions": [
+     "误区：电子和空穴在霍尔效应中会被磁场推向样品的相反两侧。纠正：在固定电流方向 $J_x$ 和磁场方向 $B_z$ 下，电子与空穴的漂移速度反向且电荷反号，两者相乘的洛伦兹力 $q(\\mathbf{v}\\times\\mathbf{B})$ 方向完全相同，它们都被推向同一侧，但因自身电性相反而在该侧产生相反极性的电压。",
+     "误区：稳态下霍尔样品中的载流子是沿着弯曲轨道撞向侧壁的。纠正：侧向电荷积累只在极短的弛豫时间内发生；一旦建立稳态霍尔电场 $E_y = v_x B_z$，横向合力为零，载流子便沿电流方向直线漂移。",
+     "误区：测得正的霍尔系数意味着固体中是带正电的原子核（正离子）在导电。纠正：晶体中的原子核被晶格束缚无法宏观迁移；正霍尔系数反映的是近满能带中空穴型准粒子（负有效质量电子态的集体等效）主导输运。"
+    ],
+    "quiz": [
+     {
+      "q": "在单载流子导体中，沿 $+x$ 通电流并沿 $+z$ 加磁场，霍尔系数 $R_H = E_y/(J_x B_z)$ 的正负号直接揭示了什么？",
+      "options": [
+       "主导载流子的电荷符号（$R_H < 0$ 为电子，$R_H > 0$ 为空穴）",
+       "材料是铁磁性还是抗磁性",
+       "仅决定电子有效质量的正负，与电荷无关",
+       "样品横向温度梯度的方向"
+      ],
+      "answer": 0,
+      "explain": "由 $R_H = 1/(nq)$ 可知，霍尔系数的符号直接等于主导载流子电荷 $q$ 的符号，这是判断 n 型或 p 型导体的直接判据。"
+     },
+     {
+      "q": "为何商用霍尔磁场传感器几乎都采用掺杂半导体（如 InSb、GaAs、Si）而不用铜等良导体金属？",
+      "options": [
+       "半导体的载流子浓度 $n$ 远高于铜，使 $V_H$ 更大",
+       "铜的霍尔系数严格为零",
+       "半导体的载流子浓度 $n$ 比金属低 $5\\text{--}7$ 个量级，从而 $|R_H| = 1/(ne)$ 和霍尔电压大得多",
+       "磁场无法穿透铜薄片"
+      ],
+      "answer": 2,
+      "explain": "霍尔电压 $V_H = I B_z / (n q t)$ 反比于载流子浓度 $n$；金属 $n \\sim 10^{28}\\ \\mathrm{m^{-3}}$ 导致霍尔电压仅微伏级，而半导体 $n$ 低得多，易于获得毫伏级以上信号。"
+     },
+     {
+      "q": "锌（Zn）、铍（Be）、镉（Cd）等金属在室温下表现出正霍尔系数（$R_H > 0$），其物理根源是什么？",
+      "options": [
+       "金属晶格中的正离子在电场下发生宏观定向迁移",
+       "多价金属的能带结构在布里渊区边界形成空穴型费米面口袋，且空穴贡献在霍尔响应中占优",
+       "外磁场反转了自由电子所带电荷的符号",
+       "热激发的晶格声子携带正电荷"
+      ],
+      "answer": 1,
+      "explain": "在多价金属中，费米面跨越布里渊区边界并同时包含电子口袋与空穴口袋；当空穴对霍尔电导的贡献超过电子时，净霍尔系数为正。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When a current-carrying conductor is placed in a perpendicular magnetic field, the Lorentz force deflects carriers to one edge and builds up a transverse Hall electric field whose sign identifies the carrier charge and whose magnitude measures carrier density.",
+    "analogy": "Imagine boats floating down a wide canal (electric current) while a steady crosswind (the magnetic Lorentz force) pushes them toward one bank. As boats pile up against that bank, the water tilts into a sideways slope (the Hall electric field) until the downhill push exactly cancels the crosswind and the boats again cruise straight downstream. The analogy breaks down when two kinds of carriers (electrons and holes) flow at once: both are pushed to the same bank, partially canceling each other's surface charge so the net voltage depends on a weighted balance of densities and mobilities.",
+    "principle": [
+     "Consider a uniform conducting strip carrying current density $J_x$ along $+x$, with width $w$ along $y$, thickness $t$ along $z$, and a uniform magnetic field $\\mathbf{B} = B_z \\hat{\\mathbf{z}}$. A carrier of charge $q$ and drift velocity $v_x$ experiences a transverse magnetic Lorentz force $F_{B,y} = q(\\mathbf{v}\\times\\mathbf{B})_y = -q v_x B_z$. Because $J_x = n q v_x > 0$ requires $v_x < 0$ for electrons ($q = -e$) and $v_x > 0$ for holes ($q = +e$), the magnetic force pushes both electrons and holes toward the exact same edge ($-y$)!",
+     "Because both carrier types accumulate on the $-y$ edge, the polarity of the resulting surface charge directly reveals the sign of $q$: electrons make the $-y$ edge negative ($E_y < 0$), whereas holes make it positive ($E_y > 0$). In steady state ($J_y = 0$), the transverse electrostatic force balances the magnetic force, giving $E_y = v_x B_z = \\frac{J_x B_z}{nq}$. The Hall coefficient $R_H \\equiv \\frac{E_y}{J_x B_z} = \\frac{1}{nq}$ thus measures both carrier sign and concentration in a single experiment.",
+     "When you vary magnetic field $B_z$, carrier density $n$, and carrier sign in the interactive animation, watch three signatures: flipping between electrons and holes leaves the sideways deflection direction unchanged while immediately reversing the edge polarity and Hall voltmeter sign; increasing $B_z$ or lowering $n$ (moving from a metal to a doped semiconductor) strongly enlarges $V_H$ and the Hall angle $\\theta_H$; and once equilibrium sets in, carriers travel straight along $x$ rather than curving into the wall.",
+     "The single-carrier Drude result assumes an isotropic parabolic band and an energy-independent relaxation time $\\tau$, and predicts zero longitudinal magnetoresistance ($\\rho_{xx}(B) = \\rho_0$). In real solids this simple picture fails in two important ways: first, when both electrons and holes are present (intrinsic semiconductors, semimetals, and polyvalent metals), $R_H$ reflects a mobility-squared competition that produces positive $R_H$ in Zn, Be, and Cd at room temperature and even a field-induced sign reversal in Al (from negative at low field to positive at high field $\\omega_c\\tau \\gg 1$); second, energy-dependent scattering in semiconductors introduces a Hall factor $r_H = \\langle\\tau^2\\rangle/\\langle\\tau\\rangle^2 \\sim 1\\text{--}1.9$, and multiband or anisotropic Fermi surfaces generate nonzero magnetoresistance."
+    ],
+    "equations": [
+     {
+      "name": "Hall Field & Hall Coefficient",
+      "tex": "E_y = R_H J_x B_z, \\qquad R_H = \\frac{1}{n q}",
+      "meaning": "Linear relation between transverse Hall field, current density, and magnetic field in steady state ($J_y = 0$); holds for a single isotropic carrier band with constant $\\tau$, giving $R_H = -1/(ne)$ for electrons and $+1/(pe)$ for holes.",
+      "vars": [
+       [
+        "E_y",
+        "Transverse Hall electric field",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "R_H",
+        "Hall coefficient",
+        "\\mathrm{m^3\\cdot C^{-1}}"
+       ],
+       [
+        "J_x",
+        "Longitudinal current density",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "B_z",
+        "Perpendicular magnetic field",
+        "\\mathrm{T}"
+       ],
+       [
+        "n",
+        "Carrier number density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "q",
+        "Carrier charge ($-e$ or $+e$)",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Hall Voltage",
+      "tex": "V_H = E_y w = \\frac{R_H I B_z}{t}",
+      "meaning": "Transverse voltage across strip width $w$ (defined as $V(-y) - V(+y) = E_y w$); width $w$ cancels out and $V_H$ scales inversely with sample thickness $t$.",
+      "vars": [
+       [
+        "V_H",
+        "Hall voltage",
+        "\\mathrm{V}"
+       ],
+       [
+        "w",
+        "Strip width",
+        "\\mathrm{m}"
+       ],
+       [
+        "I",
+        "Total current",
+        "\\mathrm{A}"
+       ],
+       [
+        "t",
+        "Strip thickness",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Hall Angle & Hall Mobility",
+      "tex": "\\tan\\theta_H = \\frac{E_y}{E_x} = R_H \\sigma B_z = \\omega_c \\tau, \\qquad \\mu_H = |R_H|\\sigma",
+      "meaning": "Tilt angle $\\theta_H$ of the total electric field relative to the current equals $\\omega_c\\tau$ (with $\\omega_c = qB_z/m^*$); combining $R_H$ with $\\sigma$ yields the Hall mobility $\\mu_H$.",
+      "vars": [
+       [
+        "\\theta_H",
+        "Hall angle",
+        "\\mathrm{rad}"
+       ],
+       [
+        "E_x",
+        "Longitudinal electric field",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "\\sigma",
+        "Electrical conductivity",
+        "\\mathrm{S\\cdot m^{-1}}"
+       ],
+       [
+        "\\omega_c",
+        "Cyclotron angular frequency",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\tau",
+        "Transport relaxation time",
+        "\\mathrm{s}"
+       ],
+       [
+        "\\mu_H",
+        "Hall mobility",
+        "\\mathrm{m^2\\cdot V^{-1}\\cdot s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Weak-Field Two-Carrier Hall Coefficient",
+      "tex": "R_H = \\frac{p \\mu_h^2 - n \\mu_e^2}{e (p \\mu_h + n \\mu_e)^2}",
+      "meaning": "Hall coefficient when electrons and holes coexist in the weak-field regime ($\\omega_c\\tau \\ll 1$); higher-mobility carriers dominate through the $\\mu^2$ weighting, explaining positive $R_H$ in polyvalent metals and bipolar semiconductors.",
+      "vars": [
+       [
+        "n, p",
+        "Electron and hole densities",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "\\mu_e, \\mu_h",
+        "Electron and hole mobilities",
+        "\\mathrm{m^2\\cdot V^{-1}\\cdot s^{-1}}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the steady-state Drude equation of motion in crossed electric and magnetic fields: $m^*\\frac{d\\mathbf{v}}{dt} = q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) - \\frac{m^*\\mathbf{v}}{\\tau} = 0$.",
+     "Take $\\mathbf{B} = (0, 0, B_z)$ and separate the $x$ and $y$ components: $q E_x + q v_y B_z = \\frac{m^* v_x}{\\tau}$ and $q E_y - q v_x B_z = \\frac{m^* v_y}{\\tau}$.",
+     "Impose the open-circuit transverse steady-state condition $J_y = n q v_y = 0$, which forces $v_y = 0$.",
+     "Substitute $v_y = 0$ into the $y$-component equation to obtain $E_y = v_x B_z$ (while the $x$-component yields $E_x = m^* v_x/(q\\tau) = J_x/\\sigma$, showing zero magnetoresistance in this single-carrier model).",
+     "Insert $v_x = J_x / (nq)$ from $J_x = n q v_x$ to get $E_y = \\frac{J_x B_z}{nq}$, identifying the Hall coefficient $R_H = \\frac{E_y}{J_x B_z} = \\frac{1}{nq}$.",
+     "Combine $J_x = I/(wt)$ with $V_H = E_y w$ to cancel $w$ and obtain the measurable Hall voltage $V_H = \\frac{R_H I B_z}{t}$."
+    ],
+    "example": "Consider a copper (Cu) strip of thickness $t = 0.10\\ \\mathrm{mm} = 1.0 \\times 10^{-4}\\ \\mathrm{m}$ ($n = 8.47 \\times 10^{28}\\ \\mathrm{m^{-3}}$) carrying $I = 10\\ \\mathrm{A}$ in $B_z = 1.0\\ \\mathrm{T}$. The free-electron Hall coefficient is $R_H = -\\frac{1}{ne} = -\\frac{1}{(8.47 \\times 10^{28}\\ \\mathrm{m^{-3}})(1.602 \\times 10^{-19}\\ \\mathrm{C})} = -7.37 \\times 10^{-11}\\ \\mathrm{m^3/C}$ (experimental Cu at $300\\ \\mathrm{K}$ gives $-5.5 \\times 10^{-11}\\ \\mathrm{m^3/C}$ due to its non-spherical necked Fermi surface). The resulting Hall voltage is tiny: $V_H = \\frac{R_H I B_z}{t} = \\frac{(-7.37 \\times 10^{-11})(10)(1.0)}{1.0 \\times 10^{-4}} = -7.4\\ \\mathrm{\\mu V}$. By contrast, an n-type Si strip of the same thickness ($n = 1.0 \\times 10^{22}\\ \\mathrm{m^{-3}}$) carrying only $I = 1.0\\ \\mathrm{mA}$ at $B_z = 1.0\\ \\mathrm{T}$ has $R_H = -6.24 \\times 10^{-4}\\ \\mathrm{m^3/C}$ and $V_H = -6.2\\ \\mathrm{mV}$—nearly a thousand times larger even at $10^4$ times smaller current.",
+    "numbers": "Room-temperature $R_H$ (in $10^{-10}\\ \\mathrm{m^3\\cdot C^{-1}}$): Na $-2.50$, Cu $-0.55$, Al $-0.35$ (reverses to $+1.0$ at high field), Zn $+0.33$, Be $+2.44$; doped semiconductors ($n \\sim 10^{21}\\text{--}10^{24}\\ \\mathrm{m^{-3}}$) span $|R_H| \\sim 10^{-5}\\text{--}10^{-2}\\ \\mathrm{m^3\\cdot C^{-1}}$.",
+    "history": "In 1879, Johns Hopkins graduate student Edwin H. Hall measured the transverse voltage across a gold leaf while testing Maxwell's assertion that magnetic forces act on the conductor rather than the current itself—18 years before J. J. Thomson discovered the electron. Positive Hall coefficients in metals such as Zn and Be remained a major puzzle until Peierls and Heisenberg explained hole conduction via band theory (1929–1931); a century later, Klaus von Klitzing's discovery of the integer quantum Hall effect (1980) launched modern topological condensed-matter physics.",
+    "applications": "Hall measurements (such as the van der Pauw technique) are the standard laboratory and fab method for determining semiconductor doping type, carrier density, and mobility. Semiconductor Hall probes (InSb, GaAs, Si) power gaussmeters, brushless motor commutation, automotive speed sensors, and non-contact current clamps.",
+    "misconceptions": [
+     "Misconception: Magnetic fields push electrons and holes to opposite edges of a Hall bar. Correction: For a fixed current $J_x$ and field $B_z$, electrons and holes drift in opposite directions and carry opposite charges, so the Lorentz force $q(\\mathbf{v}\\times\\mathbf{B})$ pushes both toward the exact same edge; the resulting voltage reverses sign because their charges are opposite.",
+     "Misconception: In steady state, carriers curve continuously into the side walls. Correction: Sideways deflection happens only during a brief transient; once the Hall field $E_y = v_x B_z$ builds up, the net transverse force vanishes and carriers drift straight along the channel.",
+     "Misconception: A positive Hall coefficient means positively charged atomic nuclei are flowing through the crystal. Correction: Ions remain bound to lattice sites; positive $R_H$ arises from hole-like quasiparticles near the top of a nearly filled electronic energy band."
+    ],
+    "quiz": [
+     {
+      "q": "For a single-carrier conductor carrying current along $+x$ in a magnetic field along $+z$, what does the sign of the Hall coefficient $R_H = E_y/(J_x B_z)$ tell you?",
+      "options": [
+       "The sign of the dominant charge carriers ($R_H < 0$ for electrons, $R_H > 0$ for holes)",
+       "Whether the conductor is ferromagnetic or diamagnetic",
+       "Only the sign of the effective mass, independent of charge",
+       "The direction of any transverse temperature gradient"
+      ],
+      "answer": 0,
+      "explain": "Because $R_H = 1/(nq)$, the sign of $R_H$ directly gives the charge sign $q$ of the dominant carriers, distinguishing n-type from p-type conduction."
+     },
+     {
+      "q": "Why do commercial Hall-effect magnetic sensors use doped semiconductors (such as InSb, GaAs, or Si) rather than copper?",
+      "options": [
+       "Semiconductors have a much higher carrier density $n$, boosting $V_H$",
+       "Copper has an identically zero Hall coefficient",
+       "Semiconductors have a much lower carrier density $n$, producing a far larger $|R_H| = 1/(ne)$ and Hall voltage $V_H$",
+       "Magnetic fields cannot penetrate copper strips"
+      ],
+      "answer": 2,
+      "explain": "Since $V_H = I B_z / (n q t)$ is inversely proportional to $n$, copper's huge density ($\\sim 10^{29}\\ \\mathrm{m^{-3}}$) yields microvolt signals, whereas semiconductors give millivolt-to-volt outputs."
+     },
+     {
+      "q": "Metals such as Zn, Be, and Cd exhibit a positive Hall coefficient ($R_H > 0$) at room temperature. What is the physical explanation?",
+      "options": [
+       "Positively charged metal ions drift freely under the applied electric field",
+       "Band structure creates hole-like Fermi surface pockets whose contribution dominates the Hall response",
+       "The magnetic field flips the intrinsic charge of conduction electrons",
+       "Thermal phonons carry positive electric charge"
+      ],
+      "answer": 1,
+      "explain": "In polyvalent metals, the Fermi surface crosses Brillouin-zone boundaries, creating both electron and hole pockets; when hole pockets dominate the Hall conductivity, $R_H$ becomes positive."
+     }
+    ]
+   }
+  },
+  "plasmons": {
+   "zh": {
+    "summary": "金属中的传导电子气相对于正离子背景可做集体纵向振荡（等离子体振荡，其量子称为等离激元），这一响应决定了金属在频率低于等离子体频率 $\\omega_p$ 时强烈反射光、高于 $\\omega_p$ 时变为透明的光学特性。",
+    "analogy": "可以把金属中的自由电子海想象成装在刚性盆子（正离子背景）里的一整盆果冻：如果你轻轻推一下果冻再松手，整盆果冻会以固有频率 $\\omega_p$ 来回集体晃动；当外界晃动频率低于固有频率时，果冻能及时跟上并把外部扰动“顶”回去（光被全反射）；但当外界抖动太快（$\\omega > \\omega_p$）时，果冻因为惯性来不及响应，扰动就直接穿透过去（金属变透明）。不过，这一果冻类比只抓住了自由电子气，忽略了束缚内层电子（如铜和金的 $d$ 带电子）的带间吸收，因此无法解释为何铜呈红色、金呈黄色。",
+    "principle": [
+     "在匀胶模型（jellium model）下，若将整个传导电子气相对于均匀正离子背景整体刚性平移距离 $x$，样品两端表面便出现面电荷密度 $\\pm n e x$，在体内产生均匀恢复电场 $E = n e x / \\varepsilon_0$。电子在库仑恢复力作用下以固有等离子体频率 $\\omega_p = \\sqrt{n e^2 / (\\varepsilon_0 m)}$ 做无色散的集体纵向振荡（电荷密度波），其能量量子 $\\hbar\\omega_p$ 称为体等离激元（bulk plasmon）。",
+     "当频率为 $\\omega$ 的横电磁波入射到金属表面时，交变电场驱动自由电子做受迫阻尼振荡，给出德鲁德相对介电函数 $\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$（其中阻尼率 $\\gamma = 1/\\tau$）。在高频无碰撞极限（$\\omega\\tau \\gg 1$）下，$\\varepsilon(\\omega) \\approx 1 - \\omega_p^2/\\omega^2$，代入麦克斯韦方程得到横波色散关系 $\\omega^2 = \\omega_p^2 + c^2 k^2$。",
+     "在交互动画中拖动入射光频率 $\\omega/\\omega_p$、载流子密度 $n$ 与阻尼率 $\\gamma$ 滑块，可以直接看到光学响应的突变：当 $\\omega < \\omega_p$ 时，$\\varepsilon(\\omega) < 0$，波矢 $k$ 为纯虚数，电磁波在金属内呈指数衰减（消逝波，趋肤/穿透深度 $\\delta \\sim c/\\omega_p \\sim 10\\text{--}30\\ \\mathrm{nm}$），正入射反射率 $R = |(\\sqrt{\\varepsilon}-1)/(\\sqrt{\\varepsilon}+1)|^2$ 在无损时达到 $100\\%$（有限 $\\gamma$ 时略低于 $1$），这就是金属呈现银白光泽的原因；当 $\\omega > \\omega_p$ 时，$\\varepsilon(\\omega) > 0$，波矢变为实数，金属突然对紫外光透明！而在 $\\omega = \\omega_p$ 处 $\\varepsilon(\\omega_p) = 0$，对应纵波（$\\nabla\\cdot\\mathbf{E} \\neq 0, \\mathbf{B}=0$）的体等离激元激发；在金属–真空界面处，满足 $\\varepsilon(\\omega) = -1$ 时还会出现频率为 $\\omega_{\\mathrm{sp}} = \\omega_p/\\sqrt{2}$ 的表面等离激元。",
+     "简单自由电子德鲁德模型在两类真实物理效应处失效：其一，在贵金属 Cu、Au 中，满 $d$ 带到费米面以上 $s/p$ 带的带间跃迁分别在 $\\sim 2.1\\ \\mathrm{eV}$ 与 $\\sim 2.4\\ \\mathrm{eV}$ 吸收蓝紫光，使反射率在可见光短波端提前跌落，从而赋予铜红棕色、金黄色的外观，尽管它们的自由电子 $\\hbar\\omega_p \\approx 9\\text{--}11\\ \\mathrm{eV}$ 远在紫外区；银（Ag）的 $d$ 带较深（$\\sim 3.9\\ \\mathrm{eV}$），故在整个可见光区保持银白高反射。其二，在有限波矢 $k$ 下，电子费米压导致等离激元具有玻姆–格罗斯（Bohm–Gross）色散 $\\omega^2(k) \\approx \\omega_p^2 + \\frac{3}{5}v_F^2 k^2$，当 $k$ 足够大时等离激元会衰变为单粒子电子–空穴对激发（朗道阻尼）。"
+    ],
+    "equations": [
+     {
+      "name": "体等离子体频率",
+      "tex": "\\omega_p = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m}}",
+      "meaning": "自由电子气集体纵向振荡的固有角频率；计入离子实极化背景 $\\varepsilon_\\infty$ 与光学有效质量 $m^*$ 时修正为 $\\tilde{\\omega}_p = \\sqrt{n e^2/(\\varepsilon_0 \\varepsilon_\\infty m^*)}$。",
+      "vars": [
+       [
+        "\\omega_p",
+        "体等离子体角频率",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "n",
+        "传导电子数密度",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "e",
+        "元电荷",
+        "\\mathrm{C}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\mathrm{F\\cdot m^{-1}}"
+       ],
+       [
+        "m",
+        "电子质量",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "德鲁德介电函数",
+      "tex": "\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i \\gamma \\omega} \\xrightarrow{\\omega\\tau \\gg 1} 1 - \\frac{\\omega_p^2}{\\omega^2}",
+      "meaning": "金属自由电子气对交变电场的相对介电响应；忽略带间跃迁与空间色散（长波极限 $k \\to 0$），$\\gamma = 1/\\tau$ 为散射阻尼率。",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "相对复介电函数",
+        "1"
+       ],
+       [
+        "\\omega",
+        "电磁波角频率",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\gamma",
+        "散射阻尼率（$1/\\tau$）",
+        "\\mathrm{s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "横电磁波色散与正入射反射率",
+      "tex": "\\omega^2 = \\omega_p^2 + c^2 k^2, \\qquad R(\\omega) = \\left|\\frac{\\sqrt{\\varepsilon(\\omega)} - 1}{\\sqrt{\\varepsilon(\\omega)} + 1}\\right|^2",
+      "meaning": "无损自由电子金属中的光波色散（存在截止频率 $\\omega_p$）与金属–真空界面的菲涅耳正入射反射率。",
+      "vars": [
+       [
+        "c",
+        "真空光速",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "k",
+        "电磁波波矢",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "R(\\omega)",
+        "正入射能量反射率",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "表面等离激元频率",
+      "tex": "\\omega_{\\mathrm{sp}} = \\frac{\\omega_p}{\\sqrt{2}}",
+      "meaning": "无损自由电子金属与真空界面在静电极限下满足 $\\varepsilon(\\omega_{\\mathrm{sp}}) = -1$ 时的表面电荷密度集体振荡频率。",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{sp}}",
+        "表面等离激元角频率",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\omega_p",
+        "体等离子体角频率",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在谐变电场 $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$ 下，写出自由电子的受迫阻尼运动方程：$m\\ddot{\\mathbf{r}} + m\\gamma\\dot{\\mathbf{r}} = -e\\mathbf{E}(t)$，其中 $\\gamma = 1/\\tau$。",
+     "设位移 $\\mathbf{r}(t) = \\mathbf{r}_0 e^{-i\\omega t}$，解得稳态复振幅：$\\mathbf{r}(\\omega) = \\frac{e}{m(\\omega^2 + i\\gamma\\omega)}\\mathbf{E}(\\omega)$。",
+     "计算宏观电极化强度 $\\mathbf{P} = -n e \\mathbf{r} = -\\frac{n e^2}{m(\\omega^2 + i\\gamma\\omega)}\\mathbf{E}$。",
+     "由电位移矢量 $\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E}$，得到相对介电函数 $\\varepsilon(\\omega) = 1 - \\frac{n e^2}{\\varepsilon_0 m(\\omega^2 + i\\gamma\\omega)} = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$，其中 $\\omega_p^2 = \\frac{n e^2}{\\varepsilon_0 m}$。",
+     "对非磁性介质中的横电磁波（$\\mathbf{k}\\cdot\\mathbf{E} = 0$），由麦克斯韦波动方程得 $c^2 k^2 = \\omega^2 \\varepsilon(\\omega)$；在无损极限 $\\gamma \\to 0$ 下化为 $c^2 k^2 = \\omega^2 - \\omega_p^2$，即 $\\omega^2 = \\omega_p^2 + c^2 k^2$。",
+     "由此可见：当 $\\omega < \\omega_p$ 时 $k^2 < 0$，光波在金属内指数衰减且 $R = 1$；当 $\\omega > \\omega_p$ 时 $k$ 为实数，光波可传播；当 $\\varepsilon(\\omega_p) = 0$ 时允许存在满足 $\\mathbf{D} = \\varepsilon_0\\varepsilon\\mathbf{E} = 0$ 但 $\\mathbf{E} \\neq 0$ 的纵向等离子体振荡。"
+    ],
+    "example": "碱金属钠（Na）是最接近自由电子气的典型金属，其传导电子密度 $n = 2.65 \\times 10^{28}\\ \\mathrm{m^{-3}}$。取自由电子质量 $m_e = 9.109 \\times 10^{-31}\\ \\mathrm{kg}$，计算体等离子体频率：$\\omega_p = \\sqrt{\\frac{(2.65 \\times 10^{28})(1.602 \\times 10^{-19})^2}{(8.854 \\times 10^{-12})(9.109 \\times 10^{-31})}} = 9.18 \\times 10^{15}\\ \\mathrm{rad/s}$。对应等离激元量子能量 $\\hbar\\omega_p = (6.582 \\times 10^{-16}\\ \\mathrm{eV\\cdot s})(9.18 \\times 10^{15}\\ \\mathrm{rad/s}) = 6.05\\ \\mathrm{eV}$，截止波长 $\\lambda_p = \\frac{2\\pi c}{\\omega_p} = 205\\ \\mathrm{nm}$（深紫外区）。实验测得钠薄膜在 $\\lambda \\approx 210\\ \\mathrm{nm}$（$\\sim 5.9\\ \\mathrm{eV}$）附近开始对紫外光透明，电子能量损失谱（EELS）测得体等离激元峰约 $5.7\\ \\mathrm{eV}$，与自由电子估算极为吻合（微小红移源于离子实极化与有效质量修正）。",
+    "numbers": "典型金属 $\\hbar\\omega_p$ 与紫外截止波长：Cs $3.4\\ \\mathrm{eV}$ ($360\\ \\mathrm{nm}$)、K $3.9\\ \\mathrm{eV}$ ($315\\ \\mathrm{nm}$)、Na $5.9\\ \\mathrm{eV}$ ($210\\ \\mathrm{nm}$)、Al $15.3\\ \\mathrm{eV}$ ($81\\ \\mathrm{nm}$)；掺杂半导体中 $n \\sim 10^{24}\\ \\mathrm{m^{-3}}$，$\\omega_p$ 落在红外甚至太赫兹波段。",
+    "history": "1929年，汤克斯（Tonks）与朗缪尔（Langmuir）在电离气体中命名了等离子体振荡；1933年，伍德（R. W. Wood）实验发现碱金属薄膜对紫外光透明，同年齐纳（Zener）用 $\\omega_p$ 给出解释。1951–1953年，玻姆（Bohm）与派因斯（Pines）建立了固体中电子气集体振荡的量子理论并命名“等离激元（plasmon）”；1957年，里奇（R. H. Ritchie）预言了表面等离激元，随后鲍威尔与斯旺（1959年）在铝和镁的电子能量损失谱中直接观测到了体与表面等离激元损失峰。",
+    "applications": "表面等离激元共振（SPR）对界面折射率极其敏感，广泛用于无标记生物分子传感器与纳米光子学；金属纳米颗粒的局域表面等离激元（LSPR）可实现突破衍射极限的光场局域增强，驱动表面增强拉曼散射（SERS）、彩色滤光与光热治疗，而金属镀层的高反射性也用于激光反射镜与红外隔热玻璃。",
+    "misconceptions": [
+     "误区：等离激元是一种横电磁波（光子），可以直接用垂直入射的普通平面光波在光滑金属体内激发。纠正：体等离激元是纵向电荷密度波（$\\mathbf{k} \\parallel \\mathbf{E}$），而真空中的光是横波（$\\mathbf{k} \\perp \\mathbf{E}$），在光滑界面正入射时两者无法耦合；激发体等离激元通常需用快电子束（EELS）或斜入射 p 偏振光在薄膜中实现。",
+     "误区：金属之所以闪亮是因为表面电子吸收光后又随机向各方向重新发射。纠正：金属高反射并非吸收–再发射的荧光过程，而是相干的集体屏蔽响应——在 $\\omega < \\omega_p$ 时复折射率近似纯虚数，电磁波无法在体内传播而发生相干镜面反射。",
+     "误区：所有金属在可见光区都像银一样无色，只有表面氧化层才会让铜和金呈现颜色。纠正：铜的红色与金的黄色是其体相能带结构的本征光学性质，源于满 $d$ 带到费米面以上的带间跃迁吸收了蓝紫光。"
+    ],
+    "quiz": [
+     {
+      "q": "按无损德鲁德介电函数 $\\varepsilon(\\omega) = 1 - \\omega_p^2/\\omega^2$，自由电子金属对频率为 $\\omega$ 的电磁波呈现怎样的光学响应？",
+      "options": [
+       "$\\omega < \\omega_p$ 时透明，$\\omega > \\omega_p$ 时强反射",
+       "$\\omega < \\omega_p$ 时强反射（波在体内呈消逝衰减），$\\omega > \\omega_p$ 时变为透明（波可传播）",
+       "在所有频率下都完全吸收光能",
+       "仅在 $\\omega = \\omega_p$ 单一频率点透明"
+      ],
+      "answer": 1,
+      "explain": "当 $\\omega < \\omega_p$ 时 $\\varepsilon < 0$，波矢 $k$ 为纯虚数，电磁波无法传播而被反射；当 $\\omega > \\omega_p$ 时 $\\varepsilon > 0$，$k$ 为实数，金属变为透明。"
+     },
+     {
+      "q": "什么是固体中的体等离激元（bulk plasmon）？",
+      "options": [
+       "囚禁在两面反射镜之间的横电磁驻波",
+       "围绕单个杂质离子运动的束缚电子",
+       "传导电子气相对于正离子背景在频率 $\\omega_p$ 处做集体纵向振荡的能量量子",
+       "仅由晶格正离子参与的声学振动量子"
+      ],
+      "answer": 2,
+      "explain": "等离激元是电子气相对正离子背景集体纵向电荷密度振荡的量子，能量为 $\\hbar\\omega_p$。"
+     },
+     {
+      "q": "铜（Cu）和金（Au）的自由电子等离子体能量都在紫外区（$9\\text{--}11\\ \\mathrm{eV}$），为何它们在可见光下呈现红色和黄色而非银白色？",
+      "options": [
+       "它们的传导电子密度比钠低两个数量级",
+       "满 $d$ 带到费米面以上电子态的带间跃迁吸收了蓝紫光，降低了可见光短波端的反射率",
+       "相对论多普勒效应使所有反射光发生红移",
+       "表面氧化膜完全决定了它们的颜色"
+      ],
+      "answer": 1,
+      "explain": "Cu 和 Au 的 $d$ 带顶距费米面仅约 $2.1\\text{--}2.4\\ \\mathrm{eV}$，可见光中的蓝紫光子激发 $d \\to s/p$ 带间吸收，使反射光偏红或偏黄。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The conduction electron gas in a metal supports collective longitudinal charge oscillations (plasmons) at the plasma frequency $\\omega_p$, governing why metals strongly reflect light below $\\omega_p$ and turn transparent above $\\omega_p$.",
+    "analogy": "Picture the conduction electrons as a slab of jelly sitting in a rigid tray of positive ions. Give the jelly a nudge and it sloshes back and forth collectively at a natural frequency $\\omega_p$. If you shake it slowly ($\\omega < \\omega_p$), the jelly easily keeps up and screens out the push (light is reflected); shake it faster than $\\omega_p$, and inertia prevents it from responding in time, letting the disturbance pass straight through (the metal turns transparent). This jelly picture breaks down when bound inner-shell electrons—such as the $d$-band electrons in Cu and Au—absorb light via interband transitions, which is why copper is reddish and gold is yellow.",
+    "principle": [
+     "In the jellium model, rigidly displacing the entire conduction electron gas by $x$ relative to the fixed positive ion background creates surface charges $\\pm n e x$ and a uniform restoring electric field $E = n e x / \\varepsilon_0$. Driven by this long-range Coulomb restoring force, the electron gas oscillates longitudinally at the bulk plasma frequency $\\omega_p = \\sqrt{n e^2 / (\\varepsilon_0 m)}$; one quantum of this collective density wave, with energy $\\hbar\\omega_p$, is a bulk plasmon.",
+     "When a transverse electromagnetic wave of angular frequency $\\omega$ strikes the metal, its oscillating electric field drives damped forced motion of the conduction electrons, yielding the Drude dielectric function $\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$ (with damping rate $\\gamma = 1/\\tau$). In the high-frequency collisionless limit ($\\omega\\tau \\gg 1$), $\\varepsilon(\\omega) \\approx 1 - \\omega_p^2/\\omega^2$, and Maxwell's equations give the transverse wave dispersion $\\omega^2 = \\omega_p^2 + c^2 k^2$.",
+     "Moving the frequency $\\omega/\\omega_p$, carrier density $n$, and damping $\\gamma$ sliders in the interactive animation highlights three regimes: for $\\omega < \\omega_p$, $\\varepsilon(\\omega) < 0$, making $k$ purely imaginary—the wave decays evanescently inside the metal over a penetration depth $\\delta \\sim c/\\omega_p \\sim 10\\text{--}30\\ \\mathrm{nm}$ and normal-incidence reflectivity $R = |(\\sqrt{\\varepsilon}-1)/(\\sqrt{\\varepsilon}+1)|^2$ reaches $100\\%$ in the lossless limit (explaining metallic luster). Above $\\omega_p$, $\\varepsilon(\\omega) > 0$, $k$ becomes real, and the metal abruptly turns transparent in the ultraviolet! Right at $\\varepsilon(\\omega_p) = 0$, longitudinal bulk plasmons ($\\nabla\\cdot\\mathbf{E} \\neq 0$, $\\mathbf{B} = 0$) exist, while at a metal–vacuum interface the condition $\\varepsilon(\\omega) = -1$ supports surface plasmons at $\\omega_{\\mathrm{sp}} = \\omega_p/\\sqrt{2}$.",
+     "The simple free-electron Drude dielectric function fails in two key regimes. First, interband transitions from filled $d$-bands to states above $E_F$ absorb blue and violet photons in Cu ($\\sim 2.1\\ \\mathrm{eV}$) and Au ($\\sim 2.4\\ \\mathrm{eV}$), cutting their reflectivity at the short-wavelength end of the visible spectrum even though their free-electron $\\hbar\\omega_p \\approx 9\\text{--}11\\ \\mathrm{eV}$ lies deep in the UV; in Ag the $d$-band sits deeper ($\\sim 3.9\\ \\mathrm{eV}$), keeping silver neutral across the visible range. Second, at finite wavevector $k$, electron Fermi pressure produces Bohm–Gross dispersion $\\omega^2(k) \\approx \\omega_p^2 + \\frac{3}{5}v_F^2 k^2$, and at sufficiently large $k$ plasmons decay into single electron–hole excitations (Landau damping)."
+    ],
+    "equations": [
+     {
+      "name": "Bulk Plasma Frequency",
+      "tex": "\\omega_p = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m}}",
+      "meaning": "Natural angular frequency of collective longitudinal electron-gas oscillations; modified to $\\tilde{\\omega}_p = \\sqrt{n e^2 / (\\varepsilon_0 \\varepsilon_\\infty m^*)}$ when ion-core polarizability $\\varepsilon_\\infty$ and optical effective mass $m^*$ are included.",
+      "vars": [
+       [
+        "\\omega_p",
+        "Bulk plasma angular frequency",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "n",
+        "Conduction electron density",
+        "\\mathrm{m^{-3}}"
+       ],
+       [
+        "e",
+        "Elementary charge",
+        "\\mathrm{C}"
+       ],
+       [
+        "\\varepsilon_0",
+        "Vacuum permittivity",
+        "\\mathrm{F\\cdot m^{-1}}"
+       ],
+       [
+        "m",
+        "Electron mass",
+        "\\mathrm{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Drude Dielectric Function",
+      "tex": "\\varepsilon(\\omega) = 1 - \\frac{\\omega_p^2}{\\omega^2 + i \\gamma \\omega} \\xrightarrow{\\omega\\tau \\gg 1} 1 - \\frac{\\omega_p^2}{\\omega^2}",
+      "meaning": "Relative complex permittivity of a free-electron metal in the long-wavelength limit ($k \\to 0$); neglects interband transitions and spatial dispersion, with scattering rate $\\gamma = 1/\\tau$.",
+      "vars": [
+       [
+        "\\varepsilon(\\omega)",
+        "Relative complex dielectric function",
+        "1"
+       ],
+       [
+        "\\omega",
+        "Optical angular frequency",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\gamma",
+        "Damping rate ($1/\\tau$)",
+        "\\mathrm{s^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Transverse Dispersion & Normal Reflectivity",
+      "tex": "\\omega^2 = \\omega_p^2 + c^2 k^2, \\qquad R(\\omega) = \\left|\\frac{\\sqrt{\\varepsilon(\\omega)} - 1}{\\sqrt{\\varepsilon(\\omega)} + 1}\\right|^2",
+      "meaning": "Electromagnetic dispersion relation in a lossless free-electron metal (showing a cutoff at $\\omega_p$) and Fresnel power reflectivity at normal incidence from vacuum.",
+      "vars": [
+       [
+        "c",
+        "Speed of light in vacuum",
+        "\\mathrm{m\\cdot s^{-1}}"
+       ],
+       [
+        "k",
+        "Wavevector magnitude",
+        "\\mathrm{m^{-1}}"
+       ],
+       [
+        "R(\\omega)",
+        "Normal-incidence power reflectivity",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Surface Plasmon Frequency",
+      "tex": "\\omega_{\\mathrm{sp}} = \\frac{\\omega_p}{\\sqrt{2}}",
+      "meaning": "Electrostatic-limit frequency of collective charge oscillations bound to a flat lossless metal–vacuum interface, obtained from $\\varepsilon(\\omega_{\\mathrm{sp}}) = -1$.",
+      "vars": [
+       [
+        "\\omega_{\\mathrm{sp}}",
+        "Surface plasmon angular frequency",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ],
+       [
+        "\\omega_p",
+        "Bulk plasma angular frequency",
+        "\\mathrm{rad\\cdot s^{-1}}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the equation of motion for a free electron driven by a harmonic electric field $\\mathbf{E}(t) = \\mathbf{E}_0 e^{-i\\omega t}$ with scattering rate $\\gamma = 1/\\tau$: $m\\ddot{\\mathbf{r}} + m\\gamma\\dot{\\mathbf{r}} = -e\\mathbf{E}(t)$.",
+     "Substitute the steady-state harmonic ansatz $\\mathbf{r}(t) = \\mathbf{r}_0 e^{-i\\omega t}$ to obtain $\\mathbf{r}(\\omega) = \\frac{e}{m(\\omega^2 + i\\gamma\\omega)}\\mathbf{E}(\\omega)$.",
+     "Evaluate the macroscopic polarization $\\mathbf{P} = -n e \\mathbf{r} = -\\frac{n e^2}{m(\\omega^2 + i\\gamma\\omega)}\\mathbf{E}$.",
+     "Insert $\\mathbf{P}$ into $\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P} = \\varepsilon_0\\varepsilon(\\omega)\\mathbf{E}$ to find $\\varepsilon(\\omega) = 1 - \\frac{n e^2}{\\varepsilon_0 m(\\omega^2 + i\\gamma\\omega)} = 1 - \\frac{\\omega_p^2}{\\omega^2 + i\\gamma\\omega}$, defining $\\omega_p^2 = \\frac{n e^2}{\\varepsilon_0 m}$.",
+     "From Maxwell's equations for a transverse wave ($\\mathbf{k}\\cdot\\mathbf{E} = 0$) in a non-magnetic medium, $c^2 k^2 = \\omega^2 \\varepsilon(\\omega)$; in the collisionless limit $\\gamma \\to 0$ this yields $\\omega^2 = \\omega_p^2 + c^2 k^2$.",
+     "Consequently, for $\\omega < \\omega_p$, $k^2 < 0$ gives evanescent decay and $R = 1$; for $\\omega > \\omega_p$, $k$ is real and waves propagate; and at $\\varepsilon(\\omega_p) = 0$, longitudinal oscillations with $\\mathbf{D} = 0$ but $\\mathbf{E} \\neq 0$ are sustained."
+    ],
+    "example": "Sodium (Na) closely approximates a free-electron metal, with $n = 2.65 \\times 10^{28}\\ \\mathrm{m^{-3}}$ and $m \\approx m_e = 9.109 \\times 10^{-31}\\ \\mathrm{kg}$. Its bulk plasma frequency is $\\omega_p = \\sqrt{\\frac{(2.65 \\times 10^{28})(1.602 \\times 10^{-19})^2}{(8.854 \\times 10^{-12})(9.109 \\times 10^{-31})}} = 9.18 \\times 10^{15}\\ \\mathrm{rad/s}$. This corresponds to a plasmon quantum $\\hbar\\omega_p = (6.582 \\times 10^{-16}\\ \\mathrm{eV\\cdot s})(9.18 \\times 10^{15}\\ \\mathrm{rad/s}) = 6.05\\ \\mathrm{eV}$ and cutoff wavelength $\\lambda_p = \\frac{2\\pi c}{\\omega_p} = 205\\ \\mathrm{nm}$ in the deep ultraviolet. Experimentally, thin Na films become transparent near $\\lambda \\approx 210\\ \\mathrm{nm}$ ($5.9\\ \\mathrm{eV}$), and electron energy-loss spectroscopy (EELS) measures a bulk plasmon peak near $5.7\\ \\mathrm{eV}$, with the slight redshift caused by core polarization and effective-mass renormalization.",
+    "numbers": "Typical $\\hbar\\omega_p$ and UV cutoff wavelengths: Cs $3.4\\ \\mathrm{eV}$ ($360\\ \\mathrm{nm}$), K $3.9\\ \\mathrm{eV}$ ($315\\ \\mathrm{nm}$), Na $5.9\\ \\mathrm{eV}$ ($210\\ \\mathrm{nm}$), Al $15.3\\ \\mathrm{eV}$ ($81\\ \\mathrm{nm}$); doped semiconductors ($n \\sim 10^{24}\\ \\mathrm{m^{-3}}$) place $\\omega_p$ in the infrared or terahertz range.",
+    "history": "Tonks and Langmuir coined the term 'plasma' oscillations for ionized gases in 1929; R. W. Wood observed ultraviolet transparency in alkali metals in 1933, which Clarence Zener explained using $\\omega_p$ the same year. David Bohm and David Pines developed the quantum theory of collective 'plasmons' in solids (1951–1953), Rufus Ritchie predicted surface plasmons in 1957, and Powell and Swan confirmed both bulk and surface plasmon losses in Al and Mg using EELS in 1959.",
+    "applications": "Surface plasmon resonance (SPR) provides ultrasensitive, label-free biosensing of molecular binding at gold surfaces; localized surface plasmons in metal nanoparticles concentrate light below the diffraction limit for surface-enhanced Raman spectroscopy (SERS), nanophotonics, and photothermal therapy, while metallic reflection underpins mirrors and low-emissivity coatings.",
+    "misconceptions": [
+     "Misconception: Bulk plasmons are transverse light waves that can be excited directly by shining normal-incidence light onto a flat metal. Correction: Bulk plasmons are longitudinal charge-density waves ($\\mathbf{k} \\parallel \\mathbf{E}$), whereas light in vacuum is transverse ($\\mathbf{k} \\perp \\mathbf{E}$); exciting bulk plasmons requires fast electrons (EELS) or oblique p-polarized light in thin films.",
+     "Misconception: Metals shine because surface electrons absorb incoming photons and re-emit them randomly. Correction: Metallic reflection is a coherent screening response: for $\\omega < \\omega_p$, the refractive index is nearly purely imaginary, preventing propagation into the bulk and producing specular reflection without true absorption–re-emission.",
+     "Misconception: All clean metals are silver-colored, and copper or gold only look colored because of surface oxides. Correction: The reddish hue of Cu and yellow hue of Au are intrinsic bulk band-structure effects caused by $d$-to-$s/p$ interband absorption of blue and violet light."
+    ],
+    "quiz": [
+     {
+      "q": "According to the lossless Drude dielectric function $\\varepsilon(\\omega) = 1 - \\omega_p^2/\\omega^2$, how does a free-electron metal respond to light of frequency $\\omega$?",
+      "options": [
+       "Transparent for $\\omega < \\omega_p$ and reflective for $\\omega > \\omega_p$",
+       "Reflective for $\\omega < \\omega_p$ (evanescent wave) and transparent for $\\omega > \\omega_p$ (propagating wave)",
+       "Completely absorbing at all optical frequencies",
+       "Transparent only at the single frequency $\\omega = \\omega_p$"
+      ],
+      "answer": 1,
+      "explain": "Below $\\omega_p$, $\\varepsilon < 0$ yields an imaginary wavevector (evanescent decay and reflection); above $\\omega_p$, $\\varepsilon > 0$ allows propagating waves and transparency."
+     },
+     {
+      "q": "What is a bulk plasmon in a metal?",
+      "options": [
+       "A transverse electromagnetic standing wave between two mirrors",
+       "A single electron orbiting an impurity ion",
+       "A quantized collective longitudinal oscillation of the conduction electron gas against the positive ion background at $\\omega_p$",
+       "A vibrational quantum of the positive ion lattice alone"
+      ],
+      "answer": 2,
+      "explain": "A bulk plasmon is the energy quantum $\\hbar\\omega_p$ of collective longitudinal charge-density oscillations of the electron gas relative to the neutralizing positive background."
+     },
+     {
+      "q": "Why are copper and gold reddish and yellow even though their free-electron plasma energies lie deep in the ultraviolet ($\\hbar\\omega_p \\sim 9\\text{--}11\\ \\mathrm{eV}$)?",
+      "options": [
+       "Their conduction electron densities are 100 times lower than sodium's",
+       "Interband optical transitions from filled $d$-bands to states above $E_F$ absorb blue and violet light, lowering reflectivity at the short-wavelength end of the visible spectrum",
+       "Relativistic Doppler shifts redden all reflected light",
+       "Surface oxide layers completely dictate their color"
+      ],
+      "answer": 1,
+      "explain": "In Cu and Au, filled $d$-bands lie only $\\sim 2.1\\text{--}2.4\\ \\mathrm{eV}$ below $E_F$, so blue/violet photons are absorbed by $d \\to s/p$ interband transitions, leaving reflected light enriched in red and yellow."
+     }
+    ]
+   }
+  },
+  "work_function": {
+   "zh": {
+    "summary": "功函数 $\\Phi = E_{\\mathrm{vac}} - E_F$ 是将费米能级上的电子移出金属表面到局域真空能级所需的最小功，它通过热激发翻越势垒（热电子发射）或强电场下量子隧穿（场致发射）决定电子发射电流。",
+    "analogy": "把金属内的自由电子想象成深井里的水，费米能级就是水面，而井口边缘高出水面的距离就是功函数 $\\Phi$。要把水取出井外有两种截然不同的方式：热电子发射相当于把井水烧沸，让极少数高速水分子直接跃过井口；场致发射则相当于把井壁削薄成一层纸并向外倾斜，即便水温很低，量子力学中的“水分子”也能直接穿墙渗出。这一类比忽略了井口本身的微观结构——真实金属表面电子云向外溢出形成的表面偶极层会改变“井口高度”，使同一块单晶的不同晶面具有不同的功函数。",
+    "principle": [
+     "金属中的传导电子被限制在势阱内，将处于费米能级 $E_F$ 的电子移到刚离开表面（远大于原子间距 $\\sim\\mathrm{nm}$、但远小于晶面宏观尺寸）的局域真空能级 $E_{\\mathrm{vac}}$ 所需的最小热力学功称为功函数（或逸出功）$\\Phi = E_{\\mathrm{vac}} - E_F$。功函数既包含体相化学势，也包含表面偶极层贡献：由于电子波函数会轻微溢出正离子实边界进入真空，在表面形成外负内正的双电层，抬高了电子逸出势垒。原子密排程度越高的晶面，电子溢出的偶极矩越大、功函数越高（斯莫卢霍夫斯基平滑效应），因此单晶的 $\\Phi$ 显著依赖晶面取向（如钨 W(110) 约 $5.25\\ \\mathrm{eV}$，而 W(100) 约 $4.63\\ \\mathrm{eV}$）；吸附电正性碱金属（如 Cs）则会形成反向偶极层，大幅降低 $\\Phi$。",
+     "在高温下（但仍满足 $k_B T \\ll \\Phi$），费米–狄拉克分布的高能玻尔兹曼尾中，法向动能超过 $E_F + \\Phi$ 的电子可以翻越表面势垒逸出，形成热电子发射。将法向通量对速度空间积分，即得理查森–杜什曼（Richardson–Dushman）定律 $J = A_0 T^2 e^{-\\Phi/(k_B T)}$，其中普适理查森常数 $A_0 = 4\\pi m_e e k_B^2 / h^3 \\approx 1.20 \\times 10^6\\ \\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}$。实际金属由于表面势垒的量子反射、能带各向异性及 $\\Phi(T)$ 随温度微变，表观前置因子常为 $(0.5\\text{--}1)A_0$。",
+     "在表面施加向外抽取电子的电场 $\\mathcal{E}$ 时，势能曲线 $U(z) = E_{\\mathrm{vac}} - \\frac{e^2}{16\\pi\\varepsilon_0 z} - e\\mathcal{E}z$（含镜像电荷吸引势）会向下弯曲。中等电场（$\\sim 10^6\\text{--}10^8\\ \\mathrm{V/m}$）下，势垒峰值降低 $\\Delta\\Phi_S = \\sqrt{e^3\\mathcal{E}/(4\\pi\\varepsilon_0)}$，增强热电子发射，即肖特基（Schottky）效应。",
+     "在交互动画中分别拉动温度 $T$、功函数 $\\Phi$ 与外电场 $\\mathcal{E}$ 滑块，可以看到两种机制的清晰切换：升高 $T$ 或降低 $\\Phi$ 时，费米分布尾部迅速抬升，热电子发射呈指数暴增；当冷阴极尖端处的电场增强到 $\\mathcal{E} \\sim 10^9\\text{--}10^{10}\\ \\mathrm{V/m}$（$1\\text{--}10\\ \\mathrm{V/nm}$）时，三角形势垒宽度被压薄至 $\\sim 1\\ \\mathrm{nm}$，即使在低温（$T \\to 0$）下，费米面附近的电子也会通过量子隧穿直接穿透势垒，遵循福勒–诺德海姆（Fowler–Nordheim）定律，且在 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的图像上呈现直线特征。需要注意的是，极高电流下空间电荷效应（Child–Langmuir 限制）和尖端焦耳热会限制简单单电子模型的适用性。"
+    ],
+    "equations": [
+     {
+      "name": "功函数定义",
+      "tex": "\\Phi = E_{\\mathrm{vac}} - E_F",
+      "meaning": "将电子从费米能级移至刚离开特定晶面外的局域真空能级所需的最小功；依赖体相电子结构及具体晶面的表面偶极层。",
+      "vars": [
+       [
+        "\\Phi",
+        "功函数（逸出功）",
+        "\\mathrm{J\\ (\\text{常用}\\ eV)}"
+       ],
+       [
+        "E_{\\mathrm{vac}}",
+        "局域真空能级",
+        "\\mathrm{J\\ (eV)}"
+       ],
+       [
+        "E_F",
+        "费米能级",
+        "\\mathrm{J\\ (eV)}"
+       ]
+      ]
+     },
+     {
+      "name": "理查森–杜什曼热电子发射定律",
+      "tex": "J = A_0 T^2 \\exp\\left(-\\frac{\\Phi}{k_B T}\\right), \\qquad A_0 = \\frac{4\\pi m_e e k_B^2}{h^3}",
+      "meaning": "自由电子金属在零外场、无量子反射且 $\\Phi \\gg k_B T$ 条件下的热电子发射电流密度；实际阴极需乘以透射因子 $(1-\\bar{r})$。",
+      "vars": [
+       [
+        "J",
+        "热电子发射电流密度",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "A_0",
+        "普适理查森常数（$1.202 \\times 10^6$）",
+        "\\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "\\mathrm{J\\cdot s}"
+       ]
+      ]
+     },
+     {
+      "name": "肖特基势垒降低",
+      "tex": "\\Delta\\Phi_S = \\sqrt{\\frac{e^3 \\mathcal{E}}{4\\pi \\varepsilon_0}}",
+      "meaning": "镜像电荷势与外抽取电场 $\\mathcal{E}$ 叠加导致表面势垒峰值下降的幅度，热电子发射中有效功函数变为 $\\Phi_{\\mathrm{eff}} = \\Phi - \\Delta\\Phi_S$。",
+      "vars": [
+       [
+        "\\Delta\\Phi_S",
+        "肖特基势垒降低量",
+        "\\mathrm{J\\ (eV)}"
+       ],
+       [
+        "\\mathcal{E}",
+        "表面外电场强度",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "\\varepsilon_0",
+        "真空介电常数",
+        "\\mathrm{F\\cdot m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "福勒–诺德海姆场致发射定律",
+      "tex": "J_{\\mathrm{FN}} = \\frac{e^3 \\mathcal{E}^2}{8\\pi h \\Phi}\\exp\\left(-\\frac{4\\sqrt{2m_e}\\,\\Phi^{3/2}}{3\\hbar e \\mathcal{E}}\\right)",
+      "meaning": "强电场下通过三角形表面势垒的 WKB 量子隧穿电流密度（$T \\approx 0$ 极限）；考虑镜像势圆化势垒顶时，指数与前置因子需引入诺德海姆修正函数 $v(y)$、$t(y)$。",
+      "vars": [
+       [
+        "J_{\\mathrm{FN}}",
+        "场致发射电流密度",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "m_e",
+        "电子质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\mathrm{J\\cdot s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对热电子发射，自由电子在速度空间的状态密度（含自旋简并度 $2$）为 $2(m_e/h)^3$，法向（$z$ 向）溢出电流密度为 $J = e \\int_{v_{z,\\min}}^{\\infty} dv_z \\int_{-\\infty}^{\\infty} dv_x \\int_{-\\infty}^{\\infty} dv_y\\, v_z \\cdot 2\\left(\\frac{m_e}{h}\\right)^3 f(E)$，其中 $\\frac{1}{2}m_e v_{z,\\min}^2 = E_F + \\Phi$。",
+     "因溢出电子能量满足 $E - E_F \\ge \\Phi \\gg k_B T$，将费米–狄拉克分布近似为玻尔兹曼尾：$f(E) \\approx \\exp\\left(-\\frac{E - E_F}{k_B T}\\right) = e^{E_F/(k_B T)} e^{-m_e(v_x^2 + v_y^2 + v_z^2)/(2k_B T)}$。",
+     "先对横向速度 $v_x, v_y$ 做高斯积分：$\\int_{-\\infty}^{\\infty} e^{-m_e v_x^2/(2k_B T)} dv_x = \\sqrt{\\frac{2\\pi k_B T}{m_e}}$，两维乘积给出 $\\frac{2\\pi k_B T}{m_e}$。",
+     "再对法向速度积分：$\\int_{v_{z,\\min}}^{\\infty} v_z e^{-m_e v_z^2/(2k_B T)} dv_z = \\frac{k_B T}{m_e} e^{-(E_F + \\Phi)/(k_B T)}$。",
+     "将所有因子相乘，$e^{E_F/(k_B T)}$ 与 $e^{-E_F/(k_B T)}$ 抵消，即得理查森–杜什曼定律：$J = \\frac{4\\pi m_e e k_B^2}{h^3} T^2 e^{-\\Phi/(k_B T)} = A_0 T^2 e^{-\\Phi/(k_B T)}$。",
+     "对强电场冷阴极场致发射，费米能级处电子面临三角形势垒 $U(z) - E_F = \\Phi - e\\mathcal{E}z$（转折点 $z_0 = \\Phi/(e\\mathcal{E})$），其 WKB 隧穿指数为 $-2\\int_0^{z_0} \\sqrt{\\frac{2m_e}{\\hbar^2}(\\Phi - e\\mathcal{E}z)}\\,dz = -\\frac{4\\sqrt{2m_e}\\,\\Phi^{3/2}}{3\\hbar e \\mathcal{E}}$，对费米面以下电子能级积分即得福勒–诺德海姆公式。"
+    ],
+    "example": "考虑一根功函数 $\\Phi = 4.55\\ \\mathrm{eV}$ 的钨（W）灯丝，在 $T = 2500\\ \\mathrm{K}$ 下工作（零强场）。此时 $k_B T = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(2500\\ \\mathrm{K}) = 0.2154\\ \\mathrm{eV}$，指数比值 $\\Phi/(k_B T) = 21.12$，$e^{-21.12} = 6.72 \\times 10^{-10}$。代入 $A_0 = 1.202 \\times 10^6\\ \\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}$ 得热发射电流密度 $J = (1.202 \\times 10^6)(2500)^2(6.72 \\times 10^{-10}) \\approx 5.0 \\times 10^3\\ \\mathrm{A/m^2} = 0.50\\ \\mathrm{A/cm^2}$。作为对比，在冷钨针尖施加 $\\mathcal{E} = 4.0 \\times 10^9\\ \\mathrm{V/m}$（$4\\ \\mathrm{V/nm}$），利用标准福勒–诺德海姆常数 $a = 1.54 \\times 10^{-6}\\ \\mathrm{A\\cdot eV\\cdot V^{-2}}$、$b = 6.83 \\times 10^9\\ \\mathrm{V\\cdot m^{-1}\\cdot eV^{-3/2}}$，无镜像修正时指数项为 $b\\Phi^{3/2}/\\mathcal{E} = 6.83 \\times 9.71 / 4.0 = 16.57$，给出 $J_{\\mathrm{FN}} \\approx 3.4 \\times 10^5\\ \\mathrm{A/m^2}$（$34\\ \\mathrm{A/cm^2}$）；若计入镜像势对势垒的圆化修正，实际场发射电流还要高出两个数量级以上。",
+    "numbers": "典型金属功函数 $\\Phi$：Cs $2.14\\ \\mathrm{eV}$、Na $2.36\\ \\mathrm{eV}$、Al $4.28\\ \\mathrm{eV}$、Cu $4.65\\ \\mathrm{eV}$、W $4.55\\ \\mathrm{eV}$、Pt $5.65\\ \\mathrm{eV}$；$A_0 = 120.2\\ \\mathrm{A\\cdot cm^{-2}\\cdot K^{-2}}$；显著场致发射所需局域电场 $\\mathcal{E} \\sim 3\\text{--}6\\ \\mathrm{V/nm}$。",
+    "history": "1901年，理查森（O. W. Richardson）首次导出热电子发射公式（早期基于经典统计得到 $T^{1/2}$ 前置因子），1923年杜什曼（Dushman）与1928年索末菲用量子统计确立了普适的 $T^2$ 定律，理查森凭此获1928年诺贝尔物理学奖。1914年肖特基提出电场降垒理论；1928年福勒（Fowler）与诺德海姆（Nordheim）用新生的波动力学首次成功解释了冷阴极场致发射，成为量子隧穿效应在固体物理中的里程碑验证。",
+    "applications": "热电子与场发射阴极是电子显微镜（SEM/TEM，特别是高亮度冷场发射与肖特基电子枪）、X 射线管、真空微波管与同步辐射电子枪的核心；功函数匹配直接决定金属–半导体肖特基接触势垒与场效应管栅极阈值电压，而针尖量子隧穿正是扫描隧道显微镜（STM）的工作基础。",
+    "misconceptions": [
+     "误区：功函数是纯体相材料常数，同一纯金属的所有表面都具有完全相同的功函数。纠正：功函数强烈依赖表面偶极层，因此同一单晶的不同晶面（以及有无表面吸附物）功函数可相差超过 $0.5\\text{--}1\\ \\mathrm{eV}$。",
+     "误区：场致发射是因为强电场把金属表面加热到极高温度使电子沸腾逸出。纠正：场致发射本质上是量子隧穿效应，即便在液氦低温下也能发生；电场的作用是把表面势垒拉薄至纳米尺度，让费米面电子直接穿垒而出。",
+     "误区：只要把灯丝温度提高一倍，热电子发射电流就大致增大为原来的四倍（按 $T^2$ 关系）。纠正：因 $\\Phi \\gg k_B T$，电流由指数因子 $e^{-\\Phi/(k_B T)}$ 绝对主导；例如钨丝从 $1500\\ \\mathrm{K}$ 升至 $3000\\ \\mathrm{K}$，$T^2$ 只增至 $4$ 倍，而指数项激增逾 $10^7$ 倍。"
+    ],
+    "quiz": [
+     {
+      "q": "同一块钨（W）单晶的不同晶面（如 W(110) 与 W(100)）为何具有不同的功函数 $\\Phi$？",
+      "options": [
+       "体相费米能级 $E_F$ 沿不同晶向取不同数值",
+       "不同晶面的原子密排度不同，导致电子云向外溢出形成的表面偶极层强度不同",
+       "远离晶体的绝对真空能级依赖晶面方向",
+       "电子有效质量在不同表面发生突变"
+      ],
+      "answer": 1,
+      "explain": "体相费米能级在平衡晶体中是统一的，功函数的晶面各向异性源于表面电子溢出所形成的表面偶极层势阶。"
+     },
+     {
+      "q": "在理查森–杜什曼定律 $J = A_0 T^2 e^{-\\Phi/(k_B T)}$ 中，当温度 $T$ 变化时，哪一项对热电子发射电流的剧烈增长起决定性作用？",
+      "options": [
+       "前置因子 $T^2$",
+       "普适理查森常数 $A_0$",
+       "玻尔兹曼指数因子 $e^{-\\Phi/(k_B T)}$（因 $\\Phi \\gg k_B T$）",
+       "金属灯丝的长度与直径"
+      ],
+      "answer": 2,
+      "explain": "由于金属功函数通常在数电子伏量级，远大于热能 $k_B T$（约 $0.1\\text{--}0.25\\ \\mathrm{eV}$），指数项对温度的敏感度远超 $T^2$ 前置因子。"
+     },
+     {
+      "q": "室温下（$k_B T \\ll \\Phi$）冷阴极场致发射（福勒–诺德海姆发射）是如何将电子从金属中拉出的？",
+      "options": [
+       "极强电场（$\\sim 10^9\\ \\mathrm{V/m}$）将真空势垒压弯成极薄的三角形势垒，使费米面附近电子发生量子隧穿",
+       "强电场将针尖瞬时加热至熔点以上产生热发射",
+       "环境光光子将电子激发到真空能级以上",
+       "外电场把整个体相金属的费米能级抬高到真空能级之上"
+      ],
+      "answer": 0,
+      "explain": "场致发射依靠强外电场把表面势垒变薄到纳米级，使处于费米能级附近的电子无需热激发即可通过量子力学隧穿效应进入真空。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The work function $\\Phi = E_{\\mathrm{vac}} - E_F$ is the minimum work needed to extract an electron from the Fermi level to the local vacuum level just outside a surface, controlling electron emission via thermal activation over the barrier (thermionic emission) or quantum tunneling through it under strong fields (field emission).",
+    "analogy": "Think of conduction electrons as water sitting inside a deep well, with the water surface at the Fermi level and the rim height above the surface equal to the work function $\\Phi$. There are two ways to extract water: thermionic emission boils the water so the most energetic droplets leap over the rim, whereas field emission tilts and shaves the well wall paper-thin so quantum-mechanical water seeps straight through the wall even when cold. What this picture leaves out is that the rim height itself depends on atomic-scale surface structure: electrons spilling slightly past the outermost ions create a surface dipole layer, so different crystal faces of the same metal have different work functions.",
+    "principle": [
+     "Conduction electrons are bound inside a metal, and the work function $\\Phi = E_{\\mathrm{vac}} - E_F$ is the minimum thermodynamic work required to move an electron from the bulk Fermi level $E_F$ to a point just outside the surface (far compared with atomic spacing $\\sim\\mathrm{nm}$, yet close compared with the facet dimensions). Because $\\Phi$ includes both the bulk chemical potential and an electrostatic step from the surface dipole layer (formed as electron wavefunctions spill slightly into vacuum beyond the positive ion cores), $\\Phi$ is face-dependent. Closely packed faces exhibit stronger outward dipole barriers and higher work functions (Smoluchowski smoothing)—for example, W(110) has $\\Phi \\approx 5.25\\ \\mathrm{eV}$ versus $\\approx 4.63\\ \\mathrm{eV}$ on W(100)—while adsorbing electropositive alkali atoms like Cs reverses the dipole and slashes $\\Phi$ down to $\\sim 1.5\\text{--}2.0\\ \\mathrm{eV}$.",
+     "At elevated temperatures (still with $k_B T \\ll \\Phi$), electrons in the high-energy Boltzmann tail of the Fermi–Dirac distribution whose normal kinetic energy exceeds $E_F + \\Phi$ escape over the barrier. Integrating the outward flux gives the Richardson–Dushman law $J = A_0 T^2 e^{-\\Phi/(k_B T)}$, where the universal Richardson constant is $A_0 = 4\\pi m_e e k_B^2 / h^3 \\approx 1.20 \\times 10^6\\ \\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}$. Real cathodes typically show an effective prefactor $(0.5\\text{--}1)A_0$ owing to quantum reflection at the surface barrier, band-structure effects, and mild temperature dependence of $\\Phi$.",
+     "Applying an extracting electric field $\\mathcal{E}$ bends the exterior potential downward as $U(z) = E_{\\mathrm{vac}} - \\frac{e^2}{16\\pi\\varepsilon_0 z} - e\\mathcal{E}z$, including the classical image-charge attraction. At moderate fields ($10^6\\text{--}10^8\\ \\mathrm{V/m}$), the barrier peak drops by the Schottky lowering $\\Delta\\Phi_S = \\sqrt{e^3\\mathcal{E}/(4\\pi\\varepsilon_0)}$, enhancing thermionic emission.",
+     "Sweeping temperature $T$, work function $\\Phi$, and electric field $\\mathcal{E}$ in the interactive animation cleanly separates the two emission regimes: raising $T$ or lowering $\\Phi$ dramatically lifts the Boltzmann tail and drives exponential thermionic emission; cranking $\\mathcal{E}$ up to $\\sim 10^9\\text{--}10^{10}\\ \\mathrm{V/m}$ ($1\\text{--}10\\ \\mathrm{V/nm}$, achieved at sharp tips) thins the triangular barrier to $\\sim 1\\ \\mathrm{nm}$ so electrons right at $E_F$ quantum-mechanically tunnel straight into vacuum even at $T \\to 0$ (Fowler–Nordheim emission, giving a straight line when plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$). At very high currents, space-charge buildup (Child–Langmuir limit) and resistive heating cause deviations from these single-electron laws."
+    ],
+    "equations": [
+     {
+      "name": "Work Function Definition",
+      "tex": "\\Phi = E_{\\mathrm{vac}} - E_F",
+      "meaning": "Minimum energy to remove an electron from the Fermi level to the local vacuum level outside a specific crystal face; sensitive to both bulk electronic structure and the surface dipole layer.",
+      "vars": [
+       [
+        "\\Phi",
+        "Work function",
+        "\\mathrm{J\\ (\\text{or}\\ eV)}"
+       ],
+       [
+        "E_{\\mathrm{vac}}",
+        "Local vacuum level",
+        "\\mathrm{J\\ (eV)}"
+       ],
+       [
+        "E_F",
+        "Fermi level",
+        "\\mathrm{J\\ (eV)}"
+       ]
+      ]
+     },
+     {
+      "name": "Richardson–Dushman Law",
+      "tex": "J = A_0 T^2 \\exp\\left(-\\frac{\\Phi}{k_B T}\\right), \\qquad A_0 = \\frac{4\\pi m_e e k_B^2}{h^3}",
+      "meaning": "Thermionic emission current density from a free-electron metal in zero field for $\\Phi \\gg k_B T$ without barrier reflection; real surfaces include a transmission factor $(1 - \\bar{r})$.",
+      "vars": [
+       [
+        "J",
+        "Thermionic current density",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "A_0",
+        "Universal Richardson constant ($1.202 \\times 10^6$)",
+        "\\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J\\cdot K^{-1}}"
+       ],
+       [
+        "h",
+        "Planck constant",
+        "\\mathrm{J\\cdot s}"
+       ]
+      ]
+     },
+     {
+      "name": "Schottky Barrier Lowering",
+      "tex": "\\Delta\\Phi_S = \\sqrt{\\frac{e^3 \\mathcal{E}}{4\\pi \\varepsilon_0}}",
+      "meaning": "Reduction in the surface barrier height produced by the combined image-charge potential and external extracting field $\\mathcal{E}$, giving $\\Phi_{\\mathrm{eff}} = \\Phi - \\Delta\\Phi_S$.",
+      "vars": [
+       [
+        "\\Delta\\Phi_S",
+        "Schottky barrier lowering",
+        "\\mathrm{J\\ (eV)}"
+       ],
+       [
+        "\\mathcal{E}",
+        "Surface electric field",
+        "\\mathrm{V\\cdot m^{-1}}"
+       ],
+       [
+        "\\varepsilon_0",
+        "Vacuum permittivity",
+        "\\mathrm{F\\cdot m^{-1}}"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler–Nordheim Field Emission Law",
+      "tex": "J_{\\mathrm{FN}} = \\frac{e^3 \\mathcal{E}^2}{8\\pi h \\Phi}\\exp\\left(-\\frac{4\\sqrt{2m_e}\\,\\Phi^{3/2}}{3\\hbar e \\mathcal{E}}\\right)",
+      "meaning": "WKB quantum-tunneling current density through an idealized triangular barrier at low temperature ($T \\approx 0$); including image-charge barrier rounding introduces the Nordheim correction factors $v(y)$ and $t(y)$.",
+      "vars": [
+       [
+        "J_{\\mathrm{FN}}",
+        "Field-emission current density",
+        "\\mathrm{A\\cdot m^{-2}}"
+       ],
+       [
+        "m_e",
+        "Electron mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\mathrm{J\\cdot s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For thermionic emission, the velocity-space density of states (including spin degeneracy $2$) is $2(m_e/h)^3$; the outward current density normal to the surface ($z$-direction) is $J = e \\int_{v_{z,\\min}}^{\\infty} dv_z \\int_{-\\infty}^{\\infty} dv_x \\int_{-\\infty}^{\\infty} dv_y\\, v_z \\cdot 2\\left(\\frac{m_e}{h}\\right)^3 f(E)$, where $\\frac{1}{2}m_e v_{z,\\min}^2 = E_F + \\Phi$.",
+     "Since escaping electrons satisfy $E - E_F \\ge \\Phi \\gg k_B T$, approximate the Fermi–Dirac distribution by its Boltzmann tail: $f(E) \\approx \\exp\\left(-\\frac{E - E_F}{k_B T}\\right) = e^{E_F/(k_B T)} e^{-m_e(v_x^2 + v_y^2 + v_z^2)/(2k_B T)}$.",
+     "Evaluate the two transverse Gaussian integrals: $\\int_{-\\infty}^{\\infty} e^{-m_e v_x^2/(2k_B T)} dv_x = \\sqrt{\\frac{2\\pi k_B T}{m_e}}$, giving $\\frac{2\\pi k_B T}{m_e}$ from $v_x$ and $v_y$ together.",
+     "Integrate over the normal velocity: $\\int_{v_{z,\\min}}^{\\infty} v_z e^{-m_e v_z^2/(2k_B T)} dv_z = \\frac{k_B T}{m_e} e^{-(E_F + \\Phi)/(k_B T)}$.",
+     "Multiply all factors so $e^{E_F/(k_B T)}$ and $e^{-E_F/(k_B T)}$ cancel, yielding the Richardson–Dushman law $J = \\frac{4\\pi m_e e k_B^2}{h^3} T^2 e^{-\\Phi/(k_B T)} = A_0 T^2 e^{-\\Phi/(k_B T)}$.",
+     "For cold field emission, an electron at $E_F$ sees a triangular barrier $U(z) - E_F = \\Phi - e\\mathcal{E}z$ up to the turning point $z_0 = \\Phi/(e\\mathcal{E})$; its WKB tunneling exponent is $-2\\int_0^{z_0} \\sqrt{\\frac{2m_e}{\\hbar^2}(\\Phi - e\\mathcal{E}z)}\\,dz = -\\frac{4\\sqrt{2m_e}\\,\\Phi^{3/2}}{3\\hbar e \\mathcal{E}}$, and integrating over occupied states near $E_F$ produces the Fowler–Nordheim equation."
+    ],
+    "example": "Consider a tungsten (W) filament with $\\Phi = 4.55\\ \\mathrm{eV}$ heated to $T = 2500\\ \\mathrm{K}$ in zero strong field. Here $k_B T = (8.617 \\times 10^{-5}\\ \\mathrm{eV/K})(2500\\ \\mathrm{K}) = 0.2154\\ \\mathrm{eV}$, so $\\Phi/(k_B T) = 21.12$ and $e^{-21.12} = 6.72 \\times 10^{-10}$. With $A_0 = 1.202 \\times 10^6\\ \\mathrm{A\\cdot m^{-2}\\cdot K^{-2}}$, the thermionic current density is $J = (1.202 \\times 10^6)(2500)^2(6.72 \\times 10^{-10}) \\approx 5.0 \\times 10^3\\ \\mathrm{A/m^2} = 0.50\\ \\mathrm{A/cm^2}$. By contrast, applying $\\mathcal{E} = 4.0 \\times 10^9\\ \\mathrm{V/m}$ ($4\\ \\mathrm{V/nm}$) to a sharp cold W tip gives an uncorrected Fowler–Nordheim exponent $b\\Phi^{3/2}/\\mathcal{E} = (6.83 \\times 10^9)(9.71)/(4.0 \\times 10^9) = 16.57$ and $J_{\\mathrm{FN}} \\approx 3.4 \\times 10^5\\ \\mathrm{A/m^2}$ ($34\\ \\mathrm{A/cm^2}$, using $a = 1.54 \\times 10^{-6}\\ \\mathrm{A\\cdot eV\\cdot V^{-2}}$); accounting for image-force rounding of the barrier boosts the actual field-emission current by more than two additional orders of magnitude.",
+    "numbers": "Typical metal work functions $\\Phi$: Cs $2.14\\ \\mathrm{eV}$, Na $2.36\\ \\mathrm{eV}$, Al $4.28\\ \\mathrm{eV}$, Cu $4.65\\ \\mathrm{eV}$, W $4.55\\ \\mathrm{eV}$, Pt $5.65\\ \\mathrm{eV}$; $A_0 = 120.2\\ \\mathrm{A\\cdot cm^{-2}\\cdot K^{-2}}$; onset of measurable field emission occurs at local fields $\\mathcal{E} \\sim 3\\text{--}6\\ \\mathrm{V/nm}$.",
+    "history": "Owen Willans Richardson derived the first thermionic emission law in 1901 (initially with a classical $T^{1/2}$ prefactor); Saul Dushman (1923) and Arnold Sommerfeld (1928) established the quantum $T^2$ law with the universal constant $A_0$, and Richardson won the 1928 Nobel Prize in Physics. Walter Schottky derived electric-field barrier lowering in 1914, and in 1928 Ralph Fowler and Lothar Nordheim explained cold field emission as quantum tunneling—one of the earliest quantitative triumphs of wave mechanics in solids.",
+    "applications": "Thermionic, Schottky, and cold field-emission cathodes serve as electron sources in scanning and transmission electron microscopes (SEM/TEM), X-ray tubes, microwave vacuum tubes, and accelerators. Work-function engineering sets Schottky-barrier heights and MOSFET gate threshold voltages, while controlled vacuum tunneling between a sharp tip and a surface is the operating principle of scanning tunneling microscopy (STM).",
+    "misconceptions": [
+     "Misconception: Work function is a purely bulk material constant identical for every surface of a pure metal. Correction: Because the surface dipole layer depends on atomic packing and adsorbates, different crystal faces of the same single crystal can differ in $\\Phi$ by $0.5\\text{--}1\\ \\mathrm{eV}$ or more.",
+     "Misconception: Field emission works by using the strong electric field to heat the tip until electrons boil off. Correction: Field emission is pure quantum mechanical tunneling through a field-thinned barrier and operates even at cryogenic temperatures.",
+     "Misconception: Doubling a filament's temperature roughly quadruples thermionic emission current because of the $T^2$ prefactor. Correction: Since $\\Phi \\gg k_B T$, the exponential factor $e^{-\\Phi/(k_B T)}$ completely dominates; raising tungsten from $1500\\ \\mathrm{K}$ to $3000\\ \\mathrm{K}$ increases $T^2$ by $4\\times$ while boosting the exponential factor by more than $10^7\\times$."
+    ],
+    "quiz": [
+     {
+      "q": "Why do different crystal faces of the same single-crystal metal (such as W(110) and W(100)) have different work functions $\\Phi$?",
+      "options": [
+       "The bulk Fermi level $E_F$ has different values along different crystal axes",
+       "Atomic packing density differs by facet, altering electron spill-out and the strength of the surface dipole layer",
+       "The vacuum energy far from the crystal depends on orientation",
+       "The free electron mass changes at different surfaces"
+      ],
+      "answer": 1,
+      "explain": "In equilibrium the bulk Fermi level is uniform throughout the crystal; facet-to-facet variations in $\\Phi$ arise from differences in the surface dipole potential step."
+     },
+     {
+      "q": "In the Richardson–Dushman equation $J = A_0 T^2 e^{-\\Phi/(k_B T)}$, which factor overwhelmingly governs how steeply thermionic emission rises with temperature $T$?",
+      "options": [
+       "The $T^2$ prefactor",
+       "The universal constant $A_0$",
+       "The Boltzmann exponential factor $e^{-\\Phi/(k_B T)}$ because $\\Phi \\gg k_B T$",
+       "The length and diameter of the filament"
+      ],
+      "answer": 2,
+      "explain": "Because metal work functions are several electronvolts while $k_B T$ is only $\\sim 0.1\\text{--}0.25\\ \\mathrm{eV}$ even at incandescent temperatures, the exponential Boltzmann factor completely dominates the temperature sensitivity."
+     },
+     {
+      "q": "How does cold field emission (Fowler–Nordheim emission) extract electrons from a metal at room temperature ($k_B T \\ll \\Phi$)?",
+      "options": [
+       "A strong electric field ($\\sim 10^9\\ \\mathrm{V/m}$) tilts the vacuum potential into a nanometer-thin triangular barrier through which electrons near $E_F$ quantum-mechanically tunnel",
+       "The electric field melts the tip to induce thermionic emission",
+       "Ambient light photons excite electrons above the vacuum level",
+       "The external field lifts the bulk Fermi level above the vacuum level everywhere inside the metal"
+      ],
+      "answer": 0,
+      "explain": "Strong electric fields narrow the surface potential barrier to $\\sim 1\\ \\mathrm{nm}$, enabling electrons at the Fermi level to tunnel quantum-mechanically into vacuum without thermal activation."
+     }
+    ]
+   }
+  }
+ }
+}

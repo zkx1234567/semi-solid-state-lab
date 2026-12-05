@@ -1,0 +1,1274 @@
+{
+ "topic": {
+  "point_defects": {
+   "zh": {
+    "summary": "在任何非零温度下，晶格中产生空位或间隙原子虽然消耗能量，但巨大的构型熵增使自由能降低，因此热平衡晶体必然含有指数依赖温度的点缺陷。",
+    "analogy": "把完整晶体想象成一座坐满观众的礼堂：让几个人站起来离开座位（产生空位）需要付出一点“说服成本”，但如果允许极少数座位空出来，空位在成千上万个座位中的排列组合数会呈天文数字暴增，系统的“混乱自由度”大幅提高。不过这个类比有两个局限：真实晶体里的空位还会引起周围晶格弹性弛豫并改变振动频率（振动熵），且离子晶体中移走一个离子还必须顾及整体电中性。",
+    "principle": [
+     "理想晶体具有严格的周期平移对称性，但在绝对零度以上的任何温度 $T>0$，绝对完美的晶体在热力学上都是不稳定的。系统在恒温恒容下追求的是亥姆霍兹自由能 $F = U - TS$ 最小（恒温恒压下为吉布斯自由能 $G = H - TS$），而非内能 $U$ 最小。在 $N$ 个格点中引入少量空位 $n$ 时，能量代价线性增长（$\\Delta U = n E_v$），而构型熵 $S_{\\mathrm{conf}} = k_B \\ln W$ 的斜率 $\\partial S_{\\mathrm{conf}}/\\partial n \\approx -k_B \\ln(n/N)$ 在 $n \\to 0$ 时发散到正无穷。因此只要 $T>0$，自由能曲线的极小值一定落在某个非零平衡浓度 $n_{\\mathrm{eq}} > 0$ 处。",
+     "单质金属和共价晶体中最基本的本征点缺陷是**肖特基空位**（Schottky defect）：原子迁移到晶体表面或位错等“源/汇”处，在体内留下一个空位。在离子晶体（如 $\\mathrm{NaCl}$、$\\mathrm{KCl}$）中，为了保持宏观电中性，不能单独产生阳离子或阴离子空位，必须成对产生等量的阳离子空位和阴离子空位（肖特基缺陷对）。另一类重要本征点缺陷是**弗仑克尔缺陷**（Frenkel defect）：一个离子离开正常格点，挤入晶格间隙位置，同时形成一个空位和一个间隙离子。哪种缺陷占主导取决于晶格几何与离子尺寸：像 $\\mathrm{NaCl}$ 这类密排程度较高、阴阳离子半径相近的晶体以肖特基对为主；而 $\\mathrm{AgCl}$、$\\mathrm{AgBr}$ 中 $\\mathrm{Ag}^+$ 半径小且极化率高，容易挤入间隙，因而弗仑克尔缺陷占主导。",
+     "在交互动画中拖动**温度 $T$** 和**缺陷形成能 $E_v$（或 $E_p, E_I$）**滑块时，你可以观察到平衡缺陷浓度随 $T$ 呈极陡峭的阿伦尼乌斯（Arrhenius）指数上升：低温下晶格几乎完美，接近熔点时缺陷分数才跃升到 $10^{-5}\\text{--}10^{-4}$ 量级；而在相同温度下，只需把形成能略微调高，空位数量就会骤降几个数量级。切换肖特基对与弗仑克尔模型，还能直观看到指数分母中多出的因子 $2$ 如何减缓温度上升时的斜率（半对数图 $\\ln(n/N)$ 对 $1/T$ 的斜率为 $-E_v/k_B$ 或 $-E_p/2k_B$）。",
+     "上述经典统计推导采用了多项理想化近似：（1）**稀缺陷、无相互作用近似**（$n \\ll N$），忽略了空位团簇化（双空位）以及离子晶体中带电缺陷间的库仑相互作用（德拜-休克尔屏蔽）；（2）仅计入构型熵而忽略了缺陷周围晶格软化带来的**振动熵变** $\\Delta S_{\\mathrm{vib}}$——计入后会乘上一个数量级为 $1\\text{--}10$ 的前置因子 $\\exp(\\Delta S_{\\mathrm{vib}}/k_B)$；（3）假设晶体始终处于**热平衡**。实际上，快速淬火会把高温下的大量空位“冻结”在低温晶体中；此外，离子晶体中极微量的异价杂质（如 $\\mathrm{NaCl}$ 中掺入百万分之一的 $\\mathrm{Ca}^{2+}$）会为了电中性被迫引入等量 $\\mathrm{Na}^+$ 空位，在低温下完全压倒热激发的本征空位。"
+    ],
+    "equations": [
+     {
+      "name": "单原子晶体肖特基空位平衡浓度",
+      "tex": "\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_v}{k_B T}\\right)",
+      "meaning": "单质晶体在热平衡下的空位分数，呈指数依赖温度。成立条件：稀缺陷近似 $n \\ll N$，忽略缺陷间相互作用与振动熵修正（完整形式带前置因子 $A = \\exp(\\Delta S_{\\mathrm{vib}}/k_B)$）。",
+      "vars": [
+       [
+        "n",
+        "平衡空位数",
+        "无量纲"
+       ],
+       [
+        "N",
+        "晶体总格点数",
+        "无量纲"
+       ],
+       [
+        "E_v",
+        "单个空位形成能（恒压下为形成焓 $H_v$）",
+        "\\mathrm{eV}\\text{ 或 }\\mathrm{J}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "8.617\\times 10^{-5}\\,\\mathrm{eV/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "离子晶体肖特基缺陷对平衡浓度",
+      "tex": "\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_p}{2 k_B T}\\right)",
+      "meaning": "满足电中性的 $1:1$ 离子晶体中，阳离子-阴离子空位对的平衡分数；指数中因子 $2$ 源于两套子晶格各自贡献一次构型熵。成立条件：$n \\ll N$，本征区（杂质浓度远低于本征缺陷浓度），忽略带电空位缔合。",
+      "vars": [
+       [
+        "n",
+        "肖特基空位对数",
+        "无量纲"
+       ],
+       [
+        "N",
+        "阳离子（或阴离子）格点数",
+        "无量纲"
+       ],
+       [
+        "E_p",
+        "形成一对阴阳离子空位的总能量",
+        "\\mathrm{eV}\\text{ 或 }\\mathrm{J}"
+       ]
+      ]
+     },
+     {
+      "name": "弗仑克尔缺陷平衡浓度",
+      "tex": "n \\approx \\sqrt{N N'} \\exp\\left(-\\frac{E_I}{2 k_B T}\\right)",
+      "meaning": "离子从正常格点跃入间隙位置形成的空位-间隙对平衡数；同样由于空位与间隙分别独立排列，指数分母出现因子 $2$。成立条件：$n \\ll N, N'$，无缺陷相互作用且忽略振动熵前因子。",
+      "vars": [
+       [
+        "n",
+        "弗仑克尔缺陷对数",
+        "无量纲"
+       ],
+       [
+        "N",
+        "正常格点数",
+        "无量纲"
+       ],
+       [
+        "N'",
+        "可用间隙格点数",
+        "无量纲"
+       ],
+       [
+        "E_I",
+        "形成一对空位-间隙缺陷的能量",
+        "\\mathrm{eV}\\text{ 或 }\\mathrm{J}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从统计力学出发：在有 $N$ 个等价格点的单原子晶体中，任意挑选 $n$ 个格点为空位的微观排列数（热力学概率）为 $W = \\frac{N!}{(N-n)!\\,n!}$。",
+     "由玻尔兹曼熵公式 $S_{\\mathrm{conf}} = k_B \\ln W$，并利用大数斯特林近似 $\\ln M! \\approx M \\ln M - M$，得 $S_{\\mathrm{conf}} \\approx k_B \\left[ N \\ln N - (N-n)\\ln(N-n) - n \\ln n \\right]$。",
+     "引入 $n$ 个空位引起的亥姆霍兹自由能变化为 $\\Delta F(n) = n E_v - T S_{\\mathrm{conf}}(n)$。",
+     "热平衡条件要求自由能取极小值，令 $\\left(\\frac{\\partial \\Delta F}{\\partial n}\\right)_{T,V} = 0$，求导得 $E_v - k_B T \\ln\\frac{N-n}{n} = 0$。",
+     "整理得到精确的稀气体格点形式 $\\frac{n}{N-n} = \\exp\\left(-\\frac{E_v}{k_B T}\\right)$；在 $n \\ll N$ 的稀缺陷条件下，化简为 $\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_v}{k_B T}\\right)$。",
+     "对 $1:1$ 离子晶体中的 $n$ 对肖特基空位，阳、阴离子子晶格独立排列，总微观状态数为 $W_S = \\left[\\frac{N!}{(N-n)!\\,n!}\\right]^2$，代入 $\\Delta F = n E_p - k_B T \\ln W_S$ 并令 $\\partial \\Delta F / \\partial n = 0$，得 $2\\ln\\frac{N-n}{n} = \\frac{E_p}{k_B T}$，即 $\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_p}{2 k_B T}\\right)$。",
+     "对弗仑克尔缺陷，$n$ 个空位分布于 $N$ 个格点、$n$ 个间隙离子分布于 $N'$ 个间隙位，总状态数 $W_F = \\frac{N!}{(N-n)!\\,n!} \\cdot \\frac{N'!}{(N'-n)!\\,n!}$，同样令 $\\partial (n E_I - k_B T \\ln W_F)/\\partial n = 0$，得 $\\frac{n^2}{(N-n)(N'-n)} = \\exp\\left(-\\frac{E_I}{k_B T}\\right)$，当 $n \\ll N, N'$ 时即得 $n \\approx \\sqrt{N N'}\\exp\\left(-\\frac{E_I}{2 k_B T}\\right)$。"
+    ],
+    "example": "已知铜（Cu，面心立方，原子密度 $N \\approx 8.5 \\times 10^{22}\\,\\mathrm{cm}^{-3}$）的空位形成能 $E_v = 1.28\\,\\mathrm{eV}$。求 $T = 1000\\,\\mathrm{K}$ 与室温 $T = 300\\,\\mathrm{K}$ 下的热平衡空位分数与浓度（忽略振动熵因子）。\\n（1）在 $T = 1000\\,\\mathrm{K}$ 时：$k_B T = 8.617 \\times 10^{-5} \\times 1000 = 0.08617\\,\\mathrm{eV}$；指数 $E_v / (k_B T) = 1.28 / 0.08617 = 14.85$；故 $n/N = e^{-14.85} \\approx 3.54 \\times 10^{-7}$，体积浓度 $n \\approx 8.5 \\times 10^{22} \\times 3.54 \\times 10^{-7} \\approx 3.0 \\times 10^{16}\\,\\mathrm{cm}^{-3}$。\\n（2）在 $T = 300\\,\\mathrm{K}$ 时：$k_B T = 0.02585\\,\\mathrm{eV}$；$E_v / (k_B T) = 1.28 / 0.02585 = 49.51$；$n/N = e^{-49.51} \\approx 3.14 \\times 10^{-22}$，体积浓度仅 $n \\approx 27\\,\\mathrm{cm}^{-3}$。可见温度降低约 $3.3$ 倍，平衡空位浓度竟骤降近 $15$ 个数量级！",
+    "numbers": "常见金属空位形成能 $E_v \\approx 0.5\\text{--}2.0\\,\\mathrm{eV}$（Al 约 $0.67\\,\\mathrm{eV}$，Cu 约 $1.28\\,\\mathrm{eV}$，Au 约 $0.93\\,\\mathrm{eV}$），接近熔点时平衡空位分数普遍在 $10^{-5}\\text{--}10^{-4}$；$\\mathrm{NaCl}$ 肖特基对形成能 $E_p \\approx 2.1\\text{--}2.3\\,\\mathrm{eV}$，$\\mathrm{AgCl}$ 弗仑克尔形成能 $E_I \\approx 1.4\\,\\mathrm{eV}$。",
+    "history": "1926 年，苏联物理学家雅科夫·弗仑克尔（Yakov Frenkel）首次从统计热力学出发提出离子离开格点进入间隙的模型，以解释离子晶体的热激发电导；1930 年代初，卡尔·瓦格纳（Carl Wagner）与瓦尔特·肖特基（Walter Schottky）系统建立了包括空位与非化学计量比在内的点缺陷热力学理论。这一框架彻底打破了“完美晶格”的静态观念，成为材料扩散、离子导电与半导体掺杂物理的共同基石。",
+    "applications": "热平衡与非本征点缺陷直接决定了固态电解质（如氧化钇稳定氧化锆 YSZ 中的氧空位、锂电固态电解质）的离子电导率，也主导了合金退火、半导体热氧化与离子注入后的退火修复工艺。",
+    "misconceptions": [
+     "误区：“缺陷会增加系统能量，所以只要冷却得足够慢，在室温下晶体就能变成零缺陷。”纠正：在任何 $T > 0$ 下，构型熵在 $n \\to 0$ 处的发散斜率总能战胜有限形成能，严格的热力学平衡态永远存在非零点缺陷，只是低温下其平衡浓度可能小到宏观难以察觉。",
+     "误区：“所有点缺陷都遵循简单的 $\\exp(-E/k_B T)$，指数里不会有 $1/2$。”纠正：当缺陷必须成对出现（离子晶体的肖特基空位对、弗仑克尔空位-间隙对）时，两类缺陷各自贡献构型熵，质量作用定律使平衡浓度变为 $\\exp(-E/2 k_B T)$。",
+     "误区：“晶体室温下实际测到的空位浓度就等于热平衡公式算出的数值。”纠正：低温下原子迁移极慢，高温退火后冷却时过剩空位来不及扩散到表面湮灭而被“冻结”，同时极微量异价杂质产生的非本征空位也往往远超室温本征平衡值。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么绝对零度以上（$T > 0$）处于热平衡的晶体中必然存在空位？",
+      "options": [
+       "因为原子热振动一定会把晶格震碎",
+       "因为极少量空位引起的构型熵随 $n$ 增长的斜率在 $n \\to 0$ 时发散，总能使自由能 $F = U - TS$ 降低",
+       "因为空位的形成能 $E_v$ 在高温下会变成负值",
+       "因为量子隧穿效应禁止所有格点同时被占据"
+      ],
+      "answer": 1,
+      "explain": "尽管产生空位消耗正能量 $nE_v$，但构型熵导数 $\\partial S_{\\mathrm{conf}}/\\partial n \\approx -k_B\\ln(n/N) \\to +\\infty$（当 $n\\to 0$），因此必然存在 $n_{\\mathrm{eq}} > 0$ 使自由能取极小值。"
+     },
+     {
+      "q": "在 $\\mathrm{NaCl}$ 等 $1:1$ 离子晶体中，本征肖特基空位分数正比于 $\\exp(-E_p / 2k_B T)$ 而非 $\\exp(-E_p / k_B T)$，指数分母中因子 $2$ 的物理来源是：",
+      "options": [
+       "每个空位只带半个元电荷",
+       "只有一半的晶格振动模式参与缺陷形成",
+       "电中性要求阳离子与阴离子空位成对产生，两套子晶格各自贡献一份构型熵",
+       "斯特林近似在离子晶体中多出一个 $1/2$ 修正系数"
+      ],
+      "answer": 2,
+      "explain": "电中性迫使阳、阴离子空位数相等，总微观状态数是单子晶格状态数的平方 $W_S = W^2$，取对数后熵变为单子晶格的两倍，从而在指数分母中出现因子 $2$。"
+     },
+     {
+      "q": "将一块金属铜从接近熔点的高温迅速淬火至室温，室温下铜中的实际空位浓度与该温度的理论热平衡浓度相比会如何？",
+      "options": [
+       "远高于室温热平衡浓度，因为高温过剩空位来不及扩散湮灭而被冻结",
+       "精确等于室温热平衡浓度，因为自由能总是瞬时最小化",
+       "远低于室温热平衡浓度，因为热胀冷缩把空位压扁了",
+       "完全为零，因为室温下无法维持任何点缺陷"
+      ],
+      "answer": 0,
+      "explain": "平衡公式假设系统达到热力学平衡；快速淬火时原子跃迁速率急剧下降，高温下存在的大量空位在动力学上被“冻结”在晶格中，远超室温平衡值。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "At any nonzero temperature, creating vacancies or interstitials costs energy, yet the steep gain in configurational entropy lowers the free energy so that every crystal in thermal equilibrium contains an exponentially temperature-dependent population of point defects.",
+    "analogy": "Picture a packed auditorium where convincing a few people to vacate their seats costs effort, yet even a handful of empty seats can be distributed among thousands of rows in astronomically many ways, massively boosting the system's combinatorial freedom. The analogy breaks down in two key ways: real lattice vacancies also distort nearby bonds and soften local vibrational modes (adding vibrational entropy), and in ionic crystals removing a charged ion requires preserving overall electrical neutrality.",
+    "principle": [
+     "An ideal crystal possesses exact translational symmetry, yet at any temperature $T > 0$ a defect-free crystal is thermodynamically unstable. At fixed $T$ and $V$, equilibrium minimizes the Helmholtz free energy $F = U - TS$ (or Gibbs free energy $G = H - TS$ at constant $p$), not the internal energy $U$ alone. Introducing $n$ vacancies among $N$ lattice sites raises the energy linearly ($\\Delta U = n E_v$), whereas the slope of the configurational entropy $S_{\\mathrm{conf}} = k_B \\ln W$ behaves as $\\partial S_{\\mathrm{conf}}/\\partial n \\approx -k_B \\ln(n/N)$, which diverges to $+\\infty$ as $n \\to 0$. Consequently, the free-energy minimum always lies at a strictly positive equilibrium concentration $n_{\\mathrm{eq}} > 0$.",
+     "In monatomic metals and covalent solids, the primary intrinsic defect is the **Schottky vacancy**: an atom migrates to a sink such as a crystal surface or dislocation, leaving an empty site behind. In ionic crystals (e.g., $\\mathrm{NaCl}$, $\\mathrm{KCl}$), macroscopic charge neutrality forbids isolated charged vacancies, so cation and anion vacancies must form in equal numbers as **Schottky pairs**. Alternatively, in a **Frenkel defect**, an ion leaves its regular lattice site and squeezes into an interstitial site, creating a vacancy-interstitial pair. Which defect dominates depends on crystal packing and ion sizes: tightly packed alkali halides with comparable ionic radii favor Schottky pairs, whereas silver halides ($\\mathrm{AgCl}$, $\\mathrm{AgBr}$) have small, highly polarizable $\\mathrm{Ag}^+$ ions that easily occupy interstitials, making Frenkel defects dominant.",
+     "When you drag the **temperature $T$** and **formation energy $E_v$ (or $E_p, E_I$)** sliders in the interactive visualization, you will see the equilibrium defect fraction climb steeply in an Arrhenius fashion: the lattice looks nearly pristine at low $T$, then crosses $10^{-5}\\text{--}10^{-4}$ near the melting point, while a modest increase in formation energy suppresses the population by orders of magnitude. Switching between monatomic vacancies and Schottky/Frenkel pairs highlights the factor of $2$ in the exponential denominator, halving the slope of an Arrhenius plot of $\\ln(n/N)$ versus $1/T$.",
+     "This textbook derivation rests on several key approximations: (1) the **dilute, non-interacting limit** ($n \\ll N$), neglecting vacancy clustering (divacancies) and Coulomb screening between charged defects in ionic crystals; (2) keeping only configurational entropy while omitting the **vibrational entropy change** $\\Delta S_{\\mathrm{vib}}$ from softened local bonds, which in reality multiplies the result by an $O(1\\text{--}10)$ prefactor $\\exp(\\Delta S_{\\mathrm{vib}}/k_B)$; and (3) assuming **true thermal equilibrium**. In practice, rapid quenching freezes high-temperature excess vacancies into a room-temperature sample, and parts-per-million aliovalent impurities (such as $\\mathrm{Ca}^{2+}$ substituting for $\\mathrm{Na}^+$ in $\\mathrm{NaCl}$) force charge-compensating extrinsic vacancies that completely overwhelm intrinsic thermal vacancies at low $T$."
+    ],
+    "equations": [
+     {
+      "name": "Monatomic Schottky Vacancy Fraction",
+      "tex": "\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_v}{k_B T}\\right)",
+      "meaning": "Equilibrium fraction of single vacancies in a monatomic crystal, showing Arrhenius temperature dependence. Valid for dilute, non-interacting defects ($n \\ll N$); including vibrational entropy adds a prefactor $A = \\exp(\\Delta S_{\\mathrm{vib}}/k_B)$ and constant pressure replaces $E_v$ with formation enthalpy $H_v$.",
+      "vars": [
+       [
+        "n",
+        "equilibrium number of vacancies",
+        "dimensionless"
+       ],
+       [
+        "N",
+        "total number of lattice sites",
+        "dimensionless"
+       ],
+       [
+        "E_v",
+        "vacancy formation energy",
+        "\\mathrm{eV}\\text{ or }\\mathrm{J}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "8.617\\times 10^{-5}\\,\\mathrm{eV/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Ionic Schottky Pair Concentration",
+      "tex": "\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_p}{2 k_B T}\\right)",
+      "meaning": "Equilibrium fraction of cation-anion vacancy pairs in a $1:1$ ionic crystal; the factor of $2$ in the denominator arises because both sublattices independently contribute configurational entropy. Valid in the dilute intrinsic regime ($n \\ll N$) with negligible defect association.",
+      "vars": [
+       [
+        "n",
+        "number of Schottky vacancy pairs",
+        "dimensionless"
+       ],
+       [
+        "N",
+        "number of cation (or anion) sites",
+        "dimensionless"
+       ],
+       [
+        "E_p",
+        "formation energy of one cation-anion vacancy pair",
+        "\\mathrm{eV}\\text{ or }\\mathrm{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Frenkel Defect Concentration",
+      "tex": "n \\approx \\sqrt{N N'} \\exp\\left(-\\frac{E_I}{2 k_B T}\\right)",
+      "meaning": "Equilibrium number of vacancy-interstitial pairs when ions hop from $N$ lattice sites to $N'$ interstitial sites; independent placement of vacancies and interstitials again yields the factor of $2$. Valid for $n \\ll N, N'$ without defect-defect interactions.",
+      "vars": [
+       [
+        "n",
+        "number of Frenkel defect pairs",
+        "dimensionless"
+       ],
+       [
+        "N",
+        "number of regular lattice sites",
+        "dimensionless"
+       ],
+       [
+        "N'",
+        "number of available interstitial sites",
+        "dimensionless"
+       ],
+       [
+        "E_I",
+        "formation energy of a Frenkel pair",
+        "\\mathrm{eV}\\text{ or }\\mathrm{J}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Count the microstates for placing $n$ indistinguishable vacancies on $N$ equivalent sites of a monatomic crystal: $W = \\frac{N!}{(N-n)!\\,n!}$.",
+     "Apply Boltzmann's entropy formula $S_{\\mathrm{conf}} = k_B \\ln W$ together with Stirling's approximation $\\ln M! \\approx M \\ln M - M$ to obtain $S_{\\mathrm{conf}} \\approx k_B \\left[N\\ln N - (N-n)\\ln(N-n) - n\\ln n\\right]$.",
+     "Write the Helmholtz free-energy change upon creating $n$ vacancies: $\\Delta F(n) = n E_v - T S_{\\mathrm{conf}}(n)$.",
+     "Minimize $\\Delta F$ with respect to $n$ at fixed $T, V$: $\\left(\\frac{\\partial \\Delta F}{\\partial n}\\right)_{T,V} = E_v - k_B T \\ln\\frac{N-n}{n} = 0$.",
+     "Solve for $n$: $\\frac{n}{N-n} = \\exp\\left(-\\frac{E_v}{k_B T}\\right)$. In the dilute limit $n \\ll N$, this reduces to $\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_v}{k_B T}\\right)$.",
+     "For $n$ neutral Schottky pairs in a $1:1$ ionic crystal, cation and anion vacancies are placed independently, so $W_S = \\left[\\frac{N!}{(N-n)!\\,n!}\\right]^2$. Minimizing $\\Delta F = n E_p - k_B T \\ln W_S$ gives $2\\ln\\frac{N-n}{n} = \\frac{E_p}{k_B T}$, hence $\\frac{n}{N} \\approx \\exp\\left(-\\frac{E_p}{2 k_B T}\\right)$.",
+     "For $n$ Frenkel pairs, $W_F = \\frac{N!}{(N-n)!\\,n!}\\cdot\\frac{N'!}{(N'-n)!\\,n!}$. Minimizing $\\Delta F = n E_I - k_B T \\ln W_F$ yields $\\frac{n^2}{(N-n)(N'-n)} = \\exp\\left(-\\frac{E_I}{k_B T}\\right)$, which for $n \\ll N, N'$ gives $n \\approx \\sqrt{N N'}\\exp\\left(-\\frac{E_I}{2 k_B T}\\right)$."
+    ],
+    "example": "Copper (Cu, fcc, atomic density $N \\approx 8.5 \\times 10^{22}\\,\\mathrm{cm}^{-3}$) has a vacancy formation energy $E_v = 1.28\\,\\mathrm{eV}$. Find the equilibrium vacancy fraction and concentration at $T = 1000\\,\\mathrm{K}$ and at $T = 300\\,\\mathrm{K}$ (ignoring vibrational entropy).\\n(1) At $T = 1000\\,\\mathrm{K}$: $k_B T = 8.617 \\times 10^{-5} \\times 1000 = 0.08617\\,\\mathrm{eV}$, so $E_v / (k_B T) = 1.28 / 0.08617 = 14.85$. Thus $n/N = e^{-14.85} \\approx 3.54 \\times 10^{-7}$, giving $n \\approx 8.5 \\times 10^{22} \\times 3.54 \\times 10^{-7} \\approx 3.0 \\times 10^{16}\\,\\mathrm{cm}^{-3}$.\\n(2) At $T = 300\\,\\mathrm{K}$: $k_B T = 0.02585\\,\\mathrm{eV}$, so $E_v / (k_B T) = 49.51$ and $n/N = e^{-49.51} \\approx 3.14 \\times 10^{-22}$, or only $n \\approx 27\\,\\mathrm{cm}^{-3}$. A $3.3$-fold drop in temperature reduces the equilibrium vacancy density by nearly $15$ orders of magnitude.",
+    "numbers": "Metal vacancy formation energies typically lie in $E_v \\approx 0.5\\text{--}2.0\\,\\mathrm{eV}$ (Al $\\approx 0.67\\,\\mathrm{eV}$, Cu $\\approx 1.28\\,\\mathrm{eV}$, Au $\\approx 0.93\\,\\mathrm{eV}$), reaching $n/N \\sim 10^{-5}\\text{--}10^{-4}$ near the melting point; $E_p \\approx 2.1\\text{--}2.3\\,\\mathrm{eV}$ for $\\mathrm{NaCl}$ and $E_I \\approx 1.4\\,\\mathrm{eV}$ for $\\mathrm{AgCl}$.",
+    "history": "In 1926, Yakov Frenkel applied statistical mechanics to show that thermally displaced interstitial ions explain ionic conductivity in crystals; shortly thereafter in the early 1930s, Carl Wagner and Walter Schottky formulated the general thermodynamics of vacancies and non-stoichiometric point defects. Their framework overturned the picture of static, ideal lattices and laid the foundation for solid-state diffusion, ionic conduction, and semiconductor defect engineering.",
+    "applications": "Intrinsic and extrinsic point defects govern ionic conductivity in solid electrolytes (such as oxygen vacancies in yttria-stabilized zirconia fuel cells and lithium superionic conductors) as well as alloy annealing and post-implantation defect repair in silicon fabrication.",
+    "misconceptions": [
+     "Misconception: \"Because defects cost energy, cooling a crystal slowly enough eliminates all vacancies at room temperature.\" Correction: For any $T > 0$, the diverging slope of configurational entropy as $n \\to 0$ guarantees a strictly positive equilibrium vacancy density, even if it becomes unimaginably tiny at low $T$.",
+     "Misconception: \"Every thermal defect concentration scales simply as $\\exp(-E/k_B T)$.\" Correction: Whenever defects must form in pairs—such as neutral Schottky pairs in ionic crystals or Frenkel vacancy-interstitial pairs—both species contribute configurational entropy, putting a factor of $2$ in the denominator: $\\exp(-E / 2 k_B T)$.",
+     "Misconception: \"The vacancy density measured in a real crystal at room temperature equals the equilibrium Boltzmann formula.\" Correction: Slow atomic kinetics freeze in excess vacancies during quenching, and trace aliovalent impurities typically produce extrinsic vacancies that far outnumber the intrinsic equilibrium population at $300\\,\\mathrm{K}$."
+    ],
+    "quiz": [
+     {
+      "q": "Why must a crystal in thermal equilibrium contain vacancies at any temperature $T > 0$?",
+      "options": [
+       "Thermal vibrations inevitably shatter the lattice bonds",
+       "The configurational entropy slope $\\partial S_{\\mathrm{conf}}/\\partial n$ diverges as $n \\to 0$, guaranteeing that a nonzero vacancy fraction lowers $F = U - TS$",
+       "The vacancy formation energy $E_v$ becomes negative above absolute zero",
+       "Quantum tunneling forbids every lattice site from being occupied simultaneously"
+      ],
+      "answer": 1,
+      "explain": "Even though each vacancy raises internal energy by $E_v > 0$, the entropy gain per vacancy diverges as $-k_B \\ln(n/N) \\to +\\infty$ as $n \\to 0$, ensuring a free-energy minimum at $n_{\\mathrm{eq}} > 0$."
+     },
+     {
+      "q": "Why does the intrinsic Schottky vacancy fraction in a $1:1$ ionic crystal such as $\\mathrm{NaCl}$ scale as $\\exp(-E_p / 2 k_B T)$ rather than $\\exp(-E_p / k_B T)$?",
+      "options": [
+       "Each vacancy carries only half an elementary charge",
+       "Only half the phonon modes contribute to defect formation",
+       "Charge neutrality requires equal numbers of cation and anion vacancies, doubling the configurational entropy per pair",
+       "Stirling's approximation introduces an extra factor of $1/2$ in ionic lattices"
+      ],
+      "answer": 2,
+      "explain": "Maintaining charge neutrality pairs each cation vacancy with an anion vacancy, so $W_S = W^2$; taking the logarithm doubles the entropy term and places a factor of $2$ in the exponential denominator."
+     },
+     {
+      "q": "If a copper crystal is rapidly quenched from near its melting point down to $300\\,\\mathrm{K}$, how does its actual room-temperature vacancy concentration compare with the $300\\,\\mathrm{K}$ equilibrium value?",
+      "options": [
+       "It is much higher, because high-temperature vacancies are kinetically frozen in before they can diffuse to sinks",
+       "It immediately matches the $300\\,\\mathrm{K}$ equilibrium value because free energy minimizes instantaneously",
+       "It is much lower because thermal contraction crushes the vacancies",
+       "It drops strictly to zero at room temperature"
+      ],
+      "answer": 0,
+      "explain": "Equilibrium assumes sufficient time for atomic transport; rapid cooling slashes atomic jump rates so excess vacancies cannot reach surfaces or dislocations and remain kinetically trapped."
+     }
+    ]
+   }
+  },
+  "atomic_diffusion": {
+   "zh": {
+    "summary": "固体中的原子通过热激活越过势垒在晶格中随机跃迁，微观上的无规行走在宏观上涌现为菲克扩散定律与指数依赖温度的扩散系数。",
+    "analogy": "把固体中的原子扩散想象成拥挤地铁车厢里的“挪动”：如果车厢里几乎挤满人（替位扩散），某人想向前走一步，必须先等身边恰好出现一个空位，再挤过去；而如果是一个瘦小灵活的孩子在人群缝隙间穿行（间隙扩散），只要挤过两人之间的窄缝就能不断前进。类比的局限在于：真实原子并非匀速漫步，而是绝大多数时间在格点势阱里以约 $10^{13}\\,\\mathrm{Hz}$ 的频率剧烈振动，只有极少数瞬间借热涨落越过势垒；而且空位刚与某原子互换位置后紧挨在其身后，使该原子下一步“跳回原位”的概率偏高（关联效应），并非完全无记忆的随机行走。",
+    "principle": [
+     "尽管固体看起来刚硬静止，但其内部原子在有限温度下持续发生迁移，称为**固态扩散**。宏观上，当溶质或示踪原子存在浓度梯度 $\\nabla c$ 时，单位时间穿过单位面积的净粒子流 $\\mathbf{J}$ 满足**菲克第一定律** $\\mathbf{J} = -D \\nabla c$（负号表示由高浓度向低浓度净迁移）。结合粒子数守恒的连续性方程 $\\partial c/\\partial t + \\nabla \\cdot \\mathbf{J} = 0$，当扩散系数 $D$ 与浓度无关时即得**菲克第二定律**（扩散方程）$\\partial c/\\partial t = D \\nabla^2 c$。它预言了一个标志性标度律：扩散距离并不随时间线性增长，而是按 $L \\sim \\sqrt{2Dt}$ 随时间的平方根缓慢扩展。",
+     "菲克定律的微观根源是**热激活随机行走**（爱因斯坦-斯莫鲁霍夫斯基关系）。原子每秒在格点势阱中振动约 $\\nu_0 \\sim 10^{13}\\,\\mathrm{s}^{-1}$ 次（德拜频率量级），只有当局部热涨落赋予其超过迁移势垒 $E_m$ 的能量时，才能以玻尔兹曼概率 $\\exp(-E_m/k_B T)$ 跃迁到距离为 $d$ 的邻近位置。若总跃迁速率为 $\\Gamma$，在各向同性三维晶体中，经过时间 $t$ 的均方位移满足 $\\langle r^2 \\rangle = \\Gamma t d^2 = 6 D t$，从而把宏观扩散系数直接与微观晶格联系起来：$D = \\frac{1}{6}\\Gamma d^2$（一维为 $D = \\frac{1}{2}\\Gamma d^2$）。",
+     "固体扩散主要有两种原子机制，对应截然不同的激活能 $Q$：（1）**间隙机制**（如碳在 $\\alpha\\text{-Fe}$ 中的扩散）：间隙原子周围的邻近间隙绝大多数都是空的，只需克服迁移势垒 $E_m$ 即可跃迁，因此 $Q = E_m$，扩散较快；（2）**空位机制**（如铜、金的自扩散以及硅中多数替位杂质扩散）：替位原子不仅要克服迁移势垒 $E_m$，还必须恰好有一个空位位于其近邻（平衡概率 $p_v \\propto \\exp(-E_v/k_B T)$），两者相乘导致总激活能为 $Q = E_v + E_m$。此外，在离子晶体中，带电离子扩散与离子电导率 $\\sigma$ 通过**能斯特-爱因斯坦关系** $\\sigma = n q^2 D / (k_B T)$ 紧密相连。",
+     "在交互动画中调节**温度 $T$** 和**激活能 $Q$**（或分别调节 $E_v$ 与 $E_m$）时，你会看到左侧随机行走原子的跃迁频率呈指数暴增或骤减，右侧浓度分布的高斯展宽速度随之剧变——而在 $\\ln D$ 对 $1/T$ 的阿伦尼乌斯图中，所有数据点严格落在一条斜率为 $-Q/k_B$ 的直线上。把时间推演拉长，可以验证粒子扩散云的均方根半径始终按 $\\sqrt{t}$ 增长。",
+     "简洁的菲克常数扩散模型在若干真实情境下会失效：（1）**浓度依赖与化学势驱动**：在浓合金中，真正驱动扩散的不是浓度梯度 $\\nabla c$ 而是化学势梯度 $\\nabla \\mu$；在调幅分解（spinodal decomposition）区间，原子甚至会逆浓度梯度发生“上坡扩散”，且两组元扩散速率不同会引发柯肯达尔效应（Kirkendall effect）；（2）**关联效应**：空位机制中原子与空位交换后下一步退回的概率更大，需引入关联因子 $f < 1$（面心立方自扩散 $f \\approx 0.781$）；（3）**短路扩散**：低温下体扩散几乎停滞，晶界、位错芯与自由表面的势垒远低于体晶格，会成为主导的快速扩散通道。"
+    ],
+    "equations": [
+     {
+      "name": "菲克第一与第二定律",
+      "tex": "\\mathbf{J} = -D \\nabla c, \\qquad \\frac{\\partial c}{\\partial t} = D \\nabla^2 c",
+      "meaning": "描述浓度梯度驱动的扩散通量与浓度随时间的演化。第二定律要求扩散系数 $D$ 在空间上为常数（稀溶液、等温、无化学势非理想项）。",
+      "vars": [
+       [
+        "\\mathbf{J}",
+        "扩散粒子通量",
+        "\\mathrm{m}^{-2}\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "D",
+        "扩散系数（扩散率）",
+        "\\mathrm{m}^2\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "c",
+        "扩散粒子数浓度",
+        "\\mathrm{m}^{-3}"
+       ],
+       [
+        "t",
+        "时间",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "三维随机行走与扩散系数",
+      "tex": "\\langle r^2(t) \\rangle = 6 D t, \\qquad D = \\frac{1}{6} f \\Gamma d^2",
+      "meaning": "连接宏观扩散系数与微观跃迁速率和跃迁步长。适用于各向同性三维晶体中的无规跃迁；对纯无关联随机行走 $f = 1$（间隙扩散），空位机制中需计入关联因子 $f < 1$。",
+      "vars": [
+       [
+        "\\langle r^2(t) \\rangle",
+        "扩散粒子在时间 $t$ 内的均方位移",
+        "\\mathrm{m}^2"
+       ],
+       [
+        "f",
+        "跃迁关联因子",
+        "无量纲"
+       ],
+       [
+        "\\Gamma",
+        "原子的总跃迁频率",
+        "\\mathrm{s}^{-1}"
+       ],
+       [
+        "d",
+        "单次近邻跃迁距离",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "扩散系数的阿伦尼乌斯定律",
+      "tex": "D(T) = D_0 \\exp\\left(-\\frac{Q}{k_B T}\\right)",
+      "meaning": "扩散系数随温度呈指数变化。间隙扩散时 $Q = E_m$；空位替位扩散时 $Q = E_v + E_m$。适用于单一主导机制的体扩散温度区间；低温下常因晶界/位错短路扩散偏离直线。",
+      "vars": [
+       [
+        "D_0",
+        "指前因子（含跃迁步长、振动频率与熵因子）",
+        "\\mathrm{m}^2\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "Q",
+        "扩散激活能",
+        "\\mathrm{eV}\\text{ 或 }\\mathrm{J}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "8.617\\times 10^{-5}\\,\\mathrm{eV/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "能斯特-爱因斯坦关系（离子晶体）",
+      "tex": "\\sigma = \\frac{n q^2 D}{k_B T}",
+      "meaning": "将离子晶体的直流离子电导率与载流离子的扩散系数联系起来。成立条件：低电场线性响应、单一载流离子种类、忽略电荷关联偏差（哈文比 $H_R \\approx 1$）。",
+      "vars": [
+       [
+        "\\sigma",
+        "离子电导率",
+        "\\mathrm{S}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "n",
+        "可迁移离子浓度",
+        "\\mathrm{m}^{-3}"
+       ],
+       [
+        "q",
+        "单个迁移离子电荷",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑一维晶格中相邻两晶面 $x$ 与 $x+d$，其单位面积原子数分别为 $n_1 = c(x) d$ 与 $n_2 = c(x+d) d$。设原子以单向跃迁率 $\\nu_1 = \\Gamma/2$ 向左或向右跳跃。",
+     "两晶面间的净粒子流为 $J_x = \\nu_1 (n_1 - n_2) = \\nu_1 d \\left[c(x) - c(x+d)\\right]$。",
+     "对 $c(x+d)$ 作一阶泰勒展开 $c(x+d) \\approx c(x) + d\\frac{\\partial c}{\\partial x}$，代入得 $J_x = -(\\nu_1 d^2)\\frac{\\partial c}{\\partial x} = -D \\frac{\\partial c}{\\partial x}$，由此导出菲克第一定律并识别出一维扩散系数 $D = \\nu_1 d^2 = \\frac{1}{2}\\Gamma d^2$。",
+     "将该式代入一维连续性方程 $\\frac{\\partial c}{\\partial t} + \\frac{\\partial J_x}{\\partial x} = 0$，在 $D$ 为常数时立即得到菲克第二定律 $\\frac{\\partial c}{\\partial t} = D \\frac{\\partial^2 c}{\\partial x^2}$。",
+     "在三维各向同性晶体中，总位移矢量 $\\mathbf{r} = \\sum_{i=1}^{M} \\mathbf{d}_i$（步数 $M = \\Gamma t$）。对无关联跃迁，$\\langle \\mathbf{d}_i \\cdot \\mathbf{d}_j \\rangle = d^2 \\delta_{ij}$，故 $\\langle r^2 \\rangle = M d^2 = \\Gamma t d^2$；而三维扩散方程点源高斯解的均方位移为 $\\langle r^2 \\rangle = 6 D t$，比较两者得 $D = \\frac{1}{6}\\Gamma d^2$。",
+     "若由空位机制主导，某原子向 $z$ 个近邻之一跃迁的概率等于该近邻为空位的概率 $p_v = A_v e^{-E_v/k_B T}$ 乘以越过迁移势垒的速率 $\\nu_0 e^{-E_m/k_B T}$，总跃迁率 $\\Gamma = z p_v \\nu_0 e^{-E_m/k_B T}$，代入即得阿伦尼乌斯公式 $D = D_0 \\exp\\left[-\\frac{E_v + E_m}{k_B T}\\right]$。"
+    ],
+    "example": "碳原子在体心立方 $\\alpha\\text{-Fe}$ 中的间隙扩散参数为 $D_0 = 2.0 \\times 10^{-6}\\,\\mathrm{m}^2/\\mathrm{s}$，激活能 $Q = 0.84\\,\\mathrm{eV}$。计算在渗碳温度 $T = 1000\\,\\mathrm{K}$ 与室温 $T = 300\\,\\mathrm{K}$ 下经过 $t = 1\\,\\mathrm{h} = 3600\\,\\mathrm{s}$ 的一维特征扩散深度 $L = \\sqrt{2Dt}$。\\n（1）$T = 1000\\,\\mathrm{K}$ 时：$k_B T = 0.08617\\,\\mathrm{eV}$，$Q/(k_B T) = 0.84/0.08617 = 9.748$，$e^{-9.748} = 5.84 \\times 10^{-5}$，故 $D = 2.0 \\times 10^{-6} \\times 5.84 \\times 10^{-5} = 1.17 \\times 10^{-10}\\,\\mathrm{m}^2/\\mathrm{s}$。扩散深度 $L = \\sqrt{2 \\times 1.17 \\times 10^{-10} \\times 3600} = \\sqrt{8.41 \\times 10^{-7}} \\approx 9.2 \\times 10^{-4}\\,\\mathrm{m} = 0.92\\,\\mathrm{mm}$。\\n（2）$T = 300\\,\\mathrm{K}$ 时：$k_B T = 0.02585\\,\\mathrm{eV}$，$Q/(k_B T) = 32.49$，$e^{-32.49} = 7.74 \\times 10^{-15}$，$D = 1.55 \\times 10^{-20}\\,\\mathrm{m}^2/\\mathrm{s}$，一小时仅扩散 $L = \\sqrt{2 \\times 1.55 \\times 10^{-20} \\times 3600} \\approx 11\\,\\mathrm{nm}$。这清晰说明为何钢铁渗碳必须在高温下进行，而冷却至室温后渗碳层能长期稳定保存。",
+    "numbers": "典型固体扩散指前因子 $D_0 \\sim 10^{-7}\\text{--}10^{-4}\\,\\mathrm{m}^2/\\mathrm{s}$；间隙扩散激活能 $Q \\sim 0.5\\text{--}1.0\\,\\mathrm{eV}$（C 在 $\\alpha\\text{-Fe}$ 约 $0.84\\,\\mathrm{eV}$），金属替位自扩散 $Q \\sim 1.5\\text{--}3.0\\,\\mathrm{eV}$（Cu 自扩散约 $2.1\\,\\mathrm{eV}$，Si 自扩散高达 $4.8\\,\\mathrm{eV}$）。",
+    "history": "1855 年，德国生理学家阿道夫·菲克（Adolf Fick）类比傅里叶热传导定律，建立了宏观扩散的两条经验定律；1905 年爱因斯坦（Albert Einstein）在布朗运动论文中揭示了扩散系数与微观随机行走均方位移的深刻联系。1947 年柯肯达尔（Ernest Kirkendall）在铜-黄铜扩散偶中观察到惰性标记面的移动，无可辩驳地证实了金属中的替位扩散是通过空位机制而非原子直接互换进行的。",
+    "applications": "固态扩散是钢铁表面渗碳淬火、高温合金时效析出与粉末冶金烧结的核心过程，也是集成电路工艺中向硅片精准掺杂（扩散炉与退火推结）以及锂离子电池正负极固相脱嵌锂速率的决定因素。",
+    "misconceptions": [
+     "误区：“扩散距离与时间成正比，把热处理时间加倍，渗入深度就会加倍。”纠正：由于微观上是无方向的随机行走，特征扩散深度 $L \\sim \\sqrt{2Dt}$ 与时间的平方根成正比，要使扩散深度加倍必须将时间延长至原来的 $4$ 倍。",
+     "误区：“在固态中，扩散系数越大就意味着原子跳得越快，且只取决于迁移势垒 $E_m$。”纠正：对间隙扩散确实只有 $Q = E_m$，但对绝大多数金属自扩散与替位杂质扩散，原子必须等身边出现空位，因此总激活能包含空位形成能 $Q = E_v + E_m$。",
+     "误区：“扩散一定总是从高浓度流向低浓度。”纠正：菲克定律是理想稀溶液近似；普遍的热力学驱动力是化学势梯度 $\\nabla \\mu$，在发生相分离的合金（调幅分解）中会出现逆浓度梯度的上坡扩散。"
+    ],
+    "quiz": [
+     {
+      "q": "对于金属中由空位机制主导的替位自扩散，阿伦尼乌斯公式 $D = D_0\\exp(-Q/k_B T)$ 中的实验激活能 $Q$ 等于：",
+      "options": [
+       "仅等于空位形成能 $E_v$",
+       "仅等于原子跃迁迁移势垒 $E_m$",
+       "等于空位形成能与迁移势垒之和 $E_v + E_m$",
+       "等于空位形成能与迁移势垒之差 $E_v - E_m$"
+      ],
+      "answer": 2,
+      "explain": "替位原子完成一次跃迁需要两个独立热激活事件同时满足：近邻出现空位（概率 $\\propto e^{-E_v/k_B T}$）且原子越过鞍点势垒（速率 $\\propto e^{-E_m/k_B T}$），两者相乘得 $Q = E_v + E_m$。"
+     },
+     {
+      "q": "在扩散系数 $D$ 恒定的一维扩散中，若将退火时间延长为原来的 $4$ 倍，特征扩散深度 $\\sqrt{2Dt}$ 将变为原来的多少倍？",
+      "options": [
+       "$4$ 倍",
+       "$2$ 倍",
+       "$16$ 倍",
+       "保持不变"
+      ],
+      "answer": 1,
+      "explain": "扩散遵循随机行走的 $\\sqrt{t}$ 标度律，$\\sqrt{2D(4t)} = 2\\sqrt{2Dt}$，时间变为 $4$ 倍仅使扩散深度增至 $2$ 倍。"
+     },
+     {
+      "q": "在相同温度下，为什么碳原子在铁中的扩散比铁原子自身的替位扩散快许多数量级？",
+      "options": [
+       "间隙位大多空置，碳无需等待空位形成（无 $E_v$ 项）且迁移势垒更低",
+       "碳原子比铁原子重，惯性更大",
+       "碳原子在铁中做直线弹道运动而非随机行走",
+       "铁原子在晶体中完全不能移动"
+      ],
+      "answer": 0,
+      "explain": "碳作为小尺寸间隙原子，周围总有大量空置间隙位，激活能仅含较小的 $E_m \\approx 0.84\\,\\mathrm{eV}$；而铁自扩散需同时形成空位并迁移，激活能高达 $\\sim 2.6\\,\\mathrm{eV}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Atoms in solids migrate by thermally activated hops over energy barriers; microscopically a random walk, this stochastic hopping emerges macroscopically as Fick's diffusion laws with an exponentially temperature-dependent diffusivity.",
+    "analogy": "Think of atomic diffusion in a crystal like moving through a packed subway car: for a full-sized passenger (substitutional diffusion), taking a step requires waiting for an adjacent empty space to open up before swapping into it, whereas a small child (interstitial diffusion) can weave continuously through the narrow gaps between standing riders. The picture breaks down because real atoms do not stroll steadily—they vibrate furiously at $\\sim 10^{13}\\,\\mathrm{Hz}$ inside lattice wells and hop only during rare thermal fluctuations—and in vacancy diffusion a just-moved atom sits right next to the vacancy it left behind, biasing its next hop backward (correlation effect) instead of executing a memoryless random walk.",
+    "principle": [
+     "Although solids appear rigid, their constituent atoms continually migrate at finite temperature—a process known as **solid-state diffusion**. Macroscopically, a concentration gradient $\\nabla c$ drives a net diffusive particle flux $\\mathbf{J}$ governed by **Fick's First Law**, $\\mathbf{J} = -D \\nabla c$, where the minus sign denotes net flow down the concentration gradient. Combining this constitutive relation with particle conservation ($\\partial c/\\partial t + \\nabla \\cdot \\mathbf{J} = 0$) for a spatially uniform diffusivity $D$ yields **Fick's Second Law** (the diffusion equation), $\\partial c/\\partial t = D \\nabla^2 c$. A hallmark consequence is that diffusive penetration grows not linearly with time, but sublinearly as $L \\sim \\sqrt{2Dt}$.",
+     "The microscopic origin of Fick's laws is a **thermally activated random walk** (the Einstein-Smoluchowski relation). An atom vibrates in its potential well at an attempt frequency $\\nu_0 \\sim 10^{13}\\,\\mathrm{s}^{-1}$ (comparable to the Debye frequency) and hops to a neighboring site at distance $d$ only when thermal fluctuations supply enough energy to clear the migration barrier $E_m$, with Boltzmann probability $\\exp(-E_m/k_B T)$. If the total jump rate is $\\Gamma$, the mean-squared displacement after $M = \\Gamma t$ uncorrelated jumps in an isotropic 3D crystal satisfies $\\langle r^2 \\rangle = \\Gamma t d^2 = 6 D t$, directly bridging macroscopic transport and atomic scale via $D = \\frac{1}{6}\\Gamma d^2$ (or $\\frac{1}{2}\\Gamma d^2$ in 1D).",
+     "Two primary atomic mechanisms operate in crystalline solids with distinct activation energies $Q$: (1) **Interstitial diffusion** (e.g., carbon in $\\alpha\\text{-Fe}$), where neighboring interstitial sites are overwhelmingly empty so the atom only needs to clear the migration barrier ($Q = E_m$), making it relatively fast; and (2) **Vacancy (substitutional) diffusion** (e.g., self-diffusion in Cu or Au, and most substitutional dopants in Si), where an atom must both find an adjacent vacancy (probability $p_v \\propto \\exp(-E_v/k_B T)$) and surmount $E_m$, so the measured activation energy is the sum $Q = E_v + E_m$. In ionic crystals, ion migration simultaneously carries charge, linking diffusivity $D$ and dc ionic conductivity $\\sigma$ through the **Nernst-Einstein relation**, $\\sigma = n q^2 D / (k_B T)$.",
+     "As you adjust the **temperature $T$** and **activation energy $Q$** (or $E_v$ and $E_m$ separately) sliders in the interactive animation, watch the random-walking atoms leap dramatically faster at high $T$ while the macroscopic Gaussian concentration profile broadens correspondingly—and trace how the Arrhenius plot of $\\ln D$ versus $1/T$ forms a straight line of slope $-Q/k_B$. Letting time advance confirms that the root-mean-square spread of the diffusing cloud scales strictly as $\\sqrt{t}$.",
+     "The simple constant-$D$ Fickian model breaks down in several important regimes: (1) **Chemical-potential driving forces**: in concentrated alloys, atoms actually flow down gradients of chemical potential $\\nabla \\mu$, not $\\nabla c$, enabling \"uphill\" diffusion during spinodal decomposition, while unequal component diffusivities produce the Kirkendall effect; (2) **Jump correlations**: in vacancy diffusion, an atom that has just swapped with a vacancy is more likely to jump back than in a random direction, reducing $D$ by a geometric correlation factor $f < 1$ ($f \\approx 0.781$ for fcc self-diffusion); and (3) **Short-circuit paths**: at low temperatures where bulk lattice diffusion stalls, lower-barrier pathways along grain boundaries, dislocation cores, and free surfaces dominate mass transport."
+    ],
+    "equations": [
+     {
+      "name": "Fick's First and Second Laws",
+      "tex": "\\mathbf{J} = -D \\nabla c, \\qquad \\frac{\\partial c}{\\partial t} = D \\nabla^2 c",
+      "meaning": "Relates diffusive flux to concentration gradient and governs the time evolution of a concentration profile. Fick's second law assumes $D$ is independent of position and concentration (dilute, isothermal, ideal solution).",
+      "vars": [
+       [
+        "\\mathbf{J}",
+        "diffusive particle flux",
+        "\\mathrm{m}^{-2}\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "D",
+        "diffusion coefficient (diffusivity)",
+        "\\mathrm{m}^2\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "c",
+        "particle number concentration",
+        "\\mathrm{m}^{-3}"
+       ],
+       [
+        "t",
+        "time",
+        "\\mathrm{s}"
+       ]
+      ]
+     },
+     {
+      "name": "3D Random Walk & Diffusivity",
+      "tex": "\\langle r^2(t) \\rangle = 6 D t, \\qquad D = \\frac{1}{6} f \\Gamma d^2",
+      "meaning": "Connects macroscopic diffusivity to microscopic jump distance and jump rate in an isotropic 3D crystal. Valid for random lattice hops; $f = 1$ for uncorrelated interstitial jumps and $f < 1$ for vacancy-mediated diffusion.",
+      "vars": [
+       [
+        "\\langle r^2(t) \\rangle",
+        "mean-squared displacement after time $t$",
+        "\\mathrm{m}^2"
+       ],
+       [
+        "f",
+        "jump correlation factor",
+        "dimensionless"
+       ],
+       [
+        "\\Gamma",
+        "total atomic jump rate",
+        "\\mathrm{s}^{-1}"
+       ],
+       [
+        "d",
+        "nearest-neighbor jump distance",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Arrhenius Law for Diffusivity",
+      "tex": "D(T) = D_0 \\exp\\left(-\\frac{Q}{k_B T}\\right)",
+      "meaning": "Describes the exponential temperature dependence of solid-state diffusivity, with $Q = E_m$ for interstitial diffusion and $Q = E_v + E_m$ for vacancy diffusion. Valid over a temperature window dominated by a single bulk mechanism.",
+      "vars": [
+       [
+        "D_0",
+        "pre-exponential factor (incorporating $d$, $\\nu_0$, and entropy)",
+        "\\mathrm{m}^2\\cdot\\mathrm{s}^{-1}"
+       ],
+       [
+        "Q",
+        "diffusion activation energy",
+        "\\mathrm{eV}\\text{ or }\\mathrm{J}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "8.617\\times 10^{-5}\\,\\mathrm{eV/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ]
+      ]
+     },
+     {
+      "name": "Nernst-Einstein Relation (Ionic Solids)",
+      "tex": "\\sigma = \\frac{n q^2 D}{k_B T}",
+      "meaning": "Links dc ionic conductivity to the diffusivity of mobile ions in an ionic crystal. Valid in the linear low-field regime for a single mobile species when correlation deviations (Haven ratio) are near unity.",
+      "vars": [
+       [
+        "\\sigma",
+        "ionic electrical conductivity",
+        "\\mathrm{S}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "n",
+        "concentration of mobile ions",
+        "\\mathrm{m}^{-3}"
+       ],
+       [
+        "q",
+        "charge per mobile ion",
+        "\\mathrm{C}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider two adjacent 1D atomic planes at $x$ and $x + d$ containing areal densities $n_1 = c(x) d$ and $n_2 = c(x+d) d$, with each atom hopping left or right at one-way rate $\\nu_1 = \\Gamma / 2$.",
+     "The net particle flux from plane $1$ to plane $2$ is $J_x = \\nu_1 (n_1 - n_2) = \\nu_1 d \\left[c(x) - c(x+d)\\right]$.",
+     "Expand $c(x+d) \\approx c(x) + d \\frac{\\partial c}{\\partial x}$ to first order, yielding Fick's first law $J_x = -(\\nu_1 d^2) \\frac{\\partial c}{\\partial x} = -D \\frac{\\partial c}{\\partial x}$ with 1D diffusivity $D = \\nu_1 d^2 = \\frac{1}{2}\\Gamma d^2$.",
+     "Substitute $J_x$ into the 1D continuity equation $\\frac{\\partial c}{\\partial t} + \\frac{\\partial J_x}{\\partial x} = 0$ for constant $D$ to obtain Fick's second law: $\\frac{\\partial c}{\\partial t} = D \\frac{\\partial^2 c}{\\partial x^2}$.",
+     "In an isotropic 3D lattice, the net displacement after $M = \\Gamma t$ jumps is $\\mathbf{r} = \\sum_{i=1}^{M} \\mathbf{d}_i$. For uncorrelated hops, $\\langle \\mathbf{d}_i \\cdot \\mathbf{d}_j \\rangle = d^2 \\delta_{ij}$, so $\\langle r^2 \\rangle = \\Gamma t d^2$. Comparing with the variance $\\langle r^2 \\rangle = 6 D t$ of the 3D Gaussian Green's function of Fick's second law gives $D = \\frac{1}{6}\\Gamma d^2$.",
+     "For vacancy-mediated diffusion across $z$ nearest neighbors, the jump rate equals the probability of an adjacent vacancy $p_v = A_v e^{-E_v/k_B T}$ times the barrier-crossing rate $\\nu_0 e^{-E_m/k_B T}$, giving $\\Gamma = z A_v \\nu_0 e^{-(E_v+E_m)/k_B T}$ and thus the Arrhenius law $D = D_0 \\exp\\left[-\\frac{E_v + E_m}{k_B T}\\right]$."
+    ],
+    "example": "Interstitial carbon in bcc $\\alpha\\text{-Fe}$ has $D_0 = 2.0 \\times 10^{-6}\\,\\mathrm{m}^2/\\mathrm{s}$ and activation energy $Q = 0.84\\,\\mathrm{eV}$. Compute the 1D characteristic diffusion length $L = \\sqrt{2Dt}$ after $t = 1\\,\\mathrm{h} = 3600\\,\\mathrm{s}$ at $T = 1000\\,\\mathrm{K}$ and at $T = 300\\,\\mathrm{K}$.\\n(1) At $T = 1000\\,\\mathrm{K}$: $k_B T = 0.08617\\,\\mathrm{eV}$, $Q/(k_B T) = 0.84 / 0.08617 = 9.748$, and $e^{-9.748} = 5.84 \\times 10^{-5}$, so $D = 2.0 \\times 10^{-6} \\times 5.84 \\times 10^{-5} = 1.17 \\times 10^{-10}\\,\\mathrm{m}^2/\\mathrm{s}$. Thus $L = \\sqrt{2 \\times 1.17 \\times 10^{-10} \\times 3600} = \\sqrt{8.41 \\times 10^{-7}} \\approx 9.2 \\times 10^{-4}\\,\\mathrm{m} = 0.92\\,\\mathrm{mm}$.\\n(2) At $T = 300\\,\\mathrm{K}$: $k_B T = 0.02585\\,\\mathrm{eV}$, $Q/(k_B T) = 32.49$, $e^{-32.49} = 7.74 \\times 10^{-15}$, giving $D = 1.55 \\times 10^{-20}\\,\\mathrm{m}^2/\\mathrm{s}$ and $L \\approx 11\\,\\mathrm{nm}$ in one hour. This explains why carburizing steel requires high-temperature furnaces, while the hardened carbon profile stays locked in at room temperature.",
+    "numbers": "Typical solid-state prefactors lie in $D_0 \\sim 10^{-7}\\text{--}10^{-4}\\,\\mathrm{m}^2/\\mathrm{s}$; interstitial activation energies are $Q \\sim 0.5\\text{--}1.0\\,\\mathrm{eV}$ (C in $\\alpha\\text{-Fe} \\approx 0.84\\,\\mathrm{eV}$), whereas substitutional self-diffusion requires $Q \\sim 1.5\\text{--}3.0\\,\\mathrm{eV}$ (Cu $\\approx 2.1\\,\\mathrm{eV}$, Si $\\approx 4.8\\,\\mathrm{eV}$).",
+    "history": "In 1855, German physiologist Adolf Fick formulated his two phenomenological diffusion laws by analogy with Fourier's heat conduction; in 1905, Albert Einstein connected macroscopic diffusivity to the mean-squared displacement of microscopic random walks in his Brownian-motion paper. In 1947, Ernest Kirkendall observed the shift of inert markers in a copper-brass diffusion couple, proving decisively that substitutional diffusion in metals proceeds via vacancies rather than direct atom-atom exchange.",
+    "applications": "Solid-state diffusion underpins steel case-hardening (carburizing), precipitation strengthening in aerospace alloys, powder sintering, dopant drive-in annealing in silicon microchips, and solid-state lithium transport inside battery electrodes.",
+    "misconceptions": [
+     "Misconception: \"Doubling the annealing time doubles the diffusion penetration depth.\" Correction: Because atomic motion is a random walk, penetration scales as $L \\sim \\sqrt{2Dt}$; doubling the depth requires quadrupling the time.",
+     "Misconception: \"The diffusion activation energy $Q$ is always just the hopping barrier $E_m$.\" Correction: While $Q = E_m$ for interstitial atoms, substitutional vacancy diffusion also requires creating an adjacent vacancy, so $Q = E_v + E_m$.",
+     "Misconception: \"Diffusing atoms always move from high concentration to low concentration.\" Correction: Fick's law holds for ideal dilute solutions; the true thermodynamic driving force is the chemical potential gradient $\\nabla \\mu$, which can drive uphill diffusion during alloy phase separation (spinodal decomposition)."
+    ],
+    "quiz": [
+     {
+      "q": "For substitutional self-diffusion mediated by vacancies in a metal, what equals the experimental activation energy $Q$ in $D = D_0 \\exp(-Q / k_B T)$?",
+      "options": [
+       "Only the vacancy formation energy $E_v$",
+       "Only the migration barrier $E_m$",
+       "The sum of the vacancy formation energy and the migration barrier, $E_v + E_m$",
+       "The difference $E_v - E_m$"
+      ],
+      "answer": 2,
+      "explain": "A substitutional jump requires both an adjacent vacancy (probability $\\propto e^{-E_v/k_B T}$) and thermal barrier crossing (rate $\\propto e^{-E_m/k_B T}$), so their exponents add: $Q = E_v + E_m$."
+     },
+     {
+      "q": "In 1D diffusion with a constant diffusivity $D$, if the diffusion time is quadrupled ($t \\to 4t$), how does the characteristic diffusion length $\\sqrt{2Dt}$ change?",
+      "options": [
+       "It quadruples",
+       "It doubles",
+       "It increases by a factor of $16$",
+       "It stays unchanged"
+      ],
+      "answer": 1,
+      "explain": "Diffusive spread follows the random-walk $\\sqrt{t}$ scaling: $\\sqrt{2D(4t)} = 2\\sqrt{2Dt}$."
+     },
+     {
+      "q": "Why is interstitial diffusion of carbon in iron orders of magnitude faster than substitutional self-diffusion of iron at the same temperature?",
+      "options": [
+       "Neighboring interstitial sites are already mostly vacant, eliminating the vacancy formation energy $E_v$, and the migration barrier $E_m$ is smaller",
+       "Carbon atoms are heavier than iron atoms and carry more momentum",
+       "Carbon atoms travel ballistically in straight lines through iron",
+       "Iron atoms are strictly immobile in a solid lattice"
+      ],
+      "answer": 0,
+      "explain": "Interstitial carbon does not need to wait for a vacancy to appear, so its activation energy is only $E_m \\approx 0.84\\,\\mathrm{eV}$, far smaller than the $\\sim 2.6\\,\\mathrm{eV}$ needed for iron self-diffusion."
+     }
+    ]
+   }
+  },
+  "dislocations": {
+   "zh": {
+    "summary": "真实单晶金属的屈服强度比完美晶格理论剪切强度低三四个数量级，其根源在于塑性滑移并非整面同时错动，而是通过名为位错的一维拓扑线缺陷逐行推进。",
+    "analogy": "要把一块沉重的厚地毯在地板上整体向前拉动一寸，你需要克服整张地毯底部的巨大静摩擦力（对应完美晶体的刚性滑移）；但如果你在地毯一端拱起一道小褶皱，再把这道褶皱轻轻推到另一端，地毯同样向前移动了一寸，所需的力却微乎其微——这道移动的褶皱就是**位错**。这个类比的局限在于：地毯褶皱本身几乎不带长程应力场，而晶体中的位错会在周围激发按 $1/r$ 缓慢衰减的长程弹性应力场，使不同位错彼此强烈排斥、吸引甚至缠结（从而引发加工硬化）。",
+    "principle": [
+     "1926 年弗仑克尔估算了完美晶体的**理论剪切强度**：若上下两个完整晶面刚性地整体滑移，剪切应力随相对位移 $x$ 呈周期变化 $\\tau(x) = \\tau_{\\max}\\sin(2\\pi x/b)$。将小位移极限与胡克定律 $\\tau = G x/d$ 衔接，可得 $\\tau_{\\max} = Gb/(2\\pi d) \\approx G/2\\pi$（精细势能计算约为 $G/10\\text{--}G/30$，对铜而言约数千兆帕）。然而实验测得高纯铜、铝单晶的临界分切应力（CRSS）仅约 $10^{-5}G\\text{--}10^{-4}G$（不到 $1\\,\\mathrm{MPa}$），比理论值整整弱了 **3 到 4 个数量级**！1934 年泰勒、奥罗万与波拉尼同时解开了这一世纪谜团：晶体塑性滑移由线缺陷——**位错**（dislocation）的运动完成，每次只需打断并重组位错线附近的一排化学键。",
+     "位错的拓扑特征由**伯格斯矢量**（Burgers vector）$\\mathbf{b}$ 唯一表征：在含位错的晶体中沿原子格点绕位错线走一个闭合回路（伯格斯回路），再把完全相同的步数序列搬到理想参考晶体中，回路不再闭合，其缺口矢量即为 $\\mathbf{b}$。$\\mathbf{b}$ 沿整条位错线严格守恒，因此位错线不能在晶体内部凭空终止，只能构成闭合环、延伸至表面/晶界或在节点处满足 $\\sum \\mathbf{b}_i = \\mathbf{0}$。根据 $\\mathbf{b}$ 与位错线切向矢量 $\\boldsymbol{\\xi}$ 的夹角，位错分为两类基本型：**刃型位错**（edge dislocation，多出半个原子面，$\\mathbf{b} \\perp \\boldsymbol{\\xi}$，只能在由 $\\mathbf{b}$ 与 $\\boldsymbol{\\xi}$ 唯一确定的滑移面上滑移）和**螺型位错**（screw dislocation，原子面呈螺旋坡道，$\\mathbf{b} \\parallel \\boldsymbol{\\xi}$，可在任何包含 $\\mathbf{b}$ 的晶面上交滑移），一般位错则是二者的混合。",
+     "在连续介质弹性理论中，螺型位错周围的剪应变与剪应力均按 $1/r$ 衰减，积分弹性能密度可得单位长度弹性能 $E_L^{\\mathrm{screw}} = \\frac{Gb^2}{4\\pi}\\ln(R/r_0)$，刃型位错则为 $E_L^{\\mathrm{edge}} = \\frac{Gb^2}{4\\pi(1-\\nu)}\\ln(R/r_0)$。两个深刻推论立即可见：第一，由于能量正比于 $G b^2$（弗兰克判据），位错强烈偏爱**最短**晶格平移矢量作为 $\\mathbf{b}$，因此滑移总发生在密排面与密排方向上（如面心立方的 $\\{111\\}\\langle 110\\rangle$）；第二，每推进一个原子间距的位错能量高达数 $\\mathrm{eV}$，整条位错线能量达数千 $\\mathrm{eV}$，远超 $k_B T$，因此**位错绝非热平衡缺陷**，而是凝固、形变等动力学过程的产物。",
+     "在交互动画中拖动**外加剪应力 $\\tau$** 滑块时，位错受到单位长度的皮奇-科勒（Peach-Koehler）滑移力 $f = \\tau b$：一旦超过晶格固有阻力——**派尔斯-纳巴罗应力**（Peierls-Nabarro stress）$\\tau_P \\propto \\exp(-2\\pi w/b)$，半原子面便顺着滑移面一格一格“倒手”前进，最终在晶体侧面留下一个高度为 $b$ 的滑移台阶。调大位错芯宽度 $w$（对应金属非定向键）会使 $\\tau_P$ 指数暴跌，滑移轻而易举（延展性好）；调小 $w$（对应硅、金刚石的强定向共价键）则使 $\\tau_P$ 极高，室温下难滑移而显脆性。若增加位错密度 $\\rho$，还能看到多条位错的应力场相互阻碍，屈服强度按泰勒关系 $\\tau \\propto G b \\sqrt{\\rho}$ 上升，这就是金属越弯越硬的**加工硬化**。",
+     "上述连续弹性模型在位错芯区（$r \\lesssim r_0 \\sim b$）与远场（$r \\to \\infty$）均出现发散，需分别引入原子尺度芯截断 $r_0$（芯能须由原子模拟/第一性原理计算）和由异号位错或晶粒尺寸决定的外截断 $R \\sim \\rho^{-1/2}$。此外，简化的单根全位错图景忽略了面心立方金属中全位错常分解为两条肖克莱（Shockley）不全位错及中间的层错带，以及体心立方金属螺型位错非平面芯结构导致的强烈温度敏感性。"
+    ],
+    "equations": [
+     {
+      "name": "弗仑克尔理论剪切强度",
+      "tex": "\\tau_{\\max} = \\frac{G b}{2\\pi d} \\approx \\frac{G}{2\\pi}",
+      "meaning": "完美晶体沿晶面整体刚性滑移所需的临界剪应力估计值。基于正弦周期恢复力与小应变胡克定律；真实金属单晶的实测屈服强度因位错存在而比此值低 $10^3\\text{--}10^4$ 倍。",
+      "vars": [
+       [
+        "\\tau_{\\max}",
+        "理论最大剪切强度",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "G",
+        "剪切模量",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "b",
+        "沿滑移方向的原子间距（滑移周期）",
+        "\\mathrm{m}"
+       ],
+       [
+        "d",
+        "相邻滑移面间距",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "螺型与刃型位错单位长度弹性能",
+      "tex": "E_L^{\\mathrm{screw}} = \\frac{G b^2}{4\\pi} \\ln\\left(\\frac{R}{r_0}\\right), \\qquad E_L^{\\mathrm{edge}} = \\frac{G b^2}{4\\pi(1-\\nu)} \\ln\\left(\\frac{R}{r_0}\\right)",
+      "meaning": "线性各向同性连续弹性理论给出的位错应变能（不含位错芯能）。能量与 $b^2$ 成正比，决定了晶体优先沿最短晶格矢量滑移；要求截断半径 $r_0 \\sim b$ 与外截断 $R$。",
+      "vars": [
+       [
+        "E_L",
+        "单位长度位错弹性能",
+        "\\mathrm{J}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "b",
+        "伯格斯矢量模长",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\nu",
+        "泊松比",
+        "无量纲"
+       ],
+       [
+        "r_0",
+        "位错芯内截断半径（约 $b$）",
+        "\\mathrm{m}"
+       ],
+       [
+        "R",
+        "外截断半径（晶粒尺寸或平均位错间距）",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "皮奇-科勒力（单位长度位错受力）",
+      "tex": "\\mathbf{f} = (\\boldsymbol{\\sigma} \\cdot \\mathbf{b}) \\times \\boldsymbol{\\xi}, \\qquad f_{\\mathrm{glide}} = \\tau b",
+      "meaning": "外应力张量 $\\boldsymbol{\\sigma}$ 对位错线施加的构型力；在纯滑移分切应力 $\\tau$ 作用下，滑移面内驱动位错滑移的力为 $\\tau b$。基于虚功原理，对任意应力场与混合位错普遍成立。",
+      "vars": [
+       [
+        "\\mathbf{f}",
+        "作用在单位长度位错线上的力",
+        "\\mathrm{N}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "\\boldsymbol{\\sigma}",
+        "应力张量",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\mathbf{b}",
+        "伯格斯矢量",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\boldsymbol{\\xi}",
+        "位错线单位切向矢量",
+        "无量纲"
+       ],
+       [
+        "\\tau",
+        "滑移面上沿 $\\mathbf{b}$ 方向的分切应力",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     },
+     {
+      "name": "加工硬化的泰勒关系",
+      "tex": "\\tau_y = \\tau_0 + \\alpha G b \\sqrt{\\rho}",
+      "meaning": "描述位错密度 $\\rho$ 增高时，位错彼此切割与弹性阻挡使屈服应力上升的规律。适用于森林位错主导的冷加工金属，其中无量纲常数 $\\alpha \\approx 0.2\\text{--}0.5$。",
+      "vars": [
+       [
+        "\\tau_y",
+        "屈服切应力",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\tau_0",
+        "晶格固有摩擦与固溶阻力",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\rho",
+        "位错线密度（单位体积内的位错总长度）",
+        "\\mathrm{m}^{-2}"
+       ],
+       [
+        "\\alpha",
+        "几何相互作用系数",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "估算完美晶体理论剪切强度：设两滑移面相对位移 $x$ 时的恢复剪应力为 $\\tau(x) = \\tau_{\\max}\\sin(2\\pi x/b)$。在 $x \\ll b$ 时 $\\tau \\approx \\tau_{\\max}(2\\pi x/b)$，与弹性胡克定律 $\\tau = G\\gamma = G(x/d)$ 比较，直接得 $\\tau_{\\max} = Gb/(2\\pi d)$。",
+     "计算螺型位错的弹性场：取位错线沿 $z$ 轴（$\\mathbf{b} = b\\hat{\\mathbf{z}}$）。绕位错线旋转一周 $2\\pi$，位移 $u_z$ 均匀增加一个伯格斯矢量 $b$，故 $u_z(\\theta) = \\frac{b\\theta}{2\\pi}$。",
+     "在柱坐标下，唯一非零工程剪应变为 $\\gamma_{\\theta z} = \\frac{1}{r}\\frac{\\partial u_z}{\\partial \\theta} = \\frac{b}{2\\pi r}$，由胡克定律得剪应力 $\\tau_{\\theta z} = G \\gamma_{\\theta z} = \\frac{Gb}{2\\pi r}$。",
+     "弹性应变能密度为 $u(r) = \\frac{1}{2}\\tau_{\\theta z}\\gamma_{\\theta z} = \\frac{G b^2}{8\\pi^2 r^2}$。",
+     "将 $u(r)$ 在柱壳 $r_0 \\le r \\le R$ 上对横截面积积分，得到单位长度螺型位错弹性能：$E_L^{\\mathrm{screw}} = \\int_{r_0}^{R} \\frac{Gb^2}{8\\pi^2 r^2} (2\\pi r\\,dr) = \\frac{Gb^2}{4\\pi}\\ln\\left(\\frac{R}{r_0}\\right)$。",
+     "由虚功原理求滑移力：面积为 $A$ 的滑移面上作用剪应力 $\\tau$，若长度为 $L$ 的位错滑移距离 $\\delta x$，晶体上下两部分平均相对滑移 $\\delta u = b(L\\delta x / A)$，外力做功 $\\delta W = (\\tau A)\\delta u = \\tau b L \\delta x$，故单位长度位错受到的滑移力为 $f_{\\mathrm{glide}} = \\frac{\\delta W}{L\\delta x} = \\tau b$。"
+    ],
+    "example": "铜（Cu，面心立方）晶格常数 $a = 3.615\\,\\text{Å}$，剪切模量 $G = 48\\,\\mathrm{GPa}$，泊松比 $\\nu = 0.34$。其密排滑移系统为 $\\{111\\}\\langle 110\\rangle$，最短伯格斯矢量模长 $b = a/\\sqrt{2} = 2.556\\,\\text{Å}$，晶面间距 $d = a/\\sqrt{3} = 2.087\\,\\text{Å}$。\\n（1）弗仑克尔理论剪切强度：$\\tau_{\\max} = \\frac{Gb}{2\\pi d} = \\frac{48 \\times 2.556}{2\\pi \\times 2.087} \\approx 9.4\\,\\mathrm{GPa}$（而高纯铜单晶实测临界分切应力仅约 $0.5\\text{--}1\\,\\mathrm{MPa}$，相差四个数量级！）。\\n（2）取 $R/r_0 = 10^4$（$\\ln(R/r_0) = 9.21$），螺型位错单位长度弹性能：$E_L^{\\mathrm{screw}} = \\frac{4.8 \\times 10^{10} \\times (2.556 \\times 10^{-10})^2}{4\\pi} \\times 9.21 \\approx 2.30 \\times 10^{-9}\\,\\mathrm{J/m}$。折合到每一个原子面长度 $b$ 上的能量为 $E_L^{\\mathrm{screw}} b = 5.88 \\times 10^{-19}\\,\\mathrm{J} \\approx 3.7\\,\\mathrm{eV}$（刃型位错再除以 $1-\\nu = 0.66$，约为 $5.6\\,\\mathrm{eV}$）。整条微米级位错线能量高达上万 $\\mathrm{eV}$，印证了位错不可能由热涨落平衡产生。",
+    "numbers": "退火纯金属位错密度 $\\rho \\sim 10^{10}\\text{--}10^{11}\\,\\mathrm{m}^{-2}$，剧烈冷轧后可达 $10^{15}\\text{--}10^{16}\\,\\mathrm{m}^{-2}$；典型位错线能量约 $3\\text{--}8\\,\\mathrm{eV}$ 每原子面；金属派尔斯应力 $\\tau_P \\sim 10^{-5}G\\text{--}10^{-4}G$，而共价晶体（Si）室温下 $\\tau_P \\sim 10^{-2}G$。",
+    "history": "1934 年，杰弗里·泰勒（G. I. Taylor）、埃贡·奥罗万（Egon Orowan）与迈克尔·波拉尼（Michael Polanyi）各自独立提出位错假说，以解释金属塑性强度的“千倍佯谬”；1939 年扬·伯格斯（J. M. Burgers）引入螺型位错与伯格斯矢量。1956 年彼得·赫希（Peter Hirsch）等人在剑桥用透射电子显微镜（TEM）直接拍摄到金属薄膜中运动着的位错线，使其从理论构想变为肉眼可见的物理实体。",
+    "applications": "几乎全部金属结构材料的强化技术——固溶强化、析出相钉扎、细晶强化（霍尔-佩奇效应）与冷加工硬化——本质上都是“设法阻碍位错滑移”；而在集成电路硅片制造中，人们则必须竭力消除位错，因为位错芯会成为载流子复合中心和漏电通道。",
+    "misconceptions": [
+     "误区：“晶体里位错越多，材料就越软越容易变形。”纠正：只有从“零位错（晶须）”增加到“少量可自由滑移的位错”时材料才变软；一旦位错密度继续升高，位错的弹性应力场相互缠结、互相卡死，反而导致显著的加工硬化（$\\tau \\propto \\sqrt{\\rho}$）。",
+     "误区：“位错和空位一样，可以通过升高温度来热平衡产生。”纠正：位错是延伸成千上万个原子的线缺陷，总能量远超 $k_B T$ 带来的构型熵收益，热平衡浓度几乎严格为零；退火升温反而促使位错攀移、湮灭，从而降低位错密度。",
+     "误区：“刃型位错移动时，是那多出来的半排原子整体在晶体里穿行。”纠正：位错滑移类似于“接力棒”式的局部化学键重构，每个原子实际只移动不到一个晶格间距，但“多出来的半个原子面”这一拓扑构型却可以横穿整个晶体。"
+    ],
+    "quiz": [
+     {
+      "q": "如何根据伯格斯矢量 $\\mathbf{b}$ 与位错线切向矢量 $\\boldsymbol{\\xi}$ 的几何关系区分刃型位错与螺型位错？",
+      "options": [
+       "刃型位错 $\\mathbf{b} \\parallel \\boldsymbol{\\xi}$，螺型位错 $\\mathbf{b} \\perp \\boldsymbol{\\xi}$",
+       "刃型位错 $\\mathbf{b} \\perp \\boldsymbol{\\xi}$，螺型位错 $\\mathbf{b} \\parallel \\boldsymbol{\\xi}$",
+       "两者都满足 $\\mathbf{b} \\perp \\boldsymbol{\\xi}$，仅能量大小不同",
+       "刃型位错没有伯格斯矢量，只有螺型位错有"
+      ],
+      "answer": 1,
+      "explain": "刃型位错对应多出的半个原子面，滑移方向 $\\mathbf{b}$ 垂直于位错线 $\\boldsymbol{\\xi}$；螺型位错呈螺旋阶梯结构，位移方向 $\\mathbf{b}$ 平行于位错线 $\\boldsymbol{\\xi}$。"
+     },
+     {
+      "q": "为什么高纯单晶金属的实测屈服剪切应力比弗仑克尔理论剪切强度（$\\sim G/2\\pi$）低 $3\\text{--}4$ 个数量级？",
+      "options": [
+       "因为塑性滑移通过位错运动逐行进行，每次只需局部断开并重组一排原子键，而不必同时剪断整个晶面",
+       "因为金属中的自由电子屏蔽了全部离子间相互作用",
+       "因为胡克定律在金属中完全不成立",
+       "因为室温下金属表面总是融化了一层薄液膜"
+      ],
+      "answer": 0,
+      "explain": "弗仑克尔估算假设整张原子面刚性同时滑移；实际晶体中位错像地毯褶皱一样逐步推进滑移，极大降低了启动滑移所需的切应力。"
+     },
+     {
+      "q": "由位错弹性能 $E_L \\propto G b^2$ 可得出哪两项关键结论？",
+      "options": [
+       "滑移偏爱最长晶格矢量；位错在高温下自动达到热平衡",
+       "滑移偏爱最短晶格矢量；金属位错密度随退火升温而指数暴增",
+       "所有晶面具有完全相同的滑移能垒；位错可自由终止于晶体内部",
+       "滑移优先选择最短晶格矢量（密排方向）；因整条位错线能量远大于 $k_B T$，位错不是热平衡缺陷"
+      ],
+      "answer": 3,
+      "explain": "能量正比于 $b^2$ 意味着最小 $|\\mathbf{b}|$（密排方向）最稳定；每原子面数 $\\mathrm{eV}$ 的高线能量使整条位错线远超热能尺度，不能靠热平衡自发产生。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Real pure single-crystal metals yield at shear stresses three to four orders of magnitude below the theoretical strength of a perfect lattice because plastic slip advances line by line through one-dimensional topological defects called dislocations.",
+    "analogy": "Dragging a heavy rug an inch across a floor all at once requires overcoming static friction across its entire area (analogous to rigid slip of a perfect crystal); instead, you can pinch a small ruck at one end and push that ripple across to the other side, moving the whole rug by an inch with minimal effort—that moving ripple is a **dislocation**. Where the analogy fails is that a rug ripple exerts no long-range force on distant parts of the rug, whereas a crystal dislocation generates a slowly decaying $1/r$ elastic stress field that causes dislocations to repel, attract, and tangle with one another (producing work hardening).",
+    "principle": [
+     "In 1926, Frenkel estimated the **theoretical shear strength** of a perfect crystal by modeling the restoring stress between two rigidly sliding atomic planes as a sine wave, $\\tau(x) = \\tau_{\\max}\\sin(2\\pi x/b)$. Matching its small-displacement slope to Hooke's law ($\\tau = G x/d$) yields $\\tau_{\\max} = G b / (2\\pi d) \\approx G / 2\\pi$ (refined potentials give $\\sim G/10\\text{--}G/30$, several GPa for copper). Yet pure single crystals of Cu or Al yield at critical resolved shear stresses (CRSS) of only $10^{-5}G\\text{--}10^{-4}G$ (below $1\\,\\mathrm{MPa}$)—**three to four orders of magnitude weaker**! In 1934, Taylor, Orowan, and Polanyi independently resolved this paradox: plastic slip proceeds incrementally through the glide of line defects called **dislocations**, breaking and reforming only one row of atomic bonds at a time.",
+     "A dislocation is topologically classified by its **Burgers vector** $\\mathbf{b}$, found by tracing a closed atom-to-atom loop (Burgers circuit) around the defect line and repeating the identical step sequence in a perfect reference crystal; the closure failure defines $\\mathbf{b}$. Because $\\mathbf{b}$ is a topological invariant along the line, a dislocation cannot simply terminate inside a crystal—it must close into a loop, end at a free surface or grain boundary, or branch at nodes conserving $\\sum \\mathbf{b}_i = \\mathbf{0}$. The angle between $\\mathbf{b}$ and the line tangent $\\boldsymbol{\\xi}$ defines two pure types: an **edge dislocation** (the edge of an extra half-plane of atoms, $\\mathbf{b} \\perp \\boldsymbol{\\xi}$, confined to the unique slip plane spanned by $\\mathbf{b}$ and $\\boldsymbol{\\xi}$) and a **screw dislocation** (a helical ramp of planes, $\\mathbf{b} \\parallel \\boldsymbol{\\xi}$, free to cross-slip onto any plane containing $\\mathbf{b}$). General curved dislocations have mixed character.",
+     "In isotropic linear continuum elasticity, the shear strain and stress around a screw dislocation decay as $1/r$, integrating to an elastic energy per unit length $E_L^{\\mathrm{screw}} = \\frac{G b^2}{4\\pi}\\ln(R/r_0)$, while an edge dislocation stores $E_L^{\\mathrm{edge}} = \\frac{G b^2}{4\\pi(1-\\nu)}\\ln(R/r_0)$. Two fundamental consequences follow immediately: first, because $E_L \\propto G b^2$ (Frank's rule), crystals overwhelmingly favor the **shortest** lattice translation vector $\\mathbf{b}$, explaining why slip occurs on close-packed planes along close-packed directions (such as $\\{111\\}\\langle 110\\rangle$ in fcc metals). Second, $E_L$ amounts to several $\\mathrm{eV}$ per atomic plane—thousands of $\\mathrm{eV}$ for a micrometer-long line—dwarfing $k_B T$; therefore, unlike vacancies, **dislocations are never thermal equilibrium defects** but kinetic remnants of crystal growth and deformation.",
+     "In the interactive simulation, increasing the **applied shear stress $\\tau$** exerts a Peach-Koehler glide force per unit length $f = \\tau b$ on the dislocation. Once $\\tau$ exceeds the intrinsic lattice resistance—the **Peierls-Nabarro stress** $\\tau_P \\propto \\exp(-2\\pi w/b)$—the extra half-plane shifts across the lattice one spacing at a time, leaving a surface slip step of height $b$. Widening the dislocation core $w$ (typical of non-directional metallic bonding) causes $\\tau_P$ to plunge exponentially, producing ductile metals, whereas a narrow core (directional covalent bonds in Si or diamond) produces a huge $\\tau_P$ and room-temperature brittleness. Raising the dislocation density $\\rho$ shows multiple dislocations obstructing one another's stress fields, raising the flow stress as $\\tau \\propto G b \\sqrt{\\rho}$ (**work hardening**).",
+     "Linear continuum elasticity diverges both at the core ($r \\to 0$) and at infinity ($R \\to \\infty$), requiring a phenomenological core cutoff $r_0 \\sim b$ (true core energies require atomistic or DFT modeling) and an outer screening cutoff $R \\sim \\rho^{-1/2}$ set by opposite-sign dislocations or grain boundaries. Moreover, a single perfect-dislocation picture omits dissociation into Shockley partial dislocations bounding stacking faults in fcc metals, as well as the non-planar screw cores that govern the strong temperature dependence of yield strength in bcc metals."
+    ],
+    "equations": [
+     {
+      "name": "Frenkel Theoretical Shear Strength",
+      "tex": "\\tau_{\\max} = \\frac{G b}{2\\pi d} \\approx \\frac{G}{2\\pi}",
+      "meaning": "Estimates the shear stress needed to slide two perfect crystal planes rigidly past each other, assuming sinusoidal restoring forces matched to linear elasticity. Real metals yield $10^3\\text{--}10^4$ times lower due to dislocation glide.",
+      "vars": [
+       [
+        "\\tau_{\\max}",
+        "theoretical maximum shear stress",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "G",
+        "shear modulus",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "b",
+        "atomic repeat spacing along slip direction",
+        "\\mathrm{m}"
+       ],
+       [
+        "d",
+        "spacing between adjacent slip planes",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Elastic Strain Energy per Unit Length",
+      "tex": "E_L^{\\mathrm{screw}} = \\frac{G b^2}{4\\pi} \\ln\\left(\\frac{R}{r_0}\\right), \\qquad E_L^{\\mathrm{edge}} = \\frac{G b^2}{4\\pi(1-\\nu)} \\ln\\left(\\frac{R}{r_0}\\right)",
+      "meaning": "Continuum elastic strain energy per unit dislocation length outside the core. The $b^2$ scaling favors the shortest Burgers vectors; requires an inner core cutoff $r_0 \\sim b$ and outer screening cutoff $R$.",
+      "vars": [
+       [
+        "E_L",
+        "elastic energy per unit dislocation length",
+        "\\mathrm{J}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "b",
+        "magnitude of Burgers vector",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\nu",
+        "Poisson's ratio",
+        "dimensionless"
+       ],
+       [
+        "r_0",
+        "core cutoff radius ($\\sim b$)",
+        "\\mathrm{m}"
+       ],
+       [
+        "R",
+        "outer cutoff radius (crystal size or dislocation spacing)",
+        "\\mathrm{m}"
+       ]
+      ]
+     },
+     {
+      "name": "Peach-Koehler Force",
+      "tex": "\\mathbf{f} = (\\boldsymbol{\\sigma} \\cdot \\mathbf{b}) \\times \\boldsymbol{\\xi}, \\qquad f_{\\mathrm{glide}} = \\tau b",
+      "meaning": "Configurational force per unit length exerted on a dislocation by an external or internal stress tensor $\\boldsymbol{\\sigma}$; for a resolved shear stress $\\tau$ on the slip plane along $\\mathbf{b}$, the glide force is $\\tau b$. Exact within linear elasticity by virtual work.",
+      "vars": [
+       [
+        "\\mathbf{f}",
+        "force per unit length on dislocation line",
+        "\\mathrm{N}\\cdot\\mathrm{m}^{-1}"
+       ],
+       [
+        "\\boldsymbol{\\sigma}",
+        "stress tensor",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\mathbf{b}",
+        "Burgers vector",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\boldsymbol{\\xi}",
+        "unit tangent vector along dislocation line",
+        "dimensionless"
+       ],
+       [
+        "\\tau",
+        "resolved shear stress on slip plane along $\\mathbf{b}$",
+        "\\mathrm{Pa}"
+       ]
+      ]
+     },
+     {
+      "name": "Taylor Work-Hardening Relation",
+      "tex": "\\tau_y = \\tau_0 + \\alpha G b \\sqrt{\\rho}",
+      "meaning": "Relates the rise in flow shear stress to the square root of dislocation density $\\rho$ as dislocations tangle and impede each other. Valid in forest-hardening regimes of plastically deformed metals with $\\alpha \\approx 0.2\\text{--}0.5$.",
+      "vars": [
+       [
+        "\\tau_y",
+        "yield (flow) shear stress",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\tau_0",
+        "intrinsic lattice and solute friction stress",
+        "\\mathrm{Pa}"
+       ],
+       [
+        "\\rho",
+        "dislocation density (total line length per unit volume)",
+        "\\mathrm{m}^{-2}"
+       ],
+       [
+        "\\alpha",
+        "dimensionless interaction constant",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "To obtain Frenkel's estimate, model the shear stress during rigid slip of adjacent planes as $\\tau(x) = \\tau_{\\max}\\sin(2\\pi x/b)$. Expanding for $x \\ll b$ gives $\\tau \\approx \\tau_{\\max}(2\\pi x/b)$; matching Hooke's law $\\tau = G\\gamma = G(x/d)$ yields $\\tau_{\\max} = Gb/(2\\pi d)$.",
+     "For a screw dislocation along the $z$-axis ($\\mathbf{b} = b\\hat{\\mathbf{z}}$), advancing by angle $2\\pi$ around the line shifts the atomic displacement uniformly by $b$, so $u_z(\\theta) = \\frac{b\\theta}{2\\pi}$.",
+     "In cylindrical coordinates, the sole nonzero engineering shear strain is $\\gamma_{\\theta z} = \\frac{1}{r}\\frac{\\partial u_z}{\\partial \\theta} = \\frac{b}{2\\pi r}$, giving shear stress $\\tau_{\\theta z} = G\\gamma_{\\theta z} = \\frac{Gb}{2\\pi r}$.",
+     "The elastic strain-energy density is $u(r) = \\frac{1}{2}\\tau_{\\theta z}\\gamma_{\\theta z} = \\frac{G b^2}{8\\pi^2 r^2}$.",
+     "Integrate $u(r)$ over an annular cylinder from $r_0$ to $R$: $E_L^{\\mathrm{screw}} = \\int_{r_0}^{R} \\frac{Gb^2}{8\\pi^2 r^2}(2\\pi r\\,dr) = \\frac{Gb^2}{4\\pi}\\ln\\left(\\frac{R}{r_0}\\right)$.",
+     "For the glide force, apply shear stress $\\tau$ across a slip plane of area $A$. When a dislocation segment of length $L$ glides by $\\delta x$, the upper crystal shifts on average by $\\delta u = b(L\\delta x / A)$, so the applied stress does work $\\delta W = (\\tau A)\\delta u = \\tau b L \\delta x$, giving force per unit length $f_{\\mathrm{glide}} = \\frac{\\delta W}{L\\delta x} = \\tau b$."
+    ],
+    "example": "For fcc copper ($a = 3.615\\,\\text{Å}$, $G = 48\\,\\mathrm{GPa}$, $\\nu = 0.34$), slip occurs on $\\{111\\}\\langle 110\\rangle$ with $b = a/\\sqrt{2} = 2.556\\,\\text{Å}$ and interplanar spacing $d = a/\\sqrt{3} = 2.087\\,\\text{Å}$.\\n(1) Frenkel theoretical shear strength: $\\tau_{\\max} = \\frac{G b}{2\\pi d} = \\frac{48 \\times 2.556}{2\\pi \\times 2.087} \\approx 9.4\\,\\mathrm{GPa}$ (four orders of magnitude higher than the measured CRSS of pure Cu single crystals, $\\sim 0.5\\text{--}1\\,\\mathrm{MPa}$).\\n(2) Taking $R/r_0 = 10^4$ ($\\ln(R/r_0) = 9.21$), the screw dislocation elastic energy per unit length is $E_L^{\\mathrm{screw}} = \\frac{4.8 \\times 10^{10} \\times (2.556 \\times 10^{-10})^2}{4\\pi} \\times 9.21 \\approx 2.30 \\times 10^{-9}\\,\\mathrm{J/m}$. Multiplying by one atomic spacing $b$ gives $5.88 \\times 10^{-19}\\,\\mathrm{J} \\approx 3.7\\,\\mathrm{eV}$ per atomic plane (and dividing by $1 - \\nu = 0.66$ gives $\\approx 5.6\\,\\mathrm{eV}$ per plane for an edge dislocation). Because a full line costs thousands of $\\mathrm{eV}$, thermal equilibrium creation is completely negligible.",
+    "numbers": "Dislocation densities range from $\\rho \\sim 10^{10}\\text{--}10^{11}\\,\\mathrm{m}^{-2}$ in annealed metals to $10^{15}\\text{--}10^{16}\\,\\mathrm{m}^{-2}$ in heavily cold-worked metals; line energies are $\\sim 3\\text{--}8\\,\\mathrm{eV}$ per atomic plane; $\\tau_P \\sim 10^{-5}G\\text{--}10^{-4}G$ in fcc metals versus $\\sim 10^{-2}G$ in covalent Si at $300\\,\\mathrm{K}$.",
+    "history": "In 1934, G. I. Taylor, Egon Orowan, and Michael Polanyi independently proposed dislocations to explain why crystals are orders of magnitude softer than Frenkel's estimate; J. M. Burgers formalized screw dislocations and the Burgers vector in 1939. In 1956, Peter Hirsch and colleagues at Cambridge directly imaged moving dislocations in metal foils via transmission electron microscopy (TEM), turning a theoretical postulate into an observed reality.",
+    "applications": "Virtually all metallurgical strengthening strategies—solid-solution hardening, precipitation pinning, grain refinement (Hall-Petch), and work hardening—operate by obstructing dislocation glide; conversely, semiconductor wafer fabrication aims for zero-dislocation silicon because dislocation cores act as carrier recombination and leakage paths.",
+    "misconceptions": [
+     "Misconception: \"Adding more dislocations always makes a metal softer.\" Correction: Moving from a defect-free whisker to a crystal with a few mobile dislocations lowers yield strength dramatically, but raising dislocation density further causes stress fields to tangle and block each other, strengthening the metal ($\\tau \\propto \\sqrt{\\rho}$).",
+     "Misconception: \"Like vacancies, dislocations form spontaneously in thermal equilibrium when a crystal is heated.\" Correction: Because a dislocation spans thousands of atoms at several eV per plane, its formation energy completely overwhelms configurational entropy; heating instead anneals dislocations out via climb and annihilation.",
+     "Misconception: \"When an edge dislocation glides, the same extra half-plane of atoms physically bulldozes through the entire crystal.\" Correction: Dislocation glide is a relay of local bond rearrangements—each individual atom shifts by less than one lattice spacing, while the topological half-plane configuration propagates across the whole crystal."
+    ],
+    "quiz": [
+     {
+      "q": "How does the orientation of the Burgers vector $\\mathbf{b}$ relative to the line tangent $\\boldsymbol{\\xi}$ distinguish pure edge and screw dislocations?",
+      "options": [
+       "Edge has $\\mathbf{b} \\parallel \\boldsymbol{\\xi}$; screw has $\\mathbf{b} \\perp \\boldsymbol{\\xi}$",
+       "Edge has $\\mathbf{b} \\perp \\boldsymbol{\\xi}$; screw has $\\mathbf{b} \\parallel \\boldsymbol{\\xi}$",
+       "Both have $\\mathbf{b} \\perp \\boldsymbol{\\xi}$ and differ only in energy",
+       "Only screw dislocations possess a Burgers vector"
+      ],
+      "answer": 1,
+      "explain": "In an edge dislocation the slip vector $\\mathbf{b}$ is perpendicular to the extra half-plane edge $\\boldsymbol{\\xi}$, whereas in a screw dislocation the helical shift $\\mathbf{b}$ is parallel to the line $\\boldsymbol{\\xi}$."
+     },
+     {
+      "q": "Why is the measured yield shear stress of a pure single-crystal metal $10^3\\text{--}10^4$ times smaller than Frenkel's theoretical shear strength ($\\sim G/2\\pi$)?",
+      "options": [
+       "Plastic slip advances incrementally by gliding dislocations, breaking only one line of bonds at a time rather than shearing an entire plane simultaneously",
+       "Conduction electrons screen out all interatomic bonding forces",
+       "Hooke's law fails completely in crystalline metals",
+       "A nanometer-thick liquid layer lubricates metal slip planes at room temperature"
+      ],
+      "answer": 0,
+      "explain": "Frenkel's bound assumes simultaneous rigid slip across an entire atomic plane; dislocations localize bond breaking to a moving line, drastically lowering the required stress."
+     },
+     {
+      "q": "What two major physical consequences follow from the dislocation energy scaling $E_L \\propto G b^2$?",
+      "options": [
+       "Slip prefers the longest lattice vectors, and dislocations equilibrate thermally at high $T$",
+       "Slip prefers the shortest lattice vectors, and annealing exponentially increases dislocation density",
+       "All slip planes share the same barrier, and dislocations can freely end inside a crystal",
+       "Slip favors the shortest lattice vectors (close-packed directions), and the huge line energy prevents dislocations from forming in thermal equilibrium"
+      ],
+      "answer": 3,
+      "explain": "Minimizing $b^2$ selects the shortest lattice translation vectors (close-packed directions), while several eV per atomic plane makes total line energies far too large for thermal equilibrium creation."
+     }
+    ]
+   }
+  },
+  "color_centers": {
+   "zh": {
+    "summary": "原本无色透明的碱卤离子晶体在产生阴离子空位并俘获一个电子后形成 F 心，电子在空位势阱中的量子跃迁吸收特定波长的可见光，从而赋予晶体鲜艳的颜色。",
+    "analogy": "把完整透明的食盐（$\\mathrm{NaCl}$）晶体想象成一块密不透风的白色棋盘，光子能量太小，不足以把价带电子激到导带，于是直接穿过去；但如果拿走一颗负电性的氯离子，留下的空穴被六个带正电的钠离子围成一口“微型量子井”，掉进去的电子就像被关在一个尺寸仅几埃的纳米小盒子里。电子在盒子的分立能级间跳跃，正好吞掉某一颜色的可见光，让整块晶体呈现其互补色。类比的局限在于：这口“盒子”并非刚性无限深硬壁，电子波函数会渗透到周围六个阳离子上，且离子晶格会随电子跃迁剧烈呼吸振动（电子-声子耦合），把尖锐的原子谱线展宽成宽吸收带。",
+    "principle": [
+     "纯净的碱卤晶体（如 $\\mathrm{NaCl}$、$\\mathrm{KCl}$、$\\mathrm{KBr}$、$\\mathrm{LiF}$）带隙高达 $7\\text{--}14\\,\\mathrm{eV}$，远大于可见光光子能量（$1.65\\text{--}3.1\\,\\mathrm{eV}$），因此本征上完全无色透明。然而将它们置于过量碱金属蒸气中加热（加色法）或用 X 射线、$\\gamma$ 射线辐照后，晶体会呈现出各自标志性的鲜艳色彩：$\\mathrm{NaCl}$ 呈黄棕色，$\\mathrm{KCl}$ 呈紫红色，$\\mathrm{KBr}$ 呈蓝绿色。造成这一现象的最简单点缺陷称为 **F 心**（源自德语 *Farbzentrum*，即“色心”）：一个**阴离子空位俘获了一个电子**。",
+     "从静电与马德隆势的角度看，在离子晶体中移走一个负电性的卤素离子（如 $\\mathrm{Cl}^-$），等价于在该格点处多出一个有效电荷 $+e$ 的正电势阱（由周围 $6$ 个近邻碱金属正离子包围）。多余的电子落入这一缺陷势阱后，在原本空无一物的宽禁带内部形成局域量子束缚态：基态具有类氢原子的 $1s$ 对称性，第一电偶极允许激发态具有三重简并的 $2p$ 对称性。当可见光照射晶体时，能量匹配 $1s \\to 2p$ 跃迁的光子被强烈吸收，透射白光减去这部分光谱后即呈现出互补色。电子顺磁共振（ESR）与电子核双共振（ENDOR）实验清晰测出 F 心未配对电子自旋与周围 $6$ 个近邻阳离子核的超精细耦合，直接证实了德布尔（de Boer）的空位俘获电子模型。",
+     "理解 F 心吸收峰为何严格随晶格尺寸移动，最直觉的量子模型是**三维立方无限深势阱**（边长取晶格常数 $L \\approx a = 2d$）。盒中电子能级为 $E_{n_x,n_y,n_z} = \\frac{h^2}{8 m_e L^2}(n_x^2 + n_y^2 + n_z^2)$，从基态 $(1,1,1)$ 到第一激发态 $(2,1,1)$ 的跃迁能量为 $\\Delta E = \\frac{3 h^2}{8 m_e a^2} \\propto a^{-2}$。它竟然只靠普朗克常数、电子质量和晶格常数，就能把跃迁能估准到约 $30\\%$ 以内！真实岩盐结构碱卤晶体的实验峰值满足著名的**莫尔沃-艾维（Mollwo-Ivey）经验定律**：$E_F \\cdot d^{1.84} \\approx 17.7\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84}$（其中 $d = a/2$ 为最近邻离子间距），指数 $-1.84$ 略缓于理想箱模型的 $-2$，正是因为势阱深度有限、电子波函数向周围阳离子轻微泄漏。",
+     "在交互动画中拖动**晶格常数 $a$**（或切换 $\\mathrm{LiF} \\to \\mathrm{NaCl} \\to \\mathrm{KCl} \\to \\mathrm{KBr}$）滑块时，可以看到空位“量子盒”越宽，电子 $1s \\to 2p$ 能级间距越窄，吸收峰从紫外一路红移穿过蓝、绿、红光区，晶体呈现的透射互补色随之从无色/浅黄依次变为黄棕、紫红与蓝绿；拖动**温度 $T$** 滑块则会看到吸收峰明显展宽并略微红移。这种宽吸收带（室温半高宽达 $0.3\\text{--}0.5\\,\\mathrm{eV}$）以及发射光相对吸收光的大幅红移（**斯托克斯位移**，如 $\\mathrm{KCl}$ 吸收约 $2.2\\,\\mathrm{eV}$、发光仅约 $1.2\\,\\mathrm{eV}$）源于强烈的**电子-声子耦合**：光子吸收瞬间（弗兰克-康登垂直跃迁）周围离子来不及移动，随后更弥散的 $2p$ 态推动近邻阳离子向外弛豫并放出多个光学声子，导致退激发光能量大幅降低。",
+     "无限深盒模型忽略了势阱有限深度、介电屏蔽和马德隆势的库仑长尾，因此将 $\\Delta E$ 高估约 $20\\%\\text{--}30\\%$ 且无法给出吸收谱线宽度；纯两能级电子图像则忽略了位形坐标弛豫（黄昆-里斯理论是处理此类强电子-声子耦合跃迁的经典基石）。此外，高浓度下 F 心还会聚集成双空位 $M$（$F_2$）心、三空位 $R$（$F_3$）心，或再俘获一个电子形成 $F'$ 心，产生新的吸收带。"
+    ],
+    "equations": [
+     {
+      "name": "三维立方势阱 $1s \\to 2p$ 跃迁能",
+      "tex": "\\Delta E_{\\mathrm{box}} = E_{(2,1,1)} - E_{(1,1,1)} = \\frac{3 h^2}{8 m_e a^2} = \\frac{3 \\pi^2 \\hbar^2}{2 m_e a^2}",
+      "meaning": "将 F 心电子近似为边长为晶格常数 $a$ 的三维刚性盒中自由电子得到的光学吸收能量估计。抓住 $\\Delta E \\propto a^{-2}$ 的量子限域本质，但因忽略势阱渗透与介电效应而略高于实验值。",
+      "vars": [
+       [
+        "\\Delta E_{\\mathrm{box}}",
+        "盒模型预测的最低跃迁能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "h",
+        "普朗克常数",
+        "6.626\\times 10^{-34}\\,\\mathrm{J}\\cdot\\mathrm{s}"
+       ],
+       [
+        "m_e",
+        "自由电子质量",
+        "9.109\\times 10^{-31}\\,\\mathrm{kg}"
+       ],
+       [
+        "a",
+        "常规立方晶格常数（$a = 2d$）",
+        "\\mathrm{m}\\text{ 或 }\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "莫尔沃-艾维经验定律（Mollwo-Ivey Law）",
+      "tex": "E_F \\cdot d^{1.84} \\approx 17.7\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84} \\quad (\\text{或 } E_F \\cdot a^{1.84} \\approx 63.4\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84})",
+      "meaning": "大量岩盐结构碱卤晶体 F 心吸收峰能量与最近邻离子间距 $d$（或晶格常数 $a=2d$）的普适标度律。仅适用于氯化钠型（rock-salt）碱卤晶体室温附近的 F 吸收带，指数偏离 $2$ 反映了势阱的有限深度与离子弛豫。",
+      "vars": [
+       [
+        "E_F",
+        "F 吸收带峰值光子能量",
+        "\\mathrm{eV}"
+       ],
+       [
+        "d",
+        "最近邻阴阳离子间距（$d = a/2$）",
+        "\\text{Å}"
+       ],
+       [
+        "a",
+        "常规立方晶格常数",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "吸收峰值波长与色心能量关系",
+      "tex": "\\lambda_F = \\frac{h c}{E_F} \\approx \\frac{1240\\,\\mathrm{eV}\\cdot\\mathrm{nm}}{E_F}",
+      "meaning": "将跃迁能量换算为真空光波长，用于判断吸收哪一色段可见光及晶体呈现的互补色。普遍适用于任意光学跃迁。",
+      "vars": [
+       [
+        "\\lambda_F",
+        "F 吸收带峰值波长",
+        "\\mathrm{nm}"
+       ],
+       [
+        "c",
+        "真空光速",
+        "2.998\\times 10^{8}\\,\\mathrm{m}\\cdot\\mathrm{s}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在岩盐结构碱卤晶体中，移除一个阴离子留下的空位周围被 $6$ 个距离为 $d = a/2$ 的阳离子包围，形成直径约为 $2d = a$ 的有效正电势腔。",
+     "作为最简零级近似，将此空腔势阱理想化为边长 $L = a$ 的三维无限深立方势阱，写出单电子定态薛定谔方程 $-\\frac{\\hbar^2}{2 m_e}\\nabla^2 \\psi = E \\psi$（势阱内 $V=0$，边界处 $\\psi=0$）。",
+     "分离变量求解本征波函数 $\\psi_{n_x,n_y,n_z} \\propto \\sin\\left(\\frac{n_x\\pi x}{a}\\right)\\sin\\left(\\frac{n_y\\pi y}{a}\\right)\\sin\\left(\\frac{n_z\\pi z}{a}\\right)$，得到分立能级 $E_{n_x,n_y,n_z} = \\frac{h^2}{8 m_e a^2}(n_x^2 + n_y^2 + n_z^2)$，其中 $n_x, n_y, n_z = 1, 2, 3, \\dots$。",
+     "基态对应 $(1,1,1)$，具球状 $s$-类对称性，能量 $E_1 = \\frac{3 h^2}{8 m_e a^2}$；最低激发态对应三重简并的 $(2,1,1),(1,2,1),(1,1,2)$，具奇宇称 $p$-类对称性，能量 $E_2 = \\frac{6 h^2}{8 m_e a^2}$。",
+     "由电偶极跃迁选律（宇称改变，$s \\to p$ 允许），主吸收峰光子能量为 $\\Delta E_{\\mathrm{box}} = E_2 - E_1 = \\frac{3 h^2}{8 m_e a^2}$。",
+     "该结果直接预言 $\\Delta E \\propto a^{-2}$；考虑势阱壁并非无穷高导致有效尺寸 $L_{\\mathrm{eff}}$ 随 $a$ 略弱于线性变化，即自然过渡到实验上的莫尔沃-艾维标度律 $E_F \\propto d^{-1.84}$。"
+    ],
+    "example": "已知氯化钾（$\\mathrm{KCl}$，岩盐结构）的晶格常数 $a = 6.29\\,\\text{Å}$，最近邻离子间距 $d = a/2 = 3.145\\,\\text{Å}$。分别用三维立方盒模型和莫尔沃-艾维经验定律估算其 F 心吸收峰能量与波长。\\n（1）三维盒模型：$\\frac{3 h^2}{8 m_e} = \\frac{3 \\times (6.626 \\times 10^{-34})^2}{8 \\times 9.109 \\times 10^{-31}} = 1.807 \\times 10^{-37}\\,\\mathrm{J}\\cdot\\mathrm{m}^2 = 112.8\\,\\mathrm{eV}\\cdot\\text{Å}^2$，故 $\\Delta E_{\\mathrm{box}} = \\frac{112.8}{6.29^2} = \\frac{112.8}{39.56} \\approx 2.85\\,\\mathrm{eV}$。\\n（2）莫尔沃-艾维定律：$d^{1.84} = 3.145^{1.84} = 8.234$，得 $E_F \\approx 17.7 / 8.234 = 2.15\\,\\mathrm{eV}$，对应波长 $\\lambda_F = 1240 / 2.15 \\approx 577\\,\\mathrm{nm}$（室温实验实测值 $E_F = 2.20\\,\\mathrm{eV}$，$\n\\lambda_F = 563\\,\\mathrm{nm}$）。绿光被 F 心强烈吸收后，透过的红光与蓝光混合使 $\\mathrm{KCl}$ 晶体呈现鲜艳的紫红色。相比之下，晶格更小的 $\\mathrm{NaCl}$ ($d = 2.82\\,\\text{Å}$) 吸收峰蓝移至 $2.63\\,\\mathrm{eV}$（$\\sim 471\\,\\mathrm{nm}$ 蓝光，实验 $2.68\\,\\mathrm{eV}$），因而呈黄棕色。",
+    "numbers": "常见碱卤晶体室温 F 带峰值：$\\mathrm{LiF}$ 约 $5.0\\,\\mathrm{eV}$（$250\\,\\mathrm{nm}$ 紫外）、$\\mathrm{NaCl}$ 约 $2.68\\,\\mathrm{eV}$（$463\\,\\mathrm{nm}$）、$\\mathrm{KCl}$ 约 $2.20\\,\\mathrm{eV}$（$563\\,\\mathrm{nm}$）、$\\mathrm{KBr}$ 约 $1.98\\,\\mathrm{eV}$（$625\\,\\mathrm{nm}$）；室温吸收带半高宽 $\\sim 0.3\\text{--}0.5\\,\\mathrm{eV}$；典型色心浓度 $10^{16}\\text{--}10^{18}\\,\\mathrm{cm}^{-3}$ 即可明显显色。",
+    "history": "1920 至 1930 年代，德国哥廷根大学的罗伯特·波尔（Robert Pohl）学派对碱卤晶体的辐射与加色光学吸收进行了长达数十年的精密测量，并命名为 Farbzentrum（色心）；1937 年荷兰物理学家扬·德布尔（Jan Hendrik de Boer）正确提出 F 心是俘获在阴离子空位中的电子。1950 年，黄昆与艾薇儿·里斯（Avril Rhys）正是以 F 心宽光学带为原型，创立了著名的黄昆-里斯多声子跃迁理论。",
+    "applications": "色心的宽带可调谐发射被用于红外色心激光器与辐射剂量计；其现代量子技术表亲——金刚石中的**氮-空位（NV）色心**——因室温下兼具光学读写与长自旋相干时间，已成为量子精密磁测量、生物纳米传感与固态量子比特的明星平台。",
+    "misconceptions": [
+     "误区：“F 心呈现紫红色，是因为 F 心向外发射紫红光。”纠正：我们在白光透射下看到的晶体颜色是**吸收后的互补色**——例如 $\\mathrm{KCl}$ 的 F 心吸收约 $563\\,\\mathrm{nm}$ 的绿光，剩下红蓝光透过才显紫红；其真正的受激荧光因巨大斯托克斯位移落在人眼看不见的近红外区（$\\sim 1.2\\,\\mathrm{eV}$）。",
+     "误区：“晶体着色一定需要外来的有色金属杂质离子（如红宝石中的 $\\mathrm{Cr}^{3+}$）。”纠正：F 心完全不需要外来发色杂质，仅靠晶体自身的本征阴离子空位加上一个电子（如将纯 $\\mathrm{KCl}$ 在纯钾蒸气中加热或用 X 射线辐照）即可产生鲜艳颜色。",
+     "误区：“F 心的颜色取决于所含卤素或碱金属元素的原子光谱。”纠正：无论换成哪一种岩盐碱卤晶体，F 心吸收峰几乎只取决于晶格常数 $a$（莫尔沃-艾维定律），说明它本质上是由空位腔体尺寸决定的量子限域态，而非孤立原子光谱。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $\\mathrm{NaCl}$、$\\mathrm{KCl}$ 等碱卤晶体中，一个 F 心的微观结构是什么？",
+      "options": [
+       "一个填隙的碱金属原子",
+       "一个阴离子（卤素离子）空位中俘获的单个电子",
+       "一个阳离子空位中俘获的空穴",
+       "一个替代了卤素离子的过渡金属杂质"
+      ],
+      "answer": 1,
+      "explain": "移走带负电的卤素离子后，周围六个阳离子在空位处形成有效 $+e$ 势阱，俘获一个电子即构成电中性的 F 心。"
+     },
+     {
+      "q": "根据三维势阱模型与莫尔沃-艾维定律，从 $\\mathrm{NaCl}$ ($a = 5.64\\,\\text{Å}$) 换到晶格常数更大的 $\\mathrm{KBr}$ ($a = 6.60\\,\\text{Å}$) 时，F 心吸收峰会如何移动？",
+      "options": [
+       "向更高能量、更短波长移动（蓝移）",
+       "峰值位置完全不变",
+       "向更低能量、更长波长移动（红移）",
+       "完全消失，因为 $\\mathrm{KBr}$ 带隙为零"
+      ],
+      "answer": 2,
+      "explain": "晶格常数 $a$ 增大使空位势阱变宽，量子限域能级间距按 $E_F \\propto a^{-1.84}$ 减小，因此吸收峰向低能量、长波长方向红移。"
+     },
+     {
+      "q": "为什么 F 心的光学吸收呈现出 $0.3\\text{--}0.5\\,\\mathrm{eV}$ 宽的钟形带并伴随巨大的斯托克斯位移，而不是像孤立气态原子那样的尖锐谱线？",
+      "options": [
+       "因为被俘电子与周围离子晶格振动存在强烈的电子-声子耦合，光跃迁后晶格弛豫并发射大量声子",
+       "因为固体中的电子不遵守能量守恒",
+       "因为海森堡不确定性原理要求所有固体谱线都宽于 $0.5\\,\\mathrm{eV}$",
+       "因为 F 心电子在晶体中高速奔跑导致剧烈多普勒展宽"
+      ],
+      "answer": 0,
+      "explain": "在弗兰克-康登垂直跃迁后，$2p$ 激发态改变了电子云分布，周围正离子发生显著位移弛豫并放出多个光学声子，造成吸收带大幅展宽和发光能量显著低于吸收能量。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Pure alkali halide crystals are optically transparent across the visible range, but an anion vacancy trapping an electron forms an F centre whose quantum transitions absorb specific visible wavelengths and give the crystal vivid colour.",
+    "analogy": "Imagine a pure table-salt ($\\mathrm{NaCl}$) crystal as an unbroken clear lattice where visible photons lack enough energy to excite electrons across the huge band gap and pass right through; pluck out one negatively charged chloride ion, and the six surrounding positive sodium ions form a tiny few-angstrom \"quantum box\" that traps a stray electron. Hopping between the box's discrete energy levels, that electron swallows one band of visible light, colouring the crystal in the complementary hue. The analogy breaks down because the real potential walls are finite—the electron wavefunction leaks onto the six neighboring cations—and the surrounding ions breathe and relax strongly during the transition (electron-phonon coupling), smearing a sharp atomic line into a broad bell-shaped band.",
+    "principle": [
+     "Pure alkali halides (such as $\\mathrm{NaCl}$, $\\mathrm{KCl}$, $\\mathrm{KBr}$, and $\\mathrm{LiF}$) have wide band gaps of $7\\text{--}14\\,\\mathrm{eV}$, far above visible photon energies ($1.65\\text{--}3.1\\,\\mathrm{eV}$), making them completely transparent. Yet heating them in excess alkali vapor (additive coloration) or irradiating them with X-rays or $\\gamma$-rays imparts vivid, crystal-specific colours: yellow-brown in $\\mathrm{NaCl}$, violet-magenta in $\\mathrm{KCl}$, and blue-green in $\\mathrm{KBr}$. The simplest defect responsible is the **F centre** (from the German *Farbzentrum*, \"colour centre\"): a **single electron trapped at a negative-ion (anion) vacancy**.",
+     "In the ionic Madelung potential, removing a negative halogen ion (such as $\\mathrm{Cl}^-$) leaves behind a local net positive charge of $+e$ surrounded octahedrally by six nearest-neighbor alkali cations. An electron captured by this electrostatic well occupies localized quantum states deep inside the forbidden band gap: an $s$-like ($1s$) ground state and a triply degenerate, dipole-allowed $p$-like ($2p$) first excited state. Visible light matching the $1s \\to 2p$ energy gap is strongly absorbed, leaving the transmitted white light dyed in the complementary colour. Electron spin resonance (ESR) and ENDOR measurements directly detect hyperfine coupling between the trapped unpaired electron spin and the nuclei of the six surrounding cations, decisively confirming de Boer's vacancy-trapped-electron model.",
+     "A remarkably effective zero-order quantum picture models the F centre as a **3D infinite cubic box** of side $L \\approx a = 2d$, the conventional lattice constant. Its eigenvalues $E_{n_x,n_y,n_z} = \\frac{h^2}{8 m_e a^2}(n_x^2 + n_y^2 + n_z^2)$ yield a lowest transition from $(1,1,1)$ to $(2,1,1)$ of $\\Delta E_{\\mathrm{box}} = \\frac{3 h^2}{8 m_e a^2} \\propto a^{-2}$—getting within roughly $30\\%$ of experiment using only $h$, $m_e$, and $a$! Measured F-band peaks across rock-salt alkali halides obey the empirical **Mollwo-Ivey law**, $E_F \\cdot d^{1.84} \\approx 17.7\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84}$ (where $d = a/2$ is the nearest-neighbor distance). The exponent $-1.84$ is slightly gentler than $-2$ because the finite potential well allows the wavefunction to spill slightly beyond the geometric vacancy cavity.",
+     "When you vary the **lattice constant $a$** (or switch across $\\mathrm{LiF} \\to \\mathrm{NaCl} \\to \\mathrm{KCl} \\to \\mathrm{KBr}$) in the interactive animation, watch the wider quantum cavity compress the $1s \\to 2p$ gap so that the absorption peak red-shifts smoothly from the UV across the blue, green, and red regions while the crystal's transmitted colour turns from colourless to yellow-brown, violet, and blue-green. Raising the **temperature $T$** visibly broadens and slightly red-shifts the absorption bell curve. Both this broad bandwidth ($\\sim 0.3\\text{--}0.5\\,\\mathrm{eV}$ at $300\\,\\mathrm{K}$) and the massive red shift of luminescence (**Stokes shift**—e.g., $\\mathrm{KCl}$ absorbs near $2.2\\,\\mathrm{eV}$ yet emits in the infrared near $1.2\\,\\mathrm{eV}$) stem from strong **electron-phonon coupling**: optical excitation occurs vertically with ions frozen (Franck-Condon principle), after which the more diffuse $2p$ charge distribution pushes the six surrounding cations outward, dissipating energy as optical phonons before radiative decay.",
+     "The rigid particle-in-a-box model ignores finite well depth, dielectric screening, and the long-range Coulombic Madelung tail, overestimating $\\Delta E$ by $\\sim 20\\text{--}30\\%$ and predicting an infinitely sharp line; a purely electronic two-level description misses lattice relaxation (addressed quantitatively by the Huang-Rhys multiphonon theory). At high defect densities, F centres also aggregate into $M$ ($F_2$) and $R$ ($F_3$) clusters or trap a second electron ($F'$ centre), introducing additional absorption bands."
+    ],
+    "equations": [
+     {
+      "name": "3D Particle-in-a-Box $1s \\to 2p$ Transition",
+      "tex": "\\Delta E_{\\mathrm{box}} = E_{(2,1,1)} - E_{(1,1,1)} = \\frac{3 h^2}{8 m_e a^2} = \\frac{3 \\pi^2 \\hbar^2}{2 m_e a^2}",
+      "meaning": "Zero-order quantum estimate treating the trapped F-centre electron inside a rigid cube of side $a$. Captures the $\\Delta E \\propto a^{-2}$ confinement scaling but slightly overestimates $E_F$ because real walls are finite.",
+      "vars": [
+       [
+        "\\Delta E_{\\mathrm{box}}",
+        "box-model transition energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "h",
+        "Planck constant",
+        "6.626\\times 10^{-34}\\,\\mathrm{J}\\cdot\\mathrm{s}"
+       ],
+       [
+        "m_e",
+        "free-electron mass",
+        "9.109\\times 10^{-31}\\,\\mathrm{kg}"
+       ],
+       [
+        "a",
+        "conventional cubic lattice constant ($a = 2d$)",
+        "\\mathrm{m}\\text{ or }\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Mollwo-Ivey Empirical Law",
+      "tex": "E_F \\cdot d^{1.84} \\approx 17.7\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84} \\quad (\\text{or } E_F \\cdot a^{1.84} \\approx 63.4\\,\\mathrm{eV}\\cdot\\text{Å}^{1.84})",
+      "meaning": "Empirical scaling connecting F-band absorption peak energy to nearest-neighbor ion spacing $d$ (or lattice constant $a = 2d$) across rock-salt alkali halides near room temperature. The deviation from exponent $2$ reflects finite-well penetration and lattice relaxation.",
+      "vars": [
+       [
+        "E_F",
+        "F-band peak photon energy",
+        "\\mathrm{eV}"
+       ],
+       [
+        "d",
+        "nearest-neighbor cation-anion spacing ($d = a/2$)",
+        "\\text{Å}"
+       ],
+       [
+        "a",
+        "conventional cubic lattice constant",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Absorption Wavelength Relation",
+      "tex": "\\lambda_F = \\frac{h c}{E_F} \\approx \\frac{1240\\,\\mathrm{eV}\\cdot\\mathrm{nm}}{E_F}",
+      "meaning": "Converts transition energy into free-space optical wavelength to identify which visible colour is absorbed and which complementary hue is transmitted.",
+      "vars": [
+       [
+        "\\lambda_F",
+        "F-band peak absorption wavelength",
+        "\\mathrm{nm}"
+       ],
+       [
+        "c",
+        "speed of light in vacuum",
+        "2.998\\times 10^{8}\\,\\mathrm{m}\\cdot\\mathrm{s}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In a rock-salt alkali halide, removing one anion creates a cavity bounded by six nearest-neighbor cations at distance $d = a/2$, giving an effective cavity span of roughly $2d = a$.",
+     "As a first quantum model, approximate this positively charged cavity as a 3D infinite cubic well of side $L = a$ and write the time-independent Schrödinger equation $-\\frac{\\hbar^2}{2 m_e}\\nabla^2 \\psi = E \\psi$ inside the box with $\\psi = 0$ on the walls.",
+     "Separating variables gives standing waves $\\psi_{n_x,n_y,n_z} \\propto \\sin\\left(\\frac{n_x\\pi x}{a}\\right)\\sin\\left(\\frac{n_y\\pi y}{a}\\right)\\sin\\left(\\frac{n_z\\pi z}{a}\\right)$ and quantized energies $E_{n_x,n_y,n_z} = \\frac{h^2}{8 m_e a^2}(n_x^2 + n_y^2 + n_z^2)$ for integers $n_x, n_y, n_z \\ge 1$.",
+     "The ground state $(1,1,1)$ has nodeless $s$-like symmetry with $E_1 = \\frac{3 h^2}{8 m_e a^2}$, while the triply degenerate first excited states $(2,1,1), (1,2,1), (1,1,2)$ have odd-parity $p$-like symmetry with $E_2 = \\frac{6 h^2}{8 m_e a^2}$.",
+     "By electric-dipole selection rules (opposite parity, $s \\to p$ allowed), the primary optical absorption occurs at $\\Delta E_{\\mathrm{box}} = E_2 - E_1 = \\frac{3 h^2}{8 m_e a^2}$.",
+     "This predicts $\\Delta E \\propto a^{-2}$; accounting for finite barrier height so the effective wavefunction spread scales slightly slower than $a$ naturally yields the empirical Mollwo-Ivey exponent $E_F \\propto d^{-1.84}$."
+    ],
+    "example": "Potassium chloride ($\\mathrm{KCl}$, rock-salt structure) has lattice constant $a = 6.29\\,\\text{Å}$ and nearest-neighbor distance $d = a/2 = 3.145\\,\\text{Å}$. Estimate its F-band peak energy and wavelength from both the 3D box model and the Mollwo-Ivey law.\\n(1) Box model: $\\frac{3 h^2}{8 m_e} = \\frac{3 \\times (6.626 \\times 10^{-34})^2}{8 \\times 9.109 \\times 10^{-31}} = 1.807 \\times 10^{-37}\\,\\mathrm{J}\\cdot\\mathrm{m}^2 = 112.8\\,\\mathrm{eV}\\cdot\\text{Å}^2$, so $\\Delta E_{\\mathrm{box}} = 112.8 / 6.29^2 = 112.8 / 39.56 \\approx 2.85\\,\\mathrm{eV}$.\\n(2) Mollwo-Ivey law: $d^{1.84} = 3.145^{1.84} = 8.234$, giving $E_F \\approx 17.7 / 8.234 = 2.15\\,\\mathrm{eV}$ and $\\lambda_F = 1240 / 2.15 \\approx 577\\,\\mathrm{nm}$ (measured at $300\\,\\mathrm{K}$: $2.20\\,\\mathrm{eV}$, $563\\,\\mathrm{nm}$). Absorbing green light leaves transmitted red and blue light, making $\\mathrm{KCl}$ vividly violet-magenta. In smaller-lattice $\\mathrm{NaCl}$ ($d = 2.82\\,\\text{Å}$), the peak blue-shifts to $2.63\\,\\mathrm{eV}$ ($471\\,\\mathrm{nm}$ blue absorbed; measured $2.68\\,\\mathrm{eV}$), producing a yellow-brown crystal.",
+    "numbers": "Room-temperature F-band peaks: $\\mathrm{LiF} \\approx 5.0\\,\\mathrm{eV}$ ($250\\,\\mathrm{nm}$, UV), $\\mathrm{NaCl} \\approx 2.68\\,\\mathrm{eV}$ ($463\\,\\mathrm{nm}$), $\\mathrm{KCl} \\approx 2.20\\,\\mathrm{eV}$ ($563\\,\\mathrm{nm}$), $\\mathrm{KBr} \\approx 1.98\\,\\mathrm{eV}$ ($625\\,\\mathrm{nm}$); room-temperature FWHM $\\sim 0.3\\text{--}0.5\\,\\mathrm{eV}$; concentrations of $10^{16}\\text{--}10^{18}\\,\\mathrm{cm}^{-3}$ suffice for strong coloration.",
+    "history": "During the 1920s and 1930s, Robert Pohl's group in Göttingen systematically catalogued radiation- and vapor-induced optical absorption in alkali halides, coining the term *Farbzentrum* (colour centre); in 1937, Jan Hendrik de Boer identified the F centre as an electron bound to an anion vacancy. In 1950, Kun Huang and Avril Rhys formulated their landmark multiphonon transition theory specifically to explain the broad temperature-dependent F-centre absorption band.",
+    "applications": "Broadly tunable colour-centre emission powers infrared colour-centre lasers and radiation dosimeters, while their modern quantum-technology cousin—the **nitrogen-vacancy (NV) centre in diamond**—provides optically addressable, long-lived room-temperature electron spins for quantum magnetometry, nanoscale biosensing, and solid-state qubits.",
+    "misconceptions": [
+     "Misconception: \"An F centre in $\\mathrm{KCl}$ looks violet because it emits violet light.\" Correction: The crystal's colour under white light is the **complementary transmitted colour** left after absorption—$\\mathrm{KCl}$ absorbs green light ($\\sim 563\\,\\mathrm{nm}$), transmitting red plus blue (violet), while its actual fluorescence lies in the invisible near-infrared ($\\sim 1.2\\,\\mathrm{eV}$) due to a huge Stokes shift.",
+     "Misconception: \"Coloration in transparent crystals always requires foreign transition-metal impurities (like $\\mathrm{Cr}^{3+}$ in ruby).\" Correction: F centres require no foreign chromophores at all; purely intrinsic anion vacancies trapping electrons (produced by X-rays or excess host alkali vapor) intensely colour the crystal.",
+     "Misconception: \"The F-centre absorption wavelength is determined by the atomic spectrum of the alkali or halogen element.\" Correction: Across rock-salt alkali halides, the peak energy depends almost solely on the lattice constant $a$ (Mollwo-Ivey law), showing it is governed by quantum confinement inside the vacancy cavity rather than free-atom lines."
+    ],
+    "quiz": [
+     {
+      "q": "What is the microscopic structure of an F centre in an alkali halide such as $\\mathrm{KCl}$?",
+      "options": [
+       "An interstitial alkali atom squeezed between lattice ions",
+       "A single electron trapped in the effective positive potential of a missing anion (halogen vacancy)",
+       "A hole trapped at a missing cation",
+       "A transition-metal impurity substituting for a halogen ion"
+      ],
+      "answer": 1,
+      "explain": "Removing a negative halogen ion leaves an effective $+e$ well surrounded by six alkali cations; capturing one electron produces a neutral F centre."
+     },
+     {
+      "q": "According to the particle-in-a-box model and the Mollwo-Ivey law, how does the F-centre absorption peak shift when moving from $\\mathrm{NaCl}$ ($a = 5.64\\,\\text{Å}$) to $\\mathrm{KBr}$ ($a = 6.60\\,\\text{Å}$)?",
+      "options": [
+       "To higher energy and shorter wavelength (blue shift)",
+       "It remains completely unchanged",
+       "To lower energy and longer wavelength (red shift)",
+       "It disappears because $\\mathrm{KBr}$ has zero band gap"
+      ],
+      "answer": 2,
+      "explain": "A larger lattice constant widens the vacancy cavity, reducing the $1s \\to 2p$ confinement energy as $E_F \\propto a^{-1.84}$ and shifting absorption to longer wavelengths (red shift)."
+     },
+     {
+      "q": "Why does an F centre display a broad ($0.3\\text{--}0.5\\,\\mathrm{eV}$) absorption band and a large luminescence Stokes shift instead of a razor-sharp atomic line?",
+      "options": [
+       "Strong coupling between the trapped electron and surrounding ionic lattice vibrations (Franck-Condon relaxation and phonon emission)",
+       "Energy conservation does not hold for bound defect states in solids",
+       "The uncertainty principle forces every solid-state spectral line to be wider than $0.5\\,\\mathrm{eV}$",
+       "Thermal motion of the trapped electron through the crystal produces massive Doppler broadening"
+      ],
+      "answer": 0,
+      "explain": "During vertical optical excitation the surrounding ions remain momentarily fixed, then relax outward around the diffuse $2p$ state while emitting optical phonons, broadening the absorption band and red-shifting emission."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "defects": {
+   "zh": "真实晶体从非完美无瑕的周期格点：点缺陷、位错与杂质要么受热力学熵驱动而必然存在，要么在生长与形变中不可避免。它们绝非微不足道的“瑕疵”，反而主导着固体最核心的宏观性质——金属的强度与延展性、原子的固态扩散与半导体掺杂、离子导电乃至晶体的鲜艳色彩。本板块探讨平移对称性的局域破缺如何赋予材料丰富的真实功能。",
+   "en": "Real crystals are never flawlessly periodic: point defects, dislocations, and impurities are either thermodynamically guaranteed by entropy or kinetically unavoidable during growth and processing. Far from mere blemishes, these defects govern a solid's most vital macroscopic properties—mechanical strength and ductility, atomic transport and doping, ionic conduction, optical coloration, and alloy behavior. This section explores how local breaks in translational symmetry give real materials their functionality."
+  }
+ }
+}

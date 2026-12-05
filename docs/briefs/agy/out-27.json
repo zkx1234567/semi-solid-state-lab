@@ -1,0 +1,1186 @@
+{
+ "topic": {
+  "topological_insulator": {
+   "zh": {
+    "summary": "拓扑绝缘体是体态存在带隙、但受能带拓扑不变量保护而在边界必然出现无能隙导电态的量子物态。",
+    "analogy": "把布里渊区里填充能带的波函数想象成一张包裹在圆环面上的连续绒毛图案：把咖啡杯捏成甜甜圈不改变孔洞数（拓扑不变量），就像在不关闭体带隙的前提下微调晶格参数无法改变陈数或 $\\mathbb{Z}_2$ 指标；要从平庸绝缘体变成拓扑绝缘体，必须先“剪开再粘合”——即关闭并重新打开体能隙。但这个几何类比忽略了量子相干性与对称性约束：真正的拓扑保护依赖体带隙大于热涨落、以及在时间反演不变体系中保持时间反演对称性（磁性杂质会打破这种保护）。",
+    "principle": [
+     "在传统能带理论中，绝缘体按能带填充与对称性分类，任何两种绝缘体似乎都能通过绝热改变哈密顿量平滑过渡。拓扑能带理论指出，即便体态完全绝缘，占据态布洛赫波函数 $|u_{n\\mathbf{k}}\\rangle$ 在整个布里渊区（一个周期性环面 $T^2$ 或 $T^3$）上的几何扭曲仍可定义离散的整数拓扑不变量。当布洛赫态随波矢 $\\mathbf{k}$ 演化时，贝里联络 $\\mathbf{A}_n(\\mathbf{k})$ 与贝里曲率 $\\Omega_n(\\mathbf{k})$ 描述了动量空间中的“等效磁场”；对二维布里渊区积分得到的陈数 $C_n$ 必然为整数。",
+     "若体系破坏时间反演对称性（如外加磁场形成整数量子霍尔态，或磁性掺杂实现量子反常霍尔效应），总陈数 $C = \\sum_{n\\in\\text{occ}} C_n \\neq 0$，称为陈绝缘体。根据体-边对应关系，体态陈数不同的两个区域（例如材料与真空 $C=0$）交界处，体带隙必须在实空间关闭，从而束缚出 $|C|$ 条手性边界态（chiral edge states）：电子只能单向传播，遇非磁性或磁性杂质都无法背向散射，横向电导严格量子化为 $\\sigma_{xy} = C e^2/h$。",
+     "若体系保持时间反演对称性 $\\mathcal{T}$（对自旋-$1/2$ 电子满足 $\\mathcal{T}^2 = -1$），贝里曲率满足 $\\Omega(-\\mathbf{k}) = -\\Omega(\\mathbf{k})$，导致总陈数必为零。然而强自旋-轨道耦合（SOC）可使导带与价带在布里渊区高对称点发生能带反转（band inversion），使占据态由 $\\mathbb{Z}_2$ 拓扑不变量 $\\nu \\in \\{0, 1\\}$ 刻画。二维 $\\mathbb{Z}_2$ 拓扑绝缘体（量子自旋霍尔态，QSH）在边界拥有一对自旋-动量锁定的螺旋边界态（helical edge states），自旋向上与向下电子沿相反方向运动；由克拉默斯定理，只要不引入破坏 $\\mathcal{T}$ 的磁性散射，背向散射矩阵元严格为零。三维强拓扑绝缘体（如 $\\text{Bi}_2\\text{Se}_3$）则在表面呈现奇数个自旋手性锁定的狄拉克锥。",
+     "在交互动画中，拖动质量参数（能带反转参数）$m$ 时，你可以看到布里渊区高对称点处的体能隙先逐渐缩小、在临界点 $m=0$ 或 $m=\\pm 2t$ 闭合形成无质量狄拉克点，随后重新打开并伴随贝里曲率分布与 $\\hat{\\mathbf{d}}(\\mathbf{k})$ 赝自旋织构的翻转；同时在条带几何的能谱视图中，原本空无一物的体带隙内会突然涌现横跨能隙的边界态色散。若再调节无序强度或引入塞曼磁场，非磁性无序几乎不改变边界态输运，而打破 $\\mathcal{T}$ 的塞曼场会在螺旋边界态交叉点打开能隙。"
+    ],
+    "equations": [
+     {
+      "name": "贝里联络与贝里曲率",
+      "tex": "\\mathbf{A}_n(\\mathbf{k}) = i\\langle u_{n\\mathbf{k}} | \\nabla_{\\mathbf{k}} u_{n\\mathbf{k}} \\rangle, \\quad \\Omega_n(\\mathbf{k}) = \\left( \\nabla_{\\mathbf{k}} \\times \\mathbf{A}_n(\\mathbf{k}) \\right)_z",
+      "meaning": "刻画布洛赫波函数周期部分在动量空间的局域规范势与曲率；仅当第 $n$ 条能带与其他能带无简并（存在带隙）时良定义。",
+      "vars": [
+       [
+        "\\mathbf{A}_n(\\mathbf{k})",
+        "第 $n$ 能带的贝里联络",
+        "\\text{m}"
+       ],
+       [
+        "u_{n\\mathbf{k}}",
+        "布洛赫波函数的晶胞周期部分",
+        "1"
+       ],
+       [
+        "\\Omega_n(\\mathbf{k})",
+        "二维布里渊区中的贝里曲率",
+        "\\text{m}^2"
+       ]
+      ]
+     },
+     {
+      "name": "陈数与 TKNN 霍尔电导",
+      "tex": "C_n = \\frac{1}{2\\pi} \\int_{\\text{BZ}} \\Omega_n(\\mathbf{k})\\, d^2k \\in \\mathbb{Z}, \\quad \\sigma_{xy} = \\frac{e^2}{h} \\sum_{n \\in \\text{occ}} C_n",
+      "meaning": "将占据态能带的全局拓扑整数与零温量子化霍尔电导直接关联；适用于独立电子或无带隙闭合的绝热连通绝缘体，且费米面位于体带隙中。",
+      "vars": [
+       [
+        "C_n",
+        "第 $n$ 能带的陈数",
+        "1"
+       ],
+       [
+        "\\sigma_{xy}",
+        "横向霍尔电导率",
+        "\\text{S}"
+       ],
+       [
+        "e^2/h",
+        "电导量子（约 $3.874\\times 10^{-5}\\,\\text{S}$）",
+        "\\text{S}"
+       ]
+      ]
+     },
+     {
+      "name": "二能带陈绝缘体模型（QWZ）",
+      "tex": "H(\\mathbf{k}) = \\mathbf{d}(\\mathbf{k}) \\cdot \\boldsymbol{\\sigma}, \\quad C_- = \\frac{1}{4\\pi} \\int_{\\text{BZ}} \\hat{\\mathbf{d}} \\cdot \\left( \\partial_{k_x}\\hat{\\mathbf{d}} \\times \\partial_{k_y}\\hat{\\mathbf{d}} \\right) d^2k",
+      "meaning": "二能带晶格模型中下能带陈数等于单位矢量 $\\hat{\\mathbf{d}} = \\mathbf{d}/|\\mathbf{d}|$ 包裹单位球面的缠绕数（斯格明子数）；要求 $|\\mathbf{d}(\\mathbf{k})| \\neq 0$。",
+      "vars": [
+       [
+        "\\mathbf{d}(\\mathbf{k})",
+        "决定能带色散与轨道混合的三维矢量",
+        "\\text{eV}"
+       ],
+       [
+        "\\boldsymbol{\\sigma}",
+        "泡利矩阵矢量 $(\\sigma_x, \\sigma_y, \\sigma_z)$",
+        "1"
+       ],
+       [
+        "\\hat{\\mathbf{d}}",
+        "归一化赝自旋矢量 $\\mathbf{d}/|\\mathbf{d}|$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "具有空间反演对称性的 Fu–Kane $\\mathbb{Z}_2$ 判据",
+      "tex": "(-1)^{\\nu} = \\prod_{i \\in \\text{TRIM}} \\prod_{m=1}^{N_{\\text{occ}}/2} \\xi_{2m}(\\Gamma_i)",
+      "meaning": "在同时具备时间反演与空间反演对称性的绝缘体中，只需把所有时间反演不变动量点（TRIM）上占据克拉默斯对的宇称本征值相乘即可判定平庸（$\\nu=0$）还是拓扑（$\\nu=1$）。",
+      "vars": [
+       [
+        "\\nu",
+        "$\\mathbb{Z}_2$ 拓扑指标（$0$ 或 $1$）",
+        "1"
+       ],
+       [
+        "\\Gamma_i",
+        "时间反演不变动量点（2D 有 4 个，3D 有 8 个）",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\xi_{2m}(\\Gamma_i)",
+        "第 $m$ 对占据克拉默斯态的宇称本征值（$\\pm 1$）",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从二维正方晶格的 Qi–Wu–Zhang（QWZ）二能带哈密顿量出发：$H(\\mathbf{k}) = \\mathbf{d}(\\mathbf{k})\\cdot\\boldsymbol{\\sigma}$，其中 $d_x = t\\sin(k_x a)$，$d_y = t\\sin(k_y a)$，$d_z = m + t[\\cos(k_x a) + \\cos(k_y a)]$，能带本征值为 $E_{\\pm}(\\mathbf{k}) = \\pm |\\mathbf{d}(\\mathbf{k})|$。",
+     "将单位矢量 $\\hat{\\mathbf{d}} = (\\sin\\theta\\cos\\phi, \\sin\\theta\\sin\\phi, \\cos\\theta)$ 参数化，下能带本征态可写为 $|u_-(\\mathbf{k})\\rangle = (-\\sin\\frac{\\theta}{2}e^{-i\\phi}, \\cos\\frac{\\theta}{2})^T$（在南极 $\\theta=\\pi$ 外光滑）。",
+     "代入贝里联络定义得 $\\mathbf{A}_- = i\\langle u_-|\\nabla_{\\mathbf{k}} u_-\\rangle = \\sin^2\\frac{\\theta}{2}\\nabla_{\\mathbf{k}}\\phi$，取旋度得到贝里曲率 $\\Omega_-(\\mathbf{k}) = \\frac{1}{2}\\sin\\theta(\\partial_{k_x}\\theta\\,\\partial_{k_y}\\phi - \\partial_{k_y}\\theta\\,\\partial_{k_x}\\phi) = \\frac{1}{2}\\hat{\\mathbf{d}}\\cdot(\\partial_{k_x}\\hat{\\mathbf{d}} \\times \\partial_{k_y}\\hat{\\mathbf{d}})$。",
+     "由于布里渊区是无边界闭合环面 $T^2$，映射 $\\mathbf{k} \\mapsto \\hat{\\mathbf{d}}(\\mathbf{k}) \\in S^2$ 的覆盖次数必为整数，因此 $C_- = \\frac{1}{2\\pi}\\int_{\\text{BZ}}\\Omega_-\\,d^2k \\in \\mathbb{Z}$。",
+     "寻找体能隙闭合点 $|\\mathbf{d}|=0$：在 $\\Gamma=(0,0)$ 处当 $m=-2t$ 闭合；在 $X=(\\pi/a,0)$ 与 $Y=(0,\\pi/a)$ 处当 $m=0$ 闭合；在 $M=(\\pi/a,\\pi/a)$ 处当 $m=+2t$ 闭合。",
+     "当 $|m|>2t$ 时 $d_z$ 恒不变号，$\\hat{\\mathbf{d}}$ 无法覆盖整个球面，故 $C_- = 0$；当 $m$ 从下方跨过 $-2t$ 时，$\\Gamma$ 点低能狄拉克质量反号使 $C_-$ 跃变为 $+1$；跨过 $m=0$ 时两个反手性狄拉克点 $X, Y$ 同时反号使 $C_-$ 跃变 $-2$ 至 $-1$；跨过 $+2t$ 时回到 $0$。",
+     "在实空间边界 $x=0$ 处令质量 $m(x)$ 从体内的反转值平滑变号到真空的平庸值，用 Jackiw–Rebbi 方程 $[ -i\\hbar v_F \\sigma_x \\partial_x + \\hbar v_F k_y \\sigma_y + M(x)\\sigma_z ]\\psi = E\\psi$ 求解，即得沿边界指数衰减的手性态 $\\psi \\propto \\exp[-\\frac{1}{\\hbar v_F}\\int_0^x M(x')dx']$，其色散为 $E(k_y) = \\pm\\hbar v_F k_y$，严格横穿体带隙。"
+    ],
+    "example": "考虑厚度 $d = 7.0\\,\\text{nm} > d_c \\approx 6.3\\,\\text{nm}$ 的 $\\text{HgTe}/\\text{CdTe}$ 量子阱（二维量子自旋霍尔拓扑绝缘体）。根据 BHZ 低能模型，反转体带隙 $2|M| \\approx 20\\,\\text{meV}$（$|M| = 10\\,\\text{meV}$），边缘狄拉克速度参数 $\\hbar v_F \\approx 0.365\\,\\text{eV}\\cdot\\text{nm}$（对应 $v_F = 0.365\\,\\text{eV}\\cdot\\text{nm} / (6.582\\times 10^{-16}\\,\\text{eV}\\cdot\\text{s}) \\approx 5.55\\times 10^5\\,\\text{m/s}$）。由此求得螺旋边界态向体内的特征衰减长度 $\\xi = \\hbar v_F / |M| = 0.365\\,\\text{eV}\\cdot\\text{nm} / 0.010\\,\\text{eV} = 36.5\\,\\text{nm}$。在短于非弹性散射长度（$\\sim 1\\,\\mu\\text{m}$）的低温霍尔条中，上下两条边界各贡献一个无背散射通道，两端电导为 $G = 2 e^2/h \\approx 7.75\\times 10^{-5}\\,\\text{S}$，对应量子化电阻 $R = h/(2e^2) \\approx 12.9\\,\\text{k}\\Omega$；若条带宽度缩小至 $W \\lesssim 2\\xi \\approx 73\\,\\text{nm}$，对侧边界态发生隧穿杂化并打开有限尺寸能隙。",
+    "numbers": "体带隙：$\\text{HgTe}/\\text{CdTe}$ 约 $10\\text{–}30\\,\\text{meV}$，$\\text{Bi}_2\\text{Se}_3$ 约 $0.3\\,\\text{eV}$；表面/边缘狄拉克速度 $v_F \\sim 3\\text{–}6\\times 10^5\\,\\text{m/s}$；量子霍尔/反常霍尔电阻量子 $h/e^2 \\approx 25.81\\,\\text{k}\\Omega$，QSH 两端电阻 $h/(2e^2) \\approx 12.91\\,\\text{k}\\Omega$。",
+    "history": "1982 年 Thouless、Kohmoto、Nightingale 和 den Nijs（TKNN）证明整数量子霍尔电导由能带陈数决定；1988 年 Haldane 提出无需外磁场的蜂窝晶格陈绝缘体模型。2005–2006 年 Kane、Mele 与 Bernevig、Hughes、Zhang 预言了时间反演保护的 $\\mathbb{Z}_2$ 量子自旋霍尔态，2007 年 König 等在 $\\text{HgTe}/\\text{CdTe}$ 量子阱中观测到量子化边缘电导，2008–2009 年 $\\text{Bi}_{1-x}\\text{Sb}_x$ 与 $\\text{Bi}_2\\text{Se}_3$ 证实了三维拓扑绝缘体，2013 年薛其坤团队在磁性掺杂 $(\\text{Bi},\\text{Sb})_2\\text{Te}_3$ 中首次实验实现量子反常霍尔效应。",
+    "applications": "自旋-动量锁定的表面态可高效产生自旋轨道转矩，用于低功耗磁性随机存储器（SOT-MRAM）和自旋电子学器件；此外，将拓扑绝缘体与常规超导体耦合是构建马约拉纳零能模和容错拓扑量子计算的重要路径。",
+    "misconceptions": [
+     "误区：“拓扑绝缘体完全不导电，只是表面涂了一层金属。” 纠正：表面态并非外加涂层，而是体能带拓扑扭曲在边界的必然产物；就算把表面切掉一层，新的表面上仍会立刻重构出受拓扑保护的无能隙态。",
+     "误区：“拓扑边界态对一切杂质和热扰动都绝对免疫，室温下也是无耗散超导。” 纠正：量子自旋霍尔边界态受时间反演对称性保护，磁性杂质、外磁场或双粒子非弹性散射都会引发背向散射；而且温度较高时，体态热激发载流子（如 $k_B T$ 接近体带隙或体内缺陷掺杂）会短路边界通道。",
+     "误区：“所有拓扑绝缘体的陈数都非零。” 纠正：保持时间反演对称性的二维和三维拓扑绝缘体总陈数严格为 $0$，其非平庸拓扑由 $\\mathbb{Z}_2$ 指标而非陈数刻画。"
+    ],
+    "quiz": [
+     {
+      "q": "在二维量子自旋霍尔（QSH）拓扑绝缘体中，非磁性杂质为何无法导致螺旋边界态发生弹性背向散射？",
+      "options": [
+       "因为边界态电子的有效质量无穷大，无法改变动量",
+       "因为时间反演对称性与克拉默斯定理保证相反自旋的反传态之间散射矩阵元严格为零",
+       "因为边界态总陈数非零，只存在单一方向的运动通道",
+       "因为体能带中不存在任何杂质能级"
+      ],
+      "answer": 1,
+      "explain": "螺旋边界态中前进与后退态互为时间反演共轭（自旋相反）；对于满足 $\\mathcal{T}V\\mathcal{T}^{-1}=V$ 的非磁性势 $V$，且 $\\mathcal{T}^2=-1$，可得 $\\langle \\mathcal{T}\\psi | V | \\psi \\rangle = -\\langle \\mathcal{T}\\psi | V | \\psi \\rangle = 0$。"
+     },
+     {
+      "q": "在二维 QWZ 陈绝缘体模型 $d_z(\\mathbf{k}) = m + t[\\cos(k_x a) + \\cos(k_y a)]$ 中，缓慢调节参数 $m$ 跨越 $m=0$ 或 $m=\\pm 2t$ 时会发生什么？",
+      "options": [
+       "体带隙始终保持不变，陈数连续变化",
+       "能带变为平带，体系进入超导态",
+       "体带隙在高对称点闭合后重新打开，下能带陈数发生整数跳变",
+       "边界态消失且布里渊区面积减半"
+      ],
+      "answer": 2,
+      "explain": "拓扑不变量是离散整数，只有当体带隙关闭（$|\\mathbf{d}(\\mathbf{k})|=0$）使贝里曲率奇异时，陈数才能发生整数跳变。"
+     },
+     {
+      "q": "为何具有时间反演对称性的二维拓扑绝缘体总陈数 $C = 0$，却仍拥有受保护的导电边界态？",
+      "options": [
+       "相反自旋（克拉默斯）扇区的贝里曲率相反使 $C_\\uparrow + C_\\downarrow = 0$，但整体由非零 $\\mathbb{Z}_2$ 指标 $\\nu=1$ 保护一对螺旋边界态",
+       "因为其实际上破坏了电荷守恒",
+       "因为陈数只在三维材料中有定义",
+       "因为边缘存在强内建磁场"
+      ],
+      "answer": 0,
+      "explain": "时间反演对称性迫使 $\\Omega(-\\mathbf{k}) = -\\Omega(\\mathbf{k})$，故总陈数为零；但在自旋守恒的近似下可视为两个相反陈数（$C_\\uparrow = +1, C_\\downarrow = -1$）的拷贝，更一般地由 $\\mathbb{Z}_2$ 拓扑指标 $\\nu=1$ 保护。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A topological insulator is an electrical insulator in its bulk whose occupied bands carry a non-trivial topological invariant, forcing gapless, symmetry-protected conducting states to appear on its boundary.",
+    "analogy": "Picture the Bloch wavefunctions across the Brillouin zone as a continuous pattern of hair combed over a torus: deforming a mug into a doughnut preserves the number of holes (a topological invariant), just as smoothly tuning crystal parameters without closing the bulk band gap cannot change the Chern number or $\\mathbb{Z}_2$ index. Switching from a trivial insulator to a topological one requires cutting and regluing—closing and reopening the bulk gap. Where the analogy breaks down is quantum coherence and symmetry protection: real topological edge transport requires a bulk gap larger than thermal excitations, and in time-reversal-invariant topological insulators, magnetic impurities break the symmetry that forbids backscattering.",
+    "principle": [
+     "In conventional band theory, band insulators are classified only by band filling and crystal symmetry, suggesting any two gapped insulators can be adiabatically connected. Topological band theory reveals that the periodic parts of the occupied Bloch states $|u_{n\\mathbf{k}}\\rangle$ over the closed Brillouin-zone torus ($T^2$ or $T^3$) can twist globally in a way quantized by an integer invariant. The Berry connection $\\mathbf{A}_n(\\mathbf{k})$ and Berry curvature $\\Omega_n(\\mathbf{k})$ act as a vector potential and effective magnetic field in momentum space; integrating $\\Omega_n(\\mathbf{k})$ over a 2D Brillouin zone yields an integer Chern number $C_n$.",
+     "When time-reversal symmetry ($\\mathcal{T}$) is broken—as in an external magnetic field (integer quantum Hall effect) or magnetic doping (quantum anomalous Hall effect)—the sum of occupied-band Chern numbers $C = \\sum_{n\\in\\text{occ}} C_n$ can be nonzero, defining a Chern insulator. By the bulk–boundary correspondence, an interface between regions of different $C$ (such as the crystal and vacuum, $C=0$) must close the gap locally and host $|C|$ unidirectional chiral edge modes. Because no backward-moving mode exists on that edge, backscattering is impossible and the Hall conductance is strictly quantized to $\\sigma_{xy} = C e^2/h$.",
+     "When $\\mathcal{T}$ is preserved (with $\\mathcal{T}^2 = -1$ for spin-$1/2$ electrons), $\\Omega(-\\mathbf{k}) = -\\Omega(\\mathbf{k})$ forces the total Chern number to vanish. Yet strong spin–orbit coupling (SOC) can invert the ordering of conduction and valence bands at high-symmetry momenta, producing a non-trivial $\\mathbb{Z}_2$ invariant $\\nu = 1$. A 2D $\\mathbb{Z}_2$ topological insulator—the quantum spin Hall (QSH) state—hosts a pair of counter-propagating, spin–momentum-locked helical edge states where Kramers' theorem forbids elastic backscattering from any non-magnetic potential. A 3D strong topological insulator such as $\\text{Bi}_2\\text{Se}_3$ supports an odd number of spin-helical surface Dirac cones.",
+     "In the interactive animation, sweeping the mass (band-inversion) parameter $m$ shows the bulk gap closing into massless Dirac points at $m = 0$ or $m = \\pm 2t$ and reopening with an inverted pseudospin texture $\\hat{\\mathbf{d}}(\\mathbf{k})$ and concentrated Berry curvature; simultaneously, the ribbon spectrum reveals gapless edge dispersions threading the bulk gap. Increasing non-magnetic disorder leaves the helical edge conduction intact, whereas turning on a $\\mathcal{T}$-breaking Zeeman field immediately gaps the edge Dirac crossing."
+    ],
+    "equations": [
+     {
+      "name": "Berry connection and Berry curvature",
+      "tex": "\\mathbf{A}_n(\\mathbf{k}) = i\\langle u_{n\\mathbf{k}} | \\nabla_{\\mathbf{k}} u_{n\\mathbf{k}} \\rangle, \\quad \\Omega_n(\\mathbf{k}) = \\left( \\nabla_{\\mathbf{k}} \\times \\mathbf{A}_n(\\mathbf{k}) \\right)_z",
+      "meaning": "Defines the momentum-space gauge potential and curvature of an isolated band; valid whenever band $n$ remains separated by a nonzero energy gap from all other bands.",
+      "vars": [
+       [
+        "\\mathbf{A}_n(\\mathbf{k})",
+        "Berry connection of band $n$",
+        "\\text{m}"
+       ],
+       [
+        "u_{n\\mathbf{k}}",
+        "cell-periodic part of the Bloch wavefunction",
+        "1"
+       ],
+       [
+        "\\Omega_n(\\mathbf{k})",
+        "Berry curvature in 2D momentum space",
+        "\\text{m}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Chern number and TKNN Hall conductance",
+      "tex": "C_n = \\frac{1}{2\\pi} \\int_{\\text{BZ}} \\Omega_n(\\mathbf{k})\\, d^2k \\in \\mathbb{Z}, \\quad \\sigma_{xy} = \\frac{e^2}{h} \\sum_{n \\in \\text{occ}} C_n",
+      "meaning": "Relates the global topological integer of occupied bands to the quantized Hall conductance at $T \\to 0$ when the Fermi level lies inside the bulk gap; valid for non-interacting or adiabatically connected gapped insulators.",
+      "vars": [
+       [
+        "C_n",
+        "Chern number of band $n$",
+        "1"
+       ],
+       [
+        "\\sigma_{xy}",
+        "transverse Hall conductance",
+        "\\text{S}"
+       ],
+       [
+        "e^2/h",
+        "conductance quantum ($\\approx 3.874\\times 10^{-5}\\,\\text{S}$)",
+        "\\text{S}"
+       ]
+      ]
+     },
+     {
+      "name": "Two-band Chern insulator (QWZ model)",
+      "tex": "H(\\mathbf{k}) = \\mathbf{d}(\\mathbf{k}) \\cdot \\boldsymbol{\\sigma}, \\quad C_- = \\frac{1}{4\\pi} \\int_{\\text{BZ}} \\hat{\\mathbf{d}} \\cdot \\left( \\partial_{k_x}\\hat{\\mathbf{d}} \\times \\partial_{k_y}\\hat{\\mathbf{d}} \\right) d^2k",
+      "meaning": "For any gapped two-band model ($|\\mathbf{d}(\\mathbf{k})| > 0$), the lower-band Chern number equals the skyrmion winding number of $\\hat{\\mathbf{d}} = \\mathbf{d}/|\\mathbf{d}|$ wrapping the unit sphere.",
+      "vars": [
+       [
+        "\\mathbf{d}(\\mathbf{k})",
+        "three-component Hamiltonian vector",
+        "\\text{eV}"
+       ],
+       [
+        "\\boldsymbol{\\sigma}",
+        "Pauli matrices $(\\sigma_x, \\sigma_y, \\sigma_z)$",
+        "1"
+       ],
+       [
+        "\\hat{\\mathbf{d}}",
+        "unit pseudospin vector $\\mathbf{d}/|\\mathbf{d}|$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Fu–Kane $\\mathbb{Z}_2$ parity criterion",
+      "tex": "(-1)^{\\nu} = \\prod_{i \\in \\text{TRIM}} \\prod_{m=1}^{N_{\\text{occ}}/2} \\xi_{2m}(\\Gamma_i)",
+      "meaning": "For insulators possessing both time-reversal and inversion symmetry, the $\\mathbb{Z}_2$ index $\\nu \\in \\{0,1\\}$ is fixed by the product of parity eigenvalues of occupied Kramers pairs at all time-reversal-invariant momenta (TRIM).",
+      "vars": [
+       [
+        "\\nu",
+        "$\\mathbb{Z}_2$ topological invariant ($0$ trivial, $1$ topological)",
+        "1"
+       ],
+       [
+        "\\Gamma_i",
+        "time-reversal-invariant momentum (4 in 2D, 8 in 3D)",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\xi_{2m}(\\Gamma_i)",
+        "inversion parity eigenvalue ($\\pm 1$) of the $m$-th occupied Kramers pair",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with the 2D square-lattice Qi–Wu–Zhang (QWZ) two-band Hamiltonian $H(\\mathbf{k}) = \\mathbf{d}(\\mathbf{k})\\cdot\\boldsymbol{\\sigma}$, where $d_x = t\\sin(k_x a)$, $d_y = t\\sin(k_y a)$, and $d_z = m + t[\\cos(k_x a) + \\cos(k_y a)]$, giving bulk bands $E_{\\pm}(\\mathbf{k}) = \\pm |\\mathbf{d}(\\mathbf{k})|$.",
+     "Parameterize the unit vector $\\hat{\\mathbf{d}} = (\\sin\\theta\\cos\\phi, \\sin\\theta\\sin\\phi, \\cos\\theta)$ and write the lower-band eigenstate as $|u_-(\\mathbf{k})\\rangle = (-\\sin\\frac{\\theta}{2}e^{-i\\phi}, \\cos\\frac{\\theta}{2})^T$ (smooth away from $\\theta=\\pi$).",
+     "Evaluate the Berry connection $\\mathbf{A}_- = i\\langle u_-|\\nabla_{\\mathbf{k}} u_-\\rangle = \\sin^2\\frac{\\theta}{2}\\nabla_{\\mathbf{k}}\\phi$ and take its curl to obtain $\\Omega_-(\\mathbf{k}) = \\frac{1}{2}\\sin\\theta(\\partial_{k_x}\\theta\\,\\partial_{k_y}\\phi - \\partial_{k_y}\\theta\\,\\partial_{k_x}\\phi) = \\frac{1}{2}\\hat{\\mathbf{d}}\\cdot(\\partial_{k_x}\\hat{\\mathbf{d}} \\times \\partial_{k_y}\\hat{\\mathbf{d}})$.",
+     "Because the Brillouin zone is a closed torus $T^2$ without boundary, the map $\\mathbf{k} \\mapsto \\hat{\\mathbf{d}}(\\mathbf{k}) \\in S^2$ wraps the sphere an integer number of times, guaranteeing $C_- = \\frac{1}{2\\pi}\\int_{\\text{BZ}} \\Omega_-\\,d^2k \\in \\mathbb{Z}$.",
+     "Locate the gap-closing transitions where $|\\mathbf{d}| = 0$: $\\Gamma=(0,0)$ closes at $m = -2t$; $X=(\\pi/a,0)$ and $Y=(0,\\pi/a)$ close simultaneously at $m = 0$; and $M=(\\pi/a,\\pi/a)$ closes at $m = +2t$.",
+     "For $|m| > 2t$, $d_z$ never changes sign so $\\hat{\\mathbf{d}}$ misses one pole and $C_- = 0$. Crossing $m = -2t$ inverts the $\\Gamma$-point Dirac mass, jumping $C_-$ to $+1$; crossing $m = 0$ flips two opposite-chirality Dirac cones at $X, Y$, jumping $C_-$ by $-2$ to $-1$; crossing $m = +2t$ returns $C_-$ to $0$.",
+     "At a real-space boundary $x=0$ where the Dirac mass $M(x)$ changes sign between bulk and vacuum, the Jackiw–Rebbi equation $[-i\\hbar v_F \\sigma_x \\partial_x + \\hbar v_F k_y \\sigma_y + M(x)\\sigma_z]\\psi = E\\psi$ yields a normalizable bound state $\\psi \\propto \\exp[-\\frac{1}{\\hbar v_F}\\int_0^x M(x')dx']$ with linear gapless dispersion $E(k_y) = \\pm \\hbar v_F k_y$."
+    ],
+    "example": "Consider a $\\text{HgTe}/\\text{CdTe}$ quantum well of thickness $d = 7.0\\,\\text{nm} > d_c \\approx 6.3\\,\\text{nm}$ in the 2D QSH phase. From the BHZ effective model, the inverted bulk gap is $2|M| \\approx 20\\,\\text{meV}$ ($|M| = 10\\,\\text{meV}$) and the Dirac velocity parameter is $\\hbar v_F \\approx 0.365\\,\\text{eV}\\cdot\\text{nm}$, giving $v_F = 0.365\\,\\text{eV}\\cdot\\text{nm} / (6.582\\times 10^{-16}\\,\\text{eV}\\cdot\\text{s}) \\approx 5.55\\times 10^5\\,\\text{m/s}$. The helical edge state decays into the bulk over $\\xi = \\hbar v_F/|M| = 0.365 / 0.010 = 36.5\\,\\text{nm}$. In a cryogenic Hall bar shorter than the inelastic scattering length ($\\sim 1\\,\\mu\\text{m}$), the two opposite edges conduct in parallel without elastic backscattering, yielding a two-terminal conductance $G = 2e^2/h \\approx 7.75\\times 10^{-5}\\,\\text{S}$ and resistance $R = h/(2e^2) \\approx 12.9\\,\\text{k}\\Omega$. Shrinking the ribbon width below $W \\sim 2\\xi \\approx 73\\,\\text{nm}$ causes opposite-edge wavefunctions to overlap and open a hybridization gap.",
+    "numbers": "Bulk gaps: $10\\text{–}30\\,\\text{meV}$ in $\\text{HgTe}/\\text{CdTe}$, $\\approx 0.3\\,\\text{eV}$ in $\\text{Bi}_2\\text{Se}_3$; Dirac velocities $v_F \\sim 3\\text{–}6\\times 10^5\\,\\text{m/s}$; Hall resistance quantum $h/e^2 \\approx 25.81\\,\\text{k}\\Omega$, QSH two-terminal plateau $h/(2e^2) \\approx 12.91\\,\\text{k}\\Omega$.",
+    "history": "In 1982 Thouless, Kohmoto, Nightingale, and den Nijs (TKNN) showed that integer quantum Hall plateaus reflect band Chern numbers, and in 1988 Haldane constructed a zero-field Chern insulator on a honeycomb lattice. In 2005–2006 Kane and Mele, followed by Bernevig, Hughes, and Zhang, predicted time-reversal-protected $\\mathbb{Z}_2$ topological insulators, confirmed experimentally in $\\text{HgTe}/\\text{CdTe}$ wells (König et al., 2007), 3D $\\text{Bi}_{1-x}\\text{Sb}_x$ and $\\text{Bi}_2\\text{Se}_3$ (2008–2009), and magnetically doped $(\\text{Bi},\\text{Sb})_2\\text{Te}_3$ exhibiting the quantum anomalous Hall effect (Chang et al., 2013).",
+    "applications": "Spin–momentum-locked surface states generate strong spin–orbit torques for low-power magnetic memory (SOT-MRAM) and spintronic interconnects; proximitizing topological insulator surfaces with $s$-wave superconductors is also a leading platform to engineer Majorana zero modes for fault-tolerant topological quantum computing.",
+    "misconceptions": [
+     "Misconception: \"A topological insulator is just an ordinary insulator coated with a metallic surface layer.\" Correction: The surface states are enforced by the bulk band topology itself—cleaving off the top layers immediately recreates the gapless boundary modes on the newly exposed surface.",
+     "Misconception: \"Topological edge states are completely immune to all disorder and temperature, acting like room-temperature superconductors.\" Correction: QSH edge protection relies on time-reversal symmetry, so magnetic impurities, magnetic fields, or inelastic two-particle scattering cause backscattering; moreover, thermal bulk carriers or bulk impurity bands short-circuit the edge at elevated temperatures.",
+     "Misconception: \"Every topological insulator has a nonzero Chern number.\" Correction: Time-reversal-invariant 2D and 3D topological insulators necessarily have total Chern number $C = 0$; they are classified instead by a $\\mathbb{Z}_2$ invariant."
+    ],
+    "quiz": [
+     {
+      "q": "Why cannot a non-magnetic impurity elastically backscatter an electron in a 2D quantum spin Hall (QSH) helical edge state?",
+      "options": [
+       "Because edge electrons have infinite effective mass and cannot reverse momentum",
+       "Because time-reversal symmetry and Kramers' theorem force the scattering matrix element between counter-propagating opposite-spin states to vanish",
+       "Because the total Chern number is nonzero, leaving only unidirectional channels",
+       "Because impurities cannot enter the bulk band gap"
+      ],
+      "answer": 1,
+      "explain": "Forward and backward edge modes form a Kramers pair with opposite spins; for any $\\mathcal{T}$-invariant potential $V$ and $\\mathcal{T}^2 = -1$, $\\langle \\mathcal{T}\\psi | V | \\psi \\rangle = -\\langle \\mathcal{T}\\psi | V | \\psi \\rangle = 0$."
+     },
+     {
+      "q": "In the 2D QWZ model with $d_z(\\mathbf{k}) = m + t[\\cos(k_x a) + \\cos(k_y a)]$, what happens when $m$ is tuned across $m = 0$ or $m = \\pm 2t$?",
+      "options": [
+       "The bulk gap stays open while the Chern number varies continuously",
+       "The bands flatten and the system becomes superconducting",
+       "The bulk band gap closes and reopens, allowing the Chern number to jump by an integer",
+       "The edge states vanish and the Brillouin zone halves in area"
+      ],
+      "answer": 2,
+      "explain": "Because the Chern number is quantized to integers, it can change only when $|\\mathbf{d}(\\mathbf{k})| = 0$ closes the bulk gap and creates a Berry-curvature singularity."
+     },
+     {
+      "q": "How can a time-reversal-invariant 2D topological insulator have total Chern number $C = 0$ yet still host protected conducting edge states?",
+      "options": [
+       "Opposite spin/Kramers sectors carry opposite Berry curvatures so $C_\\uparrow + C_\\downarrow = 0$, while the $\\mathbb{Z}_2$ invariant $\\nu = 1$ protects the pair of helical edge states",
+       "Because charge conservation is broken at the sample boundary",
+       "Because Chern numbers are defined only in three dimensions",
+       "Because the edge generates a spontaneous internal magnetic field"
+      ],
+      "answer": 0,
+      "explain": "Time-reversal symmetry enforces $\\Omega(-\\mathbf{k}) = -\\Omega(\\mathbf{k})$, yielding $C = 0$; in the spin-conserving limit the state decomposes into two opposite-Chern copies ($C_\\uparrow = +1, C_\\downarrow = -1$), and generally remains protected by $\\nu = 1$."
+     }
+    ]
+   }
+  },
+  "anderson_localization": {
+   "zh": {
+    "summary": "安德森局域化是指晶体中的静态无序引起电子波多重散射与相干相消干涉，使原本扩展的布洛赫态指数局域化、零温扩散系数降为零的现象。",
+    "analogy": "想象声波穿过一座柱子随机分布的音乐厅：经典台球即使撞上无数根柱子，依然会像醉汉一样随机游走并缓慢扩散到无穷远；但波在穿过随机柱林时会沿无数闭合回路反复散射，当往返路径的相位叠加恰好导致强烈相干背散射时，波能量会被“锁死”在出发点附近。这个类比无法涵盖量子维度效应与退相干：在三维中无序必须超过临界阈值才会彻底锁死波函数，而室温下的声子非弹性散射会破坏相位相干，让被局域的电子重新靠热激活跳跃导电。",
+    "principle": [
+     "在周期晶格的紧束缚模型中，电子本征态是遍布整块晶体的扩展布洛赫波；经典的德鲁德-玻尔兹曼理论将杂质视为独立散射中心，预言无论无序多强，电子总以扩散系数 $D = v_F \\ell / d$ 作扩散运动，电导率 $\\sigma > 0$。1958 年安德森（P. W. Anderson）指出，当在位能 $\\varepsilon_i$ 随机涨落（宽度 $W$）且电子波保持相位相干时，忽略波函数干涉的半经典图像会彻底失效：在足够强的无序下，时间反演对称的闭合多重散射回路发生相长背散射（弱局域化是其先兆），最终令所有远场传播幅相干相消，本征态包络呈指数衰减 $|\\psi(\\mathbf{r})| \\sim e^{-|\\mathbf{r}-\\mathbf{r}_0|/\\xi}$，其中 $\\xi$ 为局域化长度。",
+     "半经典输运失效的判据是约飞-雷格尔（Ioffe–Regel）条件 $k_F \\ell \\sim 1$，即平均自由程 $\\ell$ 缩短至与费米波长 $\\lambda_F/2\\pi$ 相当，波矢 $\\mathbf{k}$ 不再是良量子数。1979 年“四人帮”（Abrahams、Anderson、Licciardello、Ramakrishnan）提出单参数标度理论，研究无量纲电导 $g(L) = G(L)/(e^2/h)$ 随体系尺寸 $L$ 的标度函数 $\\beta(g) = d\\ln g / d\\ln L$。",
+     "在保持时间反演且无强自旋-轨道耦合（正交对称类）的无相互作用体系中，标度理论给出了深刻的维度依赖：在一维（$d=1$）和二维（$d=2$）中 $\\beta(g)$ 恒为负，意味着在热力学极限 $L \\to \\infty$ 下，任意微弱无序都会使全部电子态局域化（尽管二维弱无序下的 $\\xi \\sim \\ell\\exp(\\frac{\\pi}{2}k_F\\ell)$ 可大到天文尺度）；只有在三维（$d=3$）中，$\\beta(g)$ 才在 $g_c \\sim 1$ 处过零点，产生真正的安德森金属-绝缘体相变！此时能带中存在迁移率边（mobility edge）$E_c$，将带中心的扩展态（$|E|<E_c$）与带尾的局域态（$|E|>E_c$）隔开，简立方安德森模型带心处的临界无序度约为 $W_c / t \\approx 16.5$。",
+     "在交互动画中，调大无序强度 $W/t$ 时，你可以直观看到原本均匀铺满晶格的电子概率密度 $|\\psi_i|^2$ 逐渐收缩为少数几个局域峰，逆参与率 $\\text{IPR} = \\sum_i |\\psi_i|^4$ 显著升高，而透射率随导线长度 $L$ 从缓慢下降变为指数衰减；若调节本征能量 $E$ 靠近能带边缘，你会发现带尾态比带中心态更早进入局域化（展示迁移率边概念）。注意该模型采用无相互作用与零温相干近似；在有限温度下，当相位相干长度 $L_\\phi < \\xi$ 时局域化被切截，而在强局域态中声子辅助的莫特变程跳跃（VRH）会给出有限电导。"
+    ],
+    "equations": [
+     {
+      "name": "安德森紧束缚哈密顿量",
+      "tex": "H = \\sum_i \\varepsilon_i c_i^\\dagger c_i - t \\sum_{\\langle i,j \\rangle} \\left( c_i^\\dagger c_j + \\text{h.c.} \\right), \\quad \\varepsilon_i \\in \\left[-\\frac{W}{2}, \\frac{W}{2}\\right]",
+      "meaning": "描述无相互作用电子在静态无序晶格上的跃迁；假设无序势独立同分布、不随时间变化，且忽略电子间库仑相互作用与电子-声子非弹性散射。",
+      "vars": [
+       [
+        "\\varepsilon_i",
+        "格点 $i$ 上的随机在位能",
+        "\\text{eV}"
+       ],
+       [
+        "t",
+        "最近邻跃迁积分",
+        "\\text{eV}"
+       ],
+       [
+        "W",
+        "在位能均匀分布的宽度（无序强度）",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "局域态波函数包络与约飞-雷格尔判据",
+      "tex": "|\\psi(\\mathbf{r})| \\sim \\exp\\left( -\\frac{|\\mathbf{r} - \\mathbf{r}_0|}{\\xi} \\right), \\quad k_F \\ell \\lesssim 1",
+      "meaning": "强局域化时本征态在特征尺度 $\\xi$ 外指数衰减；当平均自由程 $\\ell$ 降至费米波矢倒数 $k_F^{-1}$ 量级时，半经典扩散近似失效并进入强局域化区间。",
+      "vars": [
+       [
+        "\\xi",
+        "安德森局域化长度",
+        "\\text{m}"
+       ],
+       [
+        "k_F",
+        "费米波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\ell",
+        "弹性平均自由程",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "单参数标度函数（四人帮理论）",
+      "tex": "\\beta(g) \\equiv \\frac{d \\ln g}{d \\ln L} \\approx \\begin{cases} d - 2 - \\dfrac{a}{g}, & g \\gg 1 \\\\[6pt] \\ln(g / g_0), & g \\ll 1 \\end{cases}",
+      "meaning": "连接大尺寸欧姆区（$G \\propto L^{d-2}$）与强局域指数区（$g \\sim g_0 e^{-L/\\xi}$）；适用于零温、无相互作用且单参数标度成立的体系（强磁场或强自旋-轨道耦合会改变弱局域化修正项的符号）。",
+      "vars": [
+       [
+        "g(L)",
+        "无量纲电导 $G(L)/(e^2/h)$",
+        "1"
+       ],
+       [
+        "L",
+        "样品特征尺寸",
+        "\\text{m}"
+       ],
+       [
+        "d",
+        "空间维度",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "一维弱无序局域化长度与莫特变程跳跃",
+      "tex": "\\xi(E) \\approx \\frac{24(4t^2 - E^2)}{W^2}\\,a \\quad (W \\ll t), \\qquad \\sigma(T) = \\sigma_0 \\exp\\left[ -\\left(\\frac{T_0}{T}\\right)^{\\frac{1}{d+1}} \\right]",
+      "meaning": "左式为一维安德森链弱无序微扰结果（远离带边 $|E|=2t$ 与 $E=0$ 反常点）；右式为局域态在低温有限温度下由声子辅助实现的莫特变程跳跃电导率，假设费米面附近态密度近乎恒定且无库仑能隙。",
+      "vars": [
+       [
+        "a",
+        "晶格常数",
+        "\\text{m}"
+       ],
+       [
+        "E",
+        "电子本征能量",
+        "\\text{eV}"
+       ],
+       [
+        "T_0",
+        "莫特特征温度",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从一维安德森紧束缚链的定态薛定谔方程出发：$-t(\\psi_{n+1} + \\psi_{n-1}) + \\varepsilon_n \\psi_n = E\\psi_n$，无序在位能满足 $\\langle \\varepsilon_n \\rangle = 0$ 且方差 $\\sigma_\\varepsilon^2 = \\langle \\varepsilon_n^2 \\rangle = W^2/12$。",
+     "考察单个弱杂质 $\\varepsilon_0$ 对平面波 $e^{ikn}$（色散 $E = -2t\\cos(ka)$，群速度 $v = 2ta\\sin(ka)/\\hbar$）的散射：设 $n\\le 0$ 为 $e^{ikn} + r e^{-ikn}$、$n\\ge 0$ 为 $t_s e^{ikn}$，由 $n=0$ 处连续性与薛定谔方程解得反射振幅 $r = i\\varepsilon_0 / (2t\\sin(ka) - i\\varepsilon_0)$。",
+     "在弱无序（$W \\ll t$）下，单格点反射概率约为 $R_1 = |r|^2 \\approx \\varepsilon_0^2 / [4t^2\\sin^2(ka)] = \\varepsilon_0^2 / (4t^2 - E^2)$。",
+     "对于长度为 $L = Na$、包含 $N$ 个不相关随机散射体的链，利用一维传递矩阵的乘法遍历性（Furstenberg 定理），对数透射率满足自平均：$\\langle \\ln T_N \\rangle \\approx N \\langle \\ln(1 - R_1) \\rangle \\approx -N \\frac{\\sigma_\\varepsilon^2}{4t^2 - E^2}$。",
+     "由于波函数振幅按 $|\\psi(L)| \\sim e^{-L/\\xi}$ 衰减，透射概率 $T_N = |t_N|^2 \\sim e^{-2L/\\xi}$，对比指数系数得 $\\frac{2a}{\\xi} = \\frac{W^2 / 12}{4t^2 - E^2}$。",
+     "整理即得一维弱无序局域化长度 $\\xi(E) = \\frac{24(4t^2 - E^2)}{W^2}a$：即使 $W$ 任意小，$\\xi$ 仍有限，故只要导线长度 $L \\gg \\xi$（且 $L < L_\\phi$），零温电导便指数衰减为零。"
+    ],
+    "example": "考虑一根一维无序紧束缚纳米线，晶格常数 $a = 0.5\\,\\text{nm}$，跃迁积分 $t = 1.0\\,\\text{eV}$，无序宽度 $W = 0.4\\,\\text{eV}$，考察能量 $E = 0.5\\,\\text{eV}$ 的电子态。先算 $4t^2 - E^2 = 4(1.0)^2 - (0.5)^2 = 3.75\\,\\text{eV}^2$，以及 $W^2 = 0.16\\,\\text{eV}^2$。代入一维弱无序公式得局域化长度 $\\xi = \\frac{24 \\times 3.75}{0.16} \\times 0.5\\,\\text{nm} = 562.5 \\times 0.5\\,\\text{nm} \\approx 281\\,\\text{nm}$（弹性背散射平均自由程 $\\ell_b = \\xi/2 \\approx 141\\,\\text{nm}$）。在极低温下若相干长度 $L_\\phi > L = 1.0\\,\\mu\\text{m}$，典型透射率被指数压制至 $T(L) \\sim \\exp(-2L/\\xi) = \\exp(-2000/281.25) \\approx 8.2\\times 10^{-4}$，比半经典欧姆预言 $\\ell_b / L \\approx 0.14$ 低两个数量级以上。",
+    "numbers": "三维简立方安德森模型带心临界无序度 $W_c / t \\approx 16.5$；重掺杂硅 $\\text{Si:P}$ 的金属-绝缘体临界掺杂浓度 $n_c \\approx 3.7\\times 10^{18}\\,\\text{cm}^{-3}$；弱局域化在低温金属薄膜中通常在 $T \\lesssim 10\\,\\text{K}$、$L_\\phi \\sim 0.1\\text{–}10\\,\\mu\\text{m}$ 尺度上可测。",
+    "history": "1958 年 P. W. Anderson 发表经典论文《Certain Random Lattices 中扩散的缺失》，首次揭示无序导致的量子波局域化，并因此分享 1977 年诺贝尔物理学奖。1979 年 Abrahams、Anderson、Licciardello 与 Ramakrishnan 建立单参数标度理论，阐明了维度对局域化的决定性作用；随后无序半导体、光学散斑中的冷原子（2008 年）及光子/声波介质均直接观测到指数局域化波包。",
+    "applications": "理解重掺杂半导体、非晶硅（a-Si）和导电聚合物中的电导机制与金属-绝缘体转变离不开局域化与变程跳跃理论；在光子晶体与随机激光器中，光波的安德森局域化被用来构建无需传统反射镜的微纳光学谐振腔。",
+    "misconceptions": [
+     "误区：“安德森局域化是因为无序势垒比电子能量高，把电子经典地困在势阱里。” 纠正：即使电子能量远高于许多局部势垒、经典上完全可逾渗通行，量子波的多重相干干涉仍会使本征态指数局域化。",
+     "误区：“二维电子气在任何情况下都不存在金属相，也不可能出现扩展态。” 纠正：全态局域化是正交对称类（无强自旋-轨道耦合、无磁场、无相互作用）的结论；强自旋-轨道耦合（辛对称类）会产生弱反局域化并允许 2D 金属-绝缘体转变，外磁场下的整数量子霍尔朗道能级中心也存在扩展态。",
+     "误区：“安德森绝缘体因为是绝缘体，所以在费米能级处一定存在能隙。” 纠正：与能带绝缘体不同，安德森绝缘体在费米能级处可以拥有非零的连续态密度 $N(E_F) > 0$，只是这些态全部局域化，形成的是“迁移率隙”而非“态密度能隙”。"
+    ],
+    "quiz": [
+     {
+      "q": "无序晶体中产生安德森局域化的核心物理机制是什么？",
+      "options": [
+       "电子-电子排斥使每个格点只能占据一个电子",
+       "晶格周期性倍增在布里渊区边界打开布拉格带隙",
+       "静态无序引起电子波多重散射的相干干涉与相消",
+       "声子吸收导致电子能量持续损失"
+      ],
+      "answer": 2,
+      "explain": "安德森局域化是单粒子波现象，源于静态无序势下多重散射路径的相位相干干涉（相干背散射），不需要电子相互作用或周期性布拉格反射。"
+     },
+     {
+      "q": "根据无相互作用、保持时间反演且无强自旋-轨道耦合（正交类）的单参数标度理论，在几维空间中才会出现有限临界无序 $W_c$ 的真正金属-绝缘体相变？",
+      "options": [
+       "一维（1D）",
+       "二维（2D）",
+       "三维（3D）",
+       "一维、二维和三维都会出现"
+      ],
+      "answer": 2,
+      "explain": "正交类中，1D 和 2D 的 $\\beta(g)$ 恒小于零，任意微弱无序都使所有态在 $L\\to\\infty$ 时局域化；仅在 $d=3$ 时 $\\beta(g)$ 存在正负过零点 $g_c$，出现金属-绝缘体相变。"
+     },
+     {
+      "q": "在一维安德森紧束缚链的弱无序区（$W \\ll t$），远离能带边缘时局域化长度 $\\xi$ 如何随无序宽度 $W$ 标度？",
+      "options": [
+       "$\\xi \\propto t/W$",
+       "$\\xi \\propto (t/W)^2$",
+       "$\\xi \\propto \\exp(t/W)$",
+       "$\\xi$ 与 $W$ 无关"
+      ],
+      "answer": 1,
+      "explain": "弱无序微扰下单个杂质反射率 $R_1 \\propto \\langle \\varepsilon^2 \\rangle / t^2 \\propto (W/t)^2$，而 $2a/\\xi = \\langle R_1 \\rangle$，故 $\\xi \\propto (t/W)^2 a$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Anderson localization is the suppression of electronic diffusion to zero at $T = 0$ caused by coherent multiple scattering and destructive wave interference in a statically disordered lattice.",
+    "analogy": "Imagine sound waves traveling through a hall filled with randomly placed pillars: classical billiard balls would bounce around forever and still diffuse outward like a random walk, whereas waves interfere along countless closed scattering loops so that constructive backscattering traps the wave energy exponentially near its starting point. This picture breaks down regarding dimensionality and decoherence: in three dimensions disorder must exceed a finite threshold to trap states, and at finite temperature inelastic phonon scattering destroys phase coherence, letting localized electrons move via thermally assisted hopping.",
+    "principle": [
+     "In a periodic tight-binding crystal, eigenstates are extended Bloch waves, and semiclassical Drude–Boltzmann transport treats impurities as independent scatterers yielding a finite diffusivity $D = v_F \\ell / d$ for any disorder strength. In 1958 P. W. Anderson showed that when on-site energies $\\varepsilon_i$ vary randomly over width $W$ and phase coherence is maintained, wave interference invalidates this classical picture: time-reversed multiple-scattering loops interfere constructively in the backward direction (weak localization as a precursor) and destructively at long distances, turning eigenstates into exponentially localized envelopes $|\\psi(\\mathbf{r})| \\sim \\exp(-|\\mathbf{r}-\\mathbf{r}_0|/\\xi)$ characterized by the localization length $\\xi$.",
+     "Semiclassical transport breaks down near the Ioffe–Regel criterion $k_F \\ell \\sim 1$, where the elastic mean free path $\\ell$ becomes comparable to the inverse Fermi wavevector and crystal momentum $\\mathbf{k}$ ceases to be well defined. In 1979 Abrahams, Anderson, Licciardello, and Ramakrishnan (the \"Gang of Four\") formulated the one-parameter scaling theory in terms of the dimensionless conductance $g(L) = G(L)/(e^2/h)$ and its beta function $\\beta(g) = d\\ln g / d\\ln L$.",
+     "For non-interacting electrons in the orthogonal symmetry class (time-reversal preserved, negligible spin–orbit coupling), scaling reveals a dramatic dependence on spatial dimension $d$: in 1D and 2D, $\\beta(g) < 0$ everywhere, so any nonzero disorder localizes all states as $L \\to \\infty$ (even though in 2D weak disorder $\\xi \\sim \\ell \\exp(\\frac{\\pi}{2}k_F\\ell)$ can be astronomically large). Only in 3D does $\\beta(g)$ cross zero at a critical conductance $g_c \\sim 1$, producing a genuine Anderson metal–insulator transition with mobility edges $\\pm E_c$ separating extended states ($|E|<E_c$) from localized band-tail states ($|E|>E_c$); on a 3D simple cubic lattice at $E=0$, $W_c/t \\approx 16.5$.",
+     "In the interactive animation, increasing disorder $W/t$ collapses the probability density $|\\psi_i|^2$ from a crystal-wide wave into isolated spikes, drives up the inverse participation ratio $\\text{IPR} = \\sum_i |\\psi_i|^4$, and changes transmission from gentle algebraic decay to exponential suppression with length $L$; shifting energy $E$ toward the band edges localizes states at lower $W$ than at band center. Keep in mind the model assumes zero temperature and non-interacting electrons: at $T > 0$, dephasing cuts off interference at the phase-coherence length $L_\\phi$, while deep in the localized regime phonon-assisted Mott variable-range hopping (VRH) restores finite conduction."
+    ],
+    "equations": [
+     {
+      "name": "Anderson tight-binding Hamiltonian",
+      "tex": "H = \\sum_i \\varepsilon_i c_i^\\dagger c_i - t \\sum_{\\langle i,j \\rangle} \\left( c_i^\\dagger c_j + \\text{h.c.} \\right), \\quad \\varepsilon_i \\in \\left[-\\frac{W}{2}, \\frac{W}{2}\\right]",
+      "meaning": "Minimal lattice model of non-interacting electrons in static uncorrelated disorder; ignores electron–electron interactions and inelastic phonon scattering.",
+      "vars": [
+       [
+        "\\varepsilon_i",
+        "random on-site potential at site $i$",
+        "\\text{eV}"
+       ],
+       [
+        "t",
+        "nearest-neighbor hopping amplitude",
+        "\\text{eV}"
+       ],
+       [
+        "W",
+        "box width of the uniform disorder distribution",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Localized envelope and Ioffe–Regel criterion",
+      "tex": "|\\psi(\\mathbf{r})| \\sim \\exp\\left( -\\frac{|\\mathbf{r} - \\mathbf{r}_0|}{\\xi} \\right), \\quad k_F \\ell \\lesssim 1",
+      "meaning": "Localized eigenstates decay exponentially over length $\\xi$; semiclassical Boltzmann transport breaks down once the mean free path $\\ell$ approaches the Fermi wavelength scale $k_F^{-1}$.",
+      "vars": [
+       [
+        "\\xi",
+        "Anderson localization length",
+        "\\text{m}"
+       ],
+       [
+        "k_F",
+        "Fermi wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "\\ell",
+        "elastic mean free path",
+        "\\text{m}"
+       ]
+      ]
+     },
+     {
+      "name": "One-parameter scaling function",
+      "tex": "\\beta(g) \\equiv \\frac{d \\ln g}{d \\ln L} \\approx \\begin{cases} d - 2 - \\dfrac{a}{g}, & g \\gg 1 \\\\[6pt] \\ln(g / g_0), & g \\ll 1 \\end{cases}",
+      "meaning": "Interpolates between Ohmic scaling ($G \\propto L^{d-2}$) at large conductance and exponential localization ($g \\sim g_0 e^{-L/\\xi}$) at small conductance; valid at $T=0$ for non-interacting electrons in the orthogonal class.",
+      "vars": [
+       [
+        "g(L)",
+        "dimensionless conductance $G(L)/(e^2/h)$",
+        "1"
+       ],
+       [
+        "L",
+        "linear sample size",
+        "\\text{m}"
+       ],
+       [
+        "d",
+        "spatial dimensionality",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "1D weak-disorder localization length and Mott VRH",
+      "tex": "\\xi(E) \\approx \\frac{24(4t^2 - E^2)}{W^2}\\,a \\quad (W \\ll t), \\qquad \\sigma(T) = \\sigma_0 \\exp\\left[ -\\left(\\frac{T_0}{T}\\right)^{\\frac{1}{d+1}} \\right]",
+      "meaning": "Left: weak-disorder perturbative result for a 1D Anderson chain away from band edges $|E|=2t$ and the $E=0$ anomaly. Right: low-$T$ phonon-assisted Mott variable-range hopping conductivity assuming a nearly constant density of states near $E_F$ (no Coulomb gap).",
+      "vars": [
+       [
+        "a",
+        "lattice spacing",
+        "\\text{m}"
+       ],
+       [
+        "E",
+        "electron eigenenergy",
+        "\\text{eV}"
+       ],
+       [
+        "T_0",
+        "Mott characteristic temperature",
+        "\\text{K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Begin with the stationary 1D Anderson tight-binding equation $-t(\\psi_{n+1} + \\psi_{n-1}) + \\varepsilon_n \\psi_n = E\\psi_n$, where independent on-site energies satisfy $\\langle \\varepsilon_n \\rangle = 0$ and variance $\\sigma_\\varepsilon^2 = \\langle \\varepsilon_n^2 \\rangle = W^2/12$.",
+     "Compute scattering of a plane wave $e^{ikn}$ (dispersion $E = -2t\\cos(ka)$, group velocity $v = 2ta\\sin(ka)/\\hbar$) off a single weak site potential $\\varepsilon_0$: matching $e^{ikn} + r e^{-ikn}$ ($n\\le 0$) to $t_s e^{ikn}$ ($n\\ge 0$) at $n=0$ gives $r = i\\varepsilon_0 / (2t\\sin(ka) - i\\varepsilon_0)$.",
+     "In the weak-disorder limit ($W \\ll t$), the single-site reflection probability is $R_1 = |r|^2 \\approx \\varepsilon_0^2 / [4t^2\\sin^2(ka)] = \\varepsilon_0^2 / (4t^2 - E^2)$.",
+     "For a chain of length $L = Na$ containing $N$ uncorrelated scatterers, multiplicative ergodicity of 1D transfer matrices (Furstenberg's theorem) yields a self-averaging log-transmission $\\langle \\ln T_N \\rangle \\approx N \\langle \\ln(1 - R_1) \\rangle \\approx -N \\frac{\\sigma_\\varepsilon^2}{4t^2 - E^2}$.",
+     "Because wavefunction amplitudes decay as $|\\psi(L)| \\sim e^{-L/\\xi}$, the transmission probability scales as $T_N = |t_N|^2 \\sim e^{-2L/\\xi}$; equating exponents gives $\\frac{2a}{\\xi} = \\frac{W^2/12}{4t^2 - E^2}$.",
+     "Solving for $\\xi$ yields $\\xi(E) = \\frac{24(4t^2 - E^2)}{W^2}a$: for any nonzero $W$, $\\xi$ is finite, so whenever $L \\gg \\xi$ (with $L < L_\\phi$) zero-temperature conductance vanishes exponentially."
+    ],
+    "example": "Consider a 1D disordered nanowire with lattice spacing $a = 0.5\\,\\text{nm}$, hopping $t = 1.0\\,\\text{eV}$, disorder width $W = 0.4\\,\\text{eV}$, and electron energy $E = 0.5\\,\\text{eV}$. We have $4t^2 - E^2 = 4(1.0)^2 - (0.5)^2 = 3.75\\,\\text{eV}^2$ and $W^2 = 0.16\\,\\text{eV}^2$, giving a localization length $\\xi = \\frac{24 \\times 3.75}{0.16} \\times 0.5\\,\\text{nm} = 562.5 \\times 0.5\\,\\text{nm} \\approx 281\\,\\text{nm}$ (corresponding to backscattering mean free path $\\ell_b = \\xi/2 \\approx 141\\,\\text{nm}$). For a wire of length $L = 1.0\\,\\mu\\text{m}$ at cryogenic temperature where $L_\\phi > L$, typical transmission drops to $T(L) \\sim \\exp(-2L/\\xi) = \\exp(-2000/281.25) \\approx 8.2\\times 10^{-4}$—over two orders of magnitude smaller than the semiclassical Ohmic estimate $\\ell_b/L \\approx 0.14$.",
+    "numbers": "Critical disorder at band center on a 3D simple cubic lattice: $W_c/t \\approx 16.5$; metal–insulator critical doping in phosphorus-doped silicon ($\\text{Si:P}$): $n_c \\approx 3.7\\times 10^{18}\\,\\text{cm}^{-3}$; weak localization in disordered metal films is typically observed for $T \\lesssim 10\\,\\text{K}$ with $L_\\phi \\sim 0.1\\text{–}10\\,\\mu\\text{m}$.",
+    "history": "In 1958 P. W. Anderson published \"Absence of Diffusion in Certain Random Lattices,\" introducing disorder-induced wave localization and earning a share of the 1977 Nobel Prize in Physics. In 1979 Abrahams, Anderson, Licciardello, and Ramakrishnan established the scaling theory clarifying the critical role of dimensionality, and direct observations of exponentially localized wave packets followed in disordered semiconductors, ultracold atoms in optical speckle (2008), and photonic and acoustic media.",
+    "applications": "Localization and variable-range hopping govern electrical transport in heavily doped semiconductors, amorphous silicon, and conducting polymers; in photonics, Anderson localization of light in disordered dielectrics enables mirror-free microcavities and random lasers.",
+    "misconceptions": [
+     "Misconception: \"Anderson localization happens because random potential barriers exceed the electron's energy and trap it classically.\" Correction: Even when the electron energy is well above classical percolation thresholds, coherent destructive interference of multiply scattered waves still produces exponentially localized eigenstates.",
+     "Misconception: \"Two-dimensional electron systems can never exhibit a metallic phase or extended states.\" Correction: Universal 2D localization applies to non-interacting electrons in the orthogonal class; strong spin–orbit coupling (symplectic class) causes weak anti-localization with a 2D metal–insulator transition, and quantum Hall Landau-level centers host extended states.",
+     "Misconception: \"Because an Anderson insulator does not conduct, its density of states must vanish at the Fermi level.\" Correction: Unlike a band insulator, an Anderson insulator retains a finite, continuous density of states $N(E_F) > 0$; conduction vanishes because states lie inside a mobility gap rather than a spectral band gap."
+    ],
+    "quiz": [
+     {
+      "q": "What is the physical mechanism responsible for Anderson localization in a disordered crystal?",
+      "options": [
+       "On-site Coulomb repulsion preventing double occupancy",
+       "Bragg reflection from a doubled unit cell opening a band gap",
+       "Coherent multiple scattering and destructive interference of electron waves",
+       "Continuous energy loss to lattice phonons"
+      ],
+      "answer": 2,
+      "explain": "Anderson localization is a single-particle wave interference effect driven by coherent multiple scattering off static disorder—requiring neither electron–electron interactions nor periodic Bragg diffraction."
+     },
+     {
+      "q": "According to the one-parameter scaling theory for non-interacting electrons in the orthogonal class (time-reversal preserved, negligible spin–orbit coupling), in which dimension does a metal–insulator transition occur at finite disorder $W_c$?",
+      "options": [
+       "1D only",
+       "2D only",
+       "3D only",
+       "1D, 2D, and 3D alike"
+      ],
+      "answer": 2,
+      "explain": "In the orthogonal class, $\\beta(g) < 0$ everywhere in 1D and 2D so all states localize for any $W > 0$; only in 3D does $\\beta(g)$ cross zero at $g_c$, yielding a true metal–insulator transition."
+     },
+     {
+      "q": "In a 1D Anderson tight-binding chain at weak disorder ($W \\ll t$), away from the band edges, how does the localization length $\\xi$ scale with disorder width $W$?",
+      "options": [
+       "$\\xi \\propto t/W$",
+       "$\\xi \\propto (t/W)^2$",
+       "$\\xi \\propto \\exp(t/W)$",
+       "$\\xi$ is independent of $W$"
+      ],
+      "answer": 1,
+      "explain": "In weak disorder the single-site reflection probability scales as $R_1 \\propto \\langle \\varepsilon^2 \\rangle / t^2 \\propto (W/t)^2$, and $2a/\\xi = \\langle R_1 \\rangle$, yielding $\\xi \\propto (t/W)^2 a$."
+     }
+    ]
+   }
+  },
+  "mott_hubbard": {
+   "zh": {
+    "summary": "莫特绝缘体因格点上强烈的电子-电子库仑排斥阻碍双占据，使独立电子能带论预言的半满金属分裂为绝缘态，哈伯德模型是描述这一强关联物理的极简范式。",
+    "analogy": "把半满晶格里的电子想象成一条每位乘客恰好占一个座位的拥挤走廊：按独立电子理论，走廊空位率高达 50%（每个座位可坐自旋向上和向下各一人），大家本该自由流动；但如果同坐一个座位会付出极高的“挤撞罚款” $U$，所有人便宁愿原地不动，整条走廊陷入“交通大堵车”。不过经典堵车类比漏掉了量子虚过程：即便不能真正挤到一起，相邻反向自旋的电子仍能借助量子涨落短暂“探身”到邻座再退回，从而降低能量并催生反铁磁超交换作用。",
+    "principle": [
+     "独立电子布洛赫-威尔逊能带论有一条著名预言：凡是原胞内含奇数个价电子的晶体，最高占据能带必然半满，因而是金属。然而自 1937 年起，实验发现 $\\text{NiO}$、$\\text{MnO}$、$\\text{CoO}$ 以及未掺杂铜氧化物 $\\text{La}_2\\text{CuO}_4$ 等过渡金属氧化物明明拥有部分填充的 $3d$ 壳层，却呈现数电子伏特量级的光学带隙与反铁磁绝缘性。1949 年莫特（N. F. Mott）指出，这源于电子间强烈的局域库仑排斥——当晶格间距增大或 $d$ 轨道高度局域时，电荷移动势必制造“双占据”格点，所需能量 $U$ 压倒了离域带来的动能收益。",
+     "1963 年哈伯德（J. Hubbard）等人提出单带哈伯德模型，仅保留两项竞争能量：相邻格点跃迁积分 $t$（决定无相互作用带宽 $W = 2zt$，$z$ 为配位数，倾向于使电子离域成金属）与同一格点自旋相反电子的库仑排斥能 $U$（倾向于把电子定域在各自格点上）。在半满填充（平均每格点 $n=1$ 个电子）下，比值 $U/W$ 控制着相图：当 $U \\ll W$ 时体系为费米液体金属；当 $U$ 增至临界值 $U_c \\sim W$（三维动力平均场论 DMFT 给出 $U_c \\approx 1.5W$，而一维精确解 Lieb–Wu 则在任意 $U>0$ 均为绝缘体）时，发生莫特金属-绝缘体相变。",
+     "莫特绝缘体的单粒子谱函数分裂为能量相距约 $\\Delta_M \\sim U - W$ 的下哈伯德带（LHB，对应移除电子）与上哈伯德带（UHB，对应额外注入电子产生双占据）。在布林克曼-赖斯（Brinkman–Rice）和 DMFT 图像中，当从金属侧逼近 $U_c$ 时，费米能级处的相干准粒子峰权重 $Z \\to 0$、有效质量 $m^*/m = Z^{-1} \\to \\infty$，最终准粒子峰消失，只剩上下哈伯德带。在强关联莫特相（$U \\gg t$）中，电荷自由度被冻结，但二阶虚跃迁过程允许反平行邻近自旋降低动能，等效产生反铁磁海森堡超交换耦合 $J = 4t^2/U > 0$。",
+     "在交互动画中，拖动相互作用比值 $U/t$ 从 $0$ 增大时，你会看到原本单一的金属态密度峰先在两侧长出上下哈伯德带“肩峰”、中间的准粒子峰不断变窄，跨越 $U_c$ 后中央峰彻底塌缩并打开莫特带隙；若再调节电子填充（掺杂偏离半满 $n \\neq 1$），费米面移入下或上哈伯德带，空穴或双占据子重新可移动，体系迅速转变为关联金属（如掺杂铜氧化物进入高温超导相）。需注意，真实晚过渡金属氧化物（如 $\\text{NiO}$、$\\text{La}_2\\text{CuO}_4$）往往属于扎南-萨瓦茨基-艾伦（ZSA）分类中的电荷转移绝缘体（氧 $2p$ 能带夹在 LHB 与 UHB 之间，电荷转移能 $\\Delta_{\\text{CT}} < U$），但其低能物理仍可有效映射为单带哈伯德模型。"
+    ],
+    "equations": [
+     {
+      "name": "单带哈伯德模型哈密顿量",
+      "tex": "H = -t \\sum_{\\langle i,j \\rangle,\\sigma} \\left( c_{i\\sigma}^\\dagger c_{j\\sigma} + \\text{h.c.} \\right) + U \\sum_i n_{i\\uparrow} n_{i\\downarrow}",
+      "meaning": "描述强关联电子动能与局域库仑排斥竞争的最简格点模型；假设单轨道、屏蔽后的短程在位排斥（忽略长程库仑尾和洪特耦合）。",
+      "vars": [
+       [
+        "t",
+        "最近邻电子跃迁积分",
+        "\\text{eV}"
+       ],
+       [
+        "U",
+        "同格点双占据库仑排斥能",
+        "\\text{eV}"
+       ],
+       [
+        "n_{i\\sigma}",
+        "格点 $i$ 自旋 $\\sigma$ 的粒子数算符 $c_{i\\sigma}^\\dagger c_{i\\sigma}$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "强关联极限反铁磁超交换（有效海森堡模型）",
+      "tex": "H_{\\text{eff}} = J \\sum_{\\langle i,j \\rangle} \\left( \\mathbf{S}_i \\cdot \\mathbf{S}_j - \\frac{1}{4} \\right), \\qquad J = \\frac{4t^2}{U}",
+      "meaning": "在半满且 $U \\gg t$ 条件下对跃迁项作二阶简并微扰得到的低能自旋哈密顿量；有效于远低于莫特带隙的能量尺度（$E \\ll U$）。",
+      "vars": [
+       [
+        "J",
+        "反铁磁超交换耦合常数",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{S}_i",
+        "格点 $i$ 上的自旋-$1/2$ 算符",
+        "1"
+       ],
+       [
+        "t/U",
+        "跃迁与排斥的微扰小参量",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "莫特带隙与布林克曼-赖斯准粒子权重",
+      "tex": "\\Delta_M \\approx U - W \\quad (U \\gg W), \\qquad Z = \\frac{m}{m^*} = 1 - \\left(\\frac{U}{U_c}\\right)^2 \\quad (U < U_c)",
+      "meaning": "左式给出强耦合极限下上下哈伯德带间距的量级估算（$W=2zt$ 为裸带宽）；右式为古茨维勒变分（Brinkman–Rice）在金属侧预言的准粒子权重消失与有效质量发散规律（未计入反铁磁长程序）。",
+      "vars": [
+       [
+        "\\Delta_M",
+        "莫特电荷能隙",
+        "\\text{eV}"
+       ],
+       [
+        "W",
+        "无相互作用能带宽度 $2zt$",
+        "\\text{eV}"
+       ],
+       [
+        "Z",
+        "费米液体准粒子权重",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑半满的两格点哈伯德模型（共 $2$ 个电子），$H = H_t + H_U$，其中 $H_t = -t\\sum_\\sigma (c_{1\\sigma}^\\dagger c_{2\\sigma} + c_{2\\sigma}^\\dagger c_{1\\sigma})$，$H_U = U(n_{1\\uparrow}n_{1\\downarrow} + n_{2\\uparrow}n_{2\\downarrow})$。",
+     "在 $U \\gg t$ 极限下，零阶基态子空间由每个格点恰好一个电子的四个态构成（能量 $E^{(0)} = 0$）：三个自旋三重态 $|T\\rangle$ 与一个自旋单重态 $|S\\rangle = \\frac{1}{\\sqrt{2}}(c_{1\\uparrow}^\\dagger c_{2\\downarrow}^\\dagger - c_{1\\downarrow}^\\dagger c_{2\\uparrow}^\\dagger)|0\\rangle$；高能激发态为两个双占据态 $|D_1\\rangle = c_{1\\uparrow}^\\dagger c_{1\\downarrow}^\\dagger|0\\rangle$、$|D_2\\rangle = c_{2\\uparrow}^\\dagger c_{2\\downarrow}^\\dagger|0\\rangle$，能量均为 $U$。",
+     "将 $H_t$ 作用于三重态 $|\\uparrow,\\uparrow\\rangle$：由于泡利不相容原理禁止两相同自旋占据同一格点，$H_t |T\\rangle = 0$，因此三重态的二阶微扰能量修正严格为零：$\\Delta E_T = 0$。",
+     "将 $H_t$ 作用于单重态 $|S\\rangle$，利用费米子反对易关系逐项计算得 $H_t |S\\rangle = \\frac{1}{\\sqrt{2}}(2t|D_1\\rangle - 2t|D_2\\rangle) = 2t \\frac{|D_1\\rangle - |D_2\\rangle}{\\sqrt{2}}$，跃迁矩阵元模平方为 $\\|H_t |S\\rangle\\|^2 = 4t^2$。",
+     "代入二阶瑞利-薛定谔简并微扰公式，单重态能量降低 $\\Delta E_S = -\\frac{\\|H_t |S\\rangle\\|^2}{U - 0} = -\\frac{4t^2}{U}$。",
+     "由于算符 $\\mathbf{S}_1\\cdot\\mathbf{S}_2 - \\frac{1}{4}$ 在三重态上本征值为 $0$、在单重态上本征值为 $-1$，低能有效哈密顿量即可写成 $H_{\\text{eff}} = J(\\mathbf{S}_1\\cdot\\mathbf{S}_2 - \\frac{1}{4})$，其中反铁磁超交换常数 $J = E_T - E_S = \\frac{4t^2}{U} > 0$。"
+    ],
+    "example": "用等效单带哈伯德模型描述高温超导母体 $\\text{La}_2\\text{CuO}_4$ 的二维 $\\text{CuO}_2$ 平面（正方晶格，配位数 $z=4$），取典型有效参数 $t = 0.35\\,\\text{eV}$、$U = 3.8\\,\\text{eV}$。无相互作用带宽为 $W = 2zt = 8 \\times 0.35 = 2.8\\,\\text{eV}$，因此 $U/W \\approx 1.36 > 1$（$U/t \\approx 10.9 \\gg 1$），体系处于莫特绝缘区，粗略估计莫特带隙 $\\Delta_M \\sim U - W \\approx 1.0\\,\\text{eV}$（真实材料因氧 $2p$ 电荷转移特性测得光学带隙约 $2.0\\,\\text{eV}$）。进一步由超交换公式计算反铁磁耦合：$J = 4t^2/U = 4 \\times (0.35)^2 / 3.8 = 0.49 / 3.8 \\approx 0.129\\,\\text{eV} = 129\\,\\text{meV}$，折合温度尺度 $J/k_B = 0.129 / (8.617\\times 10^{-5}) \\approx 1500\\,\\text{K}$，与非弹性中子散射在 $\\text{La}_2\\text{CuO}_4$ 中测得的 $J \\approx 130\\,\\text{meV}$ 高度吻合。",
+    "numbers": "典型 $3d$ 过渡金属氧化物：$U \\sim 3\\text{–}10\\,\\text{eV}$，$t \\sim 0.1\\text{–}0.5\\,\\text{eV}$，莫特/电荷转移带隙 $0.5\\text{–}4\\,\\text{eV}$（$\\text{NiO} \\approx 4.0\\,\\text{eV}$，$\\text{VO}_2 \\approx 0.6\\,\\text{eV}$）；$\\text{La}_2\\text{CuO}_4$ 超交换 $J \\approx 130\\,\\text{meV}$；$\\text{V}_2\\text{O}_3$ 莫特转变温度约 $150\\,\\text{K}$。",
+    "history": "1937 年 de Boer 与 Verwey 指出 $\\text{NiO}$ 违背能带论；1949 年 N. F. Mott 阐明强库仑排斥可导致金属-绝缘体转变（莫特相变，1977 年诺贝尔物理学奖）。1959 年 P. W. Anderson 提出超交换机制，1963 年 J. Hubbard、M. C. Gutzwiller 与 J. Kanamori 独立提出哈伯德模型；1986 年铜氧化物高温超导体的发现及 1990 年代动力平均场论（DMFT）的建立使哈伯德模型成为现代强关联凝聚态物理的核心问题。",
+    "applications": "$\\text{VO}_2$ 与 $\\text{V}_2\\text{O}_3$ 等莫特材料的超快金属-绝缘体相变正被用于开发莫特场效应晶体管（Mott-FET）、类脑神经形态突触器件和智能热致变色窗；同时，掺杂莫特绝缘体是理解铜基高温超导与魔角双层石墨烯强关联相的基石。",
+    "misconceptions": [
+     "误区：“莫特绝缘体是因为反铁磁有序使晶胞加倍才打开的带隙。” 纠正：反铁磁有序（斯莱特绝缘体）确实能打开带隙，但莫特带隙源于局域库仑排斥 $U$，在远高于奈尔温度 $T_N$ 的顺磁无序相中依然存在。",
+     "误区：“只要有强相互作用 $U \\gg t$，任何电子填充浓度下都是莫特绝缘体。” 纠正：典型的莫特绝缘体需要整数填充（如半满 $n=1$）使电荷无法避开双占据；一旦掺杂引入少量空穴或电子，载流子即可在单占据背景中运动并恢复导电。",
+     "误区：“所有过渡金属氧化物莫特绝缘体的带隙都严格等于 $U - W$。” 纠正：许多晚过渡金属氧化物（如 $\\text{NiO}$、铜氧化物）中氧 $2p$ 带位于上下哈伯德带之间，最小激发是氧到金属的电荷转移能 $\\Delta_{\\text{CT}} < U$，属于电荷转移绝缘体。"
+    ],
+    "quiz": [
+     {
+      "q": "为何独立电子能带理论对 $\\text{NiO}$ 和未掺杂 $\\text{La}_2\\text{CuO}_4$ 等半满莫特绝缘体失效？",
+      "options": [
+       "它忽略了阻碍双占据的强在位库仑排斥 $U$，该排斥将半满能带分裂为上下哈伯德带",
+       "它忽略了晶体中不可避免的晶格无序散射",
+       "它错误地假设电子遵循玻色-爱因斯坦统计",
+       "它没有考虑原子核的有限质量"
+      ],
+      "answer": 0,
+      "explain": "独立电子能带论只计入平均有效周期势，预言半满能带必为金属；强局域排斥 $U$ 使双占据付出高能量代价，打开莫特能隙。"
+     },
+     {
+      "q": "在半满哈伯德模型的强关联极限（$U \\gg t$）下，二阶虚跃迁过程会产生何种有效自旋相互作用？",
+      "options": [
+       "铁磁直接交换，$J = -2t^2/U < 0$",
+       "反铁磁超交换，$J = 4t^2/U > 0$",
+       "零自旋相互作用，自旋完全解耦",
+       "长程 RKKY 振荡相互作用"
+      ],
+      "answer": 1,
+      "explain": "泡利不相容原理禁止平行自旋虚跃迁，而反平行自旋（单重态）可通过双占据中间态降低能量 $4t^2/U$，从而稳定反铁磁耦合 $J = 4t^2/U$。"
+     },
+     {
+      "q": "在布林克曼-赖斯（Brinkman–Rice）及 DMFT 图像中，当从金属侧增大 $U$ 逼近莫特转变点 $U_c$ 时，准粒子权重 $Z$ 与有效质量 $m^*$ 如何变化？",
+      "options": [
+       "$Z \\to 1$，$m^* \\to 0$",
+       "$Z \\to \\infty$，$m^* \\to \\infty$",
+       "$Z$ 保持常数，$m^*$ 减小",
+       "$Z \\to 0$，$m^*/m \\to \\infty$"
+      ],
+      "answer": 3,
+      "explain": "随着 $U \\to U_c^-$，电子越来越难相干移动，费米面处准粒子权重 $Z = 1 - (U/U_c)^2 \\to 0$，导致有效质量 $m^*/m = 1/Z$ 发散。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A Mott insulator is a material predicted to be a half-filled metal by independent-electron band theory that is driven insulating by strong on-site Coulomb repulsion preventing double occupancy, epitomized by the Hubbard model.",
+    "analogy": "Imagine electrons on a half-filled lattice as commuters along a corridor with one person per seat: independent-electron band theory notes that each seat can hold two spins, so the corridor looks 50% empty and free to flow. Yet if two people sharing a seat incurs a steep penalty $U$, everyone stays put in a gridlocked traffic jam. Where this classical analogy breaks down is quantum virtual hopping: even when real double occupancy is forbidden, neighboring opposite spins can briefly hop onto the same site and back, lowering their energy and generating antiferromagnetic superexchange.",
+    "principle": [
+     "Independent-electron Bloch–Wilson band theory predicts that any crystal with an odd number of electrons per primitive cell has a half-filled band and must be a metal. Yet transition-metal oxides such as $\\text{NiO}$, $\\text{MnO}$, $\\text{CoO}$, and undoped $\\text{La}_2\\text{CuO}_4$ have partially filled $3d$ shells and are wide-gap antiferromagnetic insulators. In 1949 N. F. Mott explained that strong local Coulomb repulsion penalizes moving an electron onto an already occupied atom by an energy $U$, overwhelming the kinetic energy gained from delocalization.",
+     "In 1963 J. Hubbard (and independently Gutzwiller and Kanamori) introduced the single-band Hubbard model capturing two competing scales: nearest-neighbor hopping $t$ (giving bare bandwidth $W = 2zt$ for coordination number $z$, favoring a metal) and on-site repulsion $U$ between opposite spins (favoring localization). At half-filling ($n = 1$ electron per site), the ratio $U/W$ controls a Mott metal–insulator transition: for $U \\ll W$ the system is a Fermi-liquid metal, while above a critical $U_c \\sim W$ ($U_c \\approx 1.5 W$ in 3D dynamical mean-field theory, whereas in 1D the exact Lieb–Wu solution is insulating for any $U > 0$) charge fluctuations freeze out.",
+     "In the Mott phase, the single-particle spectral function splits into a Lower Hubbard Band (LHB, removing an electron) and an Upper Hubbard Band (UHB, adding an electron to create a doublon), separated by a Mott gap $\\Delta_M \\sim U - W$. Approaching $U_c$ from the metallic side in the Brinkman–Rice and DMFT pictures, the coherent quasiparticle peak at $E_F$ loses weight ($Z \\to 0$) and the effective mass diverges ($m^*/m = Z^{-1} \\to \\infty$) until the central peak vanishes. Deep in the insulator ($U \\gg t$), virtual hopping between antiparallel neighboring spins generates an effective antiferromagnetic Heisenberg superexchange coupling $J = 4t^2/U > 0$.",
+     "In the interactive animation, sliding $U/t$ upward splits the single metallic density-of-states band into growing LHB and UHB sidebands flanking a narrowing quasiparticle peak that collapses at $U_c$ to open the Mott gap; tuning the filling away from half-filling ($n \\neq 1$) shifts $E_F$ into one of the Hubbard bands and restores metallic conduction via mobile holes or doublons. Note that many real late transition-metal oxides (such as $\\text{NiO}$ and cuprates) are technically charge-transfer insulators in the Zaanen–Sawatzky–Allen scheme (with oxygen $2p$ states lying between LHB and UHB so $\\Delta_{\\text{CT}} < U$), though their low-energy physics maps onto an effective single-band Hubbard model."
+    ],
+    "equations": [
+     {
+      "name": "Single-band Hubbard Hamiltonian",
+      "tex": "H = -t \\sum_{\\langle i,j \\rangle,\\sigma} \\left( c_{i\\sigma}^\\dagger c_{j\\sigma} + \\text{h.c.} \\right) + U \\sum_i n_{i\\uparrow} n_{i\\downarrow}",
+      "meaning": "Minimal lattice model of competing kinetic delocalization and local Coulomb repulsion; assumes a single non-degenerate orbital and screened purely on-site interaction (neglecting long-range tails and Hund's coupling).",
+      "vars": [
+       [
+        "t",
+        "nearest-neighbor hopping integral",
+        "\\text{eV}"
+       ],
+       [
+        "U",
+        "on-site Coulomb repulsion for double occupancy",
+        "\\text{eV}"
+       ],
+       [
+        "n_{i\\sigma}",
+        "number operator $c_{i\\sigma}^\\dagger c_{i\\sigma}$ at site $i$, spin $\\sigma$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Strong-coupling antiferromagnetic superexchange",
+      "tex": "H_{\\text{eff}} = J \\sum_{\\langle i,j \\rangle} \\left( \\mathbf{S}_i \\cdot \\mathbf{S}_j - \\frac{1}{4} \\right), \\qquad J = \\frac{4t^2}{U}",
+      "meaning": "Effective low-energy spin Hamiltonian derived from second-order degenerate perturbation theory in $t/U$ at half-filling; valid for energies well below the Mott gap ($E \\ll U$).",
+      "vars": [
+       [
+        "J",
+        "antiferromagnetic superexchange constant",
+        "\\text{eV}"
+       ],
+       [
+        "\\mathbf{S}_i",
+        "spin-$1/2$ operator on site $i$",
+        "1"
+       ],
+       [
+        "t/U",
+        "strong-coupling perturbative ratio",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Mott gap and Brinkman–Rice quasiparticle weight",
+      "tex": "\\Delta_M \\approx U - W \\quad (U \\gg W), \\qquad Z = \\frac{m}{m^*} = 1 - \\left(\\frac{U}{U_c}\\right)^2 \\quad (U < U_c)",
+      "meaning": "Left: atomic-limit estimate of the gap between LHB and UHB ($W = 2zt$ is the bare bandwidth). Right: Gutzwiller variational (Brinkman–Rice) prediction of vanishing quasiparticle weight and diverging effective mass on the metallic side (neglecting magnetic ordering).",
+      "vars": [
+       [
+        "\\Delta_M",
+        "Mott charge gap",
+        "\\text{eV}"
+       ],
+       [
+        "W",
+        "non-interacting bandwidth $2zt$",
+        "\\text{eV}"
+       ],
+       [
+        "Z",
+        "Fermi-liquid quasiparticle weight",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider a two-site half-filled Hubbard model (2 electrons) with $H = H_t + H_U$, where $H_t = -t\\sum_\\sigma (c_{1\\sigma}^\\dagger c_{2\\sigma} + c_{2\\sigma}^\\dagger c_{1\\sigma})$ and $H_U = U(n_{1\\uparrow}n_{1\\downarrow} + n_{2\\uparrow}n_{2\\downarrow})$.",
+     "For $U \\gg t$, the unperturbed $E^{(0)} = 0$ subspace consists of the four singly occupied states: three spin triplets $|T\\rangle$ and one spin singlet $|S\\rangle = \\frac{1}{\\sqrt{2}}(c_{1\\uparrow}^\\dagger c_{2\\downarrow}^\\dagger - c_{1\\downarrow}^\\dagger c_{2\\uparrow}^\\dagger)|0\\rangle$. The doubly occupied states $|D_1\\rangle = c_{1\\uparrow}^\\dagger c_{1\\downarrow}^\\dagger|0\\rangle$ and $|D_2\\rangle = c_{2\\uparrow}^\\dagger c_{2\\downarrow}^\\dagger|0\\rangle$ lie at energy $U$.",
+     "Act with $H_t$ on any triplet such as $|\\uparrow,\\uparrow\\rangle$: Pauli exclusion blocks double occupancy of identical spins, so $H_t|T\\rangle = 0$ and the second-order energy shift is $\\Delta E_T = 0$.",
+     "Act with $H_t$ on the singlet $|S\\rangle$ using fermionic anticommutation relations to get $H_t|S\\rangle = \\frac{1}{\\sqrt{2}}(2t|D_1\\rangle - 2t|D_2\\rangle) = 2t \\frac{|D_1\\rangle - |D_2\\rangle}{\\sqrt{2}}$, whose squared norm is $\\|H_t|S\\rangle\\|^2 = 4t^2$.",
+     "By second-order degenerate perturbation theory, the singlet energy shifts downward by $\\Delta E_S = -\\frac{\\|H_t|S\\rangle\\|^2}{U - 0} = -\\frac{4t^2}{U}$.",
+     "Since $\\mathbf{S}_1\\cdot\\mathbf{S}_2 - \\frac{1}{4}$ has eigenvalue $0$ on triplets and $-1$ on the singlet, the low-energy spin physics is governed by $H_{\\text{eff}} = J(\\mathbf{S}_1\\cdot\\mathbf{S}_2 - \\frac{1}{4})$ with antiferromagnetic exchange $J = E_T - E_S = \\frac{4t^2}{U} > 0$."
+    ],
+    "example": "Model the 2D $\\text{CuO}_2$ plane of undoped $\\text{La}_2\\text{CuO}_4$ (square lattice, $z = 4$) with an effective single-band Hubbard Hamiltonian using $t = 0.35\\,\\text{eV}$ and $U = 3.8\\,\\text{eV}$. The bare bandwidth is $W = 2zt = 8 \\times 0.35 = 2.8\\,\\text{eV}$, so $U/W \\approx 1.36 > 1$ ($U/t \\approx 10.9 \\gg 1$), placing the system deep in the Mott insulating regime with a rough gap estimate $\\Delta_M \\sim U - W \\approx 1.0\\,\\text{eV}$ (real $\\text{La}_2\\text{CuO}_4$ exhibits an optical charge-transfer gap of $\\approx 2.0\\,\\text{eV}$). The resulting superexchange coupling is $J = 4t^2/U = 4 \\times (0.35)^2 / 3.8 = 0.49 / 3.8 \\approx 0.129\\,\\text{eV} = 129\\,\\text{meV}$, corresponding to $J/k_B = 0.129 / (8.617\\times 10^{-5}) \\approx 1500\\,\\text{K}$—closely matching the experimental neutron-scattering value $J \\approx 130\\,\\text{meV}$.",
+    "numbers": "Typical $3d$ transition-metal oxides: $U \\sim 3\\text{–}10\\,\\text{eV}$, $t \\sim 0.1\\text{–}0.5\\,\\text{eV}$, Mott/charge-transfer gaps $0.5\\text{–}4\\,\\text{eV}$ ($\\text{NiO} \\approx 4.0\\,\\text{eV}$, $\\text{VO}_2 \\approx 0.6\\,\\text{eV}$); $\\text{La}_2\\text{CuO}_4$ superexchange $J \\approx 130\\,\\text{meV}$; $\\text{V}_2\\text{O}_3$ Mott transition at $T \\approx 150\\,\\text{K}$.",
+    "history": "After de Boer and Verwey highlighted $\\text{NiO}$'s violation of band theory in 1937, N. F. Mott explained in 1949 how strong Coulomb repulsion drives a metal–insulator transition (1977 Nobel Prize). P. W. Anderson derived superexchange in 1959, and Hubbard, Gutzwiller, and Kanamori formulated the Hubbard model in 1963; the discovery of cuprate high-$T_c$ superconductors (1986) and dynamical mean-field theory (1990s) cemented it as the central model of strongly correlated electron physics.",
+    "applications": "Ultrafast electrically or thermally triggered Mott transitions in $\\text{VO}_2$ and $\\text{V}_2\\text{O}_3$ are exploited in Mott-FET switches, neuromorphic spiking neurons, and thermochromic smart windows; doped Mott insulators also underpin high-$T_c$ cuprate superconductivity and correlated phases in twisted bilayer graphene.",
+    "misconceptions": [
+     "Misconception: \"A Mott insulator is insulating only because antiferromagnetic ordering doubles the unit cell and folds the band.\" Correction: While antiferromagnetism can open a Slater gap, the Mott gap arises from local Coulomb repulsion $U$ and persists well above the Néel temperature $T_N$ in the paramagnetic phase.",
+     "Misconception: \"Strong $U \\gg t$ makes a Hubbard system insulating at every electron filling.\" Correction: Mott localization requires commensurate integer filling (such as $n = 1$) so charges cannot move without creating doublons; doping holes or electrons away from half-filling restores mobile carriers.",
+     "Misconception: \"Every transition-metal-oxide Mott insulator has a gap strictly equal to $U - W$.\" Correction: In late transition-metal oxides like $\\text{NiO}$ and cuprates, oxygen $2p$ bands sit between the LHB and UHB so the lowest charge excitation is the charge-transfer gap $\\Delta_{\\text{CT}} < U$."
+    ],
+    "quiz": [
+     {
+      "q": "Why does independent-electron band theory fail for half-filled Mott insulators such as $\\text{NiO}$ and undoped $\\text{La}_2\\text{CuO}_4$?",
+      "options": [
+       "It neglects strong on-site Coulomb repulsion $U$ that penalizes double occupancy and splits the half-filled band into lower and upper Hubbard bands",
+       "It neglects random impurity scattering in the lattice",
+       "It treats electrons as bosons rather than fermions",
+       "It ignores the finite mass of the atomic nuclei"
+      ],
+      "answer": 0,
+      "explain": "Independent-electron band theory replaces interactions by a static average potential and predicts any half-filled band to be metallic; strong local repulsion $U$ suppresses double occupancy and opens the Mott gap."
+     },
+     {
+      "q": "In the strong-coupling limit ($U \\gg t$) of the half-filled Hubbard model, what effective spin interaction is generated by virtual electron hopping?",
+      "options": [
+       "Ferromagnetic direct exchange with $J = -2t^2/U < 0$",
+       "Antiferromagnetic superexchange with $J = 4t^2/U > 0$",
+       "Zero spin coupling because all spins completely decouple",
+       "Long-range oscillatory RKKY coupling"
+      ],
+      "answer": 1,
+      "explain": "Pauli exclusion prevents parallel spins from hopping virtually onto the same site, whereas antiparallel spins (singlet) lower their energy by $4t^2/U$, stabilizing antiferromagnetic coupling $J = 4t^2/U$."
+     },
+     {
+      "q": "In the Brinkman–Rice and DMFT pictures, how do the quasiparticle weight $Z$ and effective mass $m^*$ behave as $U$ approaches $U_c$ from the metallic side?",
+      "options": [
+       "$Z \\to 1$ and $m^* \\to 0$",
+       "$Z \\to \\infty$ and $m^* \\to \\infty$",
+       "$Z$ stays constant while $m^*$ decreases",
+       "$Z \\to 0$ and $m^*/m \\to \\infty$"
+      ],
+      "answer": 3,
+      "explain": "As $U \\to U_c^-$, coherent charge motion is progressively choked off: $Z = 1 - (U/U_c)^2 \\to 0$, causing the effective mass $m^*/m = 1/Z$ to diverge."
+     }
+    ]
+   }
+  },
+  "peierls_cdw": {
+   "zh": {
+    "summary": "派尔斯不稳定性是指一维金属在电子-声子耦合驱动下，于低温自发发生波矢为 $2k_F$ 的周期性晶格畸变与电荷密度波调制，在费米面打开能隙转变为绝缘体。",
+    "analogy": "把一排间距相等、靠弹簧相连的金属原子想象成一排坐着自由电子的等距秋千：稍微把原子两两配对（二聚化）拉近一点，弹簧虽会因为拉伸压缩而增加一点弹性势能，但电子却能借此躲进能量更低的成键态、省下多得多的电子能量，于是整条链心甘情愿自发扭曲成“一长一短”的交替结构。这个简化类比没有体现热涨落与维度的关键差异：真正的一维链在任何有限温度下都会被热涨落冲散长程序，实际材料必须依靠链间弱耦合才能在有限温度下形成三维电荷密度波有序态。",
+    "principle": [
+     "1955 年派尔斯（R. E. Peierls）指出，严格的一维金属在零温下对晶格畸变天生不稳定。原因在于一维费米面仅由两个点 $+k_F$ 与 $-k_F$ 组成，波矢 $Q = 2k_F$ 可以把整个费米面完美嵌套（Fermi-surface nesting）到自身。若晶格原子产生波矢为 $Q = 2k_F$ 的周期性位移（对半满一维链 $k_F = \\pi/(2a)$，即相邻原子反向移动 $u_n = (-1)^n u$ 的二聚化，晶胞周期由 $a$ 加倍为 $2a$），布拉格散射便恰好在 $\\pm k_F$ 处打开宽度为 $2\\Delta$ 的能隙，占据态全部下移、空态全部上移。",
+     "定量能量比较揭示了不稳定性的必然性：晶格畸变的弹性势能代价按位移平方增长，即 $\\Delta E_{\\text{lat}} \\propto +u^2 \\propto +\\Delta^2$；而由于一维费米面附近态密度恒定且能隙打开使全部占据态下沉，电子总能量收益包含对数奇异因子 $\\Delta E_{\\text{el}} \\propto -\\Delta^2 \\ln(2E_c/\\Delta)$。无论电子-声子耦合多么微弱，当 $\\Delta \\to 0$ 时 $-\\Delta^2\\ln(1/\\Delta)$ 总会压倒 $+\\Delta^2$，因此零温基态必然存在非零畸变与能隙 $\\Delta(0) = 2E_c e^{-1/\\lambda}$，电子密度同步调制为电荷密度波（CDW）：$\\rho(x) = \\rho_0 + \\rho_1 \\cos(2k_F x + \\phi)$。",
+     "从晶格动力学角度看，一维林哈德（Lindhard）电子极化率 $\\chi_0(q)$ 在 $q = 2k_F$ 处对数发散，强烈屏蔽该波矢的声子恢复力，导致 $q = 2k_F$ 处声子色散出现剧烈软化——称为科恩反常（Kohn anomaly）。随着温度降至平均场派尔斯温度 $T_P^{\\text{MF}}$，重整化声子频率 $\\tilde{\\omega}_{2k_F}(T) \\to 0$，该声子模式“冻结”成静态晶格畸变。值得注意的是，派尔斯能隙方程在数学上与 BCS 超导能隙方程同构，故弱耦合平均场比值同样为 $2\\Delta(0) = 3.53 k_B T_P^{\\text{MF}}$；在非公度 CDW 中，相位 $\\phi$ 的整体滑动在无杂质钉扎时对应弗罗利希（Fröhlich）集体导电模。",
+     "在交互动画中，拖动二聚化位移 $u$ 或电子-声子耦合 $\\lambda$ 时，可以看到新布里渊区边界 $\\pm\\pi/(2a)$ 处逐渐裂开派尔斯能隙 $2\\Delta$，电子电荷密度向短键聚集形成驻波状 CDW，同时总能量曲线 $E_{\\text{tot}}(u)$ 从单谷变为对称的双势阱（对应两种等价二聚化相）；调高温度 $T$ 时，费米-狄拉克分布的热展宽抑制电子能量收益，声子软化减弱，双势阱合拢为一，系统恢复为均匀金属。需明确近似边界：严格 1D 体系受热涨落支配无法在 $T>0$ 维持长程序，真实准一维材料（如 $\\text{NbSe}_3$、蓝青铜 $\\text{K}_{0.3}\\text{MoO}_3$）靠链间耦合才实现 $T_{\\text{CDW}} \\ll T_P^{\\text{MF}}$ 的相变；而在二维/三维 CDW 材料（如 $2\\text{H-NbSe}_2$）中，嵌套并不完美，往往只部分打开能隙且动量依赖的电声耦合起主导作用。"
+    ],
+    "equations": [
+     {
+      "name": "半满二聚化链（SSH/派尔斯）能带色散",
+      "tex": "E_{\\pm}(k) = \\pm \\sqrt{4t^2 \\cos^2(ka) + 4(\\delta t)^2 \\sin^2(ka)}, \\qquad \\Delta = 2\\delta t = 4\\alpha u",
+      "meaning": "描述晶格二聚化 $u_n = (-1)^n u$（键长变化 $\\pm 2u$，跃迁交替为 $t \\pm \\delta t$）后的紧束缚能带，在 $k = \\pm \\pi/(2a)$ 处打开全带隙 $2\\Delta$；采用独立电子与线性电声耦合近似（$u \\ll a$）。",
+      "vars": [
+       [
+        "t",
+        "均匀链最近邻跃迁积分",
+        "\\text{eV}"
+       ],
+       [
+        "\\alpha",
+        "跃迁随键长变化率 $|dt/dr|$",
+        "\\text{eV}/\\text{Å}"
+       ],
+       [
+        "u",
+        "单原子静态畸变振幅",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "零温能量平衡与弱耦合派尔斯能隙",
+      "tex": "\\frac{E_{\\text{tot}}(\\Delta)}{N} = \\frac{K}{8\\alpha^2}\\Delta^2 - \\frac{1}{2}N(0)\\Delta^2\\left(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2}\\right) \\implies \\Delta(0) = 2E_c\\, e^{-1/\\lambda}",
+      "meaning": "每原子总能量变化取极小值直接给出指数形式的派尔斯能隙；适用于弱耦合（$\\lambda \\ll 1$）、绝热静态晶格（忽略量子零点涨落）的零温一维链。",
+      "vars": [
+       [
+        "K",
+        "晶格键弹性劲度系数",
+        "\\text{eV}/\\text{Å}^2"
+       ],
+       [
+        "N(0)",
+        "费米能级处每原子总态密度（含两自旋，$1/(\\pi t)$）",
+        "\\text{eV}^{-1}"
+       ],
+       [
+        "\\lambda",
+        "无量纲电声耦合常数 $4\\alpha^2 N(0)/K$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "科恩反常与平均场转变温度",
+      "tex": "\\tilde{\\omega}_{2k_F}^2(T) = \\omega_{2k_F}^2 \\left( 1 - \\lambda \\ln\\frac{2E_c}{1.13\\, k_B T} \\right), \\qquad 2\\Delta(0) = 3.53\\, k_B T_P^{\\text{MF}}",
+      "meaning": "随机相位近似（RPA）下 $q=2k_F$ 声子频率随降温软化并在 $T_P^{\\text{MF}}$ 处归零；平均场理论忽略一维涨落，通常高估真实三维有序转变温度 $2\\text{–}4$ 倍。",
+      "vars": [
+       [
+        "\\omega_{2k_F}",
+        "裸声子频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\tilde{\\omega}_{2k_F}",
+        "重整化软模声子频率",
+        "\\text{rad/s}"
+       ],
+       [
+        "T_P^{\\text{MF}}",
+        "平均场派尔斯转变温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "一维林哈德极化率（费米面嵌套发散）",
+      "tex": "\\chi_0(q) = \\frac{N(0)}{2} \\ln\\left| \\frac{q + 2k_F}{q - 2k_F} \\right| \\quad (T = 0)",
+      "meaning": "零温一维自由电子气对周期势的线性响应在 $q = 2k_F$ 处对数发散，是派尔斯畸变与科恩反常的微观根源；在二维和三维中该发散退化为导数奇异。",
+      "vars": [
+       [
+        "\\chi_0(q)",
+        "零温静态林哈德极化率",
+        "\\text{eV}^{-1}"
+       ],
+       [
+        "q",
+        "微扰波矢",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "k_F",
+        "一维费米波矢",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑半满一维紧束缚金属链，均匀间距 $a$，色散 $\\varepsilon(k) = -2t\\cos(ka)$，费米波矢 $k_F = \\pi/(2a)$，费米速度 $\\hbar v_F = 2ta$，含自旋的每原子态密度 $N(0) = \\frac{2a}{\\pi \\hbar v_F} = \\frac{1}{\\pi t}$。",
+     "引入二聚化畸变 $u_n = (-1)^n u$，相邻键长交替变化 $\\pm 2u$，跃迁振幅变为 $t \\pm \\delta t$（$\\delta t = 2\\alpha u$），在费米点 $k_F$ 处打开半能隙 $\\Delta = 2\\delta t = 4\\alpha u$；线性化色散变为 $E_-(q) = -\\sqrt{(\\hbar v_F q)^2 + \\Delta^2}$（$q = k_F - |k|$）。",
+     "计算所有占据态（含两自旋及 $\\pm k_F$ 两侧）的每原子电子能量变化：$\\frac{\\Delta E_{\\text{el}}}{N} = \\frac{2a}{\\pi}\\int_0^{q_c} (\\hbar v_F q - \\sqrt{(\\hbar v_F q)^2 + \\Delta^2})\\,dq$，引入截断 $E_c = \\hbar v_F q_c \\gg \\Delta$ 积分得 $\\frac{\\Delta E_{\\text{el}}}{N} \\approx -\\frac{1}{2}N(0)\\Delta^2\\left(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2}\\right)$（对完整余弦能带精确椭圆积分等价于 $2E_c = 8t/e$）。",
+     "每根键伸缩量为 $\\pm 2u$，故每原子弹性势能增加 $\\frac{\\Delta E_{\\text{lat}}}{N} = \\frac{1}{2}K(2u)^2 = 2Ku^2 = \\frac{K}{8\\alpha^2}\\Delta^2$。",
+     "总能量 $E_{\\text{tot}}(\\Delta)/N = \\frac{K}{8\\alpha^2}\\Delta^2 - \\frac{1}{2}N(0)\\Delta^2(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2})$ 对 $\\Delta$ 求导并令其为零：$\\frac{K}{4\\alpha^2}\\Delta - N(0)\\Delta \\ln\\frac{2E_c}{\\Delta} = 0$。",
+     "定义无量纲耦合常数 $\\lambda = \\frac{4\\alpha^2 N(0)}{K} = \\frac{4\\alpha^2}{\\pi t K}$，解得非零平衡能隙 $\\Delta(0) = 2E_c \\exp(-1/\\lambda)$（余弦带精确值为 $\\frac{8t}{e}e^{-1/\\lambda}$），对应总能量必然低于均匀金属态。"
+    ],
+    "example": "用派尔斯/SSH 模型估算反式聚乙炔 $(\\text{CH})_x$ 的二聚化能隙与原子位移，取经典参数 $t = 2.5\\,\\text{eV}$、$\\alpha = 4.1\\,\\text{eV}/\\text{Å}$、$K = 21\\,\\text{eV}/\\text{Å}^2$。首先计算无量纲电声耦合常数 $\\lambda = \\frac{4\\alpha^2}{\\pi t K} = \\frac{4 \\times 4.1^2}{\\pi \\times 2.5 \\times 21} = \\frac{67.24}{164.93} \\approx 0.408$（$1/\\lambda \\approx 2.453$）。代入完整余弦能带的派尔斯能隙公式得 $\\Delta = \\frac{8t}{e}e^{-1/\\lambda} = \\frac{20\\,\\text{eV}}{2.718} e^{-2.453} \\approx 7.36 \\times 0.0860 \\approx 0.63\\,\\text{eV}$，于是全能隙 $E_g = 2\\Delta \\approx 1.27\\,\\text{eV}$（接近实验光学带隙 $\\sim 1.4\\,\\text{eV}$）。相应原子位移振幅 $u = \\Delta/(4\\alpha) = 0.633 / 16.4 \\approx 0.039\\,\\text{Å}$，碳-碳键长交替差 $4u \\approx 0.15\\,\\text{Å}$。作为无机准一维对比，蓝青铜 $\\text{K}_{0.3}\\text{MoO}_3$ 测得 $2\\Delta \\approx 120\\,\\text{meV}$，平均场预言 $T_P^{\\text{MF}} = 2\\Delta/(3.53 k_B) \\approx 395\\,\\text{K}$，但一维涨落使实际 CDW 转变温度降至 $T_{\\text{CDW}} \\approx 183\\,\\text{K}$。",
+    "numbers": "准一维无机 CDW 材料：$\\text{NbSe}_3$（$T_{P1} = 145\\,\\text{K}$，$T_{P2} = 59\\,\\text{K}$），$\\text{K}_{0.3}\\text{MoO}_3$（$T_P \\approx 183\\,\\text{K}$，$2\\Delta \\approx 120\\,\\text{meV}$），$\\text{TaS}_3$（$T_P \\approx 215\\,\\text{K}$）；反式聚乙炔 $(\\text{CH})_x$ 带隙约 $1.4\\,\\text{eV}$；非公度 CDW 滑动脱钉阈值电场 $E_T \\sim 10\\text{–}100\\,\\text{mV/cm}$。",
+    "history": "1955 年 R. E. Peierls 在《固体量子理论》中首次提出一维金属的自发周期畸变不稳定性，1954 年 H. Fröhlich 曾独立探讨一维电荷密度波的滑动导电模型。1970 年代在铂链化合物 KCP、$\\text{NbSe}_3$ 与蓝青铜中借助 X 射线和中子散射直接观测到 $2k_F$ 超晶格峰与科恩声子软化；1979 年 Su、Schrieffer、Heeger 将半满派尔斯模型用于聚乙炔，不仅解释了其半导体带隙，还引出了拓扑孤子与导电高分子研究。",
+    "applications": "反式聚乙炔的派尔斯二聚化与孤子掺杂奠定了有机半导体和导电聚合物的物理基础；现代研究中，二维过渡金属二硫族化合物（如 $1\\text{T-TaS}_2$）中的超快激光/电场调控 CDW 相变正被探索用于非易失相变存储与室温太赫兹振荡器。",
+    "misconceptions": [
+     "误区：“派尔斯相变只在半满能带（二聚化）时才会发生。” 纠正：任意填充的一维金属都会在波矢 $Q = 2k_F$ 处发生派尔斯不稳定性；半满只是特殊情况（$Q = \\pi/a$，周期加倍），一般填充会形成周期与晶格不可通约的非公度 CDW。",
+     "误区：“派尔斯机制同样说明所有二维和三维金属在低温下都不稳定。” 纠正：高维费米面是曲线或曲面，单一波矢 $Q$ 通常无法同时嵌套整个费米面，$\\chi_0(q)$ 在 $2k_F$ 处不再对数发散，因此大多数三维金属（如 Cu、Al）在低温下保持稳定；高维 CDW 通常需要特殊嵌套或强动量依赖电声耦合。",
+     "误区：“电荷密度波是一种电子-电子库仑排斥驱动的绝缘体（类似莫特绝缘体）。” 纠正：经典派尔斯 CDW 是电子-声子耦合驱动的能带（单粒子布拉格）带隙，伴随静态晶格位移；而在强电子排斥主导的一维体系中则会形成自旋密度波（SDW）或莫特相。"
+    ],
+    "quiz": [
+     {
+      "q": "一维金属发生派尔斯不稳定性时，晶格畸变和电荷密度波的特征波矢 $Q$ 是多少？",
+      "options": [
+       "$Q = k_F$",
+       "$Q = 2k_F$",
+       "$Q = \\pi/a$（与填充无关）",
+       "$Q = 0$（均匀膨胀）"
+      ],
+      "answer": 1,
+      "explain": "波矢 $Q = 2k_F$ 正好连接一维费米面的两个端点 $-k_F$ 与 $+k_F$，实现完美嵌套并在费米能级处打开带隙；仅在半满填充时 $2k_F$ 才等于 $\\pi/a$。"
+     },
+     {
+      "q": "为什么零温下的一维金属即使在电子-声子耦合极其微弱时，依然会对派尔斯畸变不稳定？",
+      "options": [
+       "因为弹性势能随畸变振幅呈线性增长",
+       "因为声子零点能完全抵消了晶格刚度",
+       "因为电子能量收益呈 $-\\Delta^2 \\ln(2E_c/\\Delta)$ 标度，小 $\\Delta$ 时总能压倒 $+\\Delta^2$ 的弹性代价",
+       "因为库仑排斥使均匀晶格的静电能发散"
+      ],
+      "answer": 2,
+      "explain": "当 $\\Delta \\to 0$ 时，$\\ln(2E_c/\\Delta) \\to +\\infty$，电子对数收益必然超过二次项弹性势能代价，故总能量极小值总是对应非零 $\\Delta$。"
+     },
+     {
+      "q": "为何真实准一维 CDW 材料的实际有序转变温度 $T_{\\text{CDW}}$ 远低于弱耦合平均场预言的 $T_P^{\\text{MF}} = 2\\Delta(0)/(3.53 k_B)$？",
+      "options": [
+       "严格一维体系中强烈的热涨落会破坏长程序，必须降温至链间耦合足以稳定三维有序时才发生相变",
+       "因为声子速度高于电子费米速度导致反绝热效应",
+       "因为平均场理论忽略了样品表面的拓扑边界态",
+       "因为电子在 $T_P^{\\text{MF}}$ 以下先进入铁磁相"
+      ],
+      "answer": 0,
+      "explain": "一维涨落在 $T_{\\text{CDW}} < T < T_P^{\\text{MF}}$ 区间只允许短程关联与赝能隙存在，真正的三维长程 CDW 有序需要弱链间耦合在更低温度下锁相。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Peierls instability is a spontaneous $2k_F$ periodic lattice distortion and charge-density wave (CDW) driven by electron–phonon coupling in a 1D metal, opening a band gap at the Fermi level and turning it into an insulator at low temperature.",
+    "analogy": "Picture a 1D chain of equally spaced metal atoms linked by springs like a row of evenly spaced swings carrying free electrons: pairing the atoms slightly into alternating short and long bonds (dimerization) costs a little elastic spring energy, yet lets the electrons settle into lower-energy bonding states with a much larger electronic payoff, so the chain buckles spontaneously. What this simple mechanical picture misses is dimensionality and thermal fluctuations: a strictly 1D chain cannot sustain long-range order at any $T > 0$, so real quasi-1D materials rely on weak interchain coupling to lock into a 3D charge-density wave.",
+    "principle": [
+     "In 1955 R. E. Peierls showed that a 1D metal coupled to a deformable lattice is intrinsically unstable at $T = 0$. Because a 1D Fermi surface consists of just two points $\\pm k_F$, a single wavevector $Q = 2k_F$ perfectly nests the entire Fermi surface onto itself. A static lattice modulation at $Q = 2k_F$—for a half-filled chain ($k_F = \\pi/(2a)$), a dimerization $u_n = (-1)^n u$ that doubles the unit cell from $a$ to $2a$—causes Bragg scattering right at $\\pm k_F$, opening an energy gap $2\\Delta$ that pushes all occupied states down and empty states up.",
+     "A simple energy balance proves the instability occurs for arbitrarily weak coupling: distorting the lattice costs harmonic elastic energy $\\Delta E_{\\text{lat}} \\propto +u^2 \\propto +\\Delta^2$, whereas pushing down occupied states across a flat 1D density of states yields a logarithmically enhanced electronic gain $\\Delta E_{\\text{el}} \\propto -\\Delta^2 \\ln(2E_c/\\Delta)$. As $\\Delta \\to 0$, $-\\Delta^2\\ln(1/\\Delta)$ always beats $+\\Delta^2$, guaranteeing a nonzero equilibrium gap $\\Delta(0) = 2E_c e^{-1/\\lambda}$ accompanied by a charge-density wave (CDW) $\\rho(x) = \\rho_0 + \\rho_1 \\cos(2k_F x + \\phi)$.",
+     "Dynamically, the 1D Lindhard electronic susceptibility $\\chi_0(q)$ diverges logarithmically at $q = 2k_F$, strongly screening the lattice restoring force and producing a sharp dip in the phonon dispersion known as a Kohn anomaly. As temperature falls toward the mean-field Peierls temperature $T_P^{\\text{MF}}$, the renormalized phonon frequency $\\tilde{\\omega}_{2k_F}(T)$ softens to zero and freezes into a static distortion. Because the 1D Peierls gap equation is mathematically isomorphic to the BCS gap equation, weak-coupling mean-field theory gives $2\\Delta(0) = 3.53 k_B T_P^{\\text{MF}}$; in an incommensurate CDW without impurity pinning, sliding the phase $\\phi$ yields the collective Fröhlich conducting mode.",
+     "In the interactive animation, increasing the dimerization $u$ or coupling $\\lambda$ splits open the Peierls gap $2\\Delta$ at the new zone boundary $\\pm\\pi/(2a)$, piles electronic charge onto the shortened bonds, and transforms the total energy $E_{\\text{tot}}(u)$ from a single minimum into a double well (two equivalent dimerization phases); raising temperature $T$ thermally smears the Fermi–Dirac occupation, weakens phonon softening, and merges the double well back into a uniform metal. Note the approximations: strictly 1D thermal fluctuations destroy long-range order for any $T > 0$, so real quasi-1D crystals ($\\text{NbSe}_3$, $\\text{K}_{0.3}\\text{MoO}_3$) order only at $T_{\\text{CDW}} \\ll T_P^{\\text{MF}}$ via interchain coupling, while 2D/3D CDWs (like $2\\text{H-NbSe}_2$) exhibit imperfect nesting and momentum-dependent electron–phonon coupling."
+    ],
+    "equations": [
+     {
+      "name": "Half-filled dimerized (SSH/Peierls) dispersion",
+      "tex": "E_{\\pm}(k) = \\pm \\sqrt{4t^2 \\cos^2(ka) + 4(\\delta t)^2 \\sin^2(ka)}, \\qquad \\Delta = 2\\delta t = 4\\alpha u",
+      "meaning": "Tight-binding bands after dimerization $u_n = (-1)^n u$ (bond-length modulation $\\pm 2u$, hopping $t \\pm \\delta t$), opening a full gap $2\\Delta$ at $k = \\pm \\pi/(2a)$; assumes independent electrons and linear electron–phonon coupling ($u \\ll a$).",
+      "vars": [
+       [
+        "t",
+        "uniform-chain nearest-neighbor hopping",
+        "\\text{eV}"
+       ],
+       [
+        "\\alpha",
+        "hopping-modulation rate $|dt/dr|$",
+        "\\text{eV}/\\text{Å}"
+       ],
+       [
+        "u",
+        "single-atom static displacement amplitude",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Zero-temperature energy balance and Peierls gap",
+      "tex": "\\frac{E_{\\text{tot}}(\\Delta)}{N} = \\frac{K}{8\\alpha^2}\\Delta^2 - \\frac{1}{2}N(0)\\Delta^2\\left(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2}\\right) \\implies \\Delta(0) = 2E_c\\, e^{-1/\\lambda}",
+      "meaning": "Minimizing the total energy per atom yields the non-perturbative exponential Peierls gap; valid in the weak-coupling ($\\lambda \\ll 1$), adiabatic static-lattice limit at $T = 0$.",
+      "vars": [
+       [
+        "K",
+        "bond elastic spring constant",
+        "\\text{eV}/\\text{Å}^2"
+       ],
+       [
+        "N(0)",
+        "total density of states per atom at $E_F$ (both spins, $1/(\\pi t)$)",
+        "\\text{eV}^{-1}"
+       ],
+       [
+        "\\lambda",
+        "dimensionless electron–phonon coupling $4\\alpha^2 N(0)/K$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Kohn anomaly and mean-field transition temperature",
+      "tex": "\\tilde{\\omega}_{2k_F}^2(T) = \\omega_{2k_F}^2 \\left( 1 - \\lambda \\ln\\frac{2E_c}{1.13\\, k_B T} \\right), \\qquad 2\\Delta(0) = 3.53\\, k_B T_P^{\\text{MF}}",
+      "meaning": "RPA phonon softening at $q = 2k_F$ drives $\\tilde{\\omega}_{2k_F} \\to 0$ at $T_P^{\\text{MF}}$; because mean-field theory neglects 1D fluctuations, $T_P^{\\text{MF}}$ typically overestimates the real 3D ordering temperature by a factor of $2\\text{–}4$.",
+      "vars": [
+       [
+        "\\omega_{2k_F}",
+        "bare phonon frequency at $2k_F$",
+        "\\text{rad/s}"
+       ],
+       [
+        "\\tilde{\\omega}_{2k_F}",
+        "renormalized soft-mode frequency",
+        "\\text{rad/s}"
+       ],
+       [
+        "T_P^{\\text{MF}}",
+        "mean-field Peierls transition temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Lindhard susceptibility",
+      "tex": "\\chi_0(q) = \\frac{N(0)}{2} \\ln\\left| \\frac{q + 2k_F}{q - 2k_F} \\right| \\quad (T = 0)",
+      "meaning": "Static linear response of a 1D electron gas diverges logarithmically at $q = 2k_F$ due to perfect Fermi-surface nesting; in 2D and 3D this softens into weaker derivative singularities.",
+      "vars": [
+       [
+        "\\chi_0(q)",
+        "zero-temperature static Lindhard susceptibility",
+        "\\text{eV}^{-1}"
+       ],
+       [
+        "q",
+        "perturbation wavevector",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "k_F",
+        "1D Fermi wavevector",
+        "\\text{m}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with a half-filled 1D tight-binding chain of spacing $a$, dispersion $\\varepsilon(k) = -2t\\cos(ka)$, Fermi wavevector $k_F = \\pi/(2a)$, Fermi velocity $\\hbar v_F = 2ta$, and total per-atom density of states $N(0) = \\frac{2a}{\\pi\\hbar v_F} = \\frac{1}{\\pi t}$ (including both spins).",
+     "Apply a dimerization $u_n = (-1)^n u$, changing adjacent bond lengths by $\\pm 2u$ and hoppings to $t \\pm \\delta t$ ($\\delta t = 2\\alpha u$), which opens a half-gap $\\Delta = 2\\delta t = 4\\alpha u$ at $\\pm k_F$ with linearized lower-band dispersion $E_-(q) = -\\sqrt{(\\hbar v_F q)^2 + \\Delta^2}$ ($q = k_F - |k|$).",
+     "Integrate the electronic energy shift per atom over occupied states (both spins, both Fermi points): $\\frac{\\Delta E_{\\text{el}}}{N} = \\frac{2a}{\\pi}\\int_0^{q_c}(\\hbar v_F q - \\sqrt{(\\hbar v_F q)^2 + \\Delta^2})\\,dq \\approx -\\frac{1}{2}N(0)\\Delta^2\\left(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2}\\right)$ for cutoff $E_c = \\hbar v_F q_c \\gg \\Delta$ (the exact cosine-band elliptic integral corresponds to $2E_c = 8t/e$).",
+     "Since every bond stretches or compresses by $2u$, the elastic energy cost per atom is $\\frac{\\Delta E_{\\text{lat}}}{N} = \\frac{1}{2}K(2u)^2 = 2Ku^2 = \\frac{K}{8\\alpha^2}\\Delta^2$.",
+     "Differentiate the total energy per atom $E_{\\text{tot}}(\\Delta)/N = \\frac{K}{8\\alpha^2}\\Delta^2 - \\frac{1}{2}N(0)\\Delta^2(\\ln\\frac{2E_c}{\\Delta} + \\frac{1}{2})$ with respect to $\\Delta$ and set to zero: $\\frac{K}{4\\alpha^2}\\Delta - N(0)\\Delta\\ln\\frac{2E_c}{\\Delta} = 0$.",
+     "Defining $\\lambda = \\frac{4\\alpha^2 N(0)}{K} = \\frac{4\\alpha^2}{\\pi t K}$, we obtain the finite equilibrium gap $\\Delta(0) = 2E_c e^{-1/\\lambda}$ ($\\frac{8t}{e}e^{-1/\\lambda}$ for the full cosine band), proving the distorted insulator always lowers the $T=0$ total energy."
+    ],
+    "example": "Estimate the Peierls dimerization gap and displacement of trans-polyacetylene $(\\text{CH})_x$ using standard SSH parameters $t = 2.5\\,\\text{eV}$, $\\alpha = 4.1\\,\\text{eV}/\\text{Å}$, and $K = 21\\,\\text{eV}/\\text{Å}^2$. First compute the dimensionless coupling $\\lambda = \\frac{4\\alpha^2}{\\pi t K} = \\frac{4 \\times 4.1^2}{\\pi \\times 2.5 \\times 21} = \\frac{67.24}{164.93} \\approx 0.408$ ($1/\\lambda \\approx 2.453$). From the full-cosine-band Peierls formula, $\\Delta = \\frac{8t}{e}e^{-1/\\lambda} = \\frac{20\\,\\text{eV}}{2.718}e^{-2.453} \\approx 7.36 \\times 0.0860 \\approx 0.63\\,\\text{eV}$, giving a full band gap $E_g = 2\\Delta \\approx 1.27\\,\\text{eV}$ (close to the measured optical gap $\\sim 1.4\\,\\text{eV}$). The atomic displacement amplitude is $u = \\Delta/(4\\alpha) = 0.633 / 16.4 \\approx 0.039\\,\\text{Å}$, yielding a bond-length alternation $4u \\approx 0.15\\,\\text{Å}$. For comparison, in the inorganic quasi-1D CDW blue bronze $\\text{K}_{0.3}\\text{MoO}_3$ ($2\\Delta \\approx 120\\,\\text{meV}$), mean-field theory predicts $T_P^{\\text{MF}} = 2\\Delta/(3.53 k_B) \\approx 395\\,\\text{K}$, while 1D fluctuations suppress actual 3D ordering to $T_{\\text{CDW}} \\approx 183\\,\\text{K}$.",
+    "numbers": "Quasi-1D inorganic CDWs: $\\text{NbSe}_3$ ($T_{P1} = 145\\,\\text{K}$, $T_{P2} = 59\\,\\text{K}$), $\\text{K}_{0.3}\\text{MoO}_3$ ($T_P \\approx 183\\,\\text{K}$, $2\\Delta \\approx 120\\,\\text{meV}$), $\\text{TaS}_3$ ($T_P \\approx 215\\,\\text{K}$); trans-polyacetylene $(\\text{CH})_x$ gap $\\approx 1.4\\,\\text{eV}$; incommensurate CDW depinning threshold fields $E_T \\sim 10\\text{–}100\\,\\text{mV/cm}$.",
+    "history": "R. E. Peierls introduced the 1D lattice instability in his 1955 textbook \"Quantum Theory of Solids,\" shortly after H. Fröhlich (1954) proposed sliding 1D charge-density waves as a model for collective conduction. In the 1970s X-ray and neutron scattering on platinum-chain KCP, $\\text{NbSe}_3$, and blue bronze directly revealed $2k_F$ superlattice peaks and Kohn phonon softening, while Su, Schrieffer, and Heeger (1979) applied the half-filled Peierls model to polyacetylene, launching conducting polymers and topological solitons.",
+    "applications": "Peierls dimerization and soliton doping in trans-polyacetylene underpin organic semiconductors and conducting polymers; electrically or optically triggered CDW transitions in layered chalcogenides like $1\\text{T-TaS}_2$ are actively pursued for ultrafast non-volatile phase-change memory and room-temperature terahertz oscillators.",
+    "misconceptions": [
+     "Misconception: \"The Peierls instability occurs only at half-filling (dimerization).\" Correction: Any 1D metallic band filling is unstable at wavevector $Q = 2k_F$; half-filling ($Q = \\pi/a$, period doubling) is merely a special commensurate case, while generic fillings form incommensurate CDWs.",
+     "Misconception: \"Peierls' theorem implies all 2D and 3D metals must also buckle into insulators at low temperature.\" Correction: Higher-dimensional Fermi surfaces generally cannot be nested by a single wavevector $Q$, so $\\chi_0(q)$ does not diverge logarithmically and ordinary 3D metals (Cu, Al) remain stable; higher-dimensional CDWs rely on partial nesting or strongly $q$-dependent electron–phonon coupling.",
+     "Misconception: \"A charge-density wave is a Mott insulator driven by electron–electron repulsion.\" Correction: The classic Peierls CDW is a single-particle band gap driven by electron–phonon coupling and accompanied by static lattice distortion, whereas strong on-site repulsion in 1D favors spin-density waves (SDW) or Mott localization."
+    ],
+    "quiz": [
+     {
+      "q": "What wavevector $Q$ characterizes the lattice distortion and charge-density wave of a 1D Peierls instability?",
+      "options": [
+       "$Q = k_F$",
+       "$Q = 2k_F$",
+       "$Q = \\pi/a$ regardless of band filling",
+       "$Q = 0$ (uniform expansion)"
+      ],
+      "answer": 1,
+      "explain": "Wavevector $Q = 2k_F$ connects the two 1D Fermi points $-k_F$ and $+k_F$, nesting the Fermi surface and opening a gap right at $E_F$; $Q = \\pi/a$ occurs only in the special half-filled case."
+     },
+     {
+      "q": "Why is a 1D metal unstable against a Peierls distortion at $T = 0$ even for arbitrarily weak electron–phonon coupling?",
+      "options": [
+       "Because elastic lattice energy grows linearly with displacement",
+       "Because phonon zero-point energy cancels the spring stiffness",
+       "Because the electronic energy gain scales as $-\\Delta^2 \\ln(2E_c/\\Delta)$, which always beats the $+\\Delta^2$ elastic cost at small $\\Delta$",
+       "Because Coulomb repulsion makes the uniform chain's electrostatic energy diverge"
+      ],
+      "answer": 2,
+      "explain": "As $\\Delta \\to 0$, the logarithmic factor $\\ln(2E_c/\\Delta)$ grows without bound, ensuring the electronic gain outweighs the quadratic elastic penalty and produces a nonzero gap."
+     },
+     {
+      "q": "Why is the observed CDW ordering temperature $T_{\\text{CDW}}$ in real quasi-1D materials substantially lower than the mean-field estimate $T_P^{\\text{MF}} = 2\\Delta(0)/(3.53 k_B)$?",
+      "options": [
+       "Strong 1D thermal fluctuations destroy long-range order until weak interchain coupling locks 3D order at a lower temperature",
+       "Because phonon velocities exceed the electronic Fermi velocity",
+       "Because mean-field theory omits topological surface states",
+       "Because the electrons first enter a ferromagnetic state below $T_P^{\\text{MF}}$"
+      ],
+      "answer": 0,
+      "explain": "Between $T_{\\text{CDW}}$ and $T_P^{\\text{MF}}$, 1D fluctuations limit the system to short-range correlations and a pseudogap; true 3D long-range CDW order sets in only when weak interchain coupling overcomes thermal fluctuations."
+     }
+    ]
+   }
+  }
+ }
+}

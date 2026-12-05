@@ -1,0 +1,1320 @@
+{
+ "topic": {
+  "zero_resistance": {
+   "zh": {
+    "summary": "当某些金属、合金或陶瓷冷却到临界温度 $T_c$ 以下时，其直流电阻会突然跌落至严格为零，并能维持几乎永不衰减的持续电流。",
+    "analogy": "普通金属里的电子像在拥挤且不断晃动的走廊里奔跑的行人，随时会撞上杂质或热振动的晶格而消耗能量；超导态则像全员手拉手同步前进的体操方阵，局部的小石子无法把某一个人单独撞出队形，整个方阵因而能够无损耗地滑行。不过这一类比在强磁场或高频交流下会失效：超导并非“没有障碍物”，而是宏观量子态拥有拆散代价（能隙），一旦外部电流、磁场或光子能量超过临界值，整体相干性就会瓦解。",
+    "principle": [
+     "在德鲁德模型描述的正常金属中，电子不断受到晶格热振动（声子）与静态缺陷的散射。即使冷却到绝对零度附近，杂质和晶界仍会留下有限的剩余电阻率 $\\rho_0$（马西森定则）。然而，超导体在临界温度 $T_c$ 处发生真正的相变：电阻率不是缓慢趋近于零，而是在极窄的温区内陡降至仪器完全无法分辨的零值。在交互演示中把温度滑块 $T$ 拖过 $T_c$ 时，你会看到 $\\rho(T)$ 曲线在 $T_c$ 处出现悬崖式跌落，同时闭合超导环中的感应电流停止指数衰减、进入恒定不变的持续电流态。",
+     "“电阻为零”并不只是非常小，而是严格为零的直流输运性质。若把超导环看作电感 $L$ 与假设的极小电阻 $R$ 串联，持续电流按 $I(t)=I_0 e^{-(R/L)t}$ 衰减。实验在数年尺度上用高精度磁强计监测超导环的磁场，未观测到可分辨的衰减，由此给出的直流电阻率上限低于 $10^{-25}\\,\\Omega\\cdot\\mathrm{m}$，比液氦温区极纯铜的电阻率还要小十几个数量级。",
+     "超导态并非无条件稳定，它被温度 $T$、磁场 $B$ 和电流 $I$ 三维临界曲面所限定。在第一类超导体（如 Hg、Sn、Pb、Al）中，外磁场会压低转变温度；温度越低，能承受的临界磁场 $B_c(T)$ 越高，近似服从经验抛物线定律 $B_c(T)\\approx B_c(0)[1-(T/T_c)^2]$。拖动交互界面中的外磁场滑块 $B$ 时，临界温度向左移动；一旦工作点 $(T,B)$ 越过相边界，样品立即恢复正常态电阻。",
+     "当超导导线通以大电流 $I$ 时，电流自身在导线表面激发的环向磁场也会破坏超导态。根据西尔斯比定则（Silsbee's rule），半径为 $a$ 的第一类超导圆柱导线在表面自生磁场达到 $B_c(T)$ 时失超，对应的临界电流为 $I_c(T)=2\\pi a B_c(T)/\\mu_0$。需要强调适用范围：零电阻严格针对直流（$\\omega=0$）成立；在 $0<T<T_c$ 的有限频率交流场下，尚未配对的热激发准粒子仍会产生微弱的表面交流损耗，而当光子能量 $\\hbar\\omega$ 超过超导能隙 $2\\Delta$ 时，电磁波会直接拆散库珀对并引起显著吸收。"
+    ],
+    "equations": [
+     {
+      "name": "持续电流衰减律",
+      "tex": "I(t) = I_0 \\exp\\!\\left(-\\frac{R}{L}t\\right)",
+      "meaning": "闭合超导环中电流随时间的指数衰减关系；实验上测不到衰减即给出 $R$ 与电阻率 $\\rho$ 的极低上限，适用于直流稳态回路。",
+      "vars": [
+       [
+        "I(t)",
+        "时刻 $t$ 的环路电流",
+        "A"
+       ],
+       [
+        "I_0",
+        "初始感应电流",
+        "A"
+       ],
+       [
+        "R",
+        "假设存在的环路电阻",
+        "\\Omega"
+       ],
+       [
+        "L",
+        "超导环自感",
+        "H"
+       ],
+       [
+        "t",
+        "观测时间",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "临界磁场经验抛物线律",
+      "tex": "B_c(T) \\approx B_c(0)\\left[1 - \\left(\\frac{T}{T_c}\\right)^2\\right]",
+      "meaning": "第一类超导体热力学临界磁场随温度变化的经验公式（图因定律），在 $0 \\le T \\le T_c$ 范围内与 BCS 理论及实验的偏差通常小于 $4\\%$。",
+      "vars": [
+       [
+        "B_c(T)",
+        "温度 $T$ 时的临界磁感应强度",
+        "T"
+       ],
+       [
+        "B_c(0)",
+        "绝对零度外推临界磁感应强度",
+        "T"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "T_c",
+        "零场超导临界温度",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "西尔斯比临界电流定则",
+      "tex": "I_c(T) = \\frac{2\\pi a}{\\mu_0} B_c(T)",
+      "meaning": "第一类超导长圆柱导线在无外场时的最大无阻电流，当表面自生磁场达到 $B_c(T)$ 时失超；仅适用于半径 $a \\gg \\lambda$ 的第一类超导体，不适用于含磁通钉扎的第二类超导体。",
+      "vars": [
+       [
+        "I_c(T)",
+        "温度 $T$ 时的临界电流",
+        "A"
+       ],
+       [
+        "a",
+        "圆柱导线半径",
+        "m"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率 $4\\pi\\times 10^{-7}$",
+        "T\\cdot m/A"
+       ],
+       [
+        "B_c(T)",
+        "临界磁感应强度",
+        "T"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑周长为 $\\ell$、截面积为 $A$、自感为 $L$ 的闭合超导环，假设其存在极小直流电阻 $R = \\rho\\ell/A$。",
+     "在无外电源时，由基尔霍夫电压定律与法拉第电磁感应定律得 $L\\frac{dI}{dt} + RI = 0$。",
+     "分离变量积分，得持续电流随时间的衰减解 $I(t) = I_0 e^{-(R/L)t}$。",
+     "若在时间 $t$ 内测得电流相对衰减小于仪器分辨极限 $\\delta = (I_0 - I(t))/I_0 \\ll 1$，展开指数得 $Rt/L \\lesssim \\delta$，从而推得电阻率上限 $\\rho < \\frac{\\delta L A}{\\ell t}$。",
+     "对于半径为 $a$ 的长直第一类超导圆柱导线，超导电流集中在表面薄层，由安培环路定律得导线表面处的自生磁感应强度为 $B_\\phi(a) = \\frac{\\mu_0 I}{2\\pi a}$。",
+     "令表面磁场等于热力学临界场 $B_c(T)$，即得西尔斯比临界电流 $I_c(T) = \\frac{2\\pi a}{\\mu_0} B_c(T)$。"
+    ],
+    "example": "一根半径 $a = 1.0\\,\\mathrm{mm}$ 的纯铅（Pb，第一类超导体）导线浸在 $T = 4.2\\,\\mathrm{K}$ 的液氦中。已知 Pb 的 $T_c = 7.19\\,\\mathrm{K}$，$B_c(0) = 80.3\\,\\mathrm{mT}$，求其临界磁场与最大无阻电流。第一步，按经验抛物线律估算 $4.2\\,\\mathrm{K}$ 时的临界磁场：$(T/T_c)^2 = (4.2/7.19)^2 \\approx 0.3412$，故 $B_c(4.2\\,\\mathrm{K}) \\approx 80.3\\,\\mathrm{mT}\\times(1 - 0.3412) = 52.9\\,\\mathrm{mT}$。第二步，代入西尔斯比定则：$I_c = \\frac{2\\pi(1.0\\times 10^{-3}\\,\\mathrm{m})(52.9\\times 10^{-3}\\,\\mathrm{T})}{4\\pi\\times 10^{-7}\\,\\mathrm{T\\cdot m/A}} = 5.0\\times 10^6 \\times 52.9\\times 10^{-6}\\,\\mathrm{A} \\approx 265\\,\\mathrm{A}$。超过约 $265\\,\\mathrm{A}$ 后，导线表面自生磁场将压垮超导态并引发失超发热。",
+    "numbers": "典型临界温度：Al $1.18\\,\\mathrm{K}$、Hg $4.15\\,\\mathrm{K}$、Pb $7.19\\,\\mathrm{K}$、Nb $9.25\\,\\mathrm{K}$、$\\mathrm{Nb_3Sn}$ $18.3\\,\\mathrm{K}$、$\\mathrm{MgB_2}$ $39\\,\\mathrm{K}$、YBCO $92\\,\\mathrm{K}$；直流电阻率实验上限 $\\rho < 10^{-25}\\,\\Omega\\cdot\\mathrm{m}$；持续电流衰减时间 $\\tau > 10^5$ 年。",
+    "history": "1908 年荷兰物理学家卡末林·昂内斯（Heike Kamerlingh Onnes）在莱顿首次液化氦气，打开了 $4.2\\,\\mathrm{K}$ 以下的极低温实验窗口。1911 年他测量极纯固态汞的电阻，本意是检验金属低温电阻是否单调趋零或回升，却意外发现电阻在 $4.15\\,\\mathrm{K}$ 处骤降为零，由此发现了超导现象并获 1913 年诺贝尔物理学奖。",
+    "applications": "超导零电阻特性使大电流无焦耳损耗输运成为可能，广泛用于医院磁共振成像（MRI）和大型强子对撞机（LHC）的强场超导磁体、无损超导输电电缆以及高灵敏度粒子加速器射频腔。",
+    "misconceptions": [
+     "“超导体只是电阻极小的普通金属，把铜提纯到绝对零度也会变超导。”——错。超导是全新的宏观量子相变，而非单调降温的极限；事实上，良导体 Cu、Ag、Au 因其电声耦合极弱，至今未在常压下观测到超导转变。",
+     "“超导体对任何频率的电磁场都没有损耗。”——错。严格零电阻仅适用于直流稳态；在 $0 < T < T_c$ 的交流场中，未配对的正常电子会引起微弱交流电阻（$R_s \\propto \\omega^2$），而高频光子（$\\hbar\\omega > 2\\Delta$）更会直接破坏超导态。",
+     "“只要一种材料的电阻等于零，它就是超导体。”——错。零电阻只是超导的两个独立判据之一；真正的超导体还必须具有迈斯纳效应（主动排磁），这是仅凭 $\\rho=0$ 的“理想导体”无法推出的。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $T < T_c$ 的闭合超导环中激发持续电流后移去外源，实验测量电流在数年内无可见衰减，这直接说明了什么？",
+      "options": [
+       "超导环的自感 $L$ 趋近于零",
+       "直流电阻率 $\\rho$ 存在极低的上限（$<10^{-25}\\,\\Omega\\cdot\\mathrm{m}$）",
+       "超导体对任意频率的交流电都没有损耗",
+       "超导环能承受无限大的电流而不会失超"
+      ],
+      "answer": 1,
+      "explain": "持续电流按 $I(t)=I_0 e^{-(R/L)t}$ 衰减，在有限电感 $L$ 下长期无衰减直接给出 $R$ 与直流电阻率 $\\rho$ 的极低上限；交流下仍有微小损耗，且电流超过临界电流 $I_c$ 会失超。"
+     },
+     {
+      "q": "对于一根半径为 $a$ 的第一类超导长直圆柱导线，在固定温度 $T < T_c$ 下将导线半径增大为原来的 $2$ 倍，按西尔斯比定则其临界电流 $I_c$ 变为原来的多少倍？",
+      "options": [
+       "不变",
+       "$2$ 倍",
+       "$4$ 倍",
+       "$\\sqrt{2}$ 倍"
+      ],
+      "answer": 1,
+      "explain": "由 $I_c = 2\\pi a B_c(T)/\\mu_0$ 可见，第一类超导导线的临界电流正比于半径 $a$（而非截面积 $a^2$），因为直流超导电流只流过表面薄层，由表面磁场决定失超。"
+     },
+     {
+      "q": "某种第一类超导体的 $T_c = 4.0\\,\\mathrm{K}$、$B_c(0) = 40\\,\\mathrm{mT}$。按经验抛物线定律，当外加磁场 $B = 30\\,\\mathrm{mT}$ 时，它发生超导转变的温度最接近：",
+      "options": [
+       "$1.0\\,\\mathrm{K}$",
+       "$2.0\\,\\mathrm{K}$",
+       "$3.0\\,\\mathrm{K}$",
+       "$3.5\\,\\mathrm{K}$"
+      ],
+      "answer": 1,
+      "explain": "由 $B_c(T)/B_c(0) = 1 - (T/T_c)^2 = 30/40 = 0.75$，得 $(T/T_c)^2 = 0.25$，即 $T = 0.5\\,T_c = 2.0\\,\\mathrm{K}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Below a material-specific critical temperature $T_c$, a superconductor's DC electrical resistance drops abruptly to strictly zero, sustaining persistent currents with no measurable decay.",
+    "analogy": "Electrons in an ordinary metal resemble commuters sprinting down a crowded, vibrating hallway, constantly bumping into impurities and thermal lattice vibrations and losing energy. In the superconducting state, the electrons lock into a single phase-coherent marching formation where a local bump cannot scatter one member out of step without paying the energy cost to break the collective order. The analogy breaks down under strong magnetic fields, excessive currents, or high-frequency radiation: superconductivity does not remove lattice defects, and once an external perturbation exceeds the pairing energy or critical field, the coherent state collapses back into a resistive metal.",
+    "principle": [
+     "In a normal metal described by the Drude model, conduction electrons scatter off lattice vibrations (phonons) and static imperfections, leaving a finite residual resistivity $\\rho_0$ even as $T \\to 0$ (Matthiessen's rule). A superconductor instead undergoes a true phase transition at $T_c$: its DC resistivity plunges within a narrow temperature window to strictly zero. When you drag the temperature slider $T$ across $T_c$ in the interactive visualization, you see the $\\rho(T)$ curve drop off a cliff and an induced loop current stop decaying exponentially, locking into a steady persistent current.",
+     "Zero resistance is not merely 'very small' resistance. Modeling a closed superconducting ring as an inductance $L$ in series with a hypothetical resistance $R$ predicts exponential decay $I(t) = I_0 e^{-(R/L)t}$. Magnetometer monitoring of persistent currents over years detects no measurable drop, placing an upper bound $\\rho < 10^{-25}\\,\\Omega\\cdot\\mathrm{m}$—more than fourteen orders of magnitude below ultra-pure copper at liquid-helium temperatures.",
+     "Superconductivity occupies a bounded region in temperature–field–current space. In Type-I superconductors (such as Hg, Sn, Pb, and Al), an applied magnetic field suppresses the transition temperature, and the critical field follows the empirical parabolic relation $B_c(T) \\approx B_c(0)[1 - (T/T_c)^2]$ to within a few percent. Moving the magnetic-field slider $B$ upward shifts the transition to lower $T$; crossing the phase boundary immediately restores normal-state resistance.",
+     "Even with no external magnetic field, a large transport current $I$ generates a circumferential self-field at the surface of a wire. By Silsbee's rule, a cylindrical Type-I wire of radius $a$ quenches into the normal state when its surface field reaches $B_c(T)$, giving $I_c(T) = 2\\pi a B_c(T)/\\mu_0$. Note the domain of validity: strictly zero dissipation holds only for DC ($\\omega = 0$). For AC fields at $0 < T < T_c$, thermally excited normal quasiparticles produce small losses ($R_s \\propto \\omega^2$), and photons with $\\hbar\\omega > 2\\Delta$ directly break Cooper pairs."
+    ],
+    "equations": [
+     {
+      "name": "Persistent-Current Decay",
+      "tex": "I(t) = I_0 \\exp\\!\\left(-\\frac{R}{L}t\\right)",
+      "meaning": "Time evolution of current in a closed ring of inductance $L$ and hypothetical DC resistance $R$; observing negligible decay over long times bounds $\\rho$ from above.",
+      "vars": [
+       [
+        "I(t)",
+        "loop current at time $t$",
+        "A"
+       ],
+       [
+        "I_0",
+        "initial persistent current",
+        "A"
+       ],
+       [
+        "R",
+        "hypothetical loop resistance",
+        "\\Omega"
+       ],
+       [
+        "L",
+        "ring self-inductance",
+        "H"
+       ],
+       [
+        "t",
+        "elapsed observation time",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "Empirical Parabolic Critical Field",
+      "tex": "B_c(T) \\approx B_c(0)\\left[1 - \\left(\\frac{T}{T_c}\\right)^2\\right]",
+      "meaning": "Tuyn's empirical relation for the thermodynamic critical field of a Type-I superconductor for $0 \\le T \\le T_c$; agrees with BCS theory and experiment to within $\\sim 4\\%$.",
+      "vars": [
+       [
+        "B_c(T)",
+        "critical magnetic field at temperature $T$",
+        "T"
+       ],
+       [
+        "B_c(0)",
+        "zero-temperature critical field",
+        "T"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ],
+       [
+        "T_c",
+        "zero-field critical temperature",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "Silsbee's Rule",
+      "tex": "I_c(T) = \\frac{2\\pi a}{\\mu_0} B_c(T)",
+      "meaning": "Maximum dissipationless DC current carried by a cylindrical Type-I wire in zero external field; valid when wire radius $a \\gg \\lambda$, and not applicable to flux-pinned Type-II wires.",
+      "vars": [
+       [
+        "I_c(T)",
+        "critical current at temperature $T$",
+        "A"
+       ],
+       [
+        "a",
+        "cylindrical wire radius",
+        "m"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability $4\\pi\\times 10^{-7}$",
+        "T\\cdot m/A"
+       ],
+       [
+        "B_c(T)",
+        "critical magnetic field",
+        "T"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model a closed superconducting ring of circumference $\\ell$, cross-sectional area $A$, self-inductance $L$, and hypothetical resistance $R = \\rho\\ell/A$.",
+     "With no external EMF, Faraday's law and Kirchhoff's loop rule give $L\\frac{dI}{dt} + RI = 0$.",
+     "Integrating with initial current $I(0) = I_0$ yields $I(t) = I_0 e^{-(R/L)t}$.",
+     "If no fractional drop exceeding the instrument sensitivity $\\delta = (I_0 - I(t))/I_0 \\ll 1$ is detected after time $t$, expanding the exponential gives $Rt/L \\lesssim \\delta$, hence $\\rho < \\frac{\\delta L A}{\\ell t}$.",
+     "For a long cylindrical Type-I wire of radius $a$, the DC supercurrent flows near the surface, and Ampère's law gives the surface self-field $B_\\phi(a) = \\frac{\\mu_0 I}{2\\pi a}$.",
+     "Setting $B_\\phi(a) = B_c(T)$ yields Silsbee's critical current $I_c(T) = \\frac{2\\pi a}{\\mu_0} B_c(T)$."
+    ],
+    "example": "A pure lead (Pb, Type-I) wire of radius $a = 1.0\\,\\mathrm{mm}$ is immersed in liquid helium at $T = 4.2\\,\\mathrm{K}$. Given $T_c = 7.19\\,\\mathrm{K}$ and $B_c(0) = 80.3\\,\\mathrm{mT}$, find $B_c(4.2\\,\\mathrm{K})$ and the critical current $I_c$. First, compute $(T/T_c)^2 = (4.2/7.19)^2 \\approx 0.3412$, so $B_c(4.2\\,\\mathrm{K}) \\approx 80.3\\,\\mathrm{mT}\\times(1 - 0.3412) = 52.9\\,\\mathrm{mT}$. Next, apply Silsbee's rule: $I_c = \\frac{2\\pi(1.0\\times 10^{-3}\\,\\mathrm{m})(52.9\\times 10^{-3}\\,\\mathrm{T})}{4\\pi\\times 10^{-7}\\,\\mathrm{T\\cdot m/A}} = 5.0\\times 10^6 \\times 52.9\\times 10^{-6}\\,\\mathrm{A} \\approx 265\\,\\mathrm{A}$. Exceeding $265\\,\\mathrm{A}$ drives the wire's surface field above $B_c$ and triggers a resistive quench.",
+    "numbers": "Typical $T_c$: Al $1.18\\,\\mathrm{K}$, Hg $4.15\\,\\mathrm{K}$, Pb $7.19\\,\\mathrm{K}$, Nb $9.25\\,\\mathrm{K}$, $\\mathrm{Nb_3Sn}$ $18.3\\,\\mathrm{K}$, $\\mathrm{MgB_2}$ $39\\,\\mathrm{K}$, YBCO $92\\,\\mathrm{K}$; DC resistivity bound $\\rho < 10^{-25}\\,\\Omega\\cdot\\mathrm{m}$; decay time $\\tau > 10^5$ years.",
+    "history": "After first liquefying helium in 1908, Heike Kamerlingh Onnes in Leiden measured the low-temperature resistance of ultra-pure solid mercury in 1911. Expecting either a smooth approach to zero or a low-temperature upturn, he instead discovered a sharp drop to unmeasurable resistance at $4.15\\,\\mathrm{K}$, launching the field of superconductivity and earning the 1913 Nobel Prize in Physics.",
+    "applications": "Zero DC resistance enables compact high-field superconducting magnets for hospital MRI scanners and particle accelerators like the LHC, as well as low-loss superconducting power transmission cables and ultra-high-Q RF accelerating cavities.",
+    "misconceptions": [
+     "'A superconductor is just an extremely pure normal metal cooled near $0\\,\\mathrm{K}$.' — False. Superconductivity is a distinct macroscopic quantum phase transition; paradoxically, the best room-temperature conductors (Cu, Ag, Au) have very weak electron–phonon coupling and do not superconduct at ambient pressure.",
+     "'Superconductors have zero resistance at all frequencies.' — False. Strictly zero resistance holds only at DC; at $0 < T < T_c$, AC fields accelerate unpaired quasiparticles causing small losses ($R_s \\propto \\omega^2$), and photons with $\\hbar\\omega > 2\\Delta$ directly break Cooper pairs.",
+     "'Zero resistance alone defines a superconductor.' — False. Perfect conductivity ($\\rho = 0$) does not imply magnetic flux expulsion; a true superconductor must also exhibit the Meissner effect."
+    ],
+    "quiz": [
+     {
+      "q": "Observing a persistent current in a closed superconducting ring with no measurable decay over several years directly demonstrates that:",
+      "options": [
+       "The ring's self-inductance $L$ is zero",
+       "The DC resistivity $\\rho$ has an extraordinarily small upper bound ($<10^{-25}\\,\\Omega\\cdot\\mathrm{m}$)",
+       "The superconductor has zero dissipation at any AC frequency",
+       "The ring can carry an arbitrarily large current without quenching"
+      ],
+      "answer": 1,
+      "explain": "Since $I(t) = I_0 e^{-(R/L)t}$ with finite $L$, observing negligible decay over long times bounds $R$ and $\\rho$ tightly from above; AC losses remain nonzero at $T>0$, and currents above $I_c$ quench the wire."
+     },
+     {
+      "q": "If the radius $a$ of a cylindrical Type-I superconducting wire at fixed $T < T_c$ is doubled, Silsbee's rule predicts that its critical current $I_c$ changes by a factor of:",
+      "options": [
+       "$1$ (unchanged)",
+       "$2$",
+       "$4$",
+       "$\\sqrt{2}$"
+      ],
+      "answer": 1,
+      "explain": "By $I_c = 2\\pi a B_c(T)/\\mu_0$, $I_c$ scales linearly with radius $a$ rather than area $a^2$, because DC supercurrent flows within a thin surface layer and quenches when the surface self-field hits $B_c$."
+     },
+     {
+      "q": "A Type-I superconductor has $T_c = 4.0\\,\\mathrm{K}$ and $B_c(0) = 40\\,\\mathrm{mT}$. Using the empirical parabolic law, in an applied field $B = 30\\,\\mathrm{mT}$ its transition temperature is closest to:",
+      "options": [
+       "$1.0\\,\\mathrm{K}$",
+       "$2.0\\,\\mathrm{K}$",
+       "$3.0\\,\\mathrm{K}$",
+       "$3.5\\,\\mathrm{K}$"
+      ],
+      "answer": 1,
+      "explain": "Solving $1 - (T/T_c)^2 = B/B_c(0) = 30/40 = 0.75$ gives $(T/T_c)^2 = 0.25$, so $T = 0.5\\,T_c = 2.0\\,\\mathrm{K}$."
+     }
+    ]
+   }
+  },
+  "meissner": {
+   "zh": {
+    "summary": "超导体不仅具有零电阻，更会在冷却进入超导态时把体内的磁场主动排出体外，在宏观体相中表现为磁化率 $\\chi = -1$ 的完全抗磁性。",
+    "analogy": "一个假想的“理想导体”（仅满足 $\\rho=0$）就像只管把门锁死的保安：关门前如果屋里已经进了人（磁通），这些人就被永久锁在屋里出不去；而超导体则像严格执行清场制度的剧场管理员，不管人是先在屋里还是后来想进来，只要进入超导态就会把屋里清空。不过这一类比仅适用于体相和低于临界场的情形：实际上磁力线会在表面极薄的穿透深度 $\\lambda$ 内渗入一点，而且在第二类超导体中当外场超过 $H_{c1}$ 后，磁场会以量子化磁通涡旋的“细管”形式局部穿入。",
+    "principle": [
+     "单靠零电阻（$\\rho=0$）并不能推出迈斯纳效应。把 $\\mathbf{E} = \\rho\\mathbf{J} = 0$ 代入法拉第定律 $\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t$，只能得到理想导体的结论 $\\partial\\mathbf{B}/\\partial t = 0$，即体内磁感应强度保持不变（磁通冻结）。在交互模拟中对比两种降温路径便一目了然：若先零场降温（ZFC）再加外场，理想导体与超导体都能把磁场挡在外面；但若先加外场再降温（场冷，FC），理想导体会把原先穿过体内的磁力线死死冻住，撤去外场后仍保留剩磁；而真正的超导体在 $T$ 降至 $T_c$ 以下瞬间主动将磁力线“挤”出体外，无论何种路径最终都达到唯一的 $\\mathbf{B}=0$ 态。",
+     "在忽略表面极薄穿透层且退磁因子 $N=0$（例如平行于外场的细长圆柱）的条件下，体相内 $\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = 0$ 意味着磁化强度 $\\mathbf{M} = -\\mathbf{H}$，即体积磁化率 $\\chi = M/H = -1$（国际单位制）。这比铋等最强普通抗磁体（$\\chi \\sim -10^{-4}$）强了四个数量级。物理上，这一宏观抗磁矩是由样品表面薄层内自发流动的无阻屏蔽超流产生的。",
+     "迈斯纳效应最深远的意义在于证明超导态是与历史路径无关的真正热力学平衡态，因此可以直接应用平衡态热力学。将超导体磁化到临界场 $H_c$ 所需的磁功 $\\frac{1}{2}\\mu_0 H_c^2$ 恰好等于零场下正常态与超导态的自由能密度差（凝聚能密度）。由自由能对温度求导立即可知：在 $0 < T < T_c$ 时超导态熵更低（$s_s < s_n$），说明电子体系变得更有序；零场下相变潜热为零（二级相变），但比热在 $T_c$ 处出现向上的有限跃变（拉特格斯公式），而在非零外场下则伴有潜热（一级相变）。",
+     "拖动交互界面中的外场滑块 $H$ 时，在 $H < H_c(T)$ 区间磁化强度呈线性 $-M = H$ 增长，超过 $H_c(T)$ 后抗磁性突然崩塌为零。需要注意的是，真实几何形状（如退磁因子 $N=1/3$ 的球体）会在赤道处增强局域磁场，使样品在 $(1-N)H_c < H_a < H_c$ 区间进入正常区与超导区交替排列的中间态；而第二类超导体（如 Nb、YBCO）只在 $H < H_{c1}$ 时表现完全迈斯纳态，在 $H_{c1} < H < H_{c2}$ 区间则进入磁通涡旋混合态。"
+    ],
+    "equations": [
+     {
+      "name": "完全抗磁性条件",
+      "tex": "\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = 0 \\implies \\mathbf{M} = -\\mathbf{H}, \\quad \\chi = -1",
+      "meaning": "第一类超导体体相在 $H < H_c$ 时的磁学响应（SI 制，假设退磁因子 $N=0$ 且样品尺寸远大于穿透深度 $\\lambda$）。",
+      "vars": [
+       [
+        "\\mathbf{B}",
+        "体内磁感应强度",
+        "T"
+       ],
+       [
+        "\\mathbf{H}",
+        "磁场强度",
+        "A/m"
+       ],
+       [
+        "\\mathbf{M}",
+        "磁化强度",
+        "A/m"
+       ],
+       [
+        "\\chi",
+        "体积磁化率",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "超导凝聚能密度",
+      "tex": "g_n(T,0) - g_s(T,0) = \\frac{1}{2}\\mu_0 H_c(T)^2 = \\frac{B_c(T)^2}{2\\mu_0}",
+      "meaning": "零场下正常态与超导态的吉布斯自由能密度差，等于把磁通排空所付出的最大磁能代价；成立前提是正常态磁化率 $|\\chi_n| \\ll 1$ 且转变热力学可逆。",
+      "vars": [
+       [
+        "g_n, g_s",
+        "正常态与超导态吉布斯自由能密度",
+        "J/m^3"
+       ],
+       [
+        "H_c(T)",
+        "热力学临界磁场强度",
+        "A/m"
+       ],
+       [
+        "B_c(T)",
+        "临界磁感应强度 $\\mu_0 H_c(T)$",
+        "T"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率",
+        "T\\cdot m/A"
+       ]
+      ]
+     },
+     {
+      "name": "熵差与潜热关系",
+      "tex": "s_n - s_s = -\\mu_0 H_c \\frac{dH_c}{dT} > 0",
+      "meaning": "由自由能对温度求导得到正常态与超导态的熵密度差；因 $dH_c/dT < 0$，超导态比正常态更有序，且在 $T=T_c$（$H_c=0$）处无潜热。",
+      "vars": [
+       [
+        "s_n, s_s",
+        "正常态与超导态熵密度",
+        "J/(m^3\\cdot K)"
+       ],
+       [
+        "H_c",
+        "热力学临界磁场强度",
+        "A/m"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "拉特格斯比热跃变公式",
+      "tex": "\\Delta c(T_c) = c_s(T_c) - c_n(T_c) = \\frac{T_c}{\\mu_0}\\left.\\left(\\frac{dB_c}{dT}\\right)^2\\right|_{T=T_c}",
+      "meaning": "零场二级超导相变在 $T_c$ 处的体积定容/定压比热跃变，完全由临界场曲线在 $T_c$ 处的斜率决定，是检验热力学自洽性的经典关系。",
+      "vars": [
+       [
+        "\\Delta c(T_c)",
+        "$T_c$ 处的体积比热跃变",
+        "J/(m^3\\cdot K)"
+       ],
+       [
+        "T_c",
+        "零场临界温度",
+        "K"
+       ],
+       [
+        "dB_c/dT",
+        "临界场对温度的导数",
+        "T/K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "由于迈斯纳效应表明超导态与路径无关，可定义平衡态单位体积吉布斯自由能 $g(T,H)$，在恒压且退磁因子 $N=0$ 时其微分为 $dg = -s\\,dT - \\mu_0 M\\,dH$。",
+     "在超导态内 $M = -H$，沿恒温路径从 $0$ 积分到 $H$ 得 $g_s(T,H) = g_s(T,0) + \\int_0^H \\mu_0 H'\\,dH' = g_s(T,0) + \\frac{1}{2}\\mu_0 H^2$。",
+     "在正常金属中 $|\\chi_n| \\sim 10^{-5} \\ll 1$，故 $g_n(T,H) \\approx g_n(T,0)$。",
+     "在相边界 $H = H_c(T)$ 处两相共存，必有 $g_s(T,H_c) = g_n(T,H_c)$，从而得凝聚能密度 $g_n(T,0) - g_s(T,0) = \\frac{1}{2}\\mu_0 H_c(T)^2$。",
+     "利用 $s = -(\\partial g/\\partial T)_H$ 对上式两边求温度导数，得熵差 $s_n - s_s = -\\mu_0 H_c \\frac{dH_c}{dT}$。",
+     "再由 $c = T(\\partial s/\\partial T)$ 对温度求导，得 $c_s - c_n = \\mu_0 T\\left[\\left(\\frac{dH_c}{dT}\\right)^2 + H_c\\frac{d^2 H_c}{dT^2}\\right]$。",
+     "在零场转变点 $T = T_c$ 处 $H_c(T_c) = 0$，第二项消去，即得拉特格斯公式 $\\Delta c(T_c) = \\mu_0 T_c (dH_c/dT)_{T_c}^2 = \\frac{T_c}{\\mu_0}(dB_c/dT)_{T_c}^2$。"
+    ],
+    "example": "白锡（Sn）的临界温度 $T_c = 3.72\\,\\mathrm{K}$，零温临界场 $B_c(0) = 30.5\\,\\mathrm{mT}$，摩尔体积 $V_m = 1.63\\times 10^{-5}\\,\\mathrm{m^3/mol}$，实验测得 $T_c$ 处临界场斜率 $|dB_c/dT|_{T_c} = 15.1\\,\\mathrm{mT/K}$。求：(1) 绝对零度的凝聚能密度及平均每个原子的凝聚能；(2) $T_c$ 处的摩尔比热跃变。计算 (1)：$\\Delta g(0) = \\frac{(3.05\\times 10^{-2}\\,\\mathrm{T})^2}{2\\times 4\\pi\\times 10^{-7}\\,\\mathrm{T\\cdot m/A}} \\approx 370\\,\\mathrm{J/m^3}$；换算到每摩尔为 $370 \\times 1.63\\times 10^{-5} = 6.03\\times 10^{-3}\\,\\mathrm{J/mol}$，除以阿伏伽德罗常数并换算为电子伏特，仅约 $6.25\\times 10^{-8}\\,\\mathrm{eV/原子}$，远小于费米能（$\\sim 10\\,\\mathrm{eV}$），说明只有费米面附近极小一部分电子参与了超导凝聚。计算 (2)：由拉特格斯公式 $\\Delta c(T_c) = \\frac{3.72}{4\\pi\\times 10^{-7}}(15.1\\times 10^{-3})^2 \\approx 675\\,\\mathrm{J/(m^3\\cdot K)}$，乘以 $V_m$ 得摩尔比热跃变 $\\Delta C_m \\approx 11.0\\,\\mathrm{mJ/(mol\\cdot K)}$，与低温量热实验值 $10.6\\,\\mathrm{mJ/(mol\\cdot K)}$ 高度吻合。",
+    "numbers": "体相抗磁化率 $\\chi = -1$（SI）；典型第一类超导体凝聚能密度 $\\sim 40\\text{–}2600\\,\\mathrm{J/m^3}$（折合每原子 $10^{-8}\\text{–}10^{-7}\\,\\mathrm{eV}$）；$T_c$ 处电子比热跃变 $\\Delta c / c_{en} \\approx 1.43$（弱耦合 BCS）。",
+    "history": "1933 年德国物理学家瓦尔特·迈斯纳（Walther Meissner）与罗伯特·奥克森菲尔德（Robert Ochsenfeld）在柏林用探测线圈测量锡和铅单晶外部磁场分布，惊讶地发现样品在恒定外场中冷却过 $T_c$ 时不仅阻止新磁通进入，还把原有磁通彻底排出。这一发现推翻了“超导体只是理想导体”的早期观念，确立了超导态作为热力学平衡相的地位。",
+    "applications": "迈斯纳抗磁排斥与第二类超导体磁通钉扎相结合，实现了稳定无摩擦的超导磁悬浮列车与超导磁悬浮轴承，同时超导屏蔽腔也被广泛用于极弱磁场测量（如 SQUID 脑磁图）中的零磁环境屏蔽。",
+    "misconceptions": [
+     "“迈斯纳效应只是楞次定律和零电阻的必然推论。”——错。楞次定律加 $\\rho=0$ 只禁止磁通随时间变化（$\\partial\\mathbf{B}/\\partial t=0$），无法解释场冷（FC）过程中原本存在的静态磁场为何被主动排出。",
+     "“超导体内部绝对没有磁场，磁感应强度从表面到内部呈严格阶跃归零。”——错。磁感应强度是在表面几十到几百纳米的伦敦穿透深度 $\\lambda$ 内按指数衰减的，只有当样品尺寸远大于 $\\lambda$ 时体相才满足 $\\mathbf{B}=0$。",
+     "“所有超导磁悬浮演示中磁铁稳稳悬停且不会滑落，全靠迈斯纳效应。”——错。纯迈斯纳抗磁排斥像在山顶放球一样缺乏横向稳定性；液氮高温超导（如 YBCO）悬浮之所以能“锁定”在空中甚至倒挂，关键在于第二类超导体的磁通钉扎效应。"
+    ],
+    "quiz": [
+     {
+      "q": "将一块第一类超导体与一块假想的“理想导体”（$\\rho=0$ 但无迈斯纳效应）先置于均匀静磁场 $\\mathbf{B}_0$（$<B_c$）中，再冷却至 $T < T_c$，最后撤去外磁场 $\\mathbf{B}_0$。最终两者内部的磁场分别是：",
+      "options": [
+       "两者内部均为 $0$",
+       "超导体内部为 $0$，理想导体内部保留 $\\mathbf{B}_0$",
+       "超导体内部保留 $\\mathbf{B}_0$，理想导体内部为 $0$",
+       "两者内部均保留 $\\mathbf{B}_0$"
+      ],
+      "answer": 1,
+      "explain": "场冷过程中超导体主动排出 $\\mathbf{B}_0$，撤场后仍为 $0$；理想导体满足 $\\partial\\mathbf{B}/\\partial t=0$，冷却时把 $\\mathbf{B}_0$ 冻结在体内，撤去外场时又感生持续电流以维持体内 $\\mathbf{B}_0$ 不变。"
+     },
+     {
+      "q": "在零外磁场下冷却通过超导临界温度 $T_c$ 时，根据迈斯纳热力学理论，下列说法正确的是：",
+      "options": [
+       "释放有限相变潜热，且比热连续",
+       "无相变潜热，且超导态比热在 $T_c$ 处向上跃变",
+       "超导态熵大于正常态熵",
+       "凝聚能密度正比于 $H_c(T)$ 的一次方"
+      ],
+      "answer": 1,
+      "explain": "由 $s_n - s_s = -\\mu_0 H_c (dH_c/dT)$，在零场 $T=T_c$ 处 $H_c=0$，故潜热 $L=T(s_n-s_s)=0$（二级相变），但由拉特格斯公式比热存在有限跃变 $\\Delta c = \\mu_0 T_c (dH_c/dT)^2 > 0$。"
+     },
+     {
+      "q": "在球形第一类超导样品（退磁因子 $N = 1/3$）上施加均匀外磁场 $H_a$，当 $H_a$ 达到多大时，球体赤道表面首先达到临界场 $H_c$ 并进入中间态？",
+      "options": [
+       "$\\frac{1}{3}H_c$",
+       "$\\frac{1}{2}H_c$",
+       "$\\frac{2}{3}H_c$",
+       "$H_c$"
+      ],
+      "answer": 2,
+      "explain": "由于退磁效应，球体赤道处局部场强放大为 $H_{\\text{eq}} = \\frac{H_a}{1-N} = \\frac{3}{2}H_a$，因此当 $H_a = (1-N)H_c = \\frac{2}{3}H_c$ 时赤道率先失超，进入中间态。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A superconductor does not merely conduct without resistance: upon cooling below $T_c$ it actively expels magnetic flux from its interior, acting as a bulk perfect diamagnet with $\\chi = -1$.",
+    "analogy": "A hypothetical 'perfect conductor' ($\\rho = 0$) acts like a security guard who simply locks the doors: anyone already inside (existing magnetic flux) is trapped forever. A superconductor behaves like a strict theater usher who clears the entire hall when the show starts, regardless of whether people entered beforehand or tried to walk in afterward. The analogy has real limits: magnetic fields still penetrate a thin surface layer of thickness $\\lambda$, and in Type-II superconductors above $H_{c1}$ flux re-enters in quantized tubes called Abrikosov vortices.",
+    "principle": [
+     "Zero resistance alone cannot explain the Meissner effect. Combining $\\mathbf{E} = \\rho\\mathbf{J} = 0$ with Faraday's law $\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t$ yields only $\\partial\\mathbf{B}/\\partial t = 0$, meaning magnetic flux is frozen inside a perfect conductor. Switching between the zero-field-cooled (ZFC) and field-cooled (FC) protocols in the interactive animation exposes the contrast immediately: both a perfect conductor and a superconductor keep $\\mathbf{B} = 0$ when cooled first and magnetized second (ZFC), but when cooled inside an existing field (FC), a perfect conductor traps the field permanently while a superconductor actively expels the field lines below $T_c$, reaching the same $\\mathbf{B}=0$ state regardless of history.",
+     "In the bulk of a long Type-I cylinder parallel to an applied field (demagnetization factor $N = 0$) with $H < H_c$, $\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = 0$ implies $\\mathbf{M} = -\\mathbf{H}$, or magnetic susceptibility $\\chi = -1$ (SI units)—four orders of magnitude stronger than ordinary diamagnets like bismuth ($\\chi \\sim -10^{-4}$). Microscopically, this diamagnetic moment is generated by dissipationless screening supercurrents circulating in a thin surface layer.",
+     "Because the Meissner state is independent of cooling history, the superconducting state is a true thermodynamic equilibrium phase. Integrating the magnetic work $dg = -\\mu_0 M\\,dH$ up to $H_c$ shows that the zero-field free-energy advantage of superconductivity (the condensation energy density) equals $\\frac{1}{2}\\mu_0 H_c(T)^2$. Differentiating with respect to $T$ proves that the superconducting state has lower entropy ($s_s < s_n$, hence greater order), undergoes a second-order transition with zero latent heat and a finite specific-heat jump at $T_c$ in zero field (Rutgers' formula), and becomes first-order with nonzero latent heat in any applied field $H > 0$.",
+     "As you sweep the field slider $H$ upward in the interactive plot, the opposing magnetization grows linearly ($-M = H$) up to $H_c(T)$ and then collapses abruptly to zero. Keep geometric and material caveats in mind: a non-needle shape such as a sphere ($N=1/3$) concentrates field lines at its equator, entering an intermediate state of alternating normal and superconducting domains for $(1-N)H_c < H_a < H_c$, whereas Type-II superconductors (such as Nb and YBCO) show complete flux expulsion only below $H_{c1}$ and form a vortex (mixed) state between $H_{c1}$ and $H_{c2}$."
+    ],
+    "equations": [
+     {
+      "name": "Perfect Bulk Diamagnetism",
+      "tex": "\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = 0 \\implies \\mathbf{M} = -\\mathbf{H}, \\quad \\chi = -1",
+      "meaning": "Bulk magnetic response of a Type-I superconductor for $H < H_c$ in SI units (valid for sample dimensions much larger than $\\lambda$ and zero demagnetization factor $N = 0$).",
+      "vars": [
+       [
+        "\\mathbf{B}",
+        "internal magnetic flux density",
+        "T"
+       ],
+       [
+        "\\mathbf{H}",
+        "magnetic field strength",
+        "A/m"
+       ],
+       [
+        "\\mathbf{M}",
+        "magnetization",
+        "A/m"
+       ],
+       [
+        "\\chi",
+        "volume magnetic susceptibility",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Condensation Energy Density",
+      "tex": "g_n(T,0) - g_s(T,0) = \\frac{1}{2}\\mu_0 H_c(T)^2 = \\frac{B_c(T)^2}{2\\mu_0}",
+      "meaning": "Zero-field Gibbs free-energy density lowered by entering the superconducting state; valid assuming reversible transitions and negligible normal-state susceptibility $|\\chi_n| \\ll 1$.",
+      "vars": [
+       [
+        "g_n, g_s",
+        "normal and superconducting Gibbs free-energy densities",
+        "J/m^3"
+       ],
+       [
+        "H_c(T)",
+        "thermodynamic critical field strength",
+        "A/m"
+       ],
+       [
+        "B_c(T)",
+        "critical flux density $\\mu_0 H_c(T)$",
+        "T"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability",
+        "T\\cdot m/A"
+       ]
+      ]
+     },
+     {
+      "name": "Entropy Difference",
+      "tex": "s_n - s_s = -\\mu_0 H_c \\frac{dH_c}{dT} > 0",
+      "meaning": "Entropy density difference between the normal and superconducting phases; because $dH_c/dT < 0$, the superconducting phase is more ordered, and latent heat $T(s_n - s_s)$ vanishes at $T_c$ where $H_c = 0$.",
+      "vars": [
+       [
+        "s_n, s_s",
+        "normal and superconducting entropy densities",
+        "J/(m^3\\cdot K)"
+       ],
+       [
+        "H_c",
+        "thermodynamic critical field",
+        "A/m"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "Rutgers' Specific-Heat Jump",
+      "tex": "\\Delta c(T_c) = c_s(T_c) - c_n(T_c) = \\frac{T_c}{\\mu_0}\\left.\\left(\\frac{dB_c}{dT}\\right)^2\\right|_{T=T_c}",
+      "meaning": "Discontinuity in specific heat per unit volume at the zero-field second-order transition $T_c$, determined purely by the slope of the critical-field curve.",
+      "vars": [
+       [
+        "\\Delta c(T_c)",
+        "volumetric specific-heat jump at $T_c$",
+        "J/(m^3\\cdot K)"
+       ],
+       [
+        "T_c",
+        "zero-field critical temperature",
+        "K"
+       ],
+       [
+        "dB_c/dT",
+        "temperature slope of critical field",
+        "T/K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Because the Meissner effect establishes path-independent equilibrium, write the Gibbs free-energy density differential at constant pressure ($N=0$) as $dg = -s\\,dT - \\mu_0 M\\,dH$.",
+     "In the Meissner state $M = -H$; integrating at fixed $T$ from $0$ to $H$ gives $g_s(T,H) = g_s(T,0) + \\int_0^H \\mu_0 H'\\,dH' = g_s(T,0) + \\frac{1}{2}\\mu_0 H^2$.",
+     "In the normal state $|\\chi_n| \\sim 10^{-5} \\ll 1$, so $g_n(T,H) \\approx g_n(T,0)$.",
+     "Phase coexistence at $H = H_c(T)$ requires $g_s(T,H_c) = g_n(T,H_c)$, yielding the condensation energy density $g_n(T,0) - g_s(T,0) = \\frac{1}{2}\\mu_0 H_c(T)^2$.",
+     "Using $s = -(\\partial g/\\partial T)_H$, differentiate with respect to $T$ to obtain $s_n - s_s = -\\mu_0 H_c \\frac{dH_c}{dT}$.",
+     "Differentiating once more via $c = T(\\partial s/\\partial T)$ yields $c_s - c_n = \\mu_0 T\\left[\\left(\\frac{dH_c}{dT}\\right)^2 + H_c\\frac{d^2 H_c}{dT^2}\\right]$.",
+     "Evaluating at $T = T_c$ where $H_c(T_c) = 0$ eliminates the second term and produces Rutgers' formula $\\Delta c(T_c) = \\frac{T_c}{\\mu_0}(dB_c/dT)_{T_c}^2$."
+    ],
+    "example": "White tin (Sn) has $T_c = 3.72\\,\\mathrm{K}$, $B_c(0) = 30.5\\,\\mathrm{mT}$, molar volume $V_m = 1.63\\times 10^{-5}\\,\\mathrm{m^3/mol}$, and measured slope $|dB_c/dT|_{T_c} = 15.1\\,\\mathrm{mT/K}$. (1) The zero-temperature condensation energy density is $\\Delta g(0) = \\frac{(3.05\\times 10^{-2}\\,\\mathrm{T})^2}{2\\times 4\\pi\\times 10^{-7}\\,\\mathrm{T\\cdot m/A}} \\approx 370\\,\\mathrm{J/m^3}$, or $370 \\times 1.63\\times 10^{-5} = 6.03\\times 10^{-3}\\,\\mathrm{J/mol}$. Dividing by $N_A$ gives only $6.25\\times 10^{-8}\\,\\mathrm{eV/atom}$—a tiny fraction of the Fermi energy ($\\sim 10\\,\\mathrm{eV}$), showing that only electrons very close to the Fermi surface condense. (2) By Rutgers' formula, $\\Delta c(T_c) = \\frac{3.72}{4\\pi\\times 10^{-7}}(15.1\\times 10^{-3})^2 \\approx 675\\,\\mathrm{J/(m^3\\cdot K)}$, giving a molar jump $\\Delta C_m = 675 \\times 1.63\\times 10^{-5} \\approx 11.0\\,\\mathrm{mJ/(mol\\cdot K)}$, closely matching the calorimetric value of $10.6\\,\\mathrm{mJ/(mol\\cdot K)}$.",
+    "numbers": "Bulk susceptibility $\\chi = -1$ (SI); Type-I condensation energy densities $\\sim 40\\text{–}2600\\,\\mathrm{J/m^3}$ ($10^{-8}\\text{–}10^{-7}\\,\\mathrm{eV/atom}$); weak-coupling BCS specific-heat jump ratio $\\Delta c/c_{en} \\approx 1.43$.",
+    "history": "In 1933 Walther Meissner and Robert Ochsenfeld in Berlin used pickup coils to map the magnetic field outside tin and lead single crystals cooled in a static applied field. Discovering that flux was actively expelled upon crossing $T_c$ proved that superconductivity is not mere perfect conductivity, but a genuine equilibrium thermodynamic phase.",
+    "applications": "Diamagnetic repulsion combined with flux pinning in Type-II superconductors powers frictionless maglev trains and magnetic bearings, while superconducting shields create ultra-low-field enclosures for SQUID magnetometers in brain imaging and precision metrology.",
+    "misconceptions": [
+     "'The Meissner effect follows directly from Lenz's law and zero resistance.' — False. Lenz's law with $\\rho = 0$ enforces only $\\partial\\mathbf{B}/\\partial t = 0$, which freezes pre-existing magnetic flux during field cooling instead of expelling it.",
+     "'The magnetic field drops strictly to zero right at the geometric surface.' — False. The field decays exponentially over the London penetration depth $\\lambda$ (tens to hundreds of nanometers); $\\mathbf{B} = 0$ holds only deep inside samples much thicker than $\\lambda$.",
+     "'Stable levitation of a magnet over liquid-nitrogen-cooled YBCO is due purely to the Meissner effect.' — False. Pure diamagnetic repulsion is laterally unstable; the famous 'quantum locking' that holds a magnet fixed or suspended upside down relies on flux pinning in a Type-II superconductor."
+    ],
+    "quiz": [
+     {
+      "q": "A Type-I superconductor and a hypothetical perfect conductor ($\\rho = 0$, no Meissner effect) are placed in a uniform static field $\\mathbf{B}_0$ ($< B_c$), cooled below $T_c$, and then the external field is turned off. What are the final internal magnetic fields?",
+      "options": [
+       "Zero in both samples",
+       "Zero in the superconductor, $\\mathbf{B}_0$ trapped in the perfect conductor",
+       "$\\mathbf{B}_0$ trapped in the superconductor, zero in the perfect conductor",
+       "$\\mathbf{B}_0$ trapped in both samples"
+      ],
+      "answer": 1,
+      "explain": "During field cooling the superconductor expels $\\mathbf{B}_0$ and stays at $\\mathbf{B}=0$ when the field is removed; the perfect conductor obeys $\\partial\\mathbf{B}/\\partial t = 0$, freezing $\\mathbf{B}_0$ inside and inducing persistent currents to keep it trapped when the external field is turned off."
+     },
+     {
+      "q": "When a superconductor is cooled through $T_c$ in zero applied magnetic field, thermodynamics of the Meissner state predicts:",
+      "options": [
+       "A nonzero latent heat and a continuous specific heat",
+       "Zero latent heat and an upward jump in specific heat at $T_c$",
+       "Higher entropy in the superconducting state than in the normal state",
+       "A condensation energy density linear in $H_c(T)$"
+      ],
+      "answer": 1,
+      "explain": "Since $s_n - s_s = -\\mu_0 H_c (dH_c/dT)$ vanishes at $T_c$ ($H_c = 0$), the zero-field transition has zero latent heat (second order) while Rutgers' formula gives a finite positive specific-heat jump $\\Delta c = \\mu_0 T_c(dH_c/dT)^2$."
+     },
+     {
+      "q": "A uniform external field $H_a$ is applied to a spherical Type-I superconductor (demagnetization factor $N = 1/3$). At what value of $H_a$ does the equatorial surface first reach $H_c$ and enter the intermediate state?",
+      "options": [
+       "$\\frac{1}{3}H_c$",
+       "$\\frac{1}{2}H_c$",
+       "$\\frac{2}{3}H_c$",
+       "$H_c$"
+      ],
+      "answer": 2,
+      "explain": "Flux distortion around a sphere enhances the equatorial surface field to $H_{\\text{eq}} = H_a/(1 - N) = \\frac{3}{2}H_a$, so the intermediate state begins at $H_a = (1 - N)H_c = \\frac{2}{3}H_c$."
+     }
+    ]
+   }
+  },
+  "london": {
+   "zh": {
+    "summary": "伦敦兄弟提出的两个唯象电动力学方程同时刻画了超导体的无阻加速与迈斯纳排磁，并预言磁场与屏蔽电流在超导体表面按伦敦穿透深度 $\\lambda_L$ 指数衰减。",
+    "analogy": "可以把伦敦穿透深度想象成隔音墙对低频噪声的衰减厚度：声音（外磁场）并不是在墙皮外零毫米处戛然而止，而是渗入墙体表层几十纳米后能量按指数衰减殆尽，墙体最外层的吸音结构（屏蔽超流）承担了全部抵消任务；墙越疏松（超流电子密度 $n_s$ 越低），声音渗得越深。这一类比在极纯第一类超导体（如 Al）中会偏离：因为库珀对尺寸 $\\xi_0$ 远大于 $\\lambda_L$，某一点的超流不仅由当地磁场决定，而是取决于整个 $\\xi_0$ 范围内的非局域平均场。",
+    "principle": [
+     "1935 年弗里茨与海因茨·伦敦（F. & H. London）基于二流体图像（密度为 $n_s$ 的无阻超流电子与普通正常电子共存）建立了超导电动力学。第一伦敦方程直接来自无碰撞牛顿加速定律 $m\\frac{\\partial\\mathbf{v}_s}{\\partial t}=-e\\mathbf{E}$，得到 $\\frac{\\partial\\mathbf{J}_s}{\\partial t}=\\frac{n_s e^2}{m}\\mathbf{E}$。它刻画了零电阻与超流惯性：直流稳定电流（$\\partial\\mathbf{J}_s/\\partial t=0$）无需电场维持，而交流电场则会驱动滞后 $90^\\circ$ 的纯感性（动能电感）超流。",
+     "然而，对第一伦敦方程取旋度并结合法拉第定律，仅能得到 $\\frac{\\partial}{\\partial t}(\\nabla\\times\\mathbf{J}_s + \\frac{n_s e^2}{m}\\mathbf{B})=0$，这仍然只是允许磁通冻结的理想导体方程。伦敦兄弟做出了关键的唯象飞跃——直接令括号内恒为零，提出第二伦敦方程 $\\nabla\\times\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{B}$。在伦敦规范（$\\nabla\\cdot\\mathbf{A}=0$ 且单连通边界上 $\\mathbf{A}\\cdot\\hat{\\mathbf{n}}=0$）下，它等价于 $\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{A}$，其深层量子含义是宏观波函数相位刚性导致正则动量 $\\mathbf{p} = m\\mathbf{v}_s - e\\mathbf{A} = 0$。注：若按库珀对电荷 $q=-2e$、质量 $m^*=2m$ 与对密度 $n_p = n_s/2$ 重写，因子 $n_p q^2/m^* = n_s e^2/m$ 完全不变。",
+     "将第二伦敦方程与麦克斯韦方程 $\\nabla\\times\\mathbf{B}=\\mu_0\\mathbf{J}_s$ 及 $\\nabla\\cdot\\mathbf{B}=0$ 联立，立得亥姆霍兹型屏蔽方程 $\\nabla^2\\mathbf{B} = \\mathbf{B}/\\lambda_L^2$，其中伦敦穿透深度 $\\lambda_L = \\sqrt{m/(\\mu_0 n_s e^2)}$。对占据 $x\\ge 0$ 的半无限大超导体，平行表面外场 $B_0$ 在体内按 $B(x) = B_0 e^{-x/\\lambda_L}$ 指数衰减，同时在表面薄层内感生同样指数衰减的屏蔽电流 $J_s(x) = \\frac{B_0}{\\mu_0\\lambda_L}e^{-x/\\lambda_L}$。这既定量解释了迈斯纳效应，也说明厚度 $d \\lesssim \\lambda_L$ 的超导薄膜允许磁场部分穿透。",
+     "根据经验二流体关系，$n_s(T) \\approx n_s(0)[1-(T/T_c)^4]$，故穿透深度随温度升高而发散：$\\lambda(T) = \\lambda(0)/\\sqrt{1-(T/T_c)^4}$。在交互动画中把温度滑块 $T/T_c$ 推近 $1$ 时，你会直观看到超流密度下降、$B(x)$ 衰减尾巴迅速拉长并最终灌满整个样品，同时峰值屏蔽电流下降、电流分布变宽；增大外场 $B_0$ 滑块则按比例线性抬高 $B(x)$ 与 $J_s(x)$（直至达到临界场）。",
+     "必须明确伦敦理论的适用边界：第一，它是局域线性弱场理论，假定超流密度 $n_s$ 空间均匀且与磁场无关，因而无法推导出临界场 $H_c$、相干长度或磁通涡旋（需升级到金兹堡–朗道理论）；第二，局域关系 $\\mathbf{J}_s(\\mathbf{r}) \\propto -\\mathbf{A}(\\mathbf{r})$ 仅在 $\\lambda_L \\gg \\xi_0$（伦敦极限，如大多数第二类超导体或脏极限合金）中严格成立，在纯净第一类超导体（如 Al，$\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L \\approx 16\\,\\mathrm{nm}$）中必须引入皮帕德（Pippard）非局域修正，导致实测穿透深度显著大于伦敦值。"
+    ],
+    "equations": [
+     {
+      "name": "第一伦敦方程",
+      "tex": "\\frac{\\partial \\mathbf{J}_s}{\\partial t} = \\frac{n_s e^2}{m}\\mathbf{E} = \\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{E}",
+      "meaning": "描述超流电子在电场下的无碰撞加速与动能电感响应；稳恒直流超流对应 $\\mathbf{E}=0$，高频下仍成立直至 $\\hbar\\omega \\sim 2\\Delta$。",
+      "vars": [
+       [
+        "\\mathbf{J}_s",
+        "超导电流密度",
+        "A/m^2"
+       ],
+       [
+        "\\mathbf{E}",
+        "电场强度",
+        "V/m"
+       ],
+       [
+        "n_s",
+        "超流电子数密度",
+        "m^{-3}"
+       ],
+       [
+        "m",
+        "电子有效质量",
+        "kg"
+       ],
+       [
+        "\\lambda_L",
+        "伦敦穿透深度",
+        "m"
+       ]
+      ]
+     },
+     {
+      "name": "第二伦敦方程（及其规范形式）",
+      "tex": "\\nabla \\times \\mathbf{J}_s = -\\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{B}, \\qquad \\mathbf{J}_s = -\\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{A}",
+      "meaning": "排除了磁通冻结解而锁定迈斯纳抗磁态的核心方程；后式在伦敦规范（$\\nabla\\cdot\\mathbf{A}=0$）及局域极限（$\\lambda_L \\gg \\xi_0$）下成立。",
+      "vars": [
+       [
+        "\\mathbf{B}",
+        "磁感应强度",
+        "T"
+       ],
+       [
+        "\\mathbf{A}",
+        "磁矢势（伦敦规范）",
+        "T\\cdot m"
+       ],
+       [
+        "\\mu_0",
+        "真空磁导率",
+        "T\\cdot m/A"
+       ],
+       [
+        "\\lambda_L",
+        "伦敦穿透深度",
+        "m"
+       ]
+      ]
+     },
+     {
+      "name": "磁场屏蔽方程与穿透深度",
+      "tex": "\\nabla^2 \\mathbf{B} = \\frac{1}{\\lambda_L^2}\\mathbf{B}, \\qquad \\lambda_L = \\sqrt{\\frac{m}{\\mu_0 n_s e^2}}",
+      "meaning": "由第二伦敦方程与安培定律联立推出的体相磁屏蔽方程，预言半无限超导体内 $B(x) = B_0 e^{-x/\\lambda_L}$；要求 $n_s$ 空间均匀且弱场线性。",
+      "vars": [
+       [
+        "\\lambda_L",
+        "伦敦穿透深度",
+        "m"
+       ],
+       [
+        "n_s",
+        "超流电子数密度",
+        "m^{-3}"
+       ],
+       [
+        "e",
+        "元电荷 $1.602\\times 10^{-19}$",
+        "C"
+       ]
+      ]
+     },
+     {
+      "name": "穿透深度经验温度依赖",
+      "tex": "\\lambda(T) = \\frac{\\lambda(0)}{\\sqrt{1 - (T/T_c)^4}}",
+      "meaning": "基于二流体模型 $n_s(T)/n_s(0) = 1-(T/T_c)^4$ 的经验关系，定量描述 $T \\to T_c^-$ 时穿透深度发散、迈斯纳屏蔽失效的过程。",
+      "vars": [
+       [
+        "\\lambda(T)",
+        "温度 $T$ 下的穿透深度",
+        "m"
+       ],
+       [
+        "\\lambda(0)",
+        "零温穿透深度",
+        "m"
+       ],
+       [
+        "T_c",
+        "超导临界温度",
+        "K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从无阻超流电子的牛顿运动方程出发：$m\\frac{\\partial\\mathbf{v}_s}{\\partial t} = -e\\mathbf{E}$。",
+     "代入超流电流密度 $\\mathbf{J}_s = -n_s e\\mathbf{v}_s$，即得第一伦敦方程 $\\frac{\\partial\\mathbf{J}_s}{\\partial t} = \\frac{n_s e^2}{m}\\mathbf{E}$。",
+     "对第一伦敦方程取旋度并代入法拉第定律 $\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}$，得 $\\frac{\\partial}{\\partial t}\\left(\\nabla\\times\\mathbf{J}_s + \\frac{n_s e^2}{m}\\mathbf{B}\\right) = 0$。",
+     "为解释迈斯纳效应而非磁通冻结，伦敦兄弟将积分常数设为零，提出第二伦敦方程 $\\nabla\\times\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{B}$。",
+     "在静磁近似下对安培环路定律 $\\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}_s$ 取旋度：$\\nabla\\times(\\nabla\\times\\mathbf{B}) = \\nabla(\\nabla\\cdot\\mathbf{B}) - \\nabla^2\\mathbf{B} = \\mu_0(\\nabla\\times\\mathbf{J}_s)$。",
+     "利用 $\\nabla\\cdot\\mathbf{B}=0$ 并代入第二伦敦方程，得 $\\nabla^2\\mathbf{B} = \\frac{\\mu_0 n_s e^2}{m}\\mathbf{B} = \\frac{1}{\\lambda_L^2}\\mathbf{B}$，其中 $\\lambda_L = \\sqrt{\\frac{m}{\\mu_0 n_s e^2}}$。",
+     "对占据 $x\\ge 0$ 的半无限超导体，外场 $\\mathbf{B}(0) = B_0\\hat{\\mathbf{z}}$，舍去 $x\\to\\infty$ 发散解得 $B_z(x) = B_0 e^{-x/\\lambda_L}$；再由 $\\mathbf{J}_s = \\frac{1}{\\mu_0}\\nabla\\times\\mathbf{B}$ 得表面屏蔽电流 $J_y(x) = \\frac{B_0}{\\mu_0\\lambda_L}e^{-x/\\lambda_L}$。"
+    ],
+    "example": "以铝（Al）为例，已知 $T_c = 1.18\\,\\mathrm{K}$，价电子密度 $n_s(0) = 1.81\\times 10^{29}\\,\\mathrm{m^{-3}}$，能带有效质量 $m^* \\approx 1.6\\,m_e = 1.46\\times 10^{-30}\\,\\mathrm{kg}$。第一步，计算零温伦敦穿透深度：$\\mu_0 n_s e^2 = (4\\pi\\times 10^{-7})(1.81\\times 10^{29})(1.602\\times 10^{-19})^2 = 5.84\\times 10^{-15}\\,\\mathrm{kg/m^3}$，故 $\\lambda_L(0) = \\sqrt{1.46\\times 10^{-30} / 5.84\\times 10^{-15}} \\approx 15.8\\,\\mathrm{nm}$（约 $16\\,\\mathrm{nm}$）。不过由于纯 Al 处于皮帕德非局域极限（$\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L$），实验测得实际 $\\lambda_{\\mathrm{exp}}(0) \\approx 50\\,\\mathrm{nm}$。第二步，取 $\\lambda(0) = 50\\,\\mathrm{nm}$，计算 $T = 0.9\\,T_c$ 时的穿透深度：$\\lambda(0.9\\,T_c) = 50/\\sqrt{1-0.9^4} = 50/\\sqrt{0.3439} \\approx 85.3\\,\\mathrm{nm}$。第三步，在 $T=0$、外场 $B_0 = 5.0\\,\\mathrm{mT}$ 下，表面峰值屏蔽电流密度高达 $J_s(0) = \\frac{5.0\\times 10^{-3}}{(4\\pi\\times 10^{-7})(50\\times 10^{-9})} \\approx 8.0\\times 10^{10}\\,\\mathrm{A/m^2}$（即 $8.0\\times 10^6\\,\\mathrm{A/cm^2}$）。",
+    "numbers": "典型零温穿透深度 $\\lambda(0)$：Al $\\approx 50\\,\\mathrm{nm}$（$\\lambda_L \\approx 16\\,\\mathrm{nm}$）、Pb $\\approx 39\\,\\mathrm{nm}$、Nb $\\approx 39\\,\\mathrm{nm}$、Sn $\\approx 51\\,\\mathrm{nm}$、YBCO（$ab$ 面）$\\approx 150\\,\\mathrm{nm}$；超导表面屏蔽电流密度可达 $10^{10}\\text{–}10^{11}\\,\\mathrm{A/m^2}$。",
+    "history": "1935 年逃离纳粹德国来到牛津的弗里茨·伦敦与海因茨·伦敦兄弟发表了超导电动力学方程，首次把迈斯纳效应纳入麦克斯韦方程框架。弗里茨·伦敦进一步洞见到第二伦敦方程 $\\mathbf{J}_s \\propto -\\mathbf{A}$ 源于某种覆盖整个样品的“宏观量子态”的波函数刚性，这一直觉比 1957 年 BCS 微观理论早了整整二十余年。",
+    "applications": "伦敦穿透深度及其动能电感效应是超导微波谐振器、动态电感探测器（MKID，用于天文毫米波观测）以及超导量子比特微波读出电路设计的核心物理参数。",
+    "misconceptions": [
+     "“第二伦敦方程可以严格地从第一伦敦方程和麦克斯韦方程推导出来。”——错。第一伦敦方程只推得出 $\\partial(\\nabla\\times\\mathbf{J}_s + \\frac{1}{\\mu_0\\lambda_L^2}\\mathbf{B})/\\partial t = 0$；令积分常数为零是伦敦兄弟为描述迈斯纳效应引入的独立物理假定（本质上来自微观量子相干态的规范破缺）。",
+     "“因为库珀对电荷是 $2e$、质量是 $2m$，用库珀对重写伦敦穿透深度会让 $\\lambda_L$ 改变一个因子。”——错。库珀对密度是超流电子密度的一半（$n_p = n_s/2$），于是 $n_p(2e)^2/(2m) = n_s e^2/m$，伦敦穿透深度公式保持完全不变。",
+     "“只要超导薄膜比 $\\lambda_L$ 薄，它就失去超导性了。”——错。厚度 $d \\ll \\lambda_L$ 的超导薄膜虽然不再把平行磁场完全排空（磁场几乎均匀穿透膜厚），但依然保持零直流电阻和宏观超导配对，而且其平行临界磁场反而因排磁能代价减小而显著升高。"
+    ],
+    "quiz": [
+     {
+      "q": "在半无限大超导体（$x \\ge 0$）表面施加平行磁场 $B_0$，深度 $x = 2\\lambda_L$ 处的磁感应强度约为表面值 $B_0$ 的多少？",
+      "options": [
+       "$50\\%$",
+       "$36.8\\%$",
+       "$13.5\\%$",
+       "$0\\%$"
+      ],
+      "answer": 2,
+      "explain": "由 $B(x) = B_0 e^{-x/\\lambda_L}$，当 $x = 2\\lambda_L$ 时 $B/B_0 = e^{-2} \\approx 0.1353$，即约 $13.5\\%$。"
+     },
+     {
+      "q": "在保持有效质量不变的条件下，如果一种高温超导体的超流电子密度 $n_s$ 只有传统金属超导体的 $1/100$，其伦敦穿透深度 $\\lambda_L$ 将变为原来的多少倍？",
+      "options": [
+       "$1/10$ 倍",
+       "$10$ 倍",
+       "$100$ 倍",
+       "不变"
+      ],
+      "answer": 1,
+      "explain": "因为 $\\lambda_L = \\sqrt{m/(\\mu_0 n_s e^2)} \\propto n_s^{-1/2}$，超流密度降至 $1/100$ 时，穿透深度增大为原来的 $10$ 倍（这正是铜氧化物高温超导体 $\\lambda \\sim 150\\,\\mathrm{nm}$ 明显大于传统金属的主要原因）。"
+     },
+     {
+      "q": "为什么在极纯铝（Al）中，实验测得的穿透深度 $\\lambda_{\\mathrm{exp}} \\approx 50\\,\\mathrm{nm}$ 显著大于自由电子伦敦公式估算的 $\\lambda_L \\approx 16\\,\\mathrm{nm}$？",
+      "options": [
+       "因为铝不是第一类超导体",
+       "因为铝的相干长度 $\\xi_0 \\gg \\lambda_L$，超流响应是非局域的（皮帕德修正）",
+       "因为铝的费米能太小导致二流体模型失效",
+       "因为实验未考虑地球磁场"
+      ],
+      "answer": 1,
+      "explain": "纯 Al 的库珀对相干长度 $\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L$，超流在 $\\xi_0$ 尺度上对矢势取平均，减弱了有效屏蔽能力，使实际穿透深度增大（皮帕德非局域电动力学）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The two phenomenological London equations capture both frictionless supercurrent acceleration and Meissner flux expulsion, predicting exponential screening of magnetic fields over the London penetration depth $\\lambda_L$.",
+    "analogy": "Think of the London penetration depth like the thickness of an acoustic wall blocking low-frequency sound: the external field does not stop dead at the outer millimeter, but decays exponentially over tens of nanometers while the outermost layer (the screening supercurrent) absorbs the entire disturbance. The lower the superfluid density $n_s$, the 'softer' the wall and the deeper the field leaks in. This local picture breaks down in very clean Type-I metals like Al, where the Cooper-pair size $\\xi_0$ is much larger than $\\lambda_L$, so the supercurrent at one point depends on the magnetic vector potential averaged over a nonlocal volume of radius $\\xi_0$.",
+    "principle": [
+     "In 1935, Fritz and Heinz London formulated superconducting electrodynamics within a two-fluid picture of normal electrons and frictionless superfluid electrons of density $n_s$. Applying Newton's second law $m\\frac{\\partial\\mathbf{v}_s}{\\partial t} = -e\\mathbf{E}$ to $\\mathbf{J}_s = -n_s e\\mathbf{v}_s$ yields the first London equation, $\\frac{\\partial\\mathbf{J}_s}{\\partial t} = \\frac{n_s e^2}{m}\\mathbf{E}$. It describes zero DC resistance (steady current requires $\\mathbf{E}=0$) together with kinetic inductance under AC fields.",
+     "Taking the curl of the first London equation and substituting Faraday's law yields only $\\frac{\\partial}{\\partial t}(\\nabla\\times\\mathbf{J}_s + \\frac{n_s e^2}{m}\\mathbf{B}) = 0$, which still permits frozen flux like a perfect conductor. The Londons made the decisive phenomenological leap of setting the quantity inside parentheses identically to zero—the second London equation, $\\nabla\\times\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{B}$. In the London gauge ($\\nabla\\cdot\\mathbf{A}=0$ and $\\mathbf{A}\\cdot\\hat{\\mathbf{n}}=0$ at the boundary), this reads $\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{A}$, reflecting the phase rigidity of a macroscopic quantum wave function with zero canonical momentum ($\\mathbf{p} = m\\mathbf{v}_s - e\\mathbf{A} = 0$). Rewriting in terms of Cooper pairs ($q = -2e$, $m^* = 2m$, pair density $n_p = n_s/2$) leaves $n_p q^2/m^* = n_s e^2/m$ unchanged.",
+     "Combining the second London equation with Ampère's law $\\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}_s$ and $\\nabla\\cdot\\mathbf{B}=0$ produces the screening equation $\\nabla^2\\mathbf{B} = \\mathbf{B}/\\lambda_L^2$, with London penetration depth $\\lambda_L = \\sqrt{m/(\\mu_0 n_s e^2)}$. For a semi-infinite superconductor ($x \\ge 0$) in a parallel external field $B_0$, the field decays as $B(x) = B_0 e^{-x/\\lambda_L}$, sustained by a surface screening current density $J_s(x) = \\frac{B_0}{\\mu_0\\lambda_L}e^{-x/\\lambda_L}$.",
+     "Using the empirical two-fluid temperature dependence $n_s(T) \\approx n_s(0)[1 - (T/T_c)^4]$, the penetration depth diverges as $\\lambda(T) = \\lambda(0)/\\sqrt{1 - (T/T_c)^4}$. In the interactive simulation, pushing the temperature slider $T/T_c$ toward $1$ depletes $n_s$, stretching the exponential $B(x)$ tail deeper into the bulk until the field floods the entire sample while the screening current spreads out and weakens; varying $B_0$ scales both $B(x)$ and $J_s(x)$ linearly below $B_c$.",
+     "London theory has well-defined boundaries of validity: (1) It is a linear, weak-field theory with spatially uniform $n_s$, so it cannot predict $H_c$, spatial suppression of the order parameter, or Abrikosov vortices (which require Ginzburg–Landau theory). (2) Its local relation $\\mathbf{J}_s(\\mathbf{r}) \\propto -\\mathbf{A}(\\mathbf{r})$ holds strictly only in the London limit $\\lambda_L \\gg \\xi_0$ (typical of Type-II superconductors and dirty alloys); in clean Type-I metals such as Al ($\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L \\approx 16\\,\\mathrm{nm}$), Pippard's nonlocal electrodynamics increases the actual penetration depth well above $\\lambda_L$."
+    ],
+    "equations": [
+     {
+      "name": "First London Equation",
+      "tex": "\\frac{\\partial \\mathbf{J}_s}{\\partial t} = \\frac{n_s e^2}{m}\\mathbf{E} = \\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{E}",
+      "meaning": "Frictionless acceleration of superfluid carriers under an electric field; steady DC flow requires $\\mathbf{E} = 0$, while AC fields induce an inductive response up to $\\hbar\\omega \\sim 2\\Delta$.",
+      "vars": [
+       [
+        "\\mathbf{J}_s",
+        "supercurrent density",
+        "A/m^2"
+       ],
+       [
+        "\\mathbf{E}",
+        "electric field",
+        "V/m"
+       ],
+       [
+        "n_s",
+        "superfluid electron density",
+        "m^{-3}"
+       ],
+       [
+        "m",
+        "effective electron mass",
+        "kg"
+       ],
+       [
+        "\\lambda_L",
+        "London penetration depth",
+        "m"
+       ]
+      ]
+     },
+     {
+      "name": "Second London Equation",
+      "tex": "\\nabla \\times \\mathbf{J}_s = -\\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{B}, \\qquad \\mathbf{J}_s = -\\frac{1}{\\mu_0 \\lambda_L^2}\\mathbf{A}",
+      "meaning": "Selects the Meissner diamagnetic state over frozen-flux solutions; the vector-potential form holds in the London gauge ($\\nabla\\cdot\\mathbf{A}=0$) and local limit ($\\lambda_L \\gg \\xi_0$).",
+      "vars": [
+       [
+        "\\mathbf{B}",
+        "magnetic flux density",
+        "T"
+       ],
+       [
+        "\\mathbf{A}",
+        "magnetic vector potential (London gauge)",
+        "T\\cdot m"
+       ],
+       [
+        "\\mu_0",
+        "vacuum permeability",
+        "T\\cdot m/A"
+       ],
+       [
+        "\\lambda_L",
+        "London penetration depth",
+        "m"
+       ]
+      ]
+     },
+     {
+      "name": "London Screening Equation & Depth",
+      "tex": "\\nabla^2 \\mathbf{B} = \\frac{1}{\\lambda_L^2}\\mathbf{B}, \\qquad \\lambda_L = \\sqrt{\\frac{m}{\\mu_0 n_s e^2}}",
+      "meaning": "Governs exponential magnetic field expulsion $B(x) = B_0 e^{-x/\\lambda_L}$ inside a bulk superconductor under weak, static fields with uniform $n_s$.",
+      "vars": [
+       [
+        "\\lambda_L",
+        "London penetration depth",
+        "m"
+       ],
+       [
+        "n_s",
+        "superfluid electron density",
+        "m^{-3}"
+       ],
+       [
+        "e",
+        "elementary charge $1.602\\times 10^{-19}$",
+        "C"
+       ]
+      ]
+     },
+     {
+      "name": "Empirical Temperature Dependence",
+      "tex": "\\lambda(T) = \\frac{\\lambda(0)}{\\sqrt{1 - (T/T_c)^4}}",
+      "meaning": "Two-fluid Gorter–Casimir estimate showing how the penetration depth diverges as $n_s(T) \\to 0$ when $T$ approaches $T_c$ from below.",
+      "vars": [
+       [
+        "\\lambda(T)",
+        "penetration depth at temperature $T$",
+        "m"
+       ],
+       [
+        "\\lambda(0)",
+        "zero-temperature penetration depth",
+        "m"
+       ],
+       [
+        "T_c",
+        "critical temperature",
+        "K"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from Newton's second law for undamped superfluid electrons: $m\\frac{\\partial\\mathbf{v}_s}{\\partial t} = -e\\mathbf{E}$.",
+     "Substitute the supercurrent density $\\mathbf{J}_s = -n_s e\\mathbf{v}_s$ to obtain the first London equation, $\\frac{\\partial\\mathbf{J}_s}{\\partial t} = \\frac{n_s e^2}{m}\\mathbf{E}$.",
+     "Take the curl and substitute Faraday's law $\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}$ to get $\\frac{\\partial}{\\partial t}\\left(\\nabla\\times\\mathbf{J}_s + \\frac{n_s e^2}{m}\\mathbf{B}\\right) = 0$.",
+     "To enforce the Meissner effect rather than flux trapping, set the constant of integration to zero, giving the second London equation $\\nabla\\times\\mathbf{J}_s = -\\frac{n_s e^2}{m}\\mathbf{B}$.",
+     "Take the curl of magnetostatic Ampère's law $\\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}_s$: $\\nabla\\times(\\nabla\\times\\mathbf{B}) = \\nabla(\\nabla\\cdot\\mathbf{B}) - \\nabla^2\\mathbf{B} = \\mu_0(\\nabla\\times\\mathbf{J}_s)$.",
+     "Use $\\nabla\\cdot\\mathbf{B} = 0$ and substitute the second London equation to obtain $\\nabla^2\\mathbf{B} = \\frac{\\mu_0 n_s e^2}{m}\\mathbf{B} = \\frac{1}{\\lambda_L^2}\\mathbf{B}$, defining $\\lambda_L = \\sqrt{\\frac{m}{\\mu_0 n_s e^2}}$.",
+     "For a semi-infinite superconductor ($x \\ge 0$) with boundary field $\\mathbf{B}(0) = B_0\\hat{\\mathbf{z}}$, discarding the growing exponential yields $B_z(x) = B_0 e^{-x/\\lambda_L}$, and $\\mathbf{J}_s = \\frac{1}{\\mu_0}\\nabla\\times\\mathbf{B}$ gives the screening current $J_y(x) = \\frac{B_0}{\\mu_0\\lambda_L}e^{-x/\\lambda_L}$."
+    ],
+    "example": "For aluminum (Al, $T_c = 1.18\\,\\mathrm{K}$), take valence electron density $n_s(0) = 1.81\\times 10^{29}\\,\\mathrm{m^{-3}}$ and band effective mass $m^* \\approx 1.6\\,m_e = 1.46\\times 10^{-30}\\,\\mathrm{kg}$. First, evaluate $\\mu_0 n_s e^2 = (4\\pi\\times 10^{-7})(1.81\\times 10^{29})(1.602\\times 10^{-19})^2 = 5.84\\times 10^{-15}\\,\\mathrm{kg/m^3}$, giving $\\lambda_L(0) = \\sqrt{1.46\\times 10^{-30} / 5.84\\times 10^{-15}} \\approx 15.8\\,\\mathrm{nm}$ ($\\approx 16\\,\\mathrm{nm}$). Because pure Al lies in the nonlocal Pippard limit ($\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L$), its measured zero-temperature depth is larger, $\\lambda_{\\mathrm{exp}}(0) \\approx 50\\,\\mathrm{nm}$. Second, at $T = 0.9\\,T_c$, $\\lambda(0.9\\,T_c) = 50/\\sqrt{1 - 0.9^4} = 50/\\sqrt{0.3439} \\approx 85.3\\,\\mathrm{nm}$. Third, at $T = 0$ in a surface field $B_0 = 5.0\\,\\mathrm{mT}$ (using $\\lambda = 50\\,\\mathrm{nm}$), the peak surface screening current density reaches $J_s(0) = \\frac{5.0\\times 10^{-3}}{(4\\pi\\times 10^{-7})(50\\times 10^{-9})} \\approx 8.0\\times 10^{10}\\,\\mathrm{A/m^2}$ ($8.0\\times 10^6\\,\\mathrm{A/cm^2}$).",
+    "numbers": "Typical $\\lambda(0)$: Al $\\approx 50\\,\\mathrm{nm}$ ($\\lambda_L \\approx 16\\,\\mathrm{nm}$), Pb $\\approx 39\\,\\mathrm{nm}$, Nb $\\approx 39\\,\\mathrm{nm}$, Sn $\\approx 51\\,\\mathrm{nm}$, YBCO ($ab$-plane) $\\approx 150\\,\\mathrm{nm}$; surface screening current densities reach $10^{10}\\text{–}10^{11}\\,\\mathrm{A/m^2}$.",
+    "history": "In 1935 brothers Fritz and Heinz London, working at Oxford after fleeing Nazi Germany, formulated these phenomenological equations to reconcile Maxwell's electromagnetism with the Meissner effect. Fritz London presciently argued that $\\mathbf{J}_s \\propto -\\mathbf{A}$ pointed to a rigid macroscopic quantum wave function spanning the entire crystal—an insight confirmed microscopically by BCS theory 22 years later.",
+    "applications": "London penetration depth and its associated kinetic inductance underpin superconducting microwave resonators, Microwave Kinetic Inductance Detectors (MKIDs) for millimeter-wave astronomy, and superconducting qubit readout circuitry.",
+    "misconceptions": [
+     "'The second London equation can be derived strictly from the first London equation and Maxwell's equations.' — False. The first equation gives only $\\partial(\\nabla\\times\\mathbf{J}_s + \\frac{1}{\\mu_0\\lambda_L^2}\\mathbf{B})/\\partial t = 0$; setting the integration constant to zero is an independent physical postulate encoding the Meissner state.",
+     "'Rewriting $\\lambda_L$ for Cooper pairs of charge $2e$ and mass $2m$ changes the formula by a factor of $2$.' — False. Because the pair density is $n_p = n_s/2$, the combination $n_p(2e)^2/(2m) = n_s e^2/m$ leaves $\\lambda_L$ completely unchanged.",
+     "'A superconducting film thinner than $\\lambda_L$ ceases to be superconducting.' — False. A film with thickness $d \\ll \\lambda_L$ no longer expels a parallel magnetic field completely, yet it remains dissipationless and actually exhibits a much higher parallel critical field because the magnetic expulsion energy penalty is reduced."
+    ],
+    "quiz": [
+     {
+      "q": "For a parallel field $B_0$ applied to a semi-infinite superconductor ($x \\ge 0$), what fraction of $B_0$ remains at depth $x = 2\\lambda_L$?",
+      "options": [
+       "$50\\%$",
+       "$36.8\\%$",
+       "$13.5\\%$",
+       "$0\\%$"
+      ],
+      "answer": 2,
+      "explain": "From $B(x) = B_0 e^{-x/\\lambda_L}$, evaluating at $x = 2\\lambda_L$ gives $e^{-2} \\approx 0.1353$, or about $13.5\\%$."
+     },
+     {
+      "q": "Holding effective mass fixed, if a cuprate superconductor has $1/100$ the superfluid density $n_s$ of a conventional metal, its London penetration depth $\\lambda_L$ is multiplied by:",
+      "options": [
+       "$1/10$",
+       "$10$",
+       "$100$",
+       "$1$ (unchanged)"
+      ],
+      "answer": 1,
+      "explain": "Since $\\lambda_L = \\sqrt{m/(\\mu_0 n_s e^2)} \\propto n_s^{-1/2}$, reducing $n_s$ by a factor of $100$ increases $\\lambda_L$ by a factor of $10$, explaining why cuprates have larger $\\lambda \\sim 150\\,\\mathrm{nm}$."
+     },
+     {
+      "q": "Why is the measured penetration depth of pure aluminum ($\\lambda_{\\mathrm{exp}} \\approx 50\\,\\mathrm{nm}$) substantially larger than the local London estimate ($\\lambda_L \\approx 16\\,\\mathrm{nm}$)?",
+      "options": [
+       "Aluminum is not a Type-I superconductor",
+       "Aluminum has coherence length $\\xi_0 \\gg \\lambda_L$, requiring Pippard's nonlocal electrodynamics",
+       "The two-fluid model fails whenever $T_c < 2\\,\\mathrm{K}$",
+       "Earth's magnetic field distorts the measurement"
+      ],
+      "answer": 1,
+      "explain": "In clean Al, $\\xi_0 \\approx 1600\\,\\mathrm{nm} \\gg \\lambda_L$, so supercurrents respond to the vector potential averaged over a nonlocal region of size $\\xi_0$, weakening screening and increasing the observed penetration depth."
+     }
+    ]
+   }
+  },
+  "bcs": {
+   "zh": {
+    "summary": "BCS 微观理论表明，晶格声子媒介的延迟吸引使费米面附近的电子结成动量与自旋相反的库珀对，并凝聚成带有超导能隙 $\\Delta$ 的宏观相干量子态，统一解释了零电阻、迈斯纳效应与同位素效应。",
+    "analogy": "把带正电的离子晶格想象成一张柔软的床垫：第一个电子滚过时把床垫压出一个凹陷，由于离子远重于电子、床垫回弹得很慢，哪怕第一个电子早已滚远，后来的第二个电子仍会被这个迟滞留下的凹陷“吸引”过去，从而在宏观上克服了两者瞬时的库仑排斥。这个画面虽传神，却容易让人误以为库珀对像紧挨在一起的氢分子；实际上，常规超导体中一对电子相距数百到上千纳米，中间重叠着数百万个其他库珀对，它们不是彼此孤立的分子，而是高度交叠、共享同一量子相位的整体凝聚态。",
+    "principle": [
+     "电子之间存在强烈的库仑排斥，为何还能相互吸引？巴丁、库珀和施里弗（BCS）揭示了时间尺度分离的关键：电子在费米面附近运动极快（$v_F \\sim 10^6\\,\\mathrm{m/s}$），经过晶格离子时诱发局域正电荷极化（虚声子交换）；而质量大上万倍的离子响应滞后，在德拜时间 $\\omega_D^{-1} \\sim 10^{-13}\\,\\mathrm{s}$ 内仍维持正电富集。待第一个电子已远去上百纳米、瞬时屏蔽库仑排斥大为削弱后，第二个电子仍能感受到这股吸引势。该有效吸引仅发生在费米面上下厚度为 $\\pm\\hbar\\omega_D$ 的薄能量壳层内。",
+     "1956 年库珀证明了惊人的“库珀不稳定性”：由于泡利不相容原理封锁了费米海内部的所有态，只要费米面之上存在任意微弱的净吸引势 $V > 0$，一对动量与自旋相反的电子 $(\\mathbf{k}\\uparrow, -\\mathbf{k}\\downarrow)$ 就必然形成束缚态（单对束缚能 $E_b \\approx 2\\hbar\\omega_D e^{-2/(N(0)V)}$）。进而，费米面附近的所有电子都会发生级联配对，坍缩入一个宏观相干的 BCS 多体基态。此时单粒子激发（博戈留波夫准粒子）谱打开能隙：$E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}$（$\\xi_{\\mathbf{k}} = \\varepsilon_{\\mathbf{k}} - E_F$）。拆散一个库珀对至少产生两个准粒子，因而吸收能量阈值为 $2\\Delta$。",
+     "与半导体带隙截然不同，BCS 能隙 $2\\Delta$ 始终钉扎在费米面 $E_F$ 处，且是依赖温度的多体集体产物。在交互动画中调节各个参数滑块可以直观看到 BCS 核心预言：增大无量纲耦合常数 $N(0)V$，能隙 $\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/(N(0)V)}$ 与 $T_c$ 呈极其敏感的指数级跃升；把温度滑块 $T$ 推向 $T_c$，能隙按平均场行为 $\\Delta(T) \\propto \\sqrt{1 - T/T_c}$ 平滑闭合，准粒子态密度 $N_s(E)$ 在 $E = \\pm\\Delta$ 处的尖锐相干峰随之回落；增大同位素质量 $M$ 滑块，德拜频率 $\\omega_D \\propto M^{-1/2}$ 降低，导致 $T_c \\propto M^{-1/2}$ 下移（同位素效应）；沿波矢 $k$ 扫过 $k_F$ 时，准粒子色散 $E_k$ 在 $k_F$ 处呈现最小值为 $\\Delta$ 的“折返”曲线。",
+     "在弱耦合极限（$N(0)V \\ll 1$，各向同性 $s$ 波配对，平均场近似）下，BCS 理论导出一组不含材料细节的普适无量纲比值：能隙临界温度比 $2\\Delta_0/(k_B T_c) = 2\\pi/e^\\gamma \\approx 3.53$、零场比热跃变 $\\Delta c(T_c)/c_{en}(T_c) = 1.43$、理想同位素指数 $\\alpha = 1/2$，以及低温电子比热呈指数衰减 $c_{es} \\propto e^{-\\Delta_0/(k_B T)}$（而非正常金属的线性 $\\gamma T$）。由于 $\\Delta_0$ 对 $V$ 含有奇异因子 $e^{-1/(N(0)V)}$，在 $V=0$ 处不可泰勒展开，这也解释了为何常规微扰论在超导发现后整整四十六年都束手无策。",
+     "弱耦合 BCS 理论在 Al、Sn、Zn、Nb 等传统金属中大获成功，但在三类真实体系中需要超越：第一，对于 Pb、Hg 等强电声耦合超导体，实测 $2\\Delta_0/(k_B T_c) \\approx 4.3\\text{–}4.6 > 3.53$，需用考虑声子延迟谱的埃利亚什贝格（Eliashberg）强耦合理论；第二，计入库仑赝势 $\\mu^*$ 后，某些过渡金属（如 Ru、Zr）的同位素指数 $\\alpha$ 远小于 $0.5$ 甚至接近 $0$；第三，铜氧化物（如 YBCO，$T_c \\approx 92\\,\\mathrm{K}$）和铁基等非常规高温超导体虽然仍由电子配对构成（磁通量子仍为 $h/(2e)$），但其配对对称性（如 $d$ 波节点能隙）与主导配对机制（如自旋涨落与强关联）已超出简单声子弱耦合 BCS 框架。"
+    ],
+    "equations": [
+     {
+      "name": "博戈留波夫准粒子谱与超导态密度",
+      "tex": "E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}, \\qquad \\frac{N_s(E)}{N(0)} = \\operatorname{Re}\\frac{|E|}{\\sqrt{E^2 - \\Delta^2}}",
+      "meaning": "单准粒子激发色散关系与超导准粒子态密度（$|E|>\\Delta$）；费米面（$\\xi_{\\mathbf{k}}=0$）处存在最小激发能 $\\Delta$，被挤出的态堆积在能隙边缘形成平方根发散峰。",
+      "vars": [
+       [
+        "E_{\\mathbf{k}}",
+        "准粒子激发能量",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\xi_{\\mathbf{k}}",
+        "相对费米能的单电子能量 $\\varepsilon_{\\mathbf{k}} - E_F$",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\Delta",
+        "超导能隙参数（半能隙）",
+        "J \\text{ or } eV"
+       ],
+       [
+        "N(0)",
+        "费米面单自旋电子态密度",
+        "J^{-1}m^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "BCS 自洽能隙方程",
+      "tex": "1 = N(0)V \\int_0^{\\hbar\\omega_D} \\frac{d\\xi}{\\sqrt{\\xi^2 + \\Delta(T)^2}} \\tanh\\!\\left(\\frac{\\sqrt{\\xi^2 + \\Delta(T)^2}}{2k_B T}\\right)",
+      "meaning": "在常数吸引势（$|\\xi|<\\hbar\\omega_D$）、弱耦合与平均场近似下决定能隙 $\\Delta(T)$ 的核心自洽方程；其中 $N(0)$ 为费米面单自旋态密度。",
+      "vars": [
+       [
+        "V",
+        "声子媒介有效吸引势常数",
+        "J\\cdot m^3"
+       ],
+       [
+        "\\hbar\\omega_D",
+        "德拜截断声子能量",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\Delta(T)",
+        "温度 $T$ 时的超导能隙",
+        "J \\text{ or } eV"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "J/K"
+       ]
+      ]
+     },
+     {
+      "name": "弱耦合零温能隙、临界温度与普适比",
+      "tex": "\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}, \\qquad k_B T_c \\approx 1.13\\,\\hbar\\omega_D e^{-1/[N(0)V]}, \\qquad \\frac{2\\Delta_0}{k_B T_c} \\approx 3.53",
+      "meaning": "弱耦合极限（$N(0)V \\ll 1$）下由 BCS 能隙方程导出的非微扰指数公式与普适比值（精确值 $2\\pi/e^\\gamma \\approx 3.528$）。",
+      "vars": [
+       [
+        "\\Delta_0",
+        "绝对零度超导能隙",
+        "J \\text{ or } eV"
+       ],
+       [
+        "T_c",
+        "超导临界温度",
+        "K"
+       ],
+       [
+        "N(0)V",
+        "无量纲电声耦合常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "同位素效应与 BCS 相干长度",
+      "tex": "T_c \\propto M^{-\\alpha} \\;\\;\\left(\\alpha_{\\mathrm{BCS}} = \\frac{1}{2}\\right), \\qquad \\xi_0 = \\frac{\\hbar v_F}{\\pi \\Delta_0}",
+      "meaning": "谐振晶格频率 $\\omega_D \\propto M^{-1/2}$ 给出理想同位素指数 $1/2$（直接证实声子参与配对）；$\\xi_0$ 表征一个库珀对的空间尺寸。",
+      "vars": [
+       [
+        "M",
+        "晶格离子同位素质量",
+        "kg"
+       ],
+       [
+        "\\alpha",
+        "同位素效应指数",
+        "1"
+       ],
+       [
+        "\\xi_0",
+        "BCS 相干长度（库珀对尺寸）",
+        "m"
+       ],
+       [
+        "v_F",
+        "费米速度",
+        "m/s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在 BCS 约化哈密顿量中，仅保留费米面上下 $|\\xi_{\\mathbf{k}}| < \\hbar\\omega_D$ 壳层内时间反演对 $(\\mathbf{k}\\uparrow, -\\mathbf{k}\\downarrow)$ 间的常数吸引势 $-V$。",
+     "引入平均场序参量（能隙）$\\Delta = V\\sum_{\\mathbf{k}} \\langle c_{-\\mathbf{k}\\downarrow} c_{\\mathbf{k}\\uparrow}\\rangle$，将二次量子化哈密顿量线性化后经博戈留波夫正则变换对角化，得到准粒子色散 $E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}$。",
+     "代回序参量定义并利用准粒子费米–狄拉克分布 $f(E_{\\mathbf{k}}) = (e^{E_{\\mathbf{k}}/(k_B T)}+1)^{-1}$，且 $1 - 2f(E) = \\tanh(E/(2k_B T))$，将求和化为积分（假设壳层内单自旋态密度近似为常数 $N(0)$），即得 BCS 自洽能隙方程 $1 = N(0)V\\int_0^{\\hbar\\omega_D}\\frac{d\\xi}{\\sqrt{\\xi^2+\\Delta^2}}\\tanh\\left(\\frac{\\sqrt{\\xi^2+\\Delta^2}}{2k_B T}\\right)$。",
+     "令 $T \\to 0$，此时 $\\tanh \\to 1$，精确积分得 $\\frac{1}{N(0)V} = \\sinh^{-1}\\!\\left(\\frac{\\hbar\\omega_D}{\\Delta_0}\\right)$；在弱耦合极限 $N(0)V \\ll 1$ 下，$\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}$。",
+     "令 $T \\to T_c^-$（$\\Delta \\to 0$），能隙方程化为 $\\frac{1}{N(0)V} = \\int_0^{\\hbar\\omega_D/(2k_B T_c)} \\frac{\\tanh x}{x}\\,dx \\approx \\ln\\!\\left(\\frac{2 e^\\gamma}{\\pi}\\frac{\\hbar\\omega_D}{k_B T_c}\\right)$（其中 $2e^\\gamma/\\pi \\approx 1.134$），从而得 $k_B T_c \\approx 1.13\\,\\hbar\\omega_D e^{-1/[N(0)V]}$。",
+     "两式相除消去非微扰指数与 $\\hbar\\omega_D$，立即得到普适比值 $\\frac{2\\Delta_0}{k_B T_c} = \\frac{2\\pi}{e^\\gamma} \\approx 3.53$。",
+     "结合简谐晶格德拜频率标度律 $\\omega_D \\propto M^{-1/2}$，当 $N(0)V$ 不依赖核质量时立得同位素效应 $T_c \\propto M^{-1/2}$。"
+    ],
+    "example": "铝（Al）是弱耦合 BCS 理论的典范材料，已知 $T_c = 1.18\\,\\mathrm{K}$，德拜温度 $\\Theta_D = \\hbar\\omega_D/k_B = 428\\,\\mathrm{K}$，有效费米速度 $v_F \\approx 1.3\\times 10^6\\,\\mathrm{m/s}$。(1) 零温拆对能隙 $2\\Delta_0 = 3.53\\,k_B T_c = 3.53\\times(8.617\\times 10^{-5}\\,\\mathrm{eV/K})\\times 1.18\\,\\mathrm{K} \\approx 0.359\\,\\mathrm{meV}$（$\\Delta_0 \\approx 0.180\\,\\mathrm{meV}$），与隧道谱实测值 $0.34\\,\\mathrm{meV}$ 高度一致；对应的电磁波拆对阈值频率为 $\\nu_{\\min} = 2\\Delta_0/h \\approx 86.8\\,\\mathrm{GHz}$（毫米波段）。(2) 反推无量纲耦合常数：$1/[N(0)V] = \\ln(1.13\\,\\Theta_D/T_c) = \\ln(1.13\\times 428/1.18) = \\ln(409.9) \\approx 6.02$，故 $N(0)V \\approx 0.166 \\ll 1$，完全满足弱耦合条件。(3) 估算库珀对空间尺寸（BCS 相干长度）：$\\xi_0 = \\frac{\\hbar v_F}{\\pi\\Delta_0} = \\frac{(6.582\\times 10^{-16}\\,\\mathrm{eV\\cdot s})(1.3\\times 10^6\\,\\mathrm{m/s})}{\\pi(1.80\\times 10^{-4}\\,\\mathrm{eV})} \\approx 1.5\\times 10^{-6}\\,\\mathrm{m} = 1500\\,\\mathrm{nm}$，约为 Al 晶格常数（$0.405\\,\\mathrm{nm}$）的 $3700$ 倍，证明库珀对高度空间重叠。",
+    "numbers": "常规超导体能隙 $2\\Delta_0 \\sim 0.3\\text{–}3\\,\\mathrm{meV}$（对应频率 $0.08\\text{–}0.8\\,\\mathrm{THz}$）；耦合常数 $N(0)V \\sim 0.15\\text{–}0.4$；相干长度 $\\xi_0 \\sim 40\\text{–}1600\\,\\mathrm{nm}$；弱耦合普适比 $2\\Delta_0/(k_B T_c) \\approx 3.53$（强耦合 Pb 达 $4.3$）。",
+    "history": "1950 年实验学家在汞同位素中测出 $T_c \\propto M^{-0.50}$，直指晶格振动参与超导；1956 年利昂·库珀提出费米面上的电子配对不稳定性；1957 年约翰·巴丁、库珀与约翰·施里弗共同构建了完整的 BCS 微观多体理论，成功破解了困扰凝聚态物理近半个世纪的难题，三人于 1972 年共享诺贝尔物理学奖。",
+    "applications": "BCS 能隙与准粒子隧道效应是超导–绝缘体–超导（SIS）混频器、极低温热电子测辐射热计、SQUID 磁强计以及约瑟夫森结超导量子比特的微观工作基础。",
+    "misconceptions": [
+     "“库珀对像空间中彼此紧挨着的双原子分子，电子之间距离只有几个埃。”——错。常规超导体中库珀对的相干长度 $\\xi_0$ 高达数十至上千纳米，每个库珀对占据的体积内同时交叠着约 $10^6$ 个其他库珀对的质心，配对是在动量空间（$\\mathbf{k}\\uparrow$ 与 $-\\mathbf{k}\\downarrow$）而非实空间近邻发生的。",
+     "“超导能隙和半导体禁带是一回事，所以超导体应该像半导体一样不导电。”——错。半导体禁带来自晶格周期势且固定在布里渊区边界，阻止载流子加速；BCS 能隙是对称开在费米面上的多体配对能隙，它保护凝聚态整体不被低能散射破坏，整个库珀对凝聚体反而可以作为一个整体无阻平移载流。",
+     "“BCS 公式表明只要增大声子频率或耦合，任何材料都能做成室温超导体，且铜氧化物高温超导推翻了电子配对概念。”——错。强耦合会引发晶格失稳并需要 Eliashberg 修正；而且实验测得铜氧化物超导体的磁通量子仍是 $\\Phi_0 = h/(2e)$，证明其载流子依然是电子对，只是配对媒介和能隙对称性（$d$ 波）超越了传统弱耦合声子 BCS 模型。"
+    ],
+    "quiz": [
+     {
+      "q": "在弱耦合 BCS 理论中，若某种超导体的临界温度 $T_c = 9.0\\,\\mathrm{K}$，则绝对零度下用电磁波直接拆散库珀对所需的最小光子能量最接近：",
+      "options": [
+       "$0.78\\,\\mathrm{meV}$",
+       "$1.37\\,\\mathrm{meV}$",
+       "$2.74\\,\\mathrm{meV}$",
+       "$5.48\\,\\mathrm{meV}$"
+      ],
+      "answer": 2,
+      "explain": "拆散一个库珀对至少产生两个准粒子，阈值能量为 $2\\Delta_0 \\approx 3.53\\,k_B T_c = 3.53 \\times 8.617\\times 10^{-5}\\,\\mathrm{eV/K} \\times 9.0\\,\\mathrm{K} \\approx 2.74\\,\\mathrm{meV}$。"
+     },
+     {
+      "q": "1950 年在汞的不同同位素中发现 $T_c \\propto M^{-1/2}$ 的同位素效应，这一实验最直接地提示了什么物理机制？",
+      "options": [
+       "超导由原子核自旋磁矩主导",
+       "晶格振动（声子）参与了电子之间的有效吸引",
+       "电子有效质量与原子核质量成正比",
+       "同位素纯度越高，杂质散射越强"
+      ],
+      "answer": 1,
+      "explain": "晶格离子质量 $M$ 只显著影响晶格振动频率（$\\omega_D \\propto M^{-1/2}$），不直接改变纯电子库仑相互作用；$T_c$ 随 $M^{-1/2}$ 标度直接证明了声子是常规超导配对的媒介。"
+     },
+     {
+      "q": "为什么弱耦合 BCS 能隙公式 $\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}$ 不能用对相互作用 $V$ 的常规微扰级数展开得到？",
+      "options": [
+       "因为 $\\hbar\\omega_D$ 大于费米能 $E_F$",
+       "因为函数 $e^{-1/x}$ 在 $x \\to 0^+$ 处所有阶导数均为零，是非解析的",
+       "因为费米面电子态密度 $N(0)$ 在金属中发散",
+       "因为库珀对违反泡利不相容原理"
+      ],
+      "answer": 1,
+      "explain": "$e^{-1/[N(0)V]}$ 在 $V \\to 0^+$ 处具有本性奇点，其各阶泰勒系数全为零，无法由有限阶微扰论导出，因此必须采用非微扰的变分/平均场 BCS 方法。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "BCS theory explains superconductivity microscopically: phonon-mediated retarded attraction binds electrons near the Fermi surface into Cooper pairs that condense into a phase-coherent many-body state with an excitation gap $\\Delta$.",
+    "analogy": "Picture the positively charged ionic lattice as a soft mattress: a fast-moving electron depresses the mattress as it passes, and because the heavy ions rebound slowly, a second electron arriving later is drawn into that lingering positive indentation, effectively overcoming the instantaneous Coulomb repulsion. While intuitive, this image can mislead if you picture Cooper pairs as tightly bound diatomic molecules: in conventional superconductors, the two paired electrons are separated by hundreds to thousands of nanometers, with millions of other pairs overlapping the same volume in a single phase-coherent condensate.",
+    "principle": [
+     "How can mutually repelling electrons attract one another in a metal? Bardeen, Cooper, and Schrieffer (BCS) exploited a separation of timescales: electrons near the Fermi surface move rapidly ($v_F \\sim 10^6\\,\\mathrm{m/s}$) and polarize nearby ions (exchanging virtual phonons), while the far heavier ions respond sluggishly on the Debye timescale $\\omega_D^{-1} \\sim 10^{-13}\\,\\mathrm{s}$. By the time the first electron is hundreds of nanometers away and screened Coulomb repulsion has faded, a second electron still feels the retarded positive lattice distortion, yielding a net attraction within a thin energy shell $|\\varepsilon_{\\mathbf{k}} - E_F| < \\hbar\\omega_D$.",
+     "In 1956 Leon Cooper proved that because the Pauli exclusion principle blocks all states inside the Fermi sea, even an arbitrarily weak attraction $V > 0$ binds two electrons of opposite momentum and spin, $(\\mathbf{k}\\uparrow, -\\mathbf{k}\\downarrow)$, into a bound state ($E_b \\approx 2\\hbar\\omega_D e^{-2/[N(0)V]}$ for a single pair). In the full many-body BCS ground state, all electrons near the Fermi surface pair coherently, opening an energy gap $\\Delta$ in the Bogoliubov quasiparticle spectrum $E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}$ (where $\\xi_{\\mathbf{k}} = \\varepsilon_{\\mathbf{k}} - E_F$). Because breaking one Cooper pair creates two quasiparticles, the minimum pair-breaking energy is $2\\Delta$.",
+     "Unlike a semiconductor band gap fixed to the Brillouin zone, the BCS gap $2\\Delta$ is a temperature-dependent collective gap centered on $E_F$. Moving the interactive sliders reveals every key BCS signature: increasing the dimensionless coupling $N(0)V$ widens $\\Delta_0$ and raises $T_c$ exponentially; raising $T$ toward $T_c$ smoothly closes $\\Delta(T) \\propto \\sqrt{1 - T/T_c}$ and softens the square-root coherence peaks in the quasiparticle density of states $N_s(E)$ at $|E| = \\Delta$; increasing isotope mass $M$ lowers $\\omega_D \\propto M^{-1/2}$ and shifts $T_c$ downward; and scanning wavevector $k$ across $k_F$ displays the bent-back Bogoliubov dispersion with minimum $\\Delta$ at $k = k_F$.",
+     "In the weak-coupling ($N(0)V \\ll 1$), isotropic $s$-wave, mean-field limit, BCS predicts universal dimensionless numbers independent of material details: $2\\Delta_0/(k_B T_c) = 2\\pi/e^\\gamma \\approx 3.53$, a specific-heat jump $\\Delta c(T_c)/c_{en}(T_c) = 1.43$, an ideal isotope exponent $\\alpha = 1/2$, and an exponentially suppressed low-temperature electronic specific heat $c_{es} \\propto e^{-\\Delta_0/(k_B T)}$. Crucially, the factor $e^{-1/[N(0)V]}$ is non-analytic as $V \\to 0^+$, explaining why ordinary perturbation theory failed for 46 years.",
+     "Weak-coupling BCS works remarkably well for metals like Al, Sn, Zn, and Nb, yet real superconductors expose its limits: (1) Strong-coupling metals such as Pb and Hg show $2\\Delta_0/(k_B T_c) \\approx 4.3\\text{–}4.6 > 3.53$ and require retarded Eliashberg theory. (2) Accounting for the Coulomb pseudopotential $\\mu^*$ lowers $\\alpha$ well below $0.5$ in transition metals like Ru and Zr. (3) Unconventional high-$T_c$ superconductors such as cuprates (YBCO, $T_c \\approx 92\\,\\mathrm{K}$) and iron pnictides still form electron pairs (flux quantum $h/(2e)$ holds), but exhibit $d$-wave nodal gaps and electronically driven pairing beyond simple weak-coupling phonon BCS."
+    ],
+    "equations": [
+     {
+      "name": "Bogoliubov Quasiparticle Spectrum & DOS",
+      "tex": "E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}, \\qquad \\frac{N_s(E)}{N(0)} = \\operatorname{Re}\\frac{|E|}{\\sqrt{E^2 - \\Delta^2}}",
+      "meaning": "Dispersion of single-quasiparticle excitations and superconducting density of states for $|E| > \\Delta$; states pushed out of the gap pile up into square-root singularities at $|E| = \\Delta$.",
+      "vars": [
+       [
+        "E_{\\mathbf{k}}",
+        "quasiparticle excitation energy",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\xi_{\\mathbf{k}}",
+        "normal-state energy relative to $E_F$, $\\varepsilon_{\\mathbf{k}} - E_F$",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\Delta",
+        "superconducting gap parameter",
+        "J \\text{ or } eV"
+       ],
+       [
+        "N(0)",
+        "single-spin electronic DOS at $E_F$",
+        "J^{-1}m^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "BCS Self-Consistent Gap Equation",
+      "tex": "1 = N(0)V \\int_0^{\\hbar\\omega_D} \\frac{d\\xi}{\\sqrt{\\xi^2 + \\Delta(T)^2}} \\tanh\\!\\left(\\frac{\\sqrt{\\xi^2 + \\Delta(T)^2}}{2k_B T}\\right)",
+      "meaning": "Determines $\\Delta(T)$ under a constant attractive interaction $V$ within $|\\xi| < \\hbar\\omega_D$, weak coupling, and mean-field BCS theory, with $N(0)$ the single-spin DOS at $E_F$.",
+      "vars": [
+       [
+        "V",
+        "phonon-mediated attractive coupling potential",
+        "J\\cdot m^3"
+       ],
+       [
+        "\\hbar\\omega_D",
+        "Debye phonon cutoff energy",
+        "J \\text{ or } eV"
+       ],
+       [
+        "\\Delta(T)",
+        "temperature-dependent gap",
+        "J \\text{ or } eV"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "J/K"
+       ]
+      ]
+     },
+     {
+      "name": "Weak-Coupling Gap, $T_c$, and Universal Ratio",
+      "tex": "\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}, \\qquad k_B T_c \\approx 1.13\\,\\hbar\\omega_D e^{-1/[N(0)V]}, \\qquad \\frac{2\\Delta_0}{k_B T_c} \\approx 3.53",
+      "meaning": "Non-perturbative weak-coupling ($N(0)V \\ll 1$) solutions of the BCS gap equation; the exact universal ratio is $2\\pi/e^\\gamma \\approx 3.528$.",
+      "vars": [
+       [
+        "\\Delta_0",
+        "zero-temperature gap parameter",
+        "J \\text{ or } eV"
+       ],
+       [
+        "T_c",
+        "critical temperature",
+        "K"
+       ],
+       [
+        "N(0)V",
+        "dimensionless coupling constant",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Isotope Effect & BCS Coherence Length",
+      "tex": "T_c \\propto M^{-\\alpha} \\;\\;\\left(\\alpha_{\\mathrm{BCS}} = \\frac{1}{2}\\right), \\qquad \\xi_0 = \\frac{\\hbar v_F}{\\pi \\Delta_0}",
+      "meaning": "Harmonic phonon scaling $\\omega_D \\propto M^{-1/2}$ predicts $\\alpha = 1/2$ in ideal weak-coupling BCS; $\\xi_0$ sets the spatial extent of a Cooper pair.",
+      "vars": [
+       [
+        "M",
+        "isotopic ion mass",
+        "kg"
+       ],
+       [
+        "\\alpha",
+        "isotope-effect exponent",
+        "1"
+       ],
+       [
+        "\\xi_0",
+        "BCS coherence length (Cooper-pair size)",
+        "m"
+       ],
+       [
+        "v_F",
+        "Fermi velocity",
+        "m/s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the reduced BCS Hamiltonian retaining only a constant attractive scattering $-V$ between time-reversed pairs $(\\mathbf{k}\\uparrow, -\\mathbf{k}\\downarrow)$ within $|\\xi_{\\mathbf{k}}| < \\hbar\\omega_D$.",
+     "Define the mean-field pairing gap $\\Delta = V\\sum_{\\mathbf{k}}\\langle c_{-\\mathbf{k}\\downarrow}c_{\\mathbf{k}\\uparrow}\\rangle$ and diagonalize the resulting quadratic Hamiltonian via a Bogoliubov canonical transformation, yielding quasiparticle energies $E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + \\Delta^2}$.",
+     "Substitute the Bogoliubov amplitudes back into the self-consistency condition with Fermi–Dirac occupancy $1 - 2f(E_{\\mathbf{k}}) = \\tanh(E_{\\mathbf{k}}/(2k_B T))$ and replace the sum by an integral over constant single-spin DOS $N(0)$ to obtain $1 = N(0)V\\int_0^{\\hbar\\omega_D}\\frac{d\\xi}{\\sqrt{\\xi^2+\\Delta^2}}\\tanh\\left(\\frac{\\sqrt{\\xi^2+\\Delta^2}}{2k_B T}\\right)$.",
+     "At $T = 0$, $\\tanh \\to 1$ and the integral evaluates exactly to $\\frac{1}{N(0)V} = \\sinh^{-1}(\\hbar\\omega_D/\\Delta_0)$, which in the weak-coupling limit $N(0)V \\ll 1$ gives $\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}$.",
+     "As $T \\to T_c^-$ ($\\Delta \\to 0$), the equation reduces to $\\frac{1}{N(0)V} = \\int_0^{\\hbar\\omega_D/(2k_B T_c)} \\frac{\\tanh x}{x}\\,dx \\approx \\ln\\!\\left(\\frac{2e^\\gamma}{\\pi}\\frac{\\hbar\\omega_D}{k_B T_c}\\right)$ ($2e^\\gamma/\\pi \\approx 1.134$), yielding $k_B T_c \\approx 1.13\\,\\hbar\\omega_D e^{-1/[N(0)V]}$.",
+     "Dividing the two results cancels both the exponential and $\\hbar\\omega_D$, yielding the universal ratio $\\frac{2\\Delta_0}{k_B T_c} = \\frac{2\\pi}{e^\\gamma} \\approx 3.53$.",
+     "Using harmonic lattice scaling $\\omega_D \\propto M^{-1/2}$ with mass-independent $N(0)V$ immediately yields the isotope effect $T_c \\propto M^{-1/2}$."
+    ],
+    "example": "Aluminum (Al) is a textbook weak-coupling BCS superconductor with $T_c = 1.18\\,\\mathrm{K}$, Debye temperature $\\Theta_D = \\hbar\\omega_D/k_B = 428\\,\\mathrm{K}$, and effective Fermi velocity $v_F \\approx 1.3\\times 10^6\\,\\mathrm{m/s}$. (1) The zero-temperature pair-breaking gap is $2\\Delta_0 = 3.53\\,k_B T_c = 3.53\\times(8.617\\times 10^{-5}\\,\\mathrm{eV/K})\\times 1.18\\,\\mathrm{K} \\approx 0.359\\,\\mathrm{meV}$ ($\\Delta_0 \\approx 0.180\\,\\mathrm{meV}$), closely matching tunneling measurements ($0.34\\,\\mathrm{meV}$); the minimum pair-breaking photon frequency is $\\nu_{\\min} = 2\\Delta_0/h \\approx 86.8\\,\\mathrm{GHz}$ (millimeter-wave). (2) Solving $1/[N(0)V] = \\ln(1.13\\,\\Theta_D/T_c) = \\ln(1.13\\times 428/1.18) = \\ln(409.9) \\approx 6.02$ gives $N(0)V \\approx 0.166 \\ll 1$, confirming weak coupling. (3) The Cooper-pair size is $\\xi_0 = \\frac{\\hbar v_F}{\\pi\\Delta_0} = \\frac{(6.582\\times 10^{-16}\\,\\mathrm{eV\\cdot s})(1.3\\times 10^6\\,\\mathrm{m/s})}{\\pi(1.80\\times 10^{-4}\\,\\mathrm{eV})} \\approx 1500\\,\\mathrm{nm}$, roughly $3700$ times the Al lattice constant ($0.405\\,\\mathrm{nm}$), demonstrating strong spatial overlap among pairs.",
+    "numbers": "Conventional gaps $2\\Delta_0 \\sim 0.3\\text{–}3\\,\\mathrm{meV}$ ($0.08\\text{–}0.8\\,\\mathrm{THz}$); coupling $N(0)V \\sim 0.15\\text{–}0.4$; coherence length $\\xi_0 \\sim 40\\text{–}1600\\,\\mathrm{nm}$; universal weak-coupling ratio $2\\Delta_0/(k_B T_c) \\approx 3.53$ (strong-coupling Pb reaches $4.3$).",
+    "history": "Following the 1950 discovery of the isotope effect ($T_c \\propto M^{-0.50}$ in mercury) pointing to lattice vibrations and Leon Cooper's 1956 pairing instability, John Bardeen, Leon Cooper, and John Robert Schrieffer published the microscopic BCS theory in 1957. Solving a 46-year mystery in condensed-matter physics, their work earned the 1972 Nobel Prize in Physics.",
+    "applications": "The BCS gap and quasiparticle tunneling underlie superconductor–insulator–superconductor (SIS) heterodyne mixers in radio astronomy, ultra-sensitive cryogenic bolometers, SQUID magnetometers, and Josephson-junction superconducting qubits.",
+    "misconceptions": [
+     "'A Cooper pair is like a tightly bound real-space molecule a few angstroms across.' — False. In conventional superconductors $\\xi_0$ spans tens to thousands of nanometers, so roughly $10^6$ other Cooper pairs overlap within the volume of a single pair; pairing occurs in momentum space between $(\\mathbf{k}\\uparrow, -\\mathbf{k}\\downarrow)$.",
+     "'Because a superconductor has an energy gap like a semiconductor, it should act like an insulator.' — False. A semiconductor band gap is fixed to the crystal lattice and blocks current acceleration, whereas the BCS pairing gap sits centered on the Fermi surface and moves with a drifting condensate, protecting collective dissipationless flow against low-energy scattering.",
+     "'High-$T_c$ cuprates disproved Cooper pairing.' — False. Flux-quantization experiments confirm $\\Phi_0 = h/(2e)$ in cuprates, proving that charge carriers are still electron pairs; what lies beyond textbook weak-coupling BCS are the non-phonon pairing mechanism and $d$-wave gap symmetry."
+    ],
+    "quiz": [
+     {
+      "q": "For a weak-coupling BCS superconductor with $T_c = 9.0\\,\\mathrm{K}$, what is the minimum photon energy needed to break a Cooper pair at $T = 0$?",
+      "options": [
+       "$0.78\\,\\mathrm{meV}$",
+       "$1.37\\,\\mathrm{meV}$",
+       "$2.74\\,\\mathrm{meV}$",
+       "$5.48\\,\\mathrm{meV}$"
+      ],
+      "answer": 2,
+      "explain": "Breaking a Cooper pair creates two quasiparticles and therefore requires at least $2\\Delta_0 \\approx 3.53\\,k_B T_c = 3.53 \\times 8.617\\times 10^{-5}\\,\\mathrm{eV/K} \\times 9.0\\,\\mathrm{K} \\approx 2.74\\,\\mathrm{meV}$."
+     },
+     {
+      "q": "What physical insight did the 1950 observation of the isotope effect ($T_c \\propto M^{-1/2}$ in mercury) most directly provide?",
+      "options": [
+       "Nuclear magnetic moments drive superconductivity",
+       "Lattice vibrations (phonons) mediate the attractive interaction between electrons",
+       "The electron effective mass is proportional to the nuclear mass",
+       "Heavier isotopes suppress impurity scattering"
+      ],
+      "answer": 1,
+      "explain": "Changing the nuclear mass $M$ alters the lattice vibration frequency ($\\omega_D \\propto M^{-1/2}$) without changing purely electronic Coulomb interactions, directly implicating phonons in conventional pairing."
+     },
+     {
+      "q": "Why could the weak-coupling BCS gap $\\Delta_0 \\approx 2\\hbar\\omega_D e^{-1/[N(0)V]}$ not be obtained by a standard perturbation expansion in the interaction strength $V$?",
+      "options": [
+       "Because $\\hbar\\omega_D$ exceeds the Fermi energy $E_F$",
+       "Because $e^{-1/x}$ has all derivatives equal to zero as $x \\to 0^+$ (non-analytic essential singularity)",
+       "Because the density of states $N(0)$ diverges in normal metals",
+       "Because Cooper pairs violate the Pauli exclusion principle"
+      ],
+      "answer": 1,
+      "explain": "The function $e^{-1/[N(0)V]}$ is non-analytic at $V = 0^+$ with vanishing Taylor series to all orders, requiring a non-perturbative variational or mean-field BCS treatment."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "supercond": {
+   "zh": "超导电性是凝聚态物质中最壮观的宏观量子现象：在临界温度以下，电子克服彼此排斥结成库珀对并凝聚到同一个宏观量子态中，同时展现严格零直流电阻与主动排磁的迈斯纳效应。本章从 1911 年的零电阻实验与热力学抗磁判据出发，沿伦敦电动力学一路深入到 BCS 微观配对理论，揭示经典金属为何会突然跃入无耗散的量子有序相。",
+   "en": "Superconductivity is one of condensed-matter physics' most striking macroscopic quantum phenomena: below a critical temperature, electrons overcome mutual repulsion to form Cooper pairs condensed into a single phase-coherent state, combining strictly zero DC resistance with active Meissner flux expulsion. Starting from the 1911 discovery of zero resistance and the thermodynamics of perfect diamagnetism, this chapter progresses through London electrodynamics to microscopic BCS theory, showing how ordinary metals transition into a dissipationless quantum phase."
+  }
+ }
+}

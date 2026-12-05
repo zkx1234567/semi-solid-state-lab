@@ -1,0 +1,1168 @@
+{
+ "topic": {
+  "bragg_laue": {
+   "zh": {
+    "summary": "布拉格定律从实空间晶面反射的光程差出发，劳厄条件从倒易空间波矢守恒出发，二者以完全等价的方式给出了晶体发生弹性相干衍射的几何条件。",
+    "analogy": "把晶体想象成一排等间距的半透明百叶窗：只有当相邻两片叶片反射的波峰恰好对齐（光程差为波长的整数倍）时，叠加出来的反射光才会格外明亮。但这个日常类比在两处会失效：第一，X射线并非被坚硬光滑的“镜面”反射，而是被分立原子核外的电子云向各个方向散射后再相干叠加；第二，单次散射图像忽略了强衍射束在完美大单晶内部被反复二次散射的动力学效应。",
+    "principle": [
+     "周期性排列的原子对入射波（X射线、热中子或高能电子）产生弹性散射，出射波矢 $\\mathbf{k}'$ 与入射波矢 $\\mathbf{k}$ 大小相等，即 $|\\mathbf{k}'|=|\\mathbf{k}|=2\\pi/\\lambda$。W. L. 布拉格把同一族 $(hkl)$ 晶面上的原子等效为间距为 $d_{hkl}$ 的平行半透反射面：若入射束与晶面夹角（掠射角）为 $\\theta$，则相邻两层晶面反射波的光程差为 $2d_{hkl}\\sin\\theta$。只有当光程差等于波长 $\\lambda$ 的整数倍时，各层反射波同相加强，形成尖锐的布拉格衍射峰。",
+     "M. 冯·劳厄则不预先假设“晶面反射”，而是直接把整个布拉菲格子的散射振幅相加：$\\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}$，其中散射矢量 $\\Delta\\mathbf{k}=\\mathbf{k}'-\\mathbf{k}$。当且仅当 $\\Delta\\mathbf{k}\\cdot\\mathbf{R}$ 对所有格矢 $\\mathbf{R}$ 均为 $2\\pi$ 的整数倍，即 $\\Delta\\mathbf{k}$ 恰好等于某个倒易格矢 $\\mathbf{G}$ 时，无穷多原子的散射波才全部同相叠加。这一劳厄条件 $\\Delta\\mathbf{k}=\\mathbf{G}$ 与弹性条件联立，等价于倒易空间中的布拉格面方程 $2\\mathbf{k}\\cdot\\mathbf{G}+G^2=0$（或对 $\\mathbf{k}-\\mathbf{k}'=\\mathbf{G}$ 写作 $2\\mathbf{k}\\cdot\\mathbf{G}=G^2$），恰好界定了布里渊区的边界。",
+     "布拉格表述与劳厄表述在数学上完全等价：沿 $(hkl)$ 晶面法线方向的最短倒易格矢大小为 $|\\mathbf{G}_0|=2\\pi/d_{hkl}$，而第 $n$ 级衍射对应 $\\mathbf{G}=n\\mathbf{G}_0$；同时由等腰波矢三角形得 $|\\Delta\\mathbf{k}|=2k\\sin\\theta=(4\\pi/\\lambda)\\sin\\theta$，二者相等立即给出 $2d_{hkl}\\sin\\theta=n\\lambda$，且 $\\Delta\\mathbf{k}\\parallel\\mathbf{G}$ 自动保证了入射角等于反射角的镜面反射几何。在交互动画中，当你拖动波长 $\\lambda$、掠射角 $\\theta$ 或晶面间距 $d$ 的滑块时，实空间里相邻晶面反射波的相位差会连续移动，而倒易空间里的 $\\Delta\\mathbf{k}$ 矢量箭头随之扫描；只有当 $\\Delta\\mathbf{k}$ 精准落到某个倒易格点 $\\mathbf{G}$ 上时，波峰完全重叠，衍射强度骤然跃升。",
+     "上述推导建立在运动学衍射（一阶玻恩近似）、弹性散射和无限大刚性完美晶体的假设之上。首先，由于 $|\\sin\\theta|\\le 1$，必须满足 $\\lambda \\le 2d_{\\max}$ 才能发生衍射，因此可见光无法分辨埃米量级的原子间距。其次，对毫米级完美硅单晶等强散射体系，入射波在晶体内部迅速衰减并与衍射波来回耦合，运动学近似失效，必须采用动力学衍射理论（出现达尔文宽度与钟摆振荡）。此外，真实晶体的热振动会通过德拜-瓦勒因子 $e^{-2W}$ 削弱峰强并产生非弹性热漫散射，有限晶粒尺寸则会使衍射峰展宽。"
+    ],
+    "equations": [
+     {
+      "name": "布拉格定律",
+      "tex": "2 d_{hkl} \\sin\\theta = n\\lambda",
+      "meaning": "相邻 $(hkl)$ 晶面间光程差等于波长的整数倍时产生相长干涉；要求弹性单次散射且 $\\lambda \\le 2d_{hkl}$。",
+      "vars": [
+       [
+        "d_{hkl}",
+        "(hkl) 晶面间距",
+        "\\text{Å} \\text{ 或 } \\text{nm}"
+       ],
+       [
+        "\\theta",
+        "入射束与晶面的掠射角（布拉格角）",
+        "\\text{rad} \\text{ 或 } ^\\circ"
+       ],
+       [
+        "n",
+        "衍射级数（正整数，也可并入指数 (nh,nk,nl)）",
+        "无量纲"
+       ],
+       [
+        "\\lambda",
+        "入射辐射波长",
+        "\\text{Å} \\text{ 或 } \\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "劳厄矢量条件",
+      "tex": "\\Delta\\mathbf{k} \\equiv \\mathbf{k}' - \\mathbf{k} = \\mathbf{G}",
+      "meaning": "晶体弹性相干衍射的倒易空间判据：波矢改变量必须等于某个倒易格矢；等价于三个标量劳厄方程 $\\mathbf{a}_i\\cdot\\Delta\\mathbf{k}=2\\pi h_i$。",
+      "vars": [
+       [
+        "\\Delta\\mathbf{k}",
+        "散射矢量",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{k},\\,\\mathbf{k}'",
+        "入射与散射波矢（弹性散射满足 |\\mathbf{k}'|=|\\mathbf{k}|=2\\pi/\\lambda）",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "倒易格矢 h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "倒易空间布拉格方程",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} + G^2 = 0",
+      "meaning": "将 $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$ 代入弹性条件 $k'^2=k^2$ 得到，表明入射波矢 $\\mathbf{k}$ 的终点必须落在 $-\\mathbf{G}$ 的垂直平分面（布拉格面）上。",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "入射波矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "倒易格矢",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "立方晶系晶面间距",
+      "tex": "d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}",
+      "meaning": "由倒易格矢模长 $G_{hkl}=2\\pi/d_{hkl}$ 导出，仅适用于立方晶系（惯用晶胞边长 $a$）。",
+      "vars": [
+       [
+        "a",
+        "立方晶格常数",
+        "\\text{Å}"
+       ],
+       [
+        "h,k,l",
+        "密勒指数",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在运动学（一阶玻恩）近似下，位于各布拉菲格点 $\\mathbf{R}$ 的相同散射体在远场产生的总散射振幅正比于格子求和 $A(\\Delta\\mathbf{k}) \\propto \\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}$，其中 $\\Delta\\mathbf{k}=\\mathbf{k}'-\\mathbf{k}$。",
+     "由于每个格矢可写作 $\\mathbf{R}=n_1\\mathbf{a}_1+n_2\\mathbf{a}_2+n_3\\mathbf{a}_3$，当且仅当三个基矢同时满足劳厄方程 $\\mathbf{a}_1\\cdot\\Delta\\mathbf{k}=2\\pi h$、$\\mathbf{a}_2\\cdot\\Delta\\mathbf{k}=2\\pi k$、$\\mathbf{a}_3\\cdot\\Delta\\mathbf{k}=2\\pi l$（$h,k,l\\in\\mathbb{Z}$）时，所有相位因子均为 $1$，振幅与原子数 $N$ 成正比。",
+     "由倒易基矢定义 $\\mathbf{a}_i\\cdot\\mathbf{b}_j=2\\pi\\delta_{ij}$，上述三个标量方程等价于单一矢量方程 $\\Delta\\mathbf{k}=h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3=\\mathbf{G}$。",
+     "对弹性散射 $|\\mathbf{k}'|=|\\mathbf{k}|=k=2\\pi/\\lambda$，将 $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$ 两边平方，得 $k^2 = k^2 + 2\\mathbf{k}\\cdot\\mathbf{G} + G^2$，即 $2\\mathbf{k}\\cdot\\mathbf{G}+G^2=0$。",
+     "记 $\\mathbf{k}$ 与 $\\mathbf{k}'$ 之间的总偏转角（散射角）为 $2\\theta$，由等腰波矢三角形几何得 $|\\Delta\\mathbf{k}| = |\\mathbf{k}'-\\mathbf{k}| = 2k\\sin\\theta = \\frac{4\\pi}{\\lambda}\\sin\\theta$。",
+     "垂直于 $(hkl)$ 晶面族的最短倒易格矢模长为 $|\\mathbf{G}_0|=2\\pi/d_{hkl}$，任意共线倒易格矢可写为 $\\mathbf{G}=n\\mathbf{G}_0$（模长 $2\\pi n/d_{hkl}$）。令 $|\\Delta\\mathbf{k}|=|\\mathbf{G}|$，即 $\\frac{4\\pi}{\\lambda}\\sin\\theta = \\frac{2\\pi n}{d_{hkl}}$，整理即得布拉格定律 $2d_{hkl}\\sin\\theta=n\\lambda$。"
+    ],
+    "example": "用铜靶 $K\\alpha$ X射线（$\\lambda = 1.5406\\text{ Å}$）照射岩盐 NaCl 晶体（面心立方晶格，$a = 5.640\\text{ Å}$），求 $(200)$ 晶面的一级衍射角及对应的倒易格矢大小。步骤1：计算 $(200)$ 晶面间距 $d_{200} = a/\\sqrt{2^2+0^2+0^2} = 5.640/2 = 2.820\\text{ Å}$。步骤2：代入布拉格定律（$n=1$）得 $\\sin\\theta = \\lambda/(2d_{200}) = 1.5406/(2\\times 2.820) = 0.2732$，解得掠射角 $\\theta = 15.85^\\circ$，实验中探测器测得的散射角为 $2\\theta = 31.70^\\circ$。步骤3：用劳厄条件验算：入射波矢 $k = 2\\pi/\\lambda = 4.078\\text{ Å}^{-1}$，散射矢量 $|\\Delta\\mathbf{k}| = 2k\\sin\\theta = 2\\times 4.078\\times 0.2732 = 2.228\\text{ Å}^{-1}$，与倒易格矢 $|\\mathbf{G}_{200}| = 2\\pi/d_{200} = 2.228\\text{ Å}^{-1}$ 完全一致；该晶面族最多可观测到 $n_{\\max}=\\lfloor 2d_{200}/\\lambda\\rfloor = 3$ 级衍射，分别对应 $(200)$、$(400)$ 与 $(600)$。",
+    "numbers": "典型晶体晶面间距 $d \\sim 1\\text{--}4\\text{ Å}$；Cu $K\\alpha$ X射线 $\\lambda = 1.5406\\text{ Å}$（$8.05\\text{ keV}$），Mo $K\\alpha$ $\\lambda = 0.7107\\text{ Å}$；室温热中子（$25\\text{ meV}$）$\\lambda \\approx 1.8\\text{ Å}$；$100\\text{ eV}$ LEED 电子 $\\lambda \\approx 1.23\\text{ Å}$。",
+    "history": "1912年，劳厄预言晶体可作为X射线的三维光栅，并由弗里德里希与克尼平在硫酸铜晶体上首次拍到衍射斑，一举证实了X射线的波动性与晶体的原子周期性。次年（1913年），W. H. 布拉格与 W. L. 布拉格父子提出简洁的晶面反射解释并测定了 NaCl 与金刚石等晶体结构，劳厄（1914年）和布拉格父子（1915年）先后荣获诺贝尔物理学奖。",
+    "applications": "布拉格-劳厄条件是X射线、中子与电子衍射测定晶体原子结构、晶格常数及残余应力的基石，也被直接用于同步辐射单色器与波分复用布拉格光栅。",
+    "misconceptions": [
+     "误区：布拉格公式中的 $\\theta$ 是光学里的入射角（与法线的夹角）。纠正：$\\theta$ 是掠射角，即入射束与晶面本身的夹角；入射束与衍射束的夹角是 $2\\theta$。",
+     "误区：布拉格定律说明晶面像连续镜子一样把X射线反射回来。纠正：单层原子面对X射线的反射率极低（约 $10^{-5}$），衍射本质上是成千上万个分立原子散射波在三维空间中的相干叠加，且即使满足布拉格角，若结构因子为零（系统消光）依然看不到衍射峰。",
+     "误区：只要把波长调短，同一族晶面在相同角度下会出现更高级衍射。纠正：减小 $\\lambda$ 会使同一 $(hkl)$ 的一级峰移向更小角度，而更高级衍射 $n=2,3,\\dots$ 等价于 $(2h,2k,2l)$、$(3h,3k,3l)$ 等间距更小的晶面在更大角度上的一级衍射。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么波长约 $500\\text{ nm}$ 的可见光无法在晶面间距约 $0.2\\text{ nm}$ 的普通晶体上产生原子尺度的布拉格衍射？",
+      "options": [
+       "可见光光子能量太低，无法被电子散射",
+       "由 $\\sin\\theta = n\\lambda/(2d) \\gg 1$，布拉格方程无实数解",
+       "可见光在晶体中只会发生非弹性散射",
+       "晶体中的原子对可见光总是发生系统消光"
+      ],
+      "answer": 1,
+      "explain": "布拉格定律要求 $\\lambda \\le 2d$ 才能满足 $\\sin\\theta \\le 1$。对 $d \\approx 0.2\\text{ nm}$，需要波长在埃米量级（$\\le 0.4\\text{ nm}$）的X射线、热中子或电子束。"
+     },
+     {
+      "q": "在劳厄条件 $\\mathbf{k}'-\\mathbf{k}=\\mathbf{G}$ 与弹性散射 $|\\mathbf{k}'|=|\\mathbf{k}|$ 中，是什么保证了衍射束遵循 $(hkl)$ 晶面的“入射角等于反射角”规律？",
+      "options": [
+       "$\\mathbf{k}'-\\mathbf{k}$ 平行于法向倒易格矢 $\\mathbf{G}$ 且 $|\\mathbf{k}'|=|\\mathbf{k}|$，使 $\\mathbf{k}$ 与 $\\mathbf{k}'$ 关于 $(hkl)$ 晶面对称",
+       "原子在晶面内均匀连续分布形成理想反射镜",
+       "晶体吸收了所有不满足镜面反射方向的散射波",
+       "倒易格矢 $\\mathbf{G}$ 总是与入射波矢 $\\mathbf{k}$ 垂直"
+      ],
+      "answer": 0,
+      "explain": "弹性散射使 $|\\mathbf{k}|=|\\mathbf{k}'|$，而 $\\Delta\\mathbf{k}=\\mathbf{k}'-\\mathbf{k}$ 平行于垂直 $(hkl)$ 面的 $\\mathbf{G}$，因此 $\\mathbf{k}$ 与 $\\mathbf{k}'$ 在晶面内的切向分量相等、法向分量大小相等方向相反，即严格的镜面反射几何。"
+     },
+     {
+      "q": "保持晶体不变，将单色X射线波长 $\\lambda$ 减半，则同一 $(hkl)$ 晶面族的一级布拉格峰角度 $\\theta$ 将如何变化？",
+      "options": [
+       "$\\theta$ 增大，且可观测到的最高衍射级数减少",
+       "$\\theta$ 保持不变，仅峰强翻倍",
+       "$\\sin\\theta$ 减半，衍射峰向更小角度移动，且允许出现更高级衍射",
+       "衍射峰完全消失"
+      ],
+      "answer": 2,
+      "explain": "由 $\\sin\\theta = \\lambda/(2d)$，$\n\\lambda$ 减半时 $\\sin\\theta$ 减半，故 $\\theta$ 变小；同时最大级数 $n_{\\max}=\\lfloor 2d/\\lambda\\rfloor$ 大约翻倍，更多高指数反射进入可测范围。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Bragg’s law formulates crystal diffraction via path-length differences between real-space atomic planes, while the Laue condition formulates it via wavevector conservation in reciprocal space—two mathematically identical criteria for elastic coherent scattering.",
+    "analogy": "Picture a crystal as a stack of evenly spaced, semi-transparent venetian blinds: reflected ripples from successive slats interfere constructively only when their crests line up—meaning the extra round-trip path equals an integer number of wavelengths. The everyday picture breaks down in two ways: X-rays are not specularly bounced off smooth mirrors but scattered in all directions by discrete atomic electron clouds before interfering, and the single-scattering picture fails in large perfect crystals where strong diffracted beams re-scatter multiple times.",
+    "principle": [
+     "When a monochromatic wave (X-rays, thermal neutrons, or electrons) scatters elastically from a periodic crystal, the scattered wavevector $\\mathbf{k}'$ has the same magnitude as the incident wavevector $\\mathbf{k}$: $|\\mathbf{k}'|=|\\mathbf{k}|=2\\pi/\\lambda$. W. L. Bragg modeled a family of $(hkl)$ lattice planes with spacing $d_{hkl}$ as parallel partially reflecting sheets; for a beam incident at glancing angle $\\theta$, rays from adjacent planes differ in path length by $2d_{hkl}\\sin\\theta$, producing sharp constructive interference whenever this equals $n\\lambda$.",
+     "M. von Laue made no mirror assumption and instead summed the scattered waves from every Bravais lattice site $\\mathbf{R}$, yielding the lattice sum $\\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}$ with scattering vector $\\Delta\\mathbf{k}=\\mathbf{k}'-\\mathbf{k}$. Coherent reinforcement across an infinite crystal occurs if and only if $\\Delta\\mathbf{k}\\cdot\\mathbf{R}=2\\pi\\times\\text{integer}$ for all $\\mathbf{R}$, which defines the Laue condition $\\Delta\\mathbf{k}=\\mathbf{G}$ for a reciprocal lattice vector $\\mathbf{G}$. Combining this with elastic scattering gives $2\\mathbf{k}\\cdot\\mathbf{G}+G^2=0$ (or $2\\mathbf{k}\\cdot\\mathbf{G}=G^2$ when written $\\mathbf{k}-\\mathbf{k}'=\\mathbf{G}$), placing the tip of $\\mathbf{k}$ directly on a Bragg plane—the same geometric boundary that defines Brillouin zones.",
+     "The two laws are completely equivalent. The shortest reciprocal lattice vector normal to the $(hkl)$ planes has length $|\\mathbf{G}_0|=2\\pi/d_{hkl}$, so $n$-th order diffraction corresponds to $\\mathbf{G}=n\\mathbf{G}_0$, while the isosceles triangle of $\\mathbf{k}$ and $\\mathbf{k}'$ separated by scattering angle $2\\theta$ gives $|\\Delta\\mathbf{k}|=2k\\sin\\theta=(4\\pi/\\lambda)\\sin\\theta$. Equating $|\\Delta\\mathbf{k}|=|\\mathbf{G}|$ recovers $2d_{hkl}\\sin\\theta=n\\lambda$, and $\\Delta\\mathbf{k}\\parallel\\mathbf{G}$ enforces equal incidence and reflection angles. As you drag the wavelength $\\lambda$, glancing angle $\\theta$, or plane spacing $d$ sliders in the interactive visualization, you see the wave crests from neighboring planes slide in and out of phase while the $\\Delta\\mathbf{k}$ arrow sweeps across reciprocal space—locking onto a reciprocal lattice point $\\mathbf{G}$ at the exact instant the diffracted intensity spikes.",
+     "Both forms rely on the kinematical (first Born) approximation, elastic scattering, and an infinite rigid crystal. Because $|\\sin\\theta|\\le 1$, diffraction requires $\\lambda\\le 2d_{\\max}$, ruling out visible light for atomic lattices. In large, near-perfect single crystals (such as silicon wafers), strong diffracted beams re-scatter coherently back into the incident beam, requiring dynamical diffraction theory (producing Darwin widths and Pendellösung fringes). Real crystals also exhibit thermal vibrations that attenuate peaks via the Debye–Waller factor $e^{-2W}$ and finite domain sizes that broaden the sharp delta-like peaks."
+    ],
+    "equations": [
+     {
+      "name": "Bragg's Law",
+      "tex": "2 d_{hkl} \\sin\\theta = n\\lambda",
+      "meaning": "Constructive interference from parallel $(hkl)$ planes when path difference equals $n\\lambda$; assumes elastic kinematical scattering and requires $\\lambda \\le 2d_{hkl}$.",
+      "vars": [
+       [
+        "d_{hkl}",
+        "interplanar spacing of (hkl) planes",
+        "\\text{Å} \\text{ or } \\text{nm}"
+       ],
+       [
+        "\\theta",
+        "glancing (Bragg) angle between beam and crystal planes",
+        "\\text{rad} \\text{ or } ^\\circ"
+       ],
+       [
+        "n",
+        "diffraction order (positive integer, often absorbed into (nh,nk,nl))",
+        "dimensionless"
+       ],
+       [
+        "\\lambda",
+        "wavelength of incident radiation",
+        "\\text{Å} \\text{ or } \\text{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "Laue Vector Condition",
+      "tex": "\\Delta\\mathbf{k} \\equiv \\mathbf{k}' - \\mathbf{k} = \\mathbf{G}",
+      "meaning": "Reciprocal-space diffraction condition: the wavevector transfer must equal a reciprocal lattice vector; equivalent to the three scalar Laue equations $\\mathbf{a}_i\\cdot\\Delta\\mathbf{k}=2\\pi h_i$.",
+      "vars": [
+       [
+        "\\Delta\\mathbf{k}",
+        "scattering (wavevector transfer) vector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{k},\\,\\mathbf{k}'",
+        "incident and scattered wavevectors (|\\mathbf{k}'|=|\\mathbf{k}|=2\\pi/\\lambda)",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Bragg Plane Equation",
+      "tex": "2\\mathbf{k}\\cdot\\mathbf{G} + G^2 = 0",
+      "meaning": "Follows from substituting $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$ into $k'^2=k^2$; states that $\\mathbf{k}$ terminates on the perpendicular bisector (Bragg plane) of $-\\mathbf{G}$.",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "incident wavevector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Cubic Interplanar Spacing",
+      "tex": "d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}",
+      "meaning": "Derived from $G_{hkl}=2\\pi/d_{hkl}$ for a cubic crystal with conventional lattice constant $a$.",
+      "vars": [
+       [
+        "a",
+        "cubic lattice parameter",
+        "\\text{Å}"
+       ],
+       [
+        "h,k,l",
+        "Miller indices",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the kinematical (first Born) approximation, identical scatterers at Bravais lattice sites $\\mathbf{R}$ produce a far-field amplitude proportional to the lattice sum $A(\\Delta\\mathbf{k}) \\propto \\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}$, where $\\Delta\\mathbf{k}=\\mathbf{k}'-\\mathbf{k}$.",
+     "Writing $\\mathbf{R}=n_1\\mathbf{a}_1+n_2\\mathbf{a}_2+n_3\\mathbf{a}_3$, every term adds in phase if and only if the three scalar Laue equations hold: $\\mathbf{a}_1\\cdot\\Delta\\mathbf{k}=2\\pi h$, $\\mathbf{a}_2\\cdot\\Delta\\mathbf{k}=2\\pi k$, and $\\mathbf{a}_3\\cdot\\Delta\\mathbf{k}=2\\pi l$ ($h,k,l\\in\\mathbb{Z}$).",
+     "Using the reciprocal basis relation $\\mathbf{a}_i\\cdot\\mathbf{b}_j=2\\pi\\delta_{ij}$, these three scalar conditions collapse into the single vector equation $\\Delta\\mathbf{k}=h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3=\\mathbf{G}$.",
+     "For elastic scattering ($|\\mathbf{k}'|=|\\mathbf{k}|=k=2\\pi/\\lambda$), squaring $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$ yields $k^2 = k^2 + 2\\mathbf{k}\\cdot\\mathbf{G} + G^2$, or $2\\mathbf{k}\\cdot\\mathbf{G}+G^2=0$.",
+     "With total deflection angle $2\\theta$ between $\\mathbf{k}$ and $\\mathbf{k}'$, the isosceles wavevector triangle gives $|\\Delta\\mathbf{k}| = |\\mathbf{k}'-\\mathbf{k}| = 2k\\sin\\theta = \\frac{4\\pi}{\\lambda}\\sin\\theta$.",
+     "The shortest reciprocal vector normal to $(hkl)$ has length $|\\mathbf{G}_0|=2\\pi/d_{hkl}$, so any collinear reciprocal vector is $\\mathbf{G}=n\\mathbf{G}_0$ with length $2\\pi n/d_{hkl}$. Equating $|\\Delta\\mathbf{k}|=|\\mathbf{G}|$ gives $\\frac{4\\pi}{\\lambda}\\sin\\theta = \\frac{2\\pi n}{d_{hkl}}$, i.e. $2d_{hkl}\\sin\\theta=n\\lambda$."
+    ],
+    "example": "Consider Cu $K\\alpha$ X-rays ($\\lambda = 1.5406\\text{ Å}$) incident on NaCl (rocksalt FCC, $a = 5.640\\text{ Å}$) and find the first-order Bragg angle and reciprocal vector for the $(200)$ planes. Step 1: $d_{200} = a/\\sqrt{2^2+0^2+0^2} = 5.640/2 = 2.820\\text{ Å}$. Step 2: Bragg's law ($n=1$) gives $\\sin\\theta = \\lambda/(2d_{200}) = 1.5406/(2\\times 2.820) = 0.2732$, so $\\theta = 15.85^\\circ$ and the detector scattering angle is $2\\theta = 31.70^\\circ$. Step 3: Checking via the Laue condition, $k = 2\\pi/\\lambda = 4.078\\text{ Å}^{-1}$ and $|\\Delta\\mathbf{k}| = 2k\\sin\\theta = 2.228\\text{ Å}^{-1}$, matching $|\\mathbf{G}_{200}| = 2\\pi/d_{200} = 2.228\\text{ Å}^{-1}$ exactly. The highest accessible order for these planes is $n_{\\max}=\\lfloor 2d_{200}/\\lambda\\rfloor = 3$, corresponding to $(200)$, $(400)$, and $(600)$.",
+    "numbers": "Typical crystal plane spacings $d \\sim 1\\text{--}4\\text{ Å}$; Cu $K\\alpha$ X-rays $\\lambda = 1.5406\\text{ Å}$ ($8.05\\text{ keV}$), Mo $K\\alpha$ $\\lambda = 0.7107\\text{ Å}$; thermal neutrons ($25\\text{ meV}$) $\\lambda \\approx 1.8\\text{ Å}$; $100\\text{ eV}$ LEED electrons $\\lambda \\approx 1.23\\text{ Å}$.",
+    "history": "In 1912, Max von Laue predicted that crystals could act as three-dimensional diffraction gratings for X-rays, and Friedrich and Knipping observed the first diffraction pattern from copper sulfate—simultaneously proving the wave nature of X-rays and the periodic atomic lattice of crystals. In 1913, W. H. Bragg and W. L. Bragg introduced the crystal-plane formulation and solved the structures of NaCl and diamond; Laue (1914) and the Braggs (1915) received consecutive Nobel Prizes in Physics.",
+    "applications": "The Bragg–Laue condition underpins X-ray, neutron, and electron crystallography for determining atomic structures, lattice constants, and residual strain, and directly governs synchrotron monochromators and optical Bragg gratings.",
+    "misconceptions": [
+     "Misconception: $\\theta$ in Bragg's law is the optical angle of incidence measured from the surface normal. Correction: $\\theta$ is the glancing angle measured from the crystal plane itself; the deflection angle between incident and diffracted beams is $2\\theta$.",
+     "Misconception: Crystal planes act as smooth mirrors reflecting X-rays. Correction: A single atomic layer reflects only $\\sim 10^{-5}$ of incident X-rays; diffraction arises from 3D coherent interference of waves scattered by discrete atoms, and a reflection still vanishes if its structure factor is zero.",
+     "Misconception: Shortening the wavelength $\\lambda$ pushes a given $(hkl)$ peak to larger angles. Correction: Smaller $\\lambda$ decreases $\\sin\\theta = \\lambda/(2d)$, shifting the first-order peak to smaller $\\theta$ while bringing higher-order (higher-index) reflections within the $\\sin\\theta \\le 1$ horizon."
+    ],
+    "quiz": [
+     {
+      "q": "Why cannot visible light ($\\lambda \\approx 500\\text{ nm}$) produce atomic-scale Bragg diffraction from a typical crystal ($d \\approx 0.2\\text{ nm}$)?",
+      "options": [
+       "Visible photons lack enough energy to scatter from electrons",
+       "Bragg's law requires $\\sin\\theta = n\\lambda/(2d) \\le 1$, which has no real solution when $\\lambda > 2d$",
+       "Visible light only undergoes inelastic scattering in solids",
+       "Atomic planes always produce systematic extinction for visible light"
+      ],
+      "answer": 1,
+      "explain": "Constructive diffraction requires $\\lambda \\le 2d$. With $d \\approx 0.2\\text{ nm}$, the wavelength must be on the angstrom scale ($\\le 0.4\\text{ nm}$), which is why X-rays, thermal neutrons, or electrons are required."
+     },
+     {
+      "q": "In the Laue condition $\\mathbf{k}'-\\mathbf{k}=\\mathbf{G}$ with elastic scattering $|\\mathbf{k}'|=|\\mathbf{k}|$, what guarantees specular reflection geometry (angle of incidence equals angle of reflection) with respect to the $(hkl)$ planes?",
+      "options": [
+       "$\\mathbf{k}'-\\mathbf{k}$ is parallel to $\\mathbf{G}\\perp(hkl)$ and $|\\mathbf{k}'|=|\\mathbf{k}|$, making $\\mathbf{k}$ and $\\mathbf{k}'$ symmetric about the plane",
+       "Atoms within a plane form a continuous conducting mirror",
+       "The crystal absorbs any wave scattered away from the specular direction",
+       "The reciprocal lattice vector $\\mathbf{G}$ is always perpendicular to $\\mathbf{k}$"
+      ],
+      "answer": 0,
+      "explain": "Because $|\\mathbf{k}|=|\\mathbf{k}'|$ and $\\mathbf{k}'-\\mathbf{k}\\parallel\\mathbf{G}$ is normal to $(hkl)$, the components of $\\mathbf{k}$ and $\\mathbf{k}'$ parallel to the plane are identical while their normal components are equal and opposite—exact specular geometry."
+     },
+     {
+      "q": "If the monochromatic X-ray wavelength $\\lambda$ is halved while the crystal remains unchanged, what happens to the first-order Bragg peak of a given $(hkl)$ plane?",
+      "options": [
+       "$\\theta$ increases and fewer diffraction orders are accessible",
+       "$\\theta$ stays fixed while the intensity doubles",
+       "$\\sin\\theta$ is halved, shifting the peak to a smaller angle $\\theta$, and higher diffraction orders become accessible",
+       "The diffraction peak disappears completely"
+      ],
+      "answer": 2,
+      "explain": "From $\\sin\\theta = \\lambda/(2d)$, halving $\\lambda$ halves $\\sin\\theta$ (smaller angle $\\theta$) and roughly doubles the maximum accessible order $n_{\\max}=\\lfloor 2d/\\lambda\\rfloor$."
+     }
+    ]
+   }
+  },
+  "ewald_sphere": {
+   "zh": {
+    "summary": "埃瓦尔德球作图在倒易空间中用半径为 $k=2\\pi/\\lambda$ 的球面几何地统一了能量守恒（弹性散射）与劳厄条件，直观揭示了各类衍射实验的设计原理。",
+    "analogy": "想象倒易空间里悬浮着一片规则排列的萤火虫（倒易格点），而你手中吹出一个半径固定为 $2\\pi/\\lambda$ 的透明肥皂泡（埃瓦尔德球），且泡泡表面恰好穿过原点那只萤火虫。只有同样粘在肥皂泡薄膜上的萤火虫才会被“点亮”并发出衍射束。这个类比的局限在于：真实实验中的“肥皂泡膜”因波长色散与光束发散而有一定厚度，“萤火虫”也会因晶体尺寸有限而拉长成棒状或扩散成团，并非严格零厚度的几何球面与数学点。",
+    "principle": [
+     "在倒易空间中，先标出晶体的全部倒易格点并任选其一作为原点 $O$。从点 $C$ 指向原点 $O$ 画出入射波矢 $\\mathbf{k}$（故球心 $C$ 位于 $-\\mathbf{k}$ 处），再以 $C$ 为球心、$|\\mathbf{k}|=2\\pi/\\lambda$ 为半径作球面，这就是埃瓦尔德球（反射球）。由于球面上任意一点 $P$ 到球心的矢量 $\\mathbf{k}'=\\overrightarrow{CP}$ 都自动满足弹性散射条件 $|\\mathbf{k}'|=|\\mathbf{k}|$，因此当且仅当某个倒易格点 $P$（位置矢量 $\\overrightarrow{OP}=\\mathbf{G}$）恰好落在埃瓦尔德球面上时，矢量三角形给出 $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$，同时满足弹性条件与劳厄条件，沿 $\\overrightarrow{CP}$ 方向出现衍射束。",
+     "该作图立刻解释了一个关键实验事实：单色X射线照射静止单晶时通常几乎看不到衍射斑！因为在三维倒易空间中，倒易格点是分立的零维点，而埃瓦尔德球只是二维球面，球面“碰巧”穿过除原点外其他格点的概率几乎为零。为让倒易格点与球面相交，实验上发展出三种经典方案：劳厄法保持单晶静止但使用连续谱白光X射线，使埃瓦尔德球扩展为半径介于 $2\\pi/\\lambda_{\\max}$ 与 $2\\pi/\\lambda_{\\min}$ 之间的球壳；转晶法使用单色光并旋转单晶，等效于让倒易点阵绕轴旋转扫过静止球面；粉末法则用海量随机取向微晶把每个倒易格矢 $\\mathbf{G}$ 涂抹成半径为 $|\\mathbf{G}|$ 的球壳，它与埃瓦尔德球的交线必然是一个圆，形成衍射锥。",
+     "无论怎样旋转晶体，能接触到埃瓦尔德球的倒易格点都必须位于以原点 $O$ 为球心、半径为 $2k=4\\pi/\\lambda$ 的极限球（limiting sphere）内部，即 $|\\mathbf{G}|\\le 2k$（等价于 $d\\ge\\lambda/2$）。相反，在透射电镜（TEM）等高能电子衍射中，波长极短（如 $200\\text{ kV}$ 电子 $\\lambda\\approx 0.025\\text{ Å}$），埃瓦尔德球半径 $k\\approx 250\\text{ Å}^{-1}$ 比典型倒易格矢大两个量级，球面在原点附近近乎一个平面，因而静止薄晶一次即可同时切出整片二维倒易晶面（劳厄零级带）。在交互动画中，调节波长 $\\lambda$ 滑块会缩放埃瓦尔德球与极限球半径，旋转晶体取向滑块则会带动倒易点阵转动，你可以直接看到倒易格点掠过球面瞬间点亮出射波矢 $\\mathbf{k}'$。",
+     "理想埃瓦尔德球作图假定单色准直入射波、无限大完美晶体与运动学单次散射。现实中，有限光谱宽度 $\\Delta\\lambda$ 使球面获得厚度 $\\Delta k=(2\\pi/\\lambda^2)\\Delta\\lambda$；薄膜或纳米晶的有限厚度 $t$ 会使每个倒易格点沿薄方向拉长成长度 $\\sim 2\\pi/t$ 的倒易杆（relrod），大大放宽相交条件（正是 TEM 与 RHEED 易于成图的物理原因）；而在完美大单晶的强衍射条件下，动力学效应会使球面在布拉格点附近劈裂成双支色散面。"
+    ],
+    "equations": [
+     {
+      "name": "埃瓦尔德球面方程",
+      "tex": "|\\mathbf{k} + \\mathbf{G}| = |\\mathbf{k}| = \\frac{2\\pi}{\\lambda}",
+      "meaning": "以 $-\\mathbf{k}$ 为球心、$k=2\\pi/\\lambda$ 为半径的球面穿过倒易格点 $\\mathbf{G}$ 的充要条件；假定弹性散射与单色入射波。",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "入射波矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "落在球面上的倒易格矢",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\lambda",
+        "入射辐射波长",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "极限球半径",
+      "tex": "|\\mathbf{G}|_{\\max} = 2k = \\frac{4\\pi}{\\lambda}",
+      "meaning": "通过旋转晶体可能被观测到的最大倒易格矢模长（对应背散射 $2\\theta=180^\\circ$）；半径 $2k$ 以内的倒易点总数近似为 $V_{\\lim}/V_{\\text{recip}}$。",
+      "vars": [
+       [
+        "|\\mathbf{G}|_{\\max}",
+        "极限球半径",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "k",
+        "入射波数 2\\pi/\\lambda",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "埃瓦尔德球偏离矢量（小角度近似）",
+      "tex": "s \\approx \\frac{G^2}{2k} = \\frac{\\lambda G^2}{4\\pi}",
+      "meaning": "高能电子衍射（$k \\gg G$）中，垂直于入射束的倒易格点 $\\mathbf{G}$ 距埃瓦尔德球面的偏离距离（矢高）；当 $s$ 小于倒易杆半长时即可被同时激发。",
+      "vars": [
+       [
+        "s",
+        "激发误差（偏离球面的距离）",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "G",
+        "垂直于入射束的倒易格矢大小",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "k",
+        "入射波数",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从能量守恒（弹性散射）出发，所有允许的散射波矢 $\\mathbf{k}'$ 的起点置于同一点 $C$ 时，其终点必然落在以 $C$ 为球心、半径 $k=2\\pi/\\lambda$ 的球面上。",
+     "将入射波矢 $\\mathbf{k}$ 的终点锚定在倒易点阵原点 $O$，则球心位于 $C = -\\mathbf{k}$，从而原点 $O$ 必在埃瓦尔德球面上（对应未偏转的透射主束 $\\mathbf{k}'=\\mathbf{k}$）。",
+     "设球面上另有一点 $P$ 恰好与某个倒易格点重合，即 $\\overrightarrow{OP}=\\mathbf{G}$。由矢量加法，从球心指向 $P$ 的出射波矢满足 $\\mathbf{k}'=\\overrightarrow{CP}=\\overrightarrow{CO}+\\overrightarrow{OP}=\\mathbf{k}+\\mathbf{G}$，于是 $\\mathbf{k}'-\\mathbf{k}=\\mathbf{G}$ 与 $|\\mathbf{k}'|=|\\mathbf{k}|$ 同时成立。",
+     "固定原点 $O$ 而任意改变入射方向（等效于绕 $O$ 旋转晶体），埃瓦尔德球扫过的全部区域是以 $O$ 为球心、半径为 $2k=4\\pi/\\lambda$ 的实心球（极限球），位于此球外（$|\\mathbf{G}|>2k$）的格点永不满足衍射条件。",
+     "对高能电子（$k \\gg G$），垂直于 $\\mathbf{k}$ 的倒易格点到球面的距离为 $s = k - \\sqrt{k^2 - G^2} \\approx \\frac{G^2}{2k}$，可见球面曲率极小，近似为一平面切过零级劳厄带。"
+    ],
+    "example": "比较 Cu $K\\alpha$ X射线（$\\lambda = 1.5406\\text{ Å}$）与 $200\\text{ kV}$ 透射电镜电子束（相对论波长 $\\lambda = 0.0251\\text{ Å}$）照射面心立方铜（$a = 3.615\\text{ Å}$）时的埃瓦尔德球。步骤1：对 Cu $K\\alpha$，$k = 2\\pi/1.5406 = 4.078\\text{ Å}^{-1}$，极限球半径 $2k = 8.157\\text{ Å}^{-1}$，极限球体积 $V_{\\lim}=\\frac{4}{3}\\pi(2k)^3 \\approx 2273\\text{ Å}^{-3}$。Cu 原胞体积 $V_{\\text{prim}} = a^3/4 = 11.81\\text{ Å}^3$，倒易原胞体积 $V_{\\text{recip}}=(2\\pi)^3/V_{\\text{prim}} = 21.00\\text{ Å}^{-3}$，故极限球内约含 $V_{\\lim}/V_{\\text{recip}} \\approx 108$ 个倒易格点（精确计数为 $112$ 个，涵盖 $\\{111\\}$ 至 $\\{420\\}$ 共 $8$ 个晶面族）。步骤2：对 $200\\text{ kV}$ 电子，$k_e = 2\\pi/0.0251 = 250.3\\text{ Å}^{-1}$，球半径增大超 $60$ 倍！对 Cu 的 $(200)$ 反射（$G_{200}=4\\pi/a=3.476\\text{ Å}^{-1}$），布拉格角仅 $\\theta\\approx G/(2k_e)=0.40^\\circ$，球面偏离矢高 $s = G^2/(2k_e) = 0.024\\text{ Å}^{-1}$，小于 $20\\text{ nm}$ 厚铜箔的倒易杆宽度 $2\\pi/t \\approx 0.031\\text{ Å}^{-1}$，因此静止样品即可直接照亮整片衍射花样。",
+    "numbers": "Cu $K\\alpha$ X射线埃瓦尔德球半径 $k \\approx 4.08\\text{ Å}^{-1}$；同步辐射硬X射线（$20\\text{ keV}$）$k \\approx 10.1\\text{ Å}^{-1}$；$200\\text{ kV}$ TEM 电子 $k \\approx 250\\text{ Å}^{-1}$；典型金属最短倒易格矢 $G \\sim 2\\text{--}3\\text{ Å}^{-1}$。",
+    "history": "1913年，P. P. 埃瓦尔德在其博士论文相关的晶体光学与动力学衍射研究中引入了倒易空间球面作图，并于1921年系统化推广为“反射球”（后称埃瓦尔德球）。这一直观几何工具彻底改变了晶体学与电子显微学，使研究者无需繁琐代数即可直接“看见”各种衍射实验的倒易空间切片。",
+    "applications": "埃瓦尔德球作图广泛用于设计单晶X射线收集策略、解析透射电镜选区电子衍射（SAED）和高能反射电子衍射（RHEED）斑点，以及标定同步辐射掠入射衍射图谱。",
+    "misconceptions": [
+     "误区：埃瓦尔德球画在实空间里，其半径是晶体尺寸或探测器距离。纠正：埃瓦尔德球严格定义在倒易空间（波矢空间）中，半径为 $k=2\\pi/\\lambda$（量纲为长度的倒数），与晶体大小或探测器距离无关。",
+     "误区：只要倒易格点落在极限球内，静止晶体就能同时看到所有这些衍射斑。纠正：落在极限球内仅表示“存在某个晶体取向可使其满足衍射条件”；对固定波长的静止单晶，只有恰好落在埃瓦尔德球面上的格点才能出射衍射束。",
+     "误区：透射电镜电子衍射能一次看到满屏斑点，是因为电子波长比X射线长。纠正：恰恰相反，高能电子的德布罗意波长比X射线短约两个量级，导致埃瓦尔德球半径极大、局部近乎平面，加之薄膜样品的倒易杆展宽，才能同时切到大量格点。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么一束严格单色的X射线照射一块静止的理想单晶，通常观察不到衍射斑？",
+      "options": [
+       "静止晶体中没有声子参与动量守恒",
+       "倒易格点是离散的点而埃瓦尔德球只是二维球面，球面几乎不会恰好穿过原点以外的格点",
+       "X射线在静止晶体中会被完全吸收",
+       "单色X射线的波长总是大于 $2d_{\\max}$"
+      ],
+      "answer": 1,
+      "explain": "在三维倒易空间中，孤立的二维球面（半径 $2\\pi/\\lambda$）一般不会正好经过除原点外的其他离散倒易格点，因此必须通过旋转晶体、使用连续白光或采用多晶粉末来创造相交机会。"
+     },
+     {
+      "q": "使用波长为 $\\lambda$ 的单色辐射并允许任意旋转单晶时，能够观测到的最大倒易格矢模长 $|\\mathbf{G}|$ 是多少？",
+      "options": [
+       "$\\pi/\\lambda$",
+       "$2\\pi/\\lambda$",
+       "$4\\pi/\\lambda$",
+       "不受限制，取决于探测器面积"
+      ],
+      "answer": 2,
+      "explain": "埃瓦尔德球直径为 $2k = 4\\pi/\\lambda$，绕原点旋转后扫出的极限球半径正是 $4\\pi/\\lambda$（对应 $2\\theta=180^\\circ$ 的背散射极限）。"
+     },
+     {
+      "q": "为什么 $200\\text{ kV}$ 透射电镜（TEM）中一块静止的超薄单晶能够同时给出整齐的二维衍射点阵？",
+      "options": [
+       "高能电子波长极短使埃瓦尔德球半径极大（局部近乎平面），同时薄晶使倒易格点拉长成倒易杆而易于与球面相交",
+       "电镜中的电子束是连续宽谱白光，等效于劳厄法",
+       "电子不遵守布拉格定律，任意角度都能衍射",
+       "电镜样品架会自动以极高转速旋转样品"
+      ],
+      "answer": 0,
+      "explain": "$200\\text{ kV}$ 电子的 $k \\approx 250\\text{ Å}^{-1}$ 使埃瓦尔德球在原点附近几乎平坦，再加上薄样品沿厚度方向将倒易格点展宽成倒易杆（relrod），使一整层零级劳厄带格点同时被切中。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Ewald sphere construction represents elastic scattering and the Laue condition geometrically in reciprocal space as a sphere of radius $k=2\\pi/\\lambda$, unifying every major diffraction technique in a single picture.",
+    "analogy": "Imagine reciprocal lattice points as fireflies suspended in a dark room on a rigid 3D grid, and you blow a transparent soap bubble of fixed radius $2\\pi/\\lambda$ whose skin touches the firefly at the origin. Only other fireflies resting right on the bubble's skin light up as diffracted beams. The analogy breaks down because real beams have finite wavelength spread and divergence (giving the bubble skin nonzero thickness) and finite crystals blur the fireflies into extended streaks or clouds rather than dimensionless points.",
+    "principle": [
+     "To construct the Ewald sphere, plot the crystal's reciprocal lattice and choose one node as the origin $O$. Draw the incident wavevector $\\mathbf{k}$ terminating at $O$ (so its tail sits at $C=-\\mathbf{k}$), and draw a sphere of radius $k=2\\pi/\\lambda$ centered at $C$. Every vector $\\mathbf{k}'=\\overrightarrow{CP}$ from the center $C$ to a point $P$ on the sphere automatically satisfies elastic scattering ($|\\mathbf{k}'|=|\\mathbf{k}|$). Whenever another reciprocal lattice point $P$ (at $\\overrightarrow{OP}=\\mathbf{G}$) lies on the sphere's surface, the closed triangle gives $\\mathbf{k}'=\\mathbf{k}+\\mathbf{G}$, satisfying both energy conservation and the Laue condition simultaneously.",
+     "This single picture explains why shining monochromatic X-rays onto a stationary single crystal almost never produces a diffraction spot: a 2D spherical surface in 3D reciprocal space has essentially zero chance of intersecting discrete 0D lattice points besides the origin. Three classic experimental geometries solve this intersection problem: the Laue method keeps the crystal stationary but uses polychromatic white X-rays, inflating the sphere into a thick shell between radii $2\\pi/\\lambda_{\\max}$ and $2\\pi/\\lambda_{\\min}$; the rotating-crystal method rotates the crystal (and its reciprocal lattice) so points sweep through the fixed sphere; and the powder (Debye–Scherrer) method averages over millions of random orientations, smearing each $\\mathbf{G}$ into a shell of radius $|\\mathbf{G}|$ that intersects the Ewald sphere in a circle (a diffraction cone).",
+     "No matter how the crystal is rotated, only reciprocal lattice points inside the limiting sphere of radius $2k=4\\pi/\\lambda$ centered at $O$ ($|\\mathbf{G}|\\le 2k$, or $d\\ge\\lambda/2$) can ever touch the Ewald sphere. At the opposite extreme, high-energy electrons in a TEM (e.g., $200\\text{ kV}$, $\\lambda\\approx 0.025\\text{ Å}$) have $k\\approx 250\\text{ Å}^{-1}\\gg G$, making the Ewald sphere nearly flat locally so it slices across an entire 2D zone axis at once. In the interactive animation, dragging the wavelength $\\lambda$ slider expands or shrinks both the Ewald sphere and the limiting sphere, while rotating the crystal orientation turns the reciprocal lattice until nodes skim the sphere surface and flash diffracted beams $\\mathbf{k}'$.",
+     "The idealized Ewald construction assumes a perfectly monochromatic, collimated beam, an infinite crystal, and kinematical single scattering. In practice, a wavelength spread $\\Delta\\lambda$ thickens the sphere shell by $\\Delta k=(2\\pi/\\lambda^2)\\Delta\\lambda$; thin films of thickness $t$ elongate reciprocal lattice points along the surface normal into reciprocal lattice rods ('relrods') of length $\\sim 2\\pi/t$, which is why TEM and RHEED readily display many simultaneous reflections; and in thick perfect crystals, dynamical scattering splits the sphere into dispersion surfaces near Bragg conditions."
+    ],
+    "equations": [
+     {
+      "name": "Ewald Sphere Equation",
+      "tex": "|\\mathbf{k} + \\mathbf{G}| = |\\mathbf{k}| = \\frac{2\\pi}{\\lambda}",
+      "meaning": "Condition for a reciprocal lattice point $\\mathbf{G}$ to lie on the sphere of radius $k$ centered at $-\\mathbf{k}$; assumes elastic scattering of a monochromatic plane wave.",
+      "vars": [
+       [
+        "\\mathbf{k}",
+        "incident wavevector",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\mathbf{G}",
+        "reciprocal lattice vector on the sphere",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "\\lambda",
+        "wavelength of incident radiation",
+        "\\text{Å}"
+       ]
+      ]
+     },
+     {
+      "name": "Limiting Sphere Radius",
+      "tex": "|\\mathbf{G}|_{\\max} = 2k = \\frac{4\\pi}{\\lambda}",
+      "meaning": "Maximum reciprocal lattice vector accessible at wavelength $\\lambda$ (backscattering $2\\theta=180^\\circ$); the count of accessible reflections scales as $V_{\\lim}/V_{\\text{recip}}$.",
+      "vars": [
+       [
+        "|\\mathbf{G}|_{\\max}",
+        "limiting sphere radius",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "k",
+        "incident wavenumber 2\\pi/\\lambda",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Excitation Error (Small-Angle Limit)",
+      "tex": "s \\approx \\frac{G^2}{2k} = \\frac{\\lambda G^2}{4\\pi}",
+      "meaning": "Distance from a reciprocal lattice point perpendicular to $\\mathbf{k}$ to the Ewald sphere when $k \\gg G$ (TEM/RHEED); reflections appear when $s$ falls within the relrod width.",
+      "vars": [
+       [
+        "s",
+        "excitation error (sagitta of Ewald sphere)",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "G",
+        "magnitude of reciprocal lattice vector normal to beam",
+        "\\text{Å}^{-1}"
+       ],
+       [
+        "k",
+        "incident wavenumber",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Energy conservation in elastic scattering fixes $|\\mathbf{k}'|=|\\mathbf{k}|=k=2\\pi/\\lambda$, so all allowed scattered wavevectors drawn from a common center $C$ terminate on a sphere of radius $k$.",
+     "Place the tip of the incident wavevector $\\mathbf{k}$ on a reciprocal lattice origin $O$ (so $C=-\\mathbf{k}$); the origin $O$ automatically lies on the sphere, representing the undiffracted beam $\\mathbf{k}'=\\mathbf{k}$.",
+     "If a second reciprocal lattice point $P$ at $\\overrightarrow{OP}=\\mathbf{G}$ also lies on the sphere, vector addition gives $\\mathbf{k}'=\\overrightarrow{CP}=\\overrightarrow{CO}+\\overrightarrow{OP}=\\mathbf{k}+\\mathbf{G}$, fulfilling both $|\\mathbf{k}'|=|\\mathbf{k}|$ and $\\mathbf{k}'-\\mathbf{k}=\\mathbf{G}$.",
+     "Rotating the crystal about $O$ sweeps the Ewald sphere through all points within distance $2k$ of $O$, defining the limiting sphere $|\\mathbf{G}|\\le 2k=4\\pi/\\lambda$ outside which no diffraction can occur.",
+     "For fast electrons ($k \\gg G$), a reciprocal vector $\\mathbf{G}\\perp\\mathbf{k}$ misses the sphere by the sagitta $s = k - \\sqrt{k^2 - G^2} \\approx G^2/(2k)$, showing why the Ewald sphere is nearly planar across a full zone axis."
+    ],
+    "example": "Compare the Ewald spheres of Cu $K\\alpha$ X-rays ($\\lambda = 1.5406\\text{ Å}$) and $200\\text{ kV}$ TEM electrons (relativistic $\\lambda = 0.0251\\text{ Å}$) for FCC copper ($a = 3.615\\text{ Å}$). Step 1: For Cu $K\\alpha$, $k = 2\\pi/1.5406 = 4.078\\text{ Å}^{-1}$, giving limiting sphere radius $2k = 8.157\\text{ Å}^{-1}$ and volume $V_{\\lim}=\\frac{4}{3}\\pi(2k)^3 \\approx 2273\\text{ Å}^{-3}$. Cu's primitive cell volume is $V_{\\text{prim}} = a^3/4 = 11.81\\text{ Å}^3$, so the reciprocal primitive cell volume is $V_{\\text{recip}}=(2\\pi)^3/V_{\\text{prim}}=21.00\\text{ Å}^{-3}$, giving $V_{\\lim}/V_{\\text{recip}}\\approx 108$ accessible points (exact FCC count: $112$ reflections spanning $\\{111\\}$ through $\\{420\\}$). Step 2: For $200\\text{ kV}$ electrons, $k_e = 2\\pi/0.0251 = 250.3\\text{ Å}^{-1}$—over $60\\times$ larger! For Cu $(200)$ ($G_{200}=4\\pi/a=3.476\\text{ Å}^{-1}$), $\\theta\\approx G/(2k_e)=0.40^\\circ$ and the sagitta is only $s = G^2/(2k_e)=0.024\\text{ Å}^{-1}$, smaller than the relrod width $2\\pi/t \\approx 0.031\\text{ Å}^{-1}$ of a $20\\text{ nm}$ foil, allowing an entire 2D diffraction grid to light up simultaneously.",
+    "numbers": "Ewald sphere radius $k \\approx 4.08\\text{ Å}^{-1}$ for Cu $K\\alpha$ X-rays; $k \\approx 10.1\\text{ Å}^{-1}$ for $20\\text{ keV}$ synchrotron X-rays; $k \\approx 250\\text{ Å}^{-1}$ for $200\\text{ kV}$ TEM electrons; shortest metal reciprocal vectors $G \\sim 2\\text{--}3\\text{ Å}^{-1}$.",
+    "history": "Paul Peter Ewald introduced the reciprocal-space sphere construction in 1913 during his dynamical diffraction theory work and formalized it in 1921 as the 'sphere of reflection.' The construction transformed crystallography and electron microscopy by turning three-dimensional trigonometric algebra into an immediate geometric visualization.",
+    "applications": "The Ewald sphere guides single-crystal X-ray data collection strategies, indexing of selected-area electron diffraction (SAED) patterns in TEM, real-time RHEED monitoring during epitaxial growth, and grazing-incidence synchrotron diffraction.",
+    "misconceptions": [
+     "Misconception: The Ewald sphere is drawn in real space with radius equal to the sample-to-detector distance. Correction: It lives strictly in reciprocal (wavevector) space with radius $k=2\\pi/\\lambda$ in inverse-length units, independent of detector geometry.",
+     "Misconception: Every reciprocal lattice point inside the limiting sphere produces a diffraction spot simultaneously for a stationary crystal. Correction: Being inside the limiting sphere only means the reflection is reachable by rotating the crystal; for a fixed monochromatic setup, only points right on the sphere surface diffract.",
+     "Misconception: TEM shows many simultaneous spots because electrons have a longer wavelength than X-rays. Correction: The opposite is true—high-energy electrons have a wavelength roughly $100\\times$ shorter than X-rays, making the Ewald sphere huge and nearly flat so it slices across many relrod-broadened nodes at once."
+    ],
+    "quiz": [
+     {
+      "q": "Why does a strictly monochromatic X-ray beam hitting a stationary ideal single crystal almost never produce a diffraction spot?",
+      "options": [
+       "A stationary crystal has no phonons to conserve momentum",
+       "Reciprocal lattice points are discrete 0D nodes while the Ewald sphere is a 2D surface, so it rarely intersects any node besides the origin",
+       "Monochromatic X-rays are completely absorbed by stationary crystals",
+       "Monochromatic X-rays always have $\\lambda > 2d_{\\max}$"
+      ],
+      "answer": 1,
+      "explain": "In 3D reciprocal space, an infinitely thin spherical shell of fixed radius $2\\pi/\\lambda$ has negligible probability of passing through discrete lattice points unless the crystal is rotated, the wavelength is broadened, or a powder is used."
+     },
+     {
+      "q": "For monochromatic radiation of wavelength $\\lambda$, what is the largest reciprocal lattice vector magnitude $|\\mathbf{G}|$ that can ever satisfy the diffraction condition as the crystal is rotated?",
+      "options": [
+       "$\\pi/\\lambda$",
+       "$2\\pi/\\lambda$",
+       "$4\\pi/\\lambda$",
+       "Unlimited, depending only on detector size"
+      ],
+      "answer": 2,
+      "explain": "Rotating the crystal sweeps the Ewald sphere (diameter $2k$) through the limiting sphere of radius $2k = 4\\pi/\\lambda$, corresponding to the $2\\theta=180^\\circ$ backscattering limit."
+     },
+     {
+      "q": "Why does a stationary thin single crystal in a $200\\text{ kV}$ TEM simultaneously display an entire 2D grid of diffraction spots?",
+      "options": [
+       "The tiny electron wavelength makes the Ewald sphere huge (nearly flat locally), and the thin foil elongates reciprocal points into relrods that intersect it",
+       "The TEM beam is polychromatic white radiation, acting like a Laue camera",
+       "Electrons do not obey Bragg's law and diffract at all angles",
+       "The TEM specimen stage spins continuously during exposure"
+      ],
+      "answer": 0,
+      "explain": "With $k\\approx 250\\text{ Å}^{-1}$, the Ewald sphere curvature is tiny across a zone axis, and finite foil thickness stretches reciprocal nodes into relrods normal to the foil so many spots intersect the sphere simultaneously."
+     }
+    ]
+   }
+  },
+  "structure_factor": {
+   "zh": {
+    "summary": "布拉格-劳厄条件只决定衍射峰可能出现在哪里，而晶胞内各原子的排布（几何结构因子）与单原子电子云分布（原子形状因子）共同决定了每个峰的强弱乃至完全消光。",
+    "analogy": "如果把布拉菲格子比作整齐排队的合唱方阵，劳厄条件确保每一排方阵彼此同声合唱；而几何结构因子则像每一排内部几名歌手的声部配合——若同一晶胞内两名等音量的歌手正好反相（相位差 $180^\\circ$），即使方阵节奏完美，这一方向的声音也会彻底抵消归零（系统消光）。这一类比的局限在于：真实原子并非点状声源，其电子云尺寸与X射线波长相当，会引起原子内部的自相干衰减（形状因子），且强共价键电荷或多次散射会让“本该寂静”的消光峰微弱发声。",
+    "principle": [
+     "布拉格定律和劳厄条件仅由布拉菲格子决定，完全不知道每个格点上放了几个原子、分别是什么元素。在运动学近似下，把晶体电子密度分解为各格点 $\\mathbf{R}$ 与晶胞内第 $j$ 个基元原子位置 $\\mathbf{r}_j$ 的叠加，总散射振幅自然因式分解为“格子求和”与“几何结构因子 $S_{\\mathbf{G}}$”的乘积。在满足 $\\Delta\\mathbf{k}=\\mathbf{G}$ 的衍射峰处，相对衍射强度正比于 $|S_{\\mathbf{G}}|^2$。",
+     "结构因子 $S_{\\mathbf{G}}=\\sum_j f_j(\\mathbf{G}) e^{-i\\mathbf{G}\\cdot\\mathbf{r}_j}$ 包含两个核心物理量。其一是单原子的原子形状因子 $f_j(\\mathbf{G})$，它是原子电子云密度 $n_j(\\mathbf{r})$ 的傅里叶变换：在前向散射 $G=0$ 时，$f_j(0)=Z_j$（原子电子数）；随着散射角增大（$G=4\\pi\\sin\\theta/\\lambda$ 增大），电子云不同部位散射波之间的相位差增大，导致 $f_j(G)$ 单调衰减。相比之下，热中子主要被半径仅约 $10^{-15}\\text{ m}$ 的原子核散射，远小于中子波长，故核散射长度 $b_j$ 几乎不随角度衰减，且同位素或轻重元素之间变化剧烈（例如氢、碳、氧在中子衍射中清晰可见）。",
+     "其二是各原子位置带来的相因子 $e^{-2\\pi i(hu_j+kv_j+lw_j)}$，它们在复平面上叠加时可发生精确相消，产生系统消光（systematic absences）。按惯用立方晶胞标定：体心立方（BCC）仅允许 $h+k+l$ 为偶数；面心立方（FCC）仅允许 $h,k,l$ 全奇或全偶；金刚石结构（如 Si、Ge）在 FCC 选择定则基础上还要求全偶时 $h+k+l=4n$，从而使 $(200)$ 与 $(222)$ 消光；而在岩盐型离子晶体（如 NaCl、KCl）中，全偶峰正比于 $f_++f_-$，全奇峰正比于 $f_+-f_-$。在交互动画中，切换 SC/BCC/FCC/金刚石/NaCl 结构或调节双原子基元的原子序数 $Z_1, Z_2$（例如把 NaCl 调成等电子的 KCl），你能直观看到复平面上各基元相量箭头如何首尾相抵使特定峰消失，同时高角度峰随 $|f(G)|^2$ 滚降。",
+     "上述公式默认独立球对称原子模型（IAM）、静态刚性晶格和单次运动学散射。现实中存在三个经典突破：第一，硅晶体中沿 $\\langle 111\\rangle$ 方向的共价键电荷打破了球对称假设，导致“禁戒”的 Si $(222)$ 峰在精密X射线实验中微弱可测；第二，当X射线能量接近元素吸收边时，反常色散使 $f=f_0+f'+if''$ 变为复数，在非中心对称晶体中打破弗里德尔定律（$|S_{\\mathbf{G}}|\\ne|S_{-\\mathbf{G}}|$），这正是测定蛋白与手性晶体绝对构型的利器；第三，多次散射（迂回激发 Umweganregung）也能点亮禁戒峰，而热振动则会乘上德拜-瓦勒衰减因子 $e^{-2W}$。"
+    ],
+    "equations": [
+     {
+      "name": "几何结构因子",
+      "tex": "S_{hkl} = \\sum_{j=1}^{s} f_j(\\mathbf{G}_{hkl})\\, e^{-2\\pi i (h u_j + k v_j + l w_j)}",
+      "meaning": "单个晶胞内 $s$ 个基元原子在 $(hkl)$ 衍射方向上的相干振幅之和；运动学近似下衍射强度正比于 $|S_{hkl}|^2$。",
+      "vars": [
+       [
+        "S_{hkl}",
+        "(hkl) 反射的几何结构因子",
+        "无量纲（电子单位）"
+       ],
+       [
+        "f_j",
+        "第 j 个原子的形状因子",
+        "无量纲"
+       ],
+       [
+        "u_j,v_j,w_j",
+        "第 j 个原子在晶胞中的分数坐标",
+        "无量纲"
+       ],
+       [
+        "h,k,l",
+        "密勒指数",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "原子形状因子（球对称）",
+      "tex": "f_j(G) = \\int n_j(\\mathbf{r}) e^{-i\\mathbf{G}\\cdot\\mathbf{r}}\\,\\mathrm{d}^3r = 4\\pi \\int_0^\\infty r^2 n_j(r) \\frac{\\sin(Gr)}{Gr}\\,\\mathrm{d}r",
+      "meaning": "单原子电子密度 $n_j(\\mathbf{r})$ 的傅里叶变换；满足 $f_j(0)=Z_j$，随 $G=4\\pi\\sin\\theta/\\lambda$ 增大而衰减，假定球对称独立原子且远离吸收边。",
+      "vars": [
+       [
+        "f_j(G)",
+        "X射线原子形状因子",
+        "无量纲"
+       ],
+       [
+        "n_j(r)",
+        "球对称原子电子数密度",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "G",
+        "散射矢量模长 4\\pi\\sin\\theta/\\lambda",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "BCC 与 FCC 消光条件",
+      "tex": "S_{\\text{BCC}} = f\\left[1+(-1)^{h+k+l}\\right], \\quad S_{\\text{FCC}} = f\\left[1+(-1)^{h+k}+(-1)^{k+l}+(-1)^{h+l}\\right]",
+      "meaning": "单原子惯用立方晶胞的消光规律：BCC 要求 $h+k+l$ 为偶；FCC 要求 $h,k,l$ 全奇或全偶；否则 $S=0$ 完全消光。",
+      "vars": [
+       [
+        "S_{\\text{BCC}},\\,S_{\\text{FCC}}",
+        "体心与面心立方结构因子",
+        "无量纲"
+       ],
+       [
+        "f",
+        "原子形状因子",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "金刚石结构因子",
+      "tex": "S_{\\text{diamond}} = S_{\\text{FCC}} \\left[1 + e^{-i\\frac{\\pi}{2}(h+k+l)}\\right]",
+      "meaning": "由 FCC 格子加 $(0,0,0)$、$(\\frac{1}{4},\\frac{1}{4},\\frac{1}{4})$ 双原子基元构成；除混合奇偶消光外，全偶且 $h+k+l=4n+2$（如 $(200),(222)$）亦禁戒。",
+      "vars": [
+       [
+        "S_{\\text{diamond}}",
+        "金刚石（Si, Ge）结构因子",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将整个晶体的电子密度写成所有原胞与基元原子的叠加：$n(\\mathbf{r}) = \\sum_{\\mathbf{R}}\\sum_{j=1}^s n_j(\\mathbf{r}-\\mathbf{R}-\\mathbf{r}_j)$。",
+     "在运动学近似下，散射振幅正比于电子密度的傅里叶变换 $A(\\Delta\\mathbf{k}) \\propto \\int n(\\mathbf{r})e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}}\\,\\mathrm{d}^3r$。作变量替换 $\\mathbf{r}'=\\mathbf{r}-\\mathbf{R}-\\mathbf{r}_j$，积分分解为三项乘积。",
+     "得到 $A(\\Delta\\mathbf{k}) \\propto \\left(\\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}\\right) \\sum_{j=1}^s e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}_j} \\int n_j(\\mathbf{r}') e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}'}\\,\\mathrm{d}^3r'$。",
+     "第一项在 $\\Delta\\mathbf{k}=\\mathbf{G}_{hkl}$ 处给出尖锐的劳厄峰；最后的积分即原子形状因子 $f_j(\\mathbf{G})$；中间对基元的求和即为几何结构因子 $S_{\\mathbf{G}}=\\sum_j f_j e^{-i\\mathbf{G}\\cdot\\mathbf{r}_j}$。",
+     "将 $\\mathbf{G}=h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3$ 与 $\\mathbf{r}_j=u_j\\mathbf{a}_1+v_j\\mathbf{a}_2+w_j\\mathbf{a}_3$ 代入点积，利用 $\\mathbf{a}_m\\cdot\\mathbf{b}_n=2\\pi\\delta_{mn}$ 得 $\\mathbf{G}\\cdot\\mathbf{r}_j=2\\pi(hu_j+kv_j+lw_j)$。",
+     "以 FCC 惯用晶胞为例，代入 $(0,0,0),(\\frac{1}{2},\\frac{1}{2},0),(\\frac{1}{2},0,\\frac{1}{2}),(0,\\frac{1}{2},\\frac{1}{2})$，得 $S_{\\text{FCC}}=f[1+e^{-i\\pi(h+k)}+e^{-i\\pi(k+l)}+e^{-i\\pi(h+l)}]$：全奇或全偶时四项全为 $+1$ 得 $4f$，奇偶混杂时恰为两正两负相消得 $0$。"
+    ],
+    "example": "比较 NaCl（$a=5.640\\text{ Å}$）与 KCl（$a=6.293\\text{ Å}$）的 $(111)$ 和 $(200)$ X射线结构因子平方比。岩盐结构是 FCC 格子加 $(0,0,0)$ 阳离子与 $(\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})$ 阴离子，故 $S_{hkl}=4(f_+ + f_-)$（全偶）与 $S_{hkl}=4(f_- - f_+)$（全奇）。步骤1（NaCl）：$(111)$ 处 $s=\\sin\\theta/\\lambda=\\sqrt{3}/(2a)=0.154\\text{ Å}^{-1}$，查表得 $f_{\\text{Na}^+}\\approx 8.9$、$f_{\\text{Cl}^-}\\approx 13.9$，故 $S_{111}=4(13.9-8.9)=20.0$，$|S_{111}|^2=400$；$(200)$ 处 $s=0.177\\text{ Å}^{-1}$，$f_{\\text{Na}^+}\\approx 8.6$、$f_{\\text{Cl}^-}\\approx 13.1$，故 $S_{200}=4(13.1+8.6)=86.8$，$|S_{200}|^2=7534$，比值 $|S_{111}|^2/|S_{200}|^2 \\approx 5.3\\%$（$(111)$ 峰较弱但清晰可测）。步骤2（KCl）：$\\text{K}^+$ 与 $\\text{Cl}^-$ 均为 $18$ 电子等电子体，在 $(111)$ 处 $f_{\\text{K}^+}\\approx 15.5$、$f_{\\text{Cl}^-}\\approx 14.5$，仅余 $S_{111}\\approx 4.0$（$|S_{111}|^2\\approx 16$），而 $|S_{200}|^2\\approx 1.30\\times 10^4$，比值骤降至约 $0.12\\%$！因此 KCl 在常规 X射线衍射中看似边长为 $a/2$ 的简单立方，而中子衍射凭借核散射长度差异（$b_{\\text{K}}=3.67\\text{ fm}$，$b_{\\text{Cl}}=9.58\\text{ fm}$）可轻松分辨 $(111)$ 峰。",
+    "numbers": "X射线前向形状因子 $f(0)=Z$（例如 C 为 $6$、Si 为 $14$、Cu 为 $29$、Au 为 $79$），在 $\\sin\\theta/\\lambda \\approx 0.5\\text{ Å}^{-1}$ 处通常衰减至 $Z$ 的 $25\\%\\text{--}45\\%$；热中子核散射长度 $|b| \\sim 2\\text{--}10\\text{ fm}$（与角度无关，$^1\\text{H}$ 为负值 $-3.74\\text{ fm}$）。",
+    "history": "1913–1915年间，布拉格父子在解析 NaCl、KCl 与金刚石衍射强度时率先发现了由基元排布导致的系统消光，并意识到 KCl 因 $\\text{K}^+$ 与 $\\text{Cl}^-$ 散射能力相近而“伪装”成简单立方。随后达尔文、康普顿与哈特里将原子电子云分布纳入傅里叶积分，建立了完整的原子形状因子与电子密度重构理论。",
+    "applications": "结构因子与消光规律是单晶与粉末衍射确定空间群、精修原子分数坐标（Rietveld 精修）乃至重构蛋白质三维电子密度图（结合相位求解技术）的核心方程。",
+    "misconceptions": [
+     "误区：FCC 晶体的 $(100)$ 反射消光，说明晶体中不存在 $(100)$ 晶面。纠正：$(100)$ 晶面真实存在，只是在 FCC 惯用晶胞中，位于 $x=a/2$ 的面心原子插在相邻 $(100)$ 面正中间，其散射波与顶角原子相位正好差 $\\pi$，发生完全相消干涉。",
+     "误区：只要用原胞（而非惯用晶胞）标定，系统消光就不存在了。纠正：改用原胞确实能消除单纯由定心平移（如 BCC/FCC）引起的消光，但晶胞内含多个基元原子（如金刚石的滑移面、螺旋轴）造成的消光依然存在。",
+     "误区：X射线衍射能直接测出结构因子 $S_{hkl}$ 本身，做一次逆傅里叶变换就能得到晶体原子坐标。纠正：探测器只能测到强度 $I \\propto |S_{hkl}|^2$，丢失了复数 $S_{hkl}$ 的相位信息——这就是晶体学著名的“相位问题”，需要借助重原子法、反常散射（MAD/SAD）或直接法求解。"
+    ],
+    "quiz": [
+     {
+      "q": "按惯用立方晶胞标定，单原子体心立方（BCC）金属中下列哪个反射必然发生系统消光？",
+      "options": [
+       "$(110)$",
+       "$(200)$",
+       "$(111)$",
+       "$(211)$"
+      ],
+      "answer": 2,
+      "explain": "BCC 的消光选择定则要求 $h+k+l$ 为偶数。对 $(111)$，$1+1+1=3$ 为奇数，体心原子与顶角原子散射波反相抵消，$S_{111}=0$。"
+     },
+     {
+      "q": "NaCl 与 KCl 具有完全相同的岩盐晶体结构，为什么 NaCl 的 $(111)$ X射线衍射峰清晰可见，而 KCl 的 $(111)$ 峰却几乎完全消失？",
+      "options": [
+       "KCl 在室温下会相变为简单立方结构",
+       "岩盐 $(111)$ 反射满足 $S_{111}=4(f_+-f_-)$，而 $\\text{K}^+$ 与 $\\text{Cl}^-$ 同为 $18$ 电子等电子体，$f_{\\text{K}^+}\\approx f_{\\text{Cl}^-}$ 导致近乎完全相消",
+       "钾原子核吸收了全部 $(111)$ 方向的X射线",
+       "KCl 的晶格常数太大，导致 $(111)$ 峰超出极限球"
+      ],
+      "answer": 1,
+      "explain": "岩盐结构全奇指数反射的结构因子正比于阴阳离子形状因子之差 $f_+-f_-$。$\\text{K}^+$ 与 $\\text{Cl}^-$ 电子数均为 $18$，X射线散射能力极为接近，因而 $(111)$ 峰强度骤降到几乎不可见。"
+     },
+     {
+      "q": "为什么X射线的原子形状因子 $f(G)$ 随散射角 $2\\theta$ 增大而显著下降，而热中子的核散射长度 $b$ 几乎与角度无关？",
+      "options": [
+       "X射线频率比中子高得多",
+       "中子带有自旋，能够补偿角度衰减",
+       "原子核的电磁场屏蔽了角度依赖性",
+       "原子电子云尺度与X射线波长相当，大角度下原子内部散射波发生部分相消；而原子核尺度（$\\sim 10^{-15}\\text{ m}$）远小于中子波长，可视为点散射体"
+      ],
+      "answer": 3,
+      "explain": "形状因子是散射体空间分布的傅里叶变换。电子云半径约 $1\\text{ Å}$ 与X射线波长相当，大 $G$ 时相干叠加减弱；原子核半径仅飞米量级，满足 $Gr_{\\text{nuc}}\\ll 1$，故核散射几乎各向同性。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "While the Bragg–Laue condition determines where diffraction peaks can appear, the geometrical structure factor (atomic arrangement in the cell) and atomic form factor (electron-cloud shape) govern each peak's intensity and systematic extinctions.",
+    "analogy": "Think of the Bravais lattice as rows of singers marching in lockstep so every row stays in phase (the Laue condition), while the structure factor is the harmony within each row—if two equally loud singers in the same unit cell sing $180^\\circ$ out of phase, that direction goes completely silent (systematic extinction). The analogy breaks down because real atoms are not point voices: their electron clouds span a size comparable to X-ray wavelengths (causing intra-atomic interference via the form factor), and nonspherical bonding charge or multiple scattering can make a 'silent' peak whisper faintly.",
+    "principle": [
+     "Bragg’s law and the Laue condition depend solely on the Bravais lattice and know nothing about what atoms sit inside the unit cell. In the kinematical approximation, decomposing the crystal's electron density into copies of a multi-atom basis $\\mathbf{r}_j$ repeated at lattice sites $\\mathbf{R}$ factorizes the scattered amplitude into the lattice sum times the geometrical structure factor $S_{\\mathbf{G}}$. At each allowed reciprocal lattice vector $\\mathbf{G}$, the diffracted intensity scales as $|S_{\\mathbf{G}}|^2$.",
+     "The structure factor $S_{\\mathbf{G}}=\\sum_j f_j(\\mathbf{G}) e^{-i\\mathbf{G}\\cdot\\mathbf{r}_j}$ combines two physical ingredients. First, the atomic form factor $f_j(\\mathbf{G})$ is the Fourier transform of the $j$-th atom's electron density $n_j(\\mathbf{r})$: in forward scattering ($G=0$), all electrons scatter in phase so $f_j(0)=Z_j$, whereas at larger $G=4\\pi\\sin\\theta/\\lambda$, path differences across the electron cloud cause $f_j(G)$ to roll off monotonically. By contrast, thermal neutrons scatter from nuclei ($r_{\\text{nuc}}\\sim 10^{-15}\\text{ m}\\ll\\lambda$), acting as point scatterers with an angle-independent nuclear scattering length $b_j$ that varies dramatically across isotopes and light elements (making H, Li, and O readily visible).",
+     "Second, the basis phase factors $e^{-2\\pi i(hu_j+kv_j+lw_j)}$ can cancel identically in the complex plane, creating systematic absences (extinctions). Using conventional cubic cells: BCC allows only $h+k+l$ even; FCC allows only $h,k,l$ all even or all odd; diamond (Si, Ge) adds to FCC the rule that all-even reflections must satisfy $h+k+l=4n$, forbidding $(200)$ and $(222)$; and rocksalt (NaCl, KCl) yields $4(f_++f_-)$ for all-even indices versus $4(f_--f_+)$ for all-odd indices. In the interactive animation, switching lattices (SC/BCC/FCC/Diamond/NaCl) or tuning atomic numbers $Z_1, Z_2$ (such as morphing NaCl toward isoelectronic KCl) shows the complex phasor arrows canceling head-to-tail at extinct $(hkl)$ peaks while higher-angle peaks roll off with $|f(G)|^2$.",
+     "This framework assumes the spherical independent-atom model (IAM), a static lattice, and single kinematical scattering. Three real-world effects break these idealizations: (1) covalent bonding charge along $\\langle 111\\rangle$ in Si breaks spherical symmetry, making the 'forbidden' Si $(222)$ peak weakly observable; (2) near X-ray absorption edges, anomalous dispersion makes $f=f_0+f'+if''$ complex, breaking Friedel's law ($|S_{\\mathbf{G}}|\\ne|S_{-\\mathbf{G}}|$) in non-centrosymmetric crystals and enabling absolute-structure determination; and (3) multiple scattering (Umweganregung) can excite forbidden peaks, while lattice vibrations attenuate intensities by the Debye–Waller factor $e^{-2W}$."
+    ],
+    "equations": [
+     {
+      "name": "Geometrical Structure Factor",
+      "tex": "S_{hkl} = \\sum_{j=1}^{s} f_j(\\mathbf{G}_{hkl})\\, e^{-2\\pi i (h u_j + k v_j + l w_j)}",
+      "meaning": "Coherent sum of scattered amplitudes from the $s$ basis atoms in a unit cell for reflection $(hkl)$; kinematical intensity scales as $|S_{hkl}|^2$.",
+      "vars": [
+       [
+        "S_{hkl}",
+        "geometrical structure factor for (hkl)",
+        "dimensionless (electron units)"
+       ],
+       [
+        "f_j",
+        "atomic form factor of atom j",
+        "dimensionless"
+       ],
+       [
+        "u_j,v_j,w_j",
+        "fractional coordinates of atom j in the unit cell",
+        "dimensionless"
+       ],
+       [
+        "h,k,l",
+        "Miller indices",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Atomic Form Factor (Spherical Atom)",
+      "tex": "f_j(G) = \\int n_j(\\mathbf{r}) e^{-i\\mathbf{G}\\cdot\\mathbf{r}}\\,\\mathrm{d}^3r = 4\\pi \\int_0^\\infty r^2 n_j(r) \\frac{\\sin(Gr)}{Gr}\\,\\mathrm{d}r",
+      "meaning": "Fourier transform of a spherical atomic electron density $n_j(r)$; equals $Z_j$ at $G=0$ and decays with $G=4\\pi\\sin\\theta/\\lambda$. Valid away from absorption edges in the spherical independent-atom model.",
+      "vars": [
+       [
+        "f_j(G)",
+        "X-ray atomic form factor",
+        "dimensionless"
+       ],
+       [
+        "n_j(r)",
+        "radial atomic electron number density",
+        "\\text{Å}^{-3}"
+       ],
+       [
+        "G",
+        "scattering vector magnitude 4\\pi\\sin\\theta/\\lambda",
+        "\\text{Å}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "BCC and FCC Selection Rules",
+      "tex": "S_{\\text{BCC}} = f\\left[1+(-1)^{h+k+l}\\right], \\quad S_{\\text{FCC}} = f\\left[1+(-1)^{h+k}+(-1)^{k+l}+(-1)^{h+l}\\right]",
+      "meaning": "Systematic extinction rules for monatomic conventional cubic cells: BCC requires $h+k+l$ even; FCC requires unmixed parity (all even or all odd).",
+      "vars": [
+       [
+        "S_{\\text{BCC}},\\,S_{\\text{FCC}}",
+        "BCC and FCC structure factors",
+        "dimensionless"
+       ],
+       [
+        "f",
+        "atomic form factor",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Diamond Structure Factor",
+      "tex": "S_{\\text{diamond}} = S_{\\text{FCC}} \\left[1 + e^{-i\\frac{\\pi}{2}(h+k+l)}\\right]",
+      "meaning": "FCC lattice with a two-atom basis at $(0,0,0)$ and $(\\frac{1}{4},\\frac{1}{4},\\frac{1}{4})$; forbids mixed parity and all-even indices with $h+k+l=4n+2$ such as $(200)$ and $(222)$.",
+      "vars": [
+       [
+        "S_{\\text{diamond}}",
+        "diamond-structure (Si, Ge) structure factor",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write the crystal's total electron density as a sum over all lattice vectors $\\mathbf{R}$ and basis atoms $\\mathbf{r}_j$: $n(\\mathbf{r}) = \\sum_{\\mathbf{R}}\\sum_{j=1}^s n_j(\\mathbf{r}-\\mathbf{R}-\\mathbf{r}_j)$.",
+     "In the kinematical approximation, the scattered amplitude is proportional to the Fourier transform $A(\\Delta\\mathbf{k}) \\propto \\int n(\\mathbf{r})e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}}\\,\\mathrm{d}^3r$. Substitute $\\mathbf{r}'=\\mathbf{r}-\\mathbf{R}-\\mathbf{r}_j$.",
+     "The integral separates into $A(\\Delta\\mathbf{k}) \\propto \\left(\\sum_{\\mathbf{R}} e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{R}}\\right) \\sum_{j=1}^s e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}_j} \\int n_j(\\mathbf{r}') e^{-i\\Delta\\mathbf{k}\\cdot\\mathbf{r}'}\\,\\mathrm{d}^3r'$.",
+     "The lattice sum selects $\\Delta\\mathbf{k}=\\mathbf{G}_{hkl}$, the inner integral defines the atomic form factor $f_j(\\mathbf{G})$, and the basis sum defines $S_{\\mathbf{G}}=\\sum_j f_j e^{-i\\mathbf{G}\\cdot\\mathbf{r}_j}$.",
+     "Using $\\mathbf{G}=h\\mathbf{b}_1+k\\mathbf{b}_2+l\\mathbf{b}_3$, $\\mathbf{r}_j=u_j\\mathbf{a}_1+v_j\\mathbf{a}_2+w_j\\mathbf{a}_3$, and $\\mathbf{a}_m\\cdot\\mathbf{b}_n=2\\pi\\delta_{mn}$ gives $\\mathbf{G}\\cdot\\mathbf{r}_j=2\\pi(hu_j+kv_j+lw_j)$.",
+     "For the conventional FCC cell with basis $(0,0,0),(\\frac{1}{2},\\frac{1}{2},0),(\\frac{1}{2},0,\\frac{1}{2}),(0,\\frac{1}{2},\\frac{1}{2})$, we get $S_{\\text{FCC}}=f[1+e^{-i\\pi(h+k)}+e^{-i\\pi(k+l)}+e^{-i\\pi(h+l)}]$, which equals $4f$ if $h,k,l$ share parity and $0$ if parity is mixed."
+    ],
+    "example": "Compare $|S_{111}|^2/|S_{200}|^2$ for X-ray diffraction from NaCl ($a=5.640\\text{ Å}$) and KCl ($a=6.293\\text{ Å}$). Both have the rocksalt structure (FCC + cation at $(0,0,0)$, anion at $(\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})$), giving $S_{hkl}=4(f_++f_-)$ for all-even indices and $4(f_--f_+)$ for all-odd. Step 1 (NaCl): At $(111)$, $s=\\sin\\theta/\\lambda=\\sqrt{3}/(2a)=0.154\\text{ Å}^{-1}$, where tabulated form factors are $f_{\\text{Na}^+}\\approx 8.9$ and $f_{\\text{Cl}^-}\\approx 13.9$, so $S_{111}=4(13.9-8.9)=20.0$ and $|S_{111}|^2=400$. At $(200)$, $s=0.177\\text{ Å}^{-1}$, $f_{\\text{Na}^+}\\approx 8.6$ and $f_{\\text{Cl}^-}\\approx 13.1$, so $S_{200}=86.8$ and $|S_{200}|^2=7534$, giving $|S_{111}|^2/|S_{200}|^2\\approx 5.3\\%$ (weak but clearly observed). Step 2 (KCl): $\\text{K}^+$ and $\\text{Cl}^-$ are isoelectronic ($18$ electrons each); at $(111)$, $f_{\\text{K}^+}\\approx 15.5$ and $f_{\\text{Cl}^-}\\approx 14.5$, yielding $S_{111}\\approx 4.0$ ($|S_{111}|^2\\approx 16$) versus $|S_{200}|^2\\approx 1.30\\times 10^4$—a ratio of only $0.12\\%$! Thus KCl mimics a simple cubic cell of side $a/2$ in routine XRD, whereas neutron diffraction readily detects $(111)$ because $b_{\\text{K}}=3.67\\text{ fm}$ and $b_{\\text{Cl}}=9.58\\text{ fm}$ differ strongly.",
+    "numbers": "Forward X-ray form factor $f(0)=Z$ (C: $6$, Si: $14$, Cu: $29$, Au: $79$), typically falling to $25\\%\\text{--}45\\%$ of $Z$ by $\\sin\\theta/\\lambda \\approx 0.5\\text{ Å}^{-1}$; thermal neutron nuclear scattering lengths $|b| \\sim 2\\text{--}10\\text{ fm}$ (angle-independent; $b=-3.74\\text{ fm}$ for $^1\\text{H}$).",
+    "history": "Between 1913 and 1915, W. H. and W. L. Bragg deduced systematic extinctions while solving NaCl, KCl, and diamond, famously noting why KCl's X-ray pattern masquerades as simple cubic. Darwin, Compton, and Hartree subsequently connected scattered intensities to the Fourier transform of atomic electron clouds, establishing the modern atomic form factor and electron-density synthesis.",
+    "applications": "Structure factors and extinction rules are essential for identifying crystal space groups, refining atomic positions (Rietveld refinement), and reconstructing 3D electron density maps from small-molecule inorganic solids to macromolecules.",
+    "misconceptions": [
+     "Misconception: Because the $(100)$ reflection is absent in FCC, the $(100)$ crystal planes do not exist. Correction: The $(100)$ planes physically exist, but face-centered atoms sit halfway between them at $x=a/2$, scattering waves exactly $\\pi$ out of phase with corner atoms so total amplitude cancels.",
+     "Misconception: Switching from a conventional cell to a primitive cell eliminates all systematic absences. Correction: A primitive cell removes lattice-centering absences (like BCC/FCC), but basis-induced extinctions from glide planes and screw axes (as in diamond or HCP) remain.",
+     "Misconception: Measuring X-ray diffraction intensities directly yields $S_{hkl}$ for a simple inverse Fourier transform into atomic positions. Correction: Detectors measure only intensity $I \\propto |S_{hkl}|^2$, losing the complex phase of $S_{hkl}$—the famous crystallographic 'phase problem' solved via direct methods, heavy atoms, or anomalous dispersion."
+    ],
+    "quiz": [
+     {
+      "q": "In conventional cubic indexing, which reflection is systematically absent (forbidden) for a monatomic BCC crystal?",
+      "options": [
+       "$(110)$",
+       "$(200)$",
+       "$(111)$",
+       "$(211)$"
+      ],
+      "answer": 2,
+      "explain": "The BCC selection rule requires $h+k+l$ to be even. For $(111)$, $1+1+1=3$ is odd, so corner and body-centered atoms scatter $180^\\circ$ out of phase ($S_{111}=0$)."
+     },
+     {
+      "q": "NaCl and KCl share the exact same rocksalt crystal structure, yet the $(111)$ X-ray peak is readily observed in NaCl while nearly invisible in KCl. Why?",
+      "options": [
+       "KCl transforms into a simple cubic lattice at room temperature",
+       "For rocksalt $(111)$, $S_{111}=4(f_+-f_-)$, and $\\text{K}^+$ and $\\text{Cl}^-$ are isoelectronic (18 electrons each) so $f_{\\text{K}^+}\\approx f_{\\text{Cl}^-}$ nearly cancels",
+       "Potassium nuclei absorb all $(111)$ X-rays",
+       "KCl's lattice constant is too large for $(111)$ to fit inside the limiting sphere"
+      ],
+      "answer": 1,
+      "explain": "All-odd reflections in rocksalt have structure factor proportional to $f_+-f_-$. Because $\\text{K}^+$ and $\\text{Cl}^-$ both have 18 electrons, their X-ray form factors are almost equal, suppressing $(111)$ intensity by orders of magnitude."
+     },
+     {
+      "q": "Why does the X-ray atomic form factor $f(G)$ decrease markedly with increasing scattering angle $2\\theta$, while the thermal-neutron nuclear scattering length $b$ stays nearly constant?",
+      "options": [
+       "X-rays have much higher frequency than neutrons",
+       "Neutron spin compensates for angular roll-off",
+       "Nuclear electric fields cancel angular dependence",
+       "Atomic electron clouds have sizes comparable to X-ray wavelengths (causing intra-atomic destructive interference at larger $G$), whereas nuclei ($\\sim 10^{-15}\\text{ m}$) act as point scatterers much smaller than neutron wavelengths"
+      ],
+      "answer": 3,
+      "explain": "A form factor is the Fourier transform of the scatterer's spatial extent. Electron clouds ($\\sim 1\\text{ Å}$) cause partial cancellation at large $G$, whereas nuclei ($\\sim 10^{-5}\\text{ Å}$) satisfy $Gr_{\\text{nuc}}\\ll 1$ and scatter isotropically."
+     }
+    ]
+   }
+  },
+  "powder_xrd": {
+   "zh": {
+    "summary": "粉末X射线衍射利用海量随机取向微晶把三维倒易点阵折叠成一维衍射谱，既可通过峰位与消光规律快速鉴定物相和晶格常数，又可通过谢乐公式从峰宽提取纳米晶粒尺寸。",
+    "analogy": "把无数面朝向完全随机的微型镜子洒在阳光下，尽管每面镜子只在特定角度反光，但只要数量足够多，总有一批镜子恰好对准布拉格角并绕光束轴对称分布，在屏幕上投出一圈圈同心光环（德拜-谢乐环）；而每面小镜子越窄，衍射光环的边缘就越模糊扩散（谢乐展宽）。这个类比的局限在于：除尺寸过小外，晶格内部的微观应变、位错、层错以及仪器本身的狭缝发散同样会让衍射峰变宽，且如果粉末颗粒并非真正随机取向（存在织构），峰强比例就会显著偏离理想值。",
+    "principle": [
+     "制备大尺寸完美单晶往往困难耗时，而大多数工程金属、陶瓷、电池电极和催化剂本来就是多晶粉末。当单色X射线（常用 Cu $K\\alpha$）照射包含数百万颗随机取向微晶的粉末样品时，在倒易空间里，每个允许的倒易格矢 $\\mathbf{G}_{hkl}$ 被所有取向平均成一个半径为 $G_{hkl}$ 的球壳；该球壳与埃瓦尔德球相交成一个圆，在实空间形成以入射束为轴、半顶角为 $2\\theta_{hkl}$ 的空心德拜-谢乐衍射锥。粉末衍射仪（如布拉格-布伦塔诺 $\\theta\\text{--}2\\theta$ 扫描）沿径向切过这些同心锥面，记录强度 $I$ 随 $2\\theta$ 变化的“物相指纹图谱”。",
+     "对立方晶系，将 $d_{hkl}=a/\\sqrt{h^2+k^2+l^2}$ 代入布拉格定律可得 $\\sin^2\\theta_{hkl}=(\\lambda^2/4a^2)(h^2+k^2+l^2)$。因此各衍射峰的 $\\sin^2\\theta$ 比值直接暴露了布拉菲格子与消光规律：简单立方（SC）依次对应 $N=1,2,3,4,5,6,8,\\dots$（缺少无法写成三数平方和的 $7$）；BCC 对应 $2,4,6,8,10,12,14,\\dots$（比值 $1:2:3:4:5:6:7$）；FCC 对应 $3,4,8,11,12,16,\\dots$（标志性的前两峰 $3:4$ 双峰）；金刚石结构则缺少 $4$ 和 $12$，对应 $3,8,11,16,19,\\dots$。峰强除正比于 $|S_{hkl}|^2$ 外，还乘上等效晶面多重性 $m_{hkl}$（例如立方晶系 $\\{111\\}$ 有 $8$ 个等价面、$\\{200\\}$ 有 $6$ 个）与洛伦兹-偏振因子。",
+     "当微晶尺寸缩小到纳米量级时，参与相干叠加的晶面数 $N=D/d_{hkl}$ 有限，衍射峰不再是无限尖锐的 $\\delta$ 函数，而是像有限缝数光栅一样出现展宽。由 $N$ 缝干涉函数可导出著名的谢乐公式 $D = K\\lambda / (\\beta \\cos\\theta)$：晶粒尺寸 $D$ 越小，衍射峰的半高全宽（FWHM）$\\beta$（必须用弧度表示！）越宽，且高角度（$\\cos\\theta$ 变小）的峰展宽更明显。在交互动画中，你可以切换 SC/BCC/FCC/金刚石结构并拖动晶格常数 $a$ 与晶粒尺寸 $D$ 滑块：增大 $a$ 会使全部衍射峰向低 $2\\theta$ 移动，而将 $D$ 从 $100\\text{ nm}$ 拖向 $5\\text{ nm}$ 时，原本尖锐的峰会迅速压低变宽，甚至令相邻的 $(311)$ 与 $(222)$ 峰重叠合并。",
+     "使用谢乐公式必须牢记其适用边界与常见陷阱：第一，实测峰宽 $\\beta_{\\text{obs}}$ 混杂了仪器展宽 $\\beta_{\\text{inst}}$（需用退火 $\\text{LaB}_6$ 或 Si 标样标定，高斯峰型下扣除公式为 $\\beta=\\sqrt{\\beta_{\\text{obs}}^2-\\beta_{\\text{inst}}^2}$）；第二，晶格微观应变 $\\varepsilon=\\Delta d/d$ 会产生与 $4\\varepsilon\\tan\\theta$ 成正比的展宽，需用威廉姆森-霍尔（Williamson–Hall）图 $\\beta\\cos\\theta = K\\lambda/D + 4\\varepsilon\\sin\\theta$ 将尺寸与应变分离；第三，谢乐公式测得的是相干衍射畴尺寸（晶粒大小），而非电镜中看到的团聚颗粒大小，且通常仅在 $D\\approx 2\\text{--}100\\text{ nm}$ 内可靠——超过约 $150\\text{ nm}$ 时物理展宽淹没于仪器分辨率中，小于约 $2\\text{ nm}$ 时峰形已退化为非晶弥散包。"
+    ],
+    "equations": [
+     {
+      "name": "立方粉末指标化方程",
+      "tex": "\\sin^2\\theta_{hkl} = \\frac{\\lambda^2}{4a^2}(h^2 + k^2 + l^2)",
+      "meaning": "由布拉格定律与立方晶面间距联立得到；相邻峰 $\\sin^2\\theta$ 之比直接判定立方点阵类型与消光规则，并精修晶格常数 $a$。",
+      "vars": [
+       [
+        "\\theta_{hkl}",
+        "(hkl) 反射的布拉格角",
+        "\\text{rad} \\text{ 或 } ^\\circ"
+       ],
+       [
+        "\\lambda",
+        "单色X射线波长",
+        "\\text{Å}"
+       ],
+       [
+        "a",
+        "立方晶格常数",
+        "\\text{Å}"
+       ],
+       [
+        "h,k,l",
+        "密勒指数",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "谢乐公式（Scherrer Equation）",
+      "tex": "D = \\frac{K\\lambda}{\\beta \\cos\\theta}",
+      "meaning": "将扣除仪器与应变后的纯尺寸展宽半高全宽 $\\beta$ 换算为相干晶粒尺寸 $D$；假定无微观应变且通常适用于 $2\\text{--}100\\text{ nm}$。",
+      "vars": [
+       [
+        "D",
+        "沿衍射矢量方向的平均相干晶粒尺寸",
+        "\\text{nm} \\text{ 或 } \\text{Å}"
+       ],
+       [
+        "K",
+        "谢乐形状因子（球形/立方微晶常取 0.89\\text{--}0.94，惯用 0.90）",
+        "无量纲"
+       ],
+       [
+        "\\lambda",
+        "X射线波长",
+        "\\text{nm} \\text{ 或 } \\text{Å}"
+       ],
+       [
+        "\\beta",
+        "扣除仪器展宽后的衍射峰半高全宽（必须为弧度！）",
+        "\\text{rad}"
+       ],
+       [
+        "\\theta",
+        "衍射峰对应的布拉格半角",
+        "\\text{rad} \\text{ 或 } ^\\circ"
+       ]
+      ]
+     },
+     {
+      "name": "粉末衍射积分强度",
+      "tex": "I_{hkl} \\propto m_{hkl}\\, |S_{hkl}|^2 \\, \\frac{1 + \\cos^2 2\\theta}{\\sin^2\\theta\\cos\\theta} \\, e^{-2W}",
+      "meaning": "理想无织构粉末的相对积分强度；包含晶面多重性 $m_{hkl}$、结构因子模平方、非偏振光洛伦兹-偏振因子及德拜-瓦勒温度因子。",
+      "vars": [
+       [
+        "m_{hkl}",
+        "\\{hkl\\} 等效晶面族多重性",
+        "无量纲"
+       ],
+       [
+        "S_{hkl}",
+        "几何结构因子",
+        "无量纲"
+       ],
+       [
+        "e^{-2W}",
+        "德拜-瓦勒热衰减因子",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "威廉姆森-霍尔关系",
+      "tex": "\\beta_{\\text{tot}} \\cos\\theta = \\frac{K\\lambda}{D} + 4\\varepsilon \\sin\\theta",
+      "meaning": "利用尺寸展宽（$\\propto 1/\\cos\\theta$）与微观应变展宽（$\\propto \\tan\\theta$）的角度依赖差异，以 $\\beta\\cos\\theta$ 对 $4\\sin\\theta$ 作线性拟合，截距得尺寸、斜率得应变（洛伦兹叠加近似）。",
+      "vars": [
+       [
+        "\\beta_{\\text{tot}}",
+        "扣除仪器展宽后的总物理半高全宽",
+        "\\text{rad}"
+       ],
+       [
+        "\\varepsilon",
+        "晶格微观应变 \\Delta d/d",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设一微晶沿 $(hkl)$ 晶面法向包含 $N$ 层间距为 $d$ 的晶面，则该方向晶粒厚度为 $D = N d$。",
+     "相邻晶面反射波的相位差为 $\\Delta\\phi = \\frac{4\\pi d}{\\lambda}\\sin\\theta$，由 $N$ 项等比级数求和得衍射强度满足劳厄干涉函数 $I(\\Delta\\phi) \\propto \\frac{\\sin^2(N\\Delta\\phi/2)}{\\sin^2(\\Delta\\phi/2)}$。",
+     "主极大位于布拉格角 $\\theta_B$（$\\Delta\\phi_0 = 2\\pi m$），两侧第一零点出现在 $\\delta(\\Delta\\phi) = \\pm\\frac{2\\pi}{N}$，对应角半宽满足 $\\frac{\\mathrm{d}(\\Delta\\phi)}{\\mathrm{d}\\theta}\\delta\\theta = \\frac{4\\pi d}{\\lambda}\\cos\\theta_B\\,\\delta\\theta = \\frac{2\\pi}{N}$。",
+     "因实验测量横坐标为 $2\\theta$，零点间半宽为 $\\delta(2\\theta) = 2\\delta\\theta = \\frac{\\lambda}{Nd\\cos\\theta_B} = \\frac{\\lambda}{D\\cos\\theta_B}$。",
+     "在主极大附近令 $x = N\\delta(\\Delta\\phi)/2$，强度轮廓近似为 $\\sin^2 x / x^2$，其半高点满足 $\\sin^2 x / x^2 = 1/2$，数值解得 $x_{1/2} \\approx 1.3916$，故半高全宽 $\\beta = \\frac{2x_{1/2}}{\\pi}\\frac{\\lambda}{D\\cos\\theta_B} \\approx \\frac{0.886\\lambda}{D\\cos\\theta_B}$。",
+     "将依赖于晶粒外形与尺寸分布的系数统一写作谢乐常数 $K$（常取 $0.90$），即得谢乐公式 $D = \\frac{K\\lambda}{\\beta\\cos\\theta}$。"
+    ],
+    "example": "用 Cu $K\\alpha$（$\\lambda = 1.5406\\text{ Å} = 0.15406\\text{ nm}$）测得一份纳米铜粉的前两个衍射峰位于 $2\\theta_1 = 43.32^\\circ$ 与 $2\\theta_2 = 50.45^\\circ$；其中第一峰实测半高全宽 $\\beta_{\\text{obs}} = 0.45^\\circ$，退火 $\\text{LaB}_6$ 标样测得仪器宽度 $\\beta_{\\text{inst}} = 0.10^\\circ$。求晶格类型、晶格常数与平均晶粒尺寸（忽略微观应变，取 $K=0.90$）。步骤1（指标化与求 $a$）：$\\sin^2\\theta_1 = \\sin^2(21.66^\\circ) = 0.1362$，$\\sin^2\\theta_2 = \\sin^2(25.225^\\circ) = 0.1816$，二者之比为 $0.1816/0.1362 = 1.333 = 4/3$，确诊为面心立方（FCC），两峰分别为 $(111)$ 与 $(200)$；由 $(200)$ 得 $a = \\lambda/\\sin\\theta_2 = 1.5406/0.4262 = 3.615\\text{ Å}$。步骤2（扣除仪器宽并转弧度）：按高斯近似，$\\beta = \\sqrt{0.45^2 - 0.10^2} = 0.4388^\\circ = 0.4388 \\times \\frac{\\pi}{180} = 0.007658\\text{ rad}$。步骤3（谢乐尺寸）：$\\cos\\theta_1 = \\cos(21.66^\\circ) = 0.9294$，代入得 $D = \\frac{0.90 \\times 0.15406\\text{ nm}}{0.007658 \\times 0.9294} = 19.5\\text{ nm}$。",
+    "numbers": "常规实验室粉末衍射仪仪器展宽 $\\beta_{\\text{inst}} \\sim 0.05^\\circ\\text{--}0.12^\\circ$；谢乐公式有效尺寸范围 $D \\approx 2\\text{--}100\\text{ nm}$；典型纳米催化剂/电池正极材料微晶尺寸 $5\\text{--}50\\text{ nm}$；全谱 Rietveld 精修晶格常数精度可达 $10^{-4}\\text{ Å}$。",
+    "history": "1916年，德拜与谢乐在哥廷根独立于赫尔（1917年）发明了多晶粉末X射线衍射法，彻底摆脱了单晶生长的限制，使几乎所有固体材料都能被快速测定晶体结构。1918年，谢乐进一步从有限晶面干涉推导出峰宽与微晶尺寸的反比关系，开创了利用衍射峰形分析纳米微结构（后来发展为 Rietveld 全谱拟合）的先河。",
+    "applications": "粉末XRD是材料科学、化学、地质与制药领域最常用的物相鉴定、多相定量分析、原位充放电/升温相变追踪以及纳米晶尺寸与残余微应变表征工具。",
+    "misconceptions": [
+     "误区：直接把以“度（$^\\circ$）”为单位的半高全宽代进谢乐公式。纠正：$\\beta$ 必须换算为弧度（$\\text{rad}$）！若误用角度值，算出的晶粒尺寸会偏小约 $57.3$ 倍（甚至比单个晶胞还小）。",
+     "误区：谢乐公式算出的 $D$ 等于扫描电镜（SEM）中看到的粉末颗粒直径。纠正：谢乐公式测得的是内部晶格连续无大角晶界的“相干散射畴（微晶）”尺寸；SEM 中一颗 $1\\text{ }\\mu\\text{m}$ 的颗粒往往由成百上千个 $20\\text{ nm}$ 微晶团聚而成。",
+     "误区：只要衍射峰很宽，就说明晶粒一定非常细小。纠正：晶格微观应变、成分不均匀、层错位错以及仪器狭缝过宽都会造成显著峰展宽，必须先扣仪器宽并用威廉姆森-霍尔图或多峰拟合区分尺寸与应变贡献。"
+    ],
+    "quiz": [
+     {
+      "q": "某立方单质粉末XRD图谱前四个衍射峰的 $\\sin^2\\theta$ 之比为 $3 : 4 : 8 : 11$，该晶体属于哪种结构？",
+      "options": [
+       "简单立方（SC）",
+       "体心立方（BCC）",
+       "面心立方（FCC）",
+       "金刚石立方"
+      ],
+      "answer": 2,
+      "explain": "FCC 仅允许全奇或全偶的 $(hkl)$，对应的 $h^2+k^2+l^2$ 序列正是 $3(111), 4(200), 8(220), 11(311)$；金刚石结构会消光 $(200)$，序列为 $3, 8, 11, 16$。"
+     },
+     {
+      "q": "在忽略微观应变与仪器展宽的理想条件下，若某纳米粉末的平均相干晶粒尺寸从 $40\\text{ nm}$ 减小到 $10\\text{ nm}$，根据谢乐公式，其某一衍射峰的半高全宽 $\\beta$ 将如何变化？",
+      "options": [
+       "增大为原来的 $4$ 倍，而峰位 $2\\theta$ 保持不变",
+       "减小为原来的 $1/4$，且峰位向高角度移动",
+       "增大为原来的 $2$ 倍，峰位向低角度移动",
+       "保持不变，仅峰高降低"
+      ],
+      "answer": 0,
+      "explain": "由谢乐公式 $\\beta = K\\lambda/(D\\cos\\theta)$，在晶格常数不变（$\\theta$ 不变）时，半高全宽 $\\beta$ 与晶粒尺寸 $D$ 成反比，故 $D$ 减为 $1/4$ 使 $\\beta$ 增为 $4$ 倍。"
+     },
+     {
+      "q": "应用谢乐公式 $D = K\\lambda / (\\beta\\cos\\theta)$ 计算晶粒尺寸时，哪种常见操作错误会导致结果凭空缩小约 $57$ 倍？",
+      "options": [
+       "把布拉格角 $\\theta$ 误代成 $2\\theta$",
+       "直接代入以度（$^\\circ$）为单位的半高全宽 $\\beta$ 而未转换为弧度（$\\text{rad}$）",
+       "把谢乐常数 $K$ 从 $0.90$ 误取为 $0.89$",
+       "没有乘以晶面多重性因子 $m_{hkl}$"
+      ],
+      "answer": 1,
+      "explain": "推导中 $\\delta(2\\theta)$ 源自微分 $\\mathrm{d}(\\sin\\theta)=\\cos\\theta\\,\\mathrm{d}\\theta$，要求角度以弧度计量；$1\\text{ rad}\\approx 57.3^\\circ$，漏掉度转弧度会使分母偏大约 $57.3$ 倍。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Powder X-ray diffraction uses millions of randomly oriented crystallites to collapse the 3D reciprocal lattice onto a 1D intensity-versus-$2\\theta$ fingerprint, enabling rapid phase identification, lattice-parameter measurement, and nanoscale crystallite sizing via the Scherrer equation.",
+    "analogy": "Scatter millions of tiny mirrors at completely random orientations in a beam of sunlight: although any single mirror reflects only at one angle, enough mirrors automatically hit the Bragg condition around the beam axis to cast concentric bright rings (Debye–Scherrer rings), and the narrower each tiny mirror is, the fuzzier each ring becomes (Scherrer broadening). The analogy breaks down because crystal microstrain, dislocations, stacking faults, and instrument optics also broaden peaks, and non-random grain alignment (preferred orientation/texture) distorts the relative ring intensities.",
+    "principle": [
+     "Growing large single crystals is often impractical, and most structural metals, ceramics, battery cathodes, and catalysts are inherently polycrystalline powders. When monochromatic X-rays (typically Cu $K\\alpha$) illuminate millions of randomly oriented microcrystallites, each allowed reciprocal lattice vector $\\mathbf{G}_{hkl}$ smears into a spherical shell of radius $G_{hkl}$ in reciprocal space. Its intersection with the Ewald sphere is a circle, projecting a hollow Debye–Scherrer cone of half-angle $2\\theta_{hkl}$ in real space. A $\\theta\\text{--}2\\theta$ (Bragg–Brentano) diffractometer slices across these cones to record a 1D intensity spectrum versus $2\\theta$ that uniquely fingerprints each crystalline phase.",
+     "For cubic crystals, combining Bragg’s law with $d_{hkl}=a/\\sqrt{h^2+k^2+l^2}$ gives $\\sin^2\\theta_{hkl}=(\\lambda^2/4a^2)(h^2+k^2+l^2)$. The ratios of $\\sin^2\\theta$ across successive peaks immediately expose the Bravais lattice and extinction rules: simple cubic yields $N=1,2,3,4,5,6,8,\\dots$ (skipping $7$, which is not a sum of three squares); BCC yields $2,4,6,8,10,12,14,\\dots$ (ratios $1:2:3:4:5:6:7$); FCC yields $3,4,8,11,12,16,\\dots$ (distinctive $3:4$ opening doublet); and diamond skips $4$ and $12$ ($3,8,11,16,19,\\dots$). Relative peak areas depend on $|S_{hkl}|^2$, the plane multiplicity $m_{hkl}$ (e.g., $8$ for $\\{111\\}$ vs. $6$ for $\\{200\\}$ in cubic crystals), the Lorentz–polarization factor, and the Debye–Waller factor.",
+     "When crystallite size shrinks to the nanometer regime, only a finite stack of $N=D/d_{hkl}$ planes interferes coherently, broadening each Bragg line just like a diffraction grating with few slits. The resulting Scherrer equation, $D = K\\lambda / (\\beta\\cos\\theta)$, relates the peak's pure full width at half maximum $\\beta$ (in radians!) inversely to the coherent domain size $D$, with broader widths at higher angles where $\\cos\\theta$ shrinks. In the interactive animation, switching between SC/BCC/FCC/Diamond lattices and adjusting lattice constant $a$ shifts all peaks in $2\\theta$, while dragging crystallite size $D$ down from $100\\text{ nm}$ to $5\\text{ nm}$ visibly flattens and broadens the sharp lines until close pairs like $(311)$ and $(222)$ merge.",
+     "Applying the Scherrer equation safely requires respecting its assumptions and limits. First, instrumental broadening $\\beta_{\\text{inst}}$ (measured with an annealed standard like $\\text{LaB}_6$ or Si) must be subtracted—e.g., $\\beta=\\sqrt{\\beta_{\\text{obs}}^2-\\beta_{\\text{inst}}^2}$ for Gaussian profiles. Second, lattice microstrain $\\varepsilon=\\Delta d/d$ adds broadening $\\beta_{\\text{strain}}=4\\varepsilon\\tan\\theta$, separated from size broadening via a Williamson–Hall plot ($\\beta\\cos\\theta$ versus $4\\sin\\theta$). Third, $D$ measures the volume-weighted coherent crystallite size, not the aggregate particle size seen in SEM, and is practically reliable for $D\\approx 2\\text{--}100\\text{ nm}$—above $\\sim 150\\text{ nm}$ size broadening vanishes beneath instrument resolution, while below $\\sim 2\\text{ nm}$ peaks blur into amorphous halos."
+    ],
+    "equations": [
+     {
+      "name": "Cubic Powder Indexing Relation",
+      "tex": "\\sin^2\\theta_{hkl} = \\frac{\\lambda^2}{4a^2}(h^2 + k^2 + l^2)",
+      "meaning": "Links peak positions directly to integer sums $N=h^2+k^2+l^2$ for cubic crystals; ratios of $\\sin^2\\theta$ identify the Bravais lattice and determine $a$.",
+      "vars": [
+       [
+        "\\theta_{hkl}",
+        "Bragg angle of (hkl) peak",
+        "\\text{rad} \\text{ or } ^\\circ"
+       ],
+       [
+        "\\lambda",
+        "monochromatic X-ray wavelength",
+        "\\text{Å}"
+       ],
+       [
+        "a",
+        "cubic lattice parameter",
+        "\\text{Å}"
+       ],
+       [
+        "h,k,l",
+        "Miller indices",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Scherrer Equation",
+      "tex": "D = \\frac{K\\lambda}{\\beta \\cos\\theta}",
+      "meaning": "Relates coherent crystallite size $D$ to pure size-broadening FWHM $\\beta$ (in radians); assumes negligible microstrain and holds roughly for $D \\approx 2\\text{--}100\\text{ nm}$.",
+      "vars": [
+       [
+        "D",
+        "mean coherent crystallite size normal to (hkl)",
+        "\\text{nm} \\text{ or } \\text{Å}"
+       ],
+       [
+        "K",
+        "Scherrer shape constant (typically 0.89\\text{--}0.94, commonly 0.90)",
+        "dimensionless"
+       ],
+       [
+        "\\lambda",
+        "X-ray wavelength",
+        "\\text{nm} \\text{ or } \\text{Å}"
+       ],
+       [
+        "\\beta",
+        "instrument-corrected peak FWHM (must be in radians)",
+        "\\text{rad}"
+       ],
+       [
+        "\\theta",
+        "Bragg angle (half of 2\\theta)",
+        "\\text{rad} \\text{ or } ^\\circ"
+       ]
+      ]
+     },
+     {
+      "name": "Powder Integrated Intensity",
+      "tex": "I_{hkl} \\propto m_{hkl}\\, |S_{hkl}|^2 \\, \\frac{1 + \\cos^2 2\\theta}{\\sin^2\\theta\\cos\\theta} \\, e^{-2W}",
+      "meaning": "Relative integrated intensity for an ideal random (texture-free) powder with an unpolarized beam, combining multiplicity, structure factor, Lorentz–polarization, and thermal damping.",
+      "vars": [
+       [
+        "m_{hkl}",
+        "multiplicity of the \\{hkl\\} plane family",
+        "dimensionless"
+       ],
+       [
+        "S_{hkl}",
+        "geometrical structure factor",
+        "dimensionless"
+       ],
+       [
+        "e^{-2W}",
+        "Debye–Waller thermal factor",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Williamson–Hall Equation",
+      "tex": "\\beta_{\\text{tot}} \\cos\\theta = \\frac{K\\lambda}{D} + 4\\varepsilon \\sin\\theta",
+      "meaning": "Separates size broadening ($\\propto 1/\\cos\\theta$) from microstrain broadening ($\\propto \\tan\\theta$) by plotting $\\beta_{\\text{tot}}\\cos\\theta$ vs. $4\\sin\\theta$ (linear/Lorentzian addition model).",
+      "vars": [
+       [
+        "\\beta_{\\text{tot}}",
+        "instrument-corrected physical peak FWHM",
+        "\\text{rad}"
+       ],
+       [
+        "\\varepsilon",
+        "lattice microstrain \\Delta d/d",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model a crystallite of thickness $D = N d$ along the $(hkl)$ normal as a stack of $N$ identical planes spaced by $d$.",
+     "The phase difference between adjacent planes is $\\Delta\\phi = \\frac{4\\pi d}{\\lambda}\\sin\\theta$, so summing the $N$-term geometric series gives the Laue interference function $I(\\Delta\\phi) \\propto \\frac{\\sin^2(N\\Delta\\phi/2)}{\\sin^2(\\Delta\\phi/2)}$.",
+     "The main Bragg peak occurs at $\\theta_B$ ($\\Delta\\phi_0 = 2\\pi m$), and the first zeros occur at $\\delta(\\Delta\\phi) = \\pm 2\\pi/N$. Differentiating $\\Delta\\phi$ gives $\\frac{4\\pi d}{\\lambda}\\cos\\theta_B\\,\\delta\\theta = \\frac{2\\pi}{N}$.",
+     "Since powder scans plot $2\\theta$, the half-width to the first zero is $\\delta(2\\theta) = 2\\delta\\theta = \\frac{\\lambda}{Nd\\cos\\theta_B} = \\frac{\\lambda}{D\\cos\\theta_B}$.",
+     "Near the peak, let $x = N\\delta(\\Delta\\phi)/2$; the profile approaches $\\sin^2 x/x^2$, which drops to $1/2$ at $x_{1/2} \\approx 1.3916$, yielding FWHM $\\beta = \\frac{2x_{1/2}}{\\pi}\\frac{\\lambda}{D\\cos\\theta_B} \\approx \\frac{0.886\\lambda}{D\\cos\\theta_B}$.",
+     "Absorbing crystallite-shape and size-distribution geometry into the Scherrer constant $K$ (commonly $0.90$) yields $D = \\frac{K\\lambda}{\\beta\\cos\\theta}$."
+    ],
+    "example": "A nanocrystalline Cu powder measured with Cu $K\\alpha$ X-rays ($\\lambda = 1.5406\\text{ Å} = 0.15406\\text{ nm}$) shows its first two peaks at $2\\theta_1 = 43.32^\\circ$ and $2\\theta_2 = 50.45^\\circ$. The first peak has observed FWHM $\\beta_{\\text{obs}} = 0.45^\\circ$, while an annealed $\\text{LaB}_6$ standard gives instrumental width $\\beta_{\\text{inst}} = 0.10^\\circ$. Find the lattice type, lattice constant, and mean crystallite size (assuming negligible strain and $K=0.90$). Step 1 (Indexing & $a$): $\\sin^2\\theta_1 = \\sin^2(21.66^\\circ) = 0.1362$ and $\\sin^2\\theta_2 = \\sin^2(25.225^\\circ) = 0.1816$; their ratio $0.1816/0.1362 = 1.333 = 4/3$ identifies FCC with $(111)$ and $(200)$. From $(200)$, $a = \\lambda/\\sin\\theta_2 = 1.5406/0.4262 = 3.615\\text{ Å}$. Step 2 (Instrumental correction & radians): Using the Gaussian correction, $\\beta = \\sqrt{0.45^2 - 0.10^2} = 0.4388^\\circ = 0.4388\\times\\frac{\\pi}{180} = 0.007658\\text{ rad}$. Step 3 (Scherrer size): With $\\cos\\theta_1 = \\cos(21.66^\\circ) = 0.9294$, $D = \\frac{0.90 \\times 0.15406\\text{ nm}}{0.007658 \\times 0.9294} = 19.5\\text{ nm}$.",
+    "numbers": "Typical laboratory diffractometer instrumental width $\\beta_{\\text{inst}} \\sim 0.05^\\circ\\text{--}0.12^\\circ$; useful Scherrer range $D \\approx 2\\text{--}100\\text{ nm}$; typical nanocatalyst/electrode crystallites $5\\text{--}50\\text{ nm}$; Rietveld lattice-parameter precision $\\sim 10^{-4}\\text{ Å}$.",
+    "history": "In 1916, Peter Debye and Paul Scherrer in Göttingen (independently of Albert Hull in 1917) invented powder X-ray diffraction, freeing crystallography from the requirement of large single crystals. In 1918, Scherrer derived the inverse relation between peak width and crystallite size, founding diffraction line-profile analysis for nanomaterials.",
+    "applications": "Powder XRD is the workhorse technique across materials science, solid-state chemistry, geology, and pharmaceuticals for phase identification, quantitative phase fractions, operando battery/thermal phase tracking, and nanocrystallite/strain characterization.",
+    "misconceptions": [
+     "Misconception: Plugging the FWHM $\\beta$ directly in degrees into the Scherrer equation. Correction: $\\beta$ must be converted to radians; using degrees underestimates $D$ by a factor of $180/\\pi \\approx 57.3$ (often giving unphysical sub-unit-cell sizes).",
+     "Misconception: The Scherrer size $D$ equals the particle diameter seen in an SEM image. Correction: Scherrer measures the coherently scattering crystalline domain size; a single $1\\text{ }\\mu\\text{m}$ SEM particle frequently consists of hundreds of $20\\text{ nm}$ crystallites.",
+     "Misconception: Broad diffraction peaks always mean tiny crystallites. Correction: Lattice microstrain, compositional gradients, stacking faults, and wide instrument slits also broaden peaks and must be separated via instrumental standards and Williamson–Hall or Rietveld analysis."
+    ],
+    "quiz": [
+     {
+      "q": "The first four peaks of a cubic element's powder XRD pattern have $\\sin^2\\theta$ values in the ratio $3 : 4 : 8 : 11$. Which crystal structure is it?",
+      "options": [
+       "Simple cubic (SC)",
+       "Body-centered cubic (BCC)",
+       "Face-centered cubic (FCC)",
+       "Diamond cubic"
+      ],
+      "answer": 2,
+      "explain": "FCC allows only unmixed parity $(hkl)$, giving $h^2+k^2+l^2 = 3(111), 4(200), 8(220), 11(311)$. Diamond would systematically forbid $(200)$, producing $3 : 8 : 11 : 16$ instead."
+     },
+     {
+      "q": "Assuming negligible microstrain and instrumental broadening, if a nanopowder's average crystallite size shrinks from $40\\text{ nm}$ to $10\\text{ nm}$, how does the FWHM $\\beta$ of a diffraction peak change according to the Scherrer equation?",
+      "options": [
+       "It increases by a factor of $4$ while the peak position $2\\theta$ stays fixed",
+       "It decreases by a factor of $4$ and shifts to higher $2\\theta$",
+       "It doubles and shifts to lower $2\\theta$",
+       "It stays unchanged while the peak height drops"
+      ],
+      "answer": 0,
+      "explain": "From $\\beta = K\\lambda/(D\\cos\\theta)$, at fixed lattice constant ($\\theta$ unchanged), FWHM is inversely proportional to $D$, so reducing $D$ by $4\\times$ broadens the peak by $4\\times$."
+     },
+     {
+      "q": "When applying the Scherrer equation $D = K\\lambda/(\\beta\\cos\\theta)$, what common mistake makes the calculated crystallite size roughly $57$ times too small?",
+      "options": [
+       "Using $2\\theta$ instead of $\\theta$ inside $\\cos\\theta$",
+       "Entering the FWHM $\\beta$ in degrees instead of converting it to radians",
+       "Using $K = 0.89$ instead of $0.90$",
+       "Omitting the plane multiplicity $m_{hkl}$"
+      ],
+      "answer": 1,
+      "explain": "The derivation differentiates $\\sin\\theta$ with respect to $\\theta$ in radians; inserting $\\beta$ in degrees inflates the denominator by $180/\\pi \\approx 57.3$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "diffraction": {
+   "zh": "X射线、热中子与高能电子的波长恰好与晶体原子间距相当，使晶体成为天然的三维衍射光栅。本专题以倒易空间为统一语言，从布拉格定律与劳厄条件、埃瓦尔德球作图出发，深入几何结构因子与系统消光规律，最终落脚到粉末衍射物相鉴定与纳米晶谢乐尺寸分析，揭示人类如何“看见”固体内部的微观原子秩序。",
+   "en": "Because X-rays, thermal neutrons, and high-energy electrons have wavelengths matching atomic spacings, crystals act as natural three-dimensional diffraction gratings. Using reciprocal space as a unified language, this section builds from Bragg’s law, the Laue condition, and the Ewald sphere through structure factors and systematic extinctions to powder XRD and the Scherrer equation, showing how we directly determine atomic order inside solids."
+  }
+ }
+}
