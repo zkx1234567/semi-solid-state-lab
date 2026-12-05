@@ -1,6 +1,6 @@
 # SolidLab — Solid-State Physics Lab
 
-[中文](README.md) · Sister projects: [FabPath — semiconductor processes](https://github.com/zkx1234567/semi-process-lab) · [DeviceLab — semiconductor devices](https://github.com/zkx1234567/semi-device-lab) · [BandLab — semiconductor physics](https://github.com/zkx1234567/semi-physics-lab)
+[中文](README.md) · Sister projects: [FabPath — semiconductor processes](https://github.com/zkx1234567/semi-process-lab) · [DeviceLab — semiconductor devices](https://github.com/zkx1234567/semi-device-lab) · [BandLab — semiconductor physics](https://github.com/zkx1234567/semi-physics-lab) · **Live: <https://zkx1234567.github.io/semi-solid-state-lab/>**
 
 **SolidLab** (格物) is a static, offline, interactive teaching lab for **solid-state physics**. The three sister sites cover how chips are made, why devices work, and how electrons move in semiconductors. SolidLab steps back to the foundations:
 

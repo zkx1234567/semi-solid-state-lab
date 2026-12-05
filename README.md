@@ -1,6 +1,6 @@
 # 格物 SolidLab — 固体物理实验室
 
-[English](README.en.md) · 姊妹项目：[FabPath 芯路 — 半导体工艺](https://github.com/zkx1234567/semi-process-lab) · [芯理 DeviceLab — 半导体器件](https://github.com/zkx1234567/semi-device-lab) · [能带 BandLab — 半导体物理](https://github.com/zkx1234567/semi-physics-lab)
+[English](README.en.md) · 姊妹项目：[FabPath 芯路 — 半导体工艺](https://github.com/zkx1234567/semi-process-lab) · [芯理 DeviceLab — 半导体器件](https://github.com/zkx1234567/semi-device-lab) · [能带 BandLab — 半导体物理](https://github.com/zkx1234567/semi-physics-lab) · **在线体验：<https://zkx1234567.github.io/semi-solid-state-lab/>**
 
 **格物 SolidLab** 是一个交互式**固体物理**教学实验室，纯静态，可离线使用。前面三个姊妹站分别讲芯片怎么造、器件为什么这样工作、半导体里的电子怎样运动。SolidLab 退回到更基础的问题：
 
