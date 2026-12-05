@@ -126,7 +126,7 @@
     T('weiss_ferromagnet','magnetism', 'concept', 1907, '铁磁性：外斯分子场与居里温度', 'Ferromagnetism: Weiss Mean Field & the Curie Temperature', 2, ['exchange'], ['ising', 'magnetic_domains', 'magnons']),
     T('antiferromagnetism','magnetism','concept', 1932, '反铁磁与亚铁磁：奈尔温度', 'Antiferro- & Ferrimagnetism: the Néel Temperature', 2, ['weiss_ferromagnet'], ['electron_neutron', 'mott_hubbard']),
     T('ising',            'magnetism', 'concept', 1925, '伊辛模型与相变的蒙特卡罗模拟', 'The Ising Model & Monte-Carlo Phase Transitions', 2, ['weiss_ferromagnet'], ['ferroelectricity']),
-    T('magnons',          'magnetism', 'concept', 1930, '自旋波与磁振子：布洛赫 T^{3/2} 定律', 'Spin Waves & Magnons: Bloch’s T^{3/2} Law', 3, ['weiss_ferromagnet', 'monatomic_chain'], ['inelastic_neutron']),
+    T('magnons',          'magnetism', 'concept', 1930, '自旋波与磁振子：布洛赫 T³ᐟ² 定律', 'Spin Waves & Magnons: Bloch’s T³ᐟ² Law', 3, ['weiss_ferromagnet', 'monatomic_chain'], ['inelastic_neutron']),
     T('magnetic_domains', 'magnetism', 'effect',  1907, '磁畴、畴壁与磁滞回线', 'Domains, Domain Walls & Hysteresis Loops', 2, ['weiss_ferromagnet'], ['gmr']),
     T('magnetic_resonance','magnetism','experiment',1946, '磁共振：拉莫尔进动、NMR 与 ESR', 'Magnetic Resonance: Larmor Precession, NMR & ESR', 2, ['curie_paramagnetism'], ['magnons']),
     T('gmr',              'magnetism', 'effect',  1988, '巨磁阻与自旋相关散射', 'Giant Magnetoresistance & Spin-Dependent Scattering', 3, ['magnetic_domains', 'magnetoresistance'], []),
