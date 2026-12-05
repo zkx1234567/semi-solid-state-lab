@@ -62,8 +62,8 @@
       S.e.forEach((e) => { const x = r.x + 10 + e.x * (r.w - 20), y = r.y + 30 + e.y * (r.h - 46); if (e.fl) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); } g.electron(x, y, 3.5); });
       if (sc) S.e.forEach((e, i) => { if (i % 2 === 0) { const x = r.x + 10 + e.x * (r.w - 20), y = r.y + 30 + e.y * (r.h - 46); ctx.strokeStyle = SC; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y + 0.025 * (r.h - 46), 7, 9, 0, 0, 7); ctx.stroke(); } });
       const Pp = g.plot({ x: 6, y: top + 12, w: lw, h: h - top - 18 }, { x: [0, 14], y: [0, 1.1], xl: tr('时间（示意）', 'time (schematic)'), yl: 'I / I₀', title: tr('环中的电流：正常金属衰减 e^{−tR/L}，超导持续流动', 'Current in a ring: decays as e^{−tR/L} in a normal metal, persists in a superconductor') });
-      Pp.curve(S.hist.map((p) => p[0]), S.hist.map((p) => p[1]), COL.h, 2); Pp.curve(S.hist.map((p) => p[0]), S.hist.map((p) => p[2]), SC, 2.4);
-      g.legend(70, h - 30, [[COL.h, tr('正常金属环', 'normal ring'), 'line'], [SC, sc ? tr('超导环（T < T_c）', 'superconducting ring (T < T_c)') : tr('同一环（T > T_c）', 'same ring (T > T_c)'), 'line']], lw - 80);
+      Pp.curve(S.hist.map((p) => p[0]), S.hist.map((p) => p[1]), COL.h, 2); Pp.curve(S.hist.map((p) => p[0]), S.hist.map((p) => p[2]), SC, 2.4, sc ? null : [6, 5]);
+      g.legend(Math.round(lw * 0.4), Math.round(top + 12 + (h - top - 18) * 0.42), [[COL.h, tr('正常金属环', 'normal ring'), 'line'], [SC, sc ? tr('超导环（T < T_c）', 'superconducting ring (T < T_c)') : tr('同一环（T > T_c，与正常环重合）', 'same ring (T > T_c, on top of the normal ring)'), sc ? 'line' : 'dash']], Math.round(lw * 0.58));
       const Tmax = m.Tc * 2, T = P.t * m.Tc;
       const R = (TT) => (TT < m.Tc * (1 - 0.004) ? 0 : TT < m.Tc * 1.004 ? (TT - m.Tc * 0.996) / (m.Tc * 0.008) * (0.1 + 0.002 * m.Tc) : 0.1 + (m.Tc > 30 ? 0.9 * (TT / Tmax) : 0.9 * (TT / Tmax) ** 3));
       const Q = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [0, Tmax], y: [0, 1.05], xl: 'T (K)', yl: tr('R（归一）', 'R (normalised)'), title: tr(`${m.n}：电阻在 T_c = ${m.Tc} K 处突降为零`, `${m.n}: resistance drops to zero at T_c = ${m.Tc} K`) });
@@ -107,7 +107,7 @@
       g.text(sc ? 'T < T_c' : 'T > T_c', cx, cy, { align: 'center', bold: true, color: sc ? SC : COL.dim });
       steps.forEach((s, i) => g.text(s, r.x + 14 + i * (r.w - 20) / 3, r.y + r.h - 18, { size: 12, bold: i === ph, color: i === ph ? COL.ef : COL.dim }));
       const x2 = lw + 12, ww = w - x2 - 6, hh = (h - 18) / 2;
-      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 1.5], y: [-1.1, 0.1], xl: 'H / H_c', yl: 'M / H_c', title: tr('第一类超导体：M = −H（完全抗磁，χ = −1）', 'Type-I superconductor: M = −H (perfect diamagnet, χ = −1)') });
+      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 1.5], y: [-1.1, 0.1], xl: 'H / H_c', yl: 'M / H_c', title: tr('第一类超导体：M = −H（完全抗磁，χ = −1；设退磁因子 N = 0，即沿场的长柱）', 'Type-I superconductor: M = −H (perfect diamagnet, χ = −1; demagnetising factor N = 0, a long cylinder along H)') });
       Pp.fn((H) => (H < 1 ? -H : 0), SC, 2.4, null, 600); Pp.vline(1, COL.dim, [3, 3], 'H_c');
       const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0, 1], y: [0, 1.05], xl: 'T / T_c', yl: 'H_c / H_c(0)', title: tr('临界磁场 H_c(T) ≈ H_c(0)[1 − (T/T_c)²]', 'Critical field H_c(T) ≈ H_c(0)[1 − (T/T_c)²]') });
       Q.fn((t) => 1 - t * t, COL.a3, 2.2); Q.label(0.1, 0.4, tr('超导态', 'superconducting'), SC); Q.label(0.65, 0.85, tr('正常态', 'normal'), COL.dim);
@@ -173,13 +173,13 @@
       const Pp = g.plot({ x: 6, y: top + 12, w: lw, h: h - top - 18 }, { x: [0, 1.1], y: [0, 1.1], xl: 'T/T_c', yl: 'Δ(T)/Δ(0)', title: tr('BCS 能隙方程的解：Δ(0) = 1.764 k_BT_c', 'Solution of the BCS gap equation: Δ(0) = 1.764 k_BT_c') });
       Pp.curve(M.ts, M.ds, SC, 2.4); Pp.dot(P.t, M.D / D0, COL.ef, 6);
       Pp.fn((t) => (t < 1 ? 1.74 * Math.sqrt(1 - t) : NaN), COL.dim, 1, [4, 3]); Pp.label(0.55, 0.15, tr('虚线：T_c 附近 Δ ≈ 3.06k_BT_c√(1−T/T_c)', 'dashed: near T_c, Δ ≈ 3.06k_BT_c√(1−T/T_c)'), COL.dim, { size: 10 });
-      const D = Math.max(M.D, 1e-3), Q = g.plot({ x: lw + 12, y: top + 12, w: w - lw - 18, h: h - top - 18 }, { x: [-4, 4], y: [0, 4], xl: 'E − E_F (k_BT_c)', yl: 'N_s(E)/N(0)', title: tr('准粒子态密度 N_s = |E|/√(E² − Δ²)：能隙内没有态', 'Quasiparticle DOS N_s = |E|/√(E² − Δ²): no states inside the gap') });
+      const D = Math.max(M.D, 1e-3), Q = g.plot({ x: lw + 12, y: top + 12, w: w - lw - 18, h: h - top - 18 }, { x: [-4, 4], y: [0, 4], xl: 'E − E_F (k_BT_c)', yl: 'N_s(E)/N(0)', title: tr('准粒子态密度 N_s = |E|/√(E² − Δ²)：理想情况下能隙内没有态（图中加了小的 Dynes 展宽）', 'Quasiparticle DOS N_s = |E|/√(E² − Δ²): ideally no states in the gap (small Dynes broadening drawn)') });
       Q.fn((E) => (M.D > 1e-3 ? Ns(E, D, 0.01) : 1), SC, 2.2, null, 800); Q.hline(1, COL.dim, [4, 3], tr('正常态', 'normal'));
       if (M.D > 1e-3) { Q.vline(-D, COL.dim, [2, 2]); Q.vline(D, COL.dim, [2, 2], `±Δ = ±${D.toFixed(2)}`); }
     },
     caption(P, M) {
-      return [`费米面附近两个动量、自旋相反的电子（k↑, −k↓）通过交换声子获得净吸引；库珀（1956）证明再弱的吸引都能让它们束缚成对。BCS（1957）把所有电子一起配对成相干基态，单准粒子激发的能隙为 Δ，等粒子数的破对过程需至少 2Δ。当前 T = ${P.t}T_c：Δ = ${M.D.toFixed(3)} k_BT_c。由于配对靠晶格振动，T_c ∝ ω_D ∝ M^{−1/2}——同位素效应（汞，1950）正是声子机制的证据。库珀对尺寸 ξ₀ ≈ ħv_F/πΔ 可达数百纳米，远大于电子间距。`,
-        `Two electrons near the Fermi surface with opposite momenta and spins (k↑, −k↓) attract via phonon exchange; Cooper (1956) showed that any attraction, however weak, binds them. BCS (1957) paired all electrons into one coherent ground state; a single quasiparticle has gap Δ, while breaking a pair at fixed particle number costs at least 2Δ. At T = ${P.t}T_c: Δ = ${M.D.toFixed(3)} k_BT_c. Because pairing comes from lattice vibrations, T_c ∝ ω_D ∝ M^{−1/2} — the isotope effect (mercury, 1950) is the smoking gun for the phonon mechanism. A Cooper pair’s size ξ₀ ≈ ħv_F/πΔ can be hundreds of nm, far larger than the electron spacing.`];
+      return [`费米面附近两个动量、自旋相反的电子（k↑, −k↓）通过交换声子获得净吸引；库珀（1956）证明再弱的吸引都能让它们束缚成对。BCS（1957）把所有电子一起配对成相干基态，单准粒子激发的能隙为 Δ，等粒子数的破对过程需至少 2Δ。当前 T = ${P.t}T_c：Δ = ${M.D.toFixed(3)} k_BT_c。由于配对靠晶格振动，T_c ∝ ω_D ∝ M^{−1/2}——同位素效应（汞，1950）正是声子机制的证据。库珀对尺寸 ξ₀ ≈ ħv_F/πΔ 可达数百纳米，远大于电子间距。以上 Δ(T)、2Δ/k_BT_c ≈ 3.53 和同位素指数 1/2 都是常规弱耦合 BCS 的结果；强耦合（如 Pb、Hg）和非常规超导体会偏离。`,
+        `Two electrons near the Fermi surface with opposite momenta and spins (k↑, −k↓) attract via phonon exchange; Cooper (1956) showed that any attraction, however weak, binds them. BCS (1957) paired all electrons into one coherent ground state; a single quasiparticle has gap Δ, while breaking a pair at fixed particle number costs at least 2Δ. At T = ${P.t}T_c: Δ = ${M.D.toFixed(3)} k_BT_c. Because pairing comes from lattice vibrations, T_c ∝ ω_D ∝ M^{−1/2} — the isotope effect (mercury, 1950) is the smoking gun for the phonon mechanism. A Cooper pair’s size ξ₀ ≈ ħv_F/πΔ can be hundreds of nm, far larger than the electron spacing. Δ(T), 2Δ/k_BT_c ≈ 3.53 and the isotope exponent 1/2 above are conventional weak-coupling BCS results; strong-coupling (e.g. Pb, Hg) and unconventional superconductors deviate.`];
     },
   });
 
@@ -227,8 +227,8 @@
       Q.curve(M.vs, M.gs, COL.a2, 2.2); Q.hline(1, COL.dim, [4, 3]);
     },
     caption(P, M) {
-      return [`${P.kind === 'nis' ? 'N–I–S 结' : 'S–I–S 结'}，T = ${P.t}T_c，Δ(T) = ${M.Dt.toFixed(3)} Δ(0)。电子穿过几纳米的氧化层，隧穿电流 I ∝ ∫N₁(E − eV)N₂(E)[f(E − eV) − f(E)]dE。${P.kind === 'nis' ? '超导一侧费米能附近 ±Δ 内没有态，所以偏压小于 Δ/e 几乎不导电，dI/dV 直接画出了 BCS 态密度——这是能隙存在最直接的证据。' : '两侧都有能隙，电流在 eV = 2Δ 处突然出现（拆开一个库珀对的代价）。'}`,
-        `${P.kind === 'nis' ? 'N–I–S junction' : 'S–I–S junction'}, T = ${P.t}T_c, Δ(T) = ${M.Dt.toFixed(3)} Δ(0). Electrons tunnel through a few-nm oxide: I ∝ ∫N₁(E − eV)N₂(E)[f(E − eV) − f(E)]dE. ${P.kind === 'nis' ? 'The superconductor has no states within ±Δ of E_F, so below Δ/e almost no current flows and dI/dV traces the BCS density of states — the most direct proof of the gap.' : 'Both sides are gapped, so current switches on abruptly at eV = 2Δ (the cost of breaking one Cooper pair).'}`];
+      return [`${P.kind === 'nis' ? 'N–I–S 结' : 'S–I–S 结'}，T = ${P.t}T_c，Δ(T) = ${M.Dt.toFixed(3)} Δ(0)。电子穿过几纳米的氧化层，隧穿电流 I ∝ ∫N₁(E − eV)N₂(E)[f(E − eV) − f(E)]dE。${P.kind === 'nis' ? '超导一侧费米能附近 ±Δ 内没有态，所以在低温（k_BT ≪ Δ）下偏压小于 Δ/e 几乎不导电（接近 T_c 时热激发的准粒子会带来可观的能隙内电流），dI/dV 直接画出了 BCS 态密度——这是能隙存在最直接的证据。' : '两侧都有能隙，电流在 eV = 2Δ 处突然出现（拆开一个库珀对的代价）。'}`,
+        `${P.kind === 'nis' ? 'N–I–S junction' : 'S–I–S junction'}, T = ${P.t}T_c, Δ(T) = ${M.Dt.toFixed(3)} Δ(0). Electrons tunnel through a few-nm oxide: I ∝ ∫N₁(E − eV)N₂(E)[f(E − eV) − f(E)]dE. ${P.kind === 'nis' ? 'The superconductor has no states within ±Δ of E_F, so at low temperature (k_BT ≪ Δ) almost no current flows below Δ/e (near T_c, thermally excited quasiparticles carry appreciable sub-gap current), and dI/dV traces the BCS density of states — the most direct proof of the gap.' : 'Both sides are gapped, so current switches on abruptly at eV = 2Δ (the cost of breaking one Cooper pair).'}`];
     },
   });
 
@@ -294,12 +294,28 @@
       R.fn((I) => (I > M.ic ? Math.sqrt(I * I - M.ic * M.ic) : 0), COL.a3, 2.4, null, 400); R.fn((I) => I, COL.dim, 1, [4, 3]); R.dot(P.I, M.V, COL.ef, 6);
     },
     caption(P, M) {
-      return [`约瑟夫森（1962）预言：两块超导体隔着 ~1 nm 绝缘层时，库珀对可以相干隧穿，超流 I = I_c sin φ 由两侧相位差 φ 决定（直流效应）；若结两端有电压，dφ/dt = 2eV/ħ，电流以 f = (2e/h)V ≈ 483.6 MHz × (V/μV) 振荡（交流效应）——约瑟夫森电压标准用它实现伏特。${P.dev === 'squid' ? `SQUID 把两个结并联：穿过环的磁通改变两结相位差，临界电流以 Φ₀ = 2×10⁻¹⁵ Wb 为周期调制，可探测 10⁻⁶Φ₀ 的磁通，用于脑磁图和超导量子比特读出。当前 I_c(Φ) = ${M.ic.toFixed(2)}×2I_c。` : ''}`,
-        `Josephson (1962) predicted that Cooper pairs tunnel coherently through a ~1 nm barrier between two superconductors: a supercurrent I = I_c sin φ set by the phase difference φ (DC effect); with a voltage across the junction, dφ/dt = 2eV/ħ and the current oscillates at f = (2e/h)V ≈ 483.6 MHz × (V/μV) (AC effect) — Josephson voltage standards use this relation to realise the volt. ${P.dev === 'squid' ? `A SQUID puts two junctions in a loop: flux through the loop shifts their phases, so the critical current is modulated with period Φ₀ = 2×10⁻¹⁵ Wb; it detects 10⁻⁶Φ₀ and is used in magnetoencephalography and qubit readout. Now I_c(Φ) = ${M.ic.toFixed(2)}×2I_c.` : ''}`];
+      return [`约瑟夫森（1962）预言：两块超导体隔着 ~1 nm 绝缘层时，库珀对可以相干隧穿，超流 I = I_c sin φ 由两侧相位差 φ 决定（直流效应）；若结两端有电压，dφ/dt = 2eV/ħ，电流以 f = (2e/h)V ≈ 483.6 MHz × (V/μV) 振荡（交流效应）——约瑟夫森电压标准用它实现伏特。${P.dev === 'squid' ? `SQUID 把两个结并联：穿过环的磁通改变两结相位差，临界电流以 Φ₀ = 2×10⁻¹⁵ Wb 为周期调制，最灵敏的器件磁通噪声可低至约 10⁻⁶Φ₀/√Hz（具体取决于器件），用于脑磁图和超导量子比特读出。当前 I_c(Φ) = ${M.ic.toFixed(2)}×2I_c。` : ''}`,
+        `Josephson (1962) predicted that Cooper pairs tunnel coherently through a ~1 nm barrier between two superconductors: a supercurrent I = I_c sin φ set by the phase difference φ (DC effect); with a voltage across the junction, dφ/dt = 2eV/ħ and the current oscillates at f = (2e/h)V ≈ 483.6 MHz × (V/μV) (AC effect) — Josephson voltage standards use this relation to realise the volt. ${P.dev === 'squid' ? `A SQUID puts two junctions in a loop: flux through the loop shifts their phases, so the critical current is modulated with period Φ₀ = 2×10⁻¹⁵ Wb; the best devices reach flux noise of about 10⁻⁶Φ₀/√Hz (device-dependent), and SQUIDs are used in magnetoencephalography and qubit readout. Now I_c(Φ) = ${M.ic.toFixed(2)}×2I_c.` : ''}`];
     },
   });
 
   /* ───── type_ii ───── */
+  // Modified Bessel K0 (Abramowitz & Stegun 9.8.5–9.8.6, |ε| < 2e-7).
+  const besselK0 = (x) => {
+    if (x <= 2) {
+      const t = (x / 3.75) ** 2, y = x * x / 4;
+      const i0 = 1 + t * (3.5156229 + t * (3.0899424 + t * (1.2067492 + t * (0.2659732 + t * (0.0360768 + t * 0.0045813)))));
+      return -Math.log(x / 2) * i0 + (-0.57721566 + y * (0.42278420 + y * (0.23069756 + y * (0.03488590 + y * (0.00262698 + y * (0.00010750 + y * 0.0000074))))));
+    }
+    const y = 2 / x;
+    return Math.exp(-x) / Math.sqrt(x) * (1.25331414 + y * (-0.07832358 + y * (0.02189568 + y * (-0.01062446 + y * (0.00587872 + y * (-0.00251540 + y * 0.00053208))))));
+  };
+  // Lower critical field from Brandt's fit to the exact GL solution, PRB 68, 054506 (2003):
+  // Hc1/Hc = (ln κ + α(κ))/(√2 κ), α = 0.49693 + exp(−0.41477 − 0.775 ln κ − 0.1303 ln²κ).
+  // It tends to London's ln κ + 0.497 at κ ≫ 1 and gives Hc1 = Hc2 = Hc at κ = 1/√2.
+  const hc1GL = (k) => { const l = Math.log(k); return Math.min(1, (l + 0.49693 + Math.exp(-0.41477 - 0.775 * l - 0.1303 * l * l)) / (Math.SQRT2 * k)); };
+  // London field of one vortex with the core cut off at ρ = √(r² + 2ξ²) (Clem-type), in units Φ0/(2πλ²).
+  const vortexB = (r, lam) => besselK0(Math.sqrt(r * r + 2) / lam) / besselK0(Math.SQRT2 / lam);
   L.define('type_ii', {
     params: [
       { k: 'b', zh: '磁感应强度 B/(μ₀H_c2)', en: 'Induction B/(μ₀H_c2)', min: 0.02, max: 0.9, step: 0.005, def: 0.12 },
@@ -316,33 +332,43 @@
       const vs = []; const a1 = [a, 0], a2 = [a / 2, a * Math.sqrt(3) / 2];
       for (let i = -3; i < W / a + 4; i++) for (let j = -3; j < Hh / (a * 0.866) + 3; j++) { const x = i * a1[0] + j * a2[0] + (S.off % a), y = j * a2[1]; const xx = ((x % (W + a)) + W + a) % (W + a) - a / 2; vs.push([xx, y]); }
       if (M.typeII) {
-        const N = 5;
-        const lam = P.kap;
+        // Field = superposed London vortices (K0 with core cut-off), cut at 5λ. When a ≪ λ the vortex
+        // fields overlap and B is almost uniform; the colour scale is stretched between the local min
+        // and max of B, and the caption prints the true modulation depth.
+        const N = 5, lam = P.kap, cut2 = (5 * lam) ** 2;
+        const cells = [];
+        let bmin = Infinity, bmax = -Infinity;
         for (let py = 0; py < r.h - 40; py += N) for (let px = 0; px < r.w - 16; px += N) {
           const X = px / sc, Y = py / sc; let psi = 1, B = 0;
-          for (const v of vs) { const d2 = (X - v[0]) ** 2 + (Y - v[1]) ** 2; if (d2 < 36) psi *= Math.tanh(Math.sqrt(d2) / Math.SQRT2) ** 2; if (d2 < (5 * lam) ** 2) B += Math.exp(-Math.sqrt(d2) / lam) / lam; }
-          const bb = clamp(B * 0.45, 0, 1);
+          for (const v of vs) { const d2 = (X - v[0]) ** 2 + (Y - v[1]) ** 2; if (d2 < 36) psi *= Math.tanh(Math.sqrt(d2) / Math.SQRT2) ** 2; if (d2 < cut2) B += vortexB(Math.sqrt(d2), lam); }
+          cells.push([px, py, psi, B]);
+          if (px > a * sc && px < r.w - 16 - a * sc && py > a * sc && py < r.h - 40 - a * sc) { bmin = Math.min(bmin, B); bmax = Math.max(bmax, B); }
+        }
+        if (!(bmax > bmin)) { bmin = 0; bmax = 1; }
+        for (const [px, py, psi, B] of cells) {
+          const bb = clamp((B - bmin) / (bmax - bmin), 0, 1);
           ctx.fillStyle = `rgb(${Math.round(30 + 200 * bb * (1 - psi * 0.3))},${Math.round(40 + 120 * psi + 60 * bb)},${Math.round(70 + 150 * psi)})`;
           ctx.fillRect(ox + px, oy + py, N + 0.5, N + 0.5);
         }
-        g.text(`a = ${a.toFixed(1)} ξ   λ = ${P.kap} ξ`, r.x + 14, r.y + r.h - 12, { color: COL.ef, size: 11 });
+        S.mod = (bmax - bmin) / bmax;
+        g.text(`a = ${a.toFixed(1)} ξ   λ = ${P.kap} ξ   ${tr('B 起伏', 'B ripple')} ${(100 * S.mod).toFixed(S.mod < 0.1 ? 1 : 0)}%`, r.x + 14, r.y + r.h - 12, { color: COL.ef, size: 11 });
         if (P.pin === 'flow') { g.arrow(r.x + r.w - 140, r.y + r.h - 12, r.x + r.w - 60, r.y + r.h - 12, COL.ef, 2); g.text(tr('洛伦兹力 J×Φ₀', 'Lorentz force J×Φ₀'), r.x + r.w - 150, r.y + r.h - 12, { align: 'right', size: 11, color: COL.ef }); }
       } else {
         for (let k = 0; k < 7; k++) { ctx.fillStyle = 'rgba(199,146,234,0.35)'; ctx.fillRect(ox + 20 + k * (r.w - 40) / 7, oy + 10, (r.w - 40) / 7 * P.b * 1.6, r.h - 60); }
       }
       const x2 = lw + 12, ww = w - x2 - 6, hh = (h - 18) / 2;
-      const Hc = 1, k = Math.max(P.kap, 0.3), Hc2 = Math.SQRT2 * k * Hc, Hc1 = k > 0.71 ? Hc * Math.log(k + 0.5) / (Math.SQRT2 * k) + 0.05 : Hc;
+      const Hc = 1, k = Math.max(P.kap, 0.3), Hc2 = Math.SQRT2 * k * Hc, Hc1 = M.typeII ? Hc * hc1GL(k) : Hc;
       const mag = (H) => { if (!M.typeII) return H < Hc ? -H : 0; if (H < Hc1) return -H; if (H > Hc2) return 0; const u = Math.log(Hc2 / H) / Math.log(Hc2 / Hc1); return -Hc1 * u ** 1.6; };
       const Hmax = Math.max(1.5, Hc2 * 1.15);
       const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, Hmax], y: [-1.05 * Math.max(Hc1, 0.3), 0.05], xl: 'H / H_c', yl: 'M / H_c', title: tr('磁化曲线（示意）：H_c1 以上涡旋进入，H_c2 处超导消失', 'Magnetisation (schematic): vortices enter above H_c1, SC dies at H_c2') });
       Pp.fn(mag, SC, 2.4, null, 500); if (M.typeII) { Pp.vline(Hc1, COL.dim, [3, 3], 'H_c1'); Pp.vline(Hc2, COL.dim, [3, 3], 'H_c2');  } else Pp.vline(Hc, COL.dim, [3, 3], 'H_c');
       const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0, 8], y: [0, 1.15], xl: 'r / ξ', yl: tr('单根涡旋截面', 'single-vortex profile'), title: tr('|ψ|² 在 ξ 内恢复，磁场在 λ 内衰减', '|ψ|² recovers within ξ; B decays within λ') });
-      Q.fn((x) => Math.tanh(x / Math.SQRT2) ** 2, SC, 2.2); Q.fn((x) => Math.exp(-x / P.kap), COL.field, 2.2, [5, 3]);
+      Q.fn((x) => Math.tanh(x / Math.SQRT2) ** 2, SC, 2.2); Q.fn((x) => vortexB(x, P.kap), COL.field, 2.2, [5, 3]);
       g.legend(x2 + 60, h - 40, [[SC, '|ψ|²', 'line'], [COL.field, 'B(r)', 'dash']], ww - 70);
     },
     caption(P, M) {
-      return [`金兹堡–朗道参数 κ = λ/ξ = ${P.kap}${M.typeII ? ' > 1/√2：第二类超导体。正常/超导界面能为负，磁通宁可分裂成最小单位 Φ₀ 的涡旋线穿过样品，排成三角格子（阿布里科索夫 1957）。' : ' < 1/√2：第一类，界面能为正，磁通要么全被排出、要么整块变正常。'}${M.typeII ? `混合态内 B/(μ₀H_c2) = ${P.b} 时，涡旋间距 a = ${M.a.toFixed(1)}ξ，a ∝ B^{−1/2}。` : ''}${!M.typeII ? '' : P.pin === 'flow' ? '电流的洛伦兹力推动涡旋运动，产生电场和耗散——超导体“失去”零电阻。' : '缺陷把涡旋钉住，电流才能无损流过；钉扎对于 NbTi 和 Nb₃Sn 等实用超导磁体很重要。'}`,
-        `Ginzburg–Landau parameter κ = λ/ξ = ${P.kap}${M.typeII ? ' > 1/√2: a type-II superconductor. The normal/SC interface energy is negative, so flux splits into vortex lines of one quantum Φ₀ each, forming a triangular lattice (Abrikosov 1957).' : ' < 1/√2: type I; the interface energy is positive, so flux is either fully expelled or the whole region turns normal.'} ${M.typeII ? ` In the mixed state at B/(μ₀H_c2) = ${P.b}, the vortex spacing is a = ${M.a.toFixed(1)}ξ, with a ∝ B^{−1/2}. ` : ''}${!M.typeII ? '' : P.pin === 'flow' ? 'The Lorentz force from the current drives the vortices, creating an electric field and dissipation — the superconductor “loses” zero resistance.' : 'Defects pin the vortices so current can flow losslessly; Pinning matters in practical NbTi and Nb₃Sn magnets.'}`];
+      return [`金兹堡–朗道参数 κ = λ/ξ = ${P.kap}${M.typeII ? ' > 1/√2：第二类超导体。正常/超导界面能为负，磁通宁可分裂成最小单位 Φ₀ 的涡旋线穿过样品，排成三角格子（阿布里科索夫 1957）。' : ' < 1/√2：第一类，界面能为正，磁通要么全被排出、要么整块变正常。'}${M.typeII ? `混合态内 B/(μ₀H_c2) = ${P.b} 时，涡旋间距 a = ${M.a.toFixed(1)}ξ，a ∝ B^{−1/2}。每根涡旋的磁场按伦敦解 K₀(r/λ) 衰减（芯部在 ξ 处截断）；a 比 λ 小得多时各涡旋磁场重叠，B 几乎均匀，图中颜色按局部最小、最大值拉伸。H_c1/H_c = ${hc1GL(P.kap).toFixed(3)}，取 Brandt（2003）对 GL 精确解的拟合，在 κ = 1/√2 处与 H_c2 = H_c 重合；H_c2/H_c = √2κ = ${(Math.SQRT2 * P.kap).toFixed(2)}。磁化曲线的形状是示意。` : ''}${!M.typeII ? '' : P.pin === 'flow' ? '电流的洛伦兹力推动涡旋运动，产生电场和耗散——超导体“失去”零电阻。' : '缺陷把涡旋钉住，电流才能无损流过；钉扎对于 NbTi 和 Nb₃Sn 等实用超导磁体很重要。'}`,
+        `Ginzburg–Landau parameter κ = λ/ξ = ${P.kap}${M.typeII ? ' > 1/√2: a type-II superconductor. The normal/SC interface energy is negative, so flux splits into vortex lines of one quantum Φ₀ each, forming a triangular lattice (Abrikosov 1957).' : ' < 1/√2: type I; the interface energy is positive, so flux is either fully expelled or the whole region turns normal.'} ${M.typeII ? ` In the mixed state at B/(μ₀H_c2) = ${P.b}, the vortex spacing is a = ${M.a.toFixed(1)}ξ, with a ∝ B^{−1/2}. Each vortex field decays as the London solution K₀(r/λ), cut off at the core size ξ; when a ≪ λ the vortex fields overlap and B is almost uniform, so the colours are stretched between the local minimum and maximum. H_c1/H_c = ${hc1GL(P.kap).toFixed(3)} from Brandt's (2003) fit to the exact GL solution, which meets H_c2 = H_c at κ = 1/√2; H_c2/H_c = √2κ = ${(Math.SQRT2 * P.kap).toFixed(2)}. The magnetisation curve's shape is schematic. ` : ''}${!M.typeII ? '' : P.pin === 'flow' ? 'The Lorentz force from the current drives the vortices, creating an electric field and dissipation — the superconductor “loses” zero resistance.' : 'Defects pin the vortices so current can flow losslessly; Pinning matters in practical NbTi and Nb₃Sn magnets.'}`];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

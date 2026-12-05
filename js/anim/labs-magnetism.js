@@ -40,7 +40,7 @@
       g.text(tr('净感应磁矩 Δμ = −e²⟨ρ²⟩B/4m（⊗，与 B 反向）', 'Net induced moment Δμ = −e²⟨ρ²⟩B/4m (⊗, opposite to B)'), r.x + r.w / 2, by, { align: 'center', color: COL.h, size: 12, bold: true });
       g.line(r.x + r.w / 2 - len, by + 18, r.x + r.w / 2 + len, by + 18, COL.h, 3);
       // bars: measured molar susceptibility (log scale)
-      const pr = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('实测摩尔磁化率 −χ_mol（10⁻⁶ cm³/mol，cgs，对数轴）', 'Measured molar susceptibility −χ_mol (10⁻⁶ cm³/mol, cgs, log axis)'));
+      const pr = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('代表性摩尔磁化率 −χ_mol（10⁻⁶ cm³/mol，cgs，对数轴）', 'Representative molar susceptibility −χ_mol (10⁻⁶ cm³/mol, cgs, log axis)'));
       const x0 = pr.x + 60, x1 = pr.x + pr.w - 60, top = pr.y + 40, rowH = (pr.h - 70) / DIA.length;
       const sx = (v) => x0 + (Math.log10(v) - 0) / (Math.log10(400) - 0) * (x1 - x0);
       [1, 10, 100].forEach((v) => { g.line(sx(v), top - 6, sx(v), pr.y + pr.h - 26, COL.grid, 1, [3, 3]); g.text(String(v), sx(v), pr.y + pr.h - 16, { align: 'center', size: 10, color: COL.dim }); });
@@ -54,15 +54,15 @@
     },
     caption(P) {
       const wl = 1.602e-19 * P.B / (2 * 9.109e-31);
-      return [`拉莫尔定理：磁场中电子轨道整体以 ω_L = eB/2m 进动，B = ${P.B} T 时 ω_L = ${sci(wl, 3)} rad/s。感应电流按楞次定律反抗 B，得 χ = −μ₀nZe²⟨r²⟩/6m（cgs：χ_mol ≈ −0.79×10⁻⁶ Z⟨r²/a₀²⟩）。由惰性气体数据可反推出电子云均方根半径约 1 a₀。铋的巨大抗磁性来自有效质量极小的载流子（朗道抗磁性 ∝ 1/m*）。`,
-        `Larmor’s theorem: in a field the electron orbits precess as a whole at ω_L = eB/2m; at B = ${P.B} T, ω_L = ${sci(wl, 3)} rad/s. The induced current opposes B (Lenz), giving χ = −μ₀nZe²⟨r²⟩/6m (cgs: χ_mol ≈ −0.79×10⁻⁶ Z⟨r²/a₀²⟩). The noble-gas data imply an rms electron-cloud radius of about 1 a₀. Bismuth’s huge diamagnetism comes from carriers with tiny effective mass (Landau diamagnetism ∝ 1/m*).`];
+      return [`B = ${P.B} T 时，轨道拉莫尔频率 ω_L = eB/2m = ${sci(wl, 3)} rad/s。束缚电子模型给出 χ = −μ₀nZe²⟨r²⟩/6m。惰性气体半径是从代表性磁化率反推的多电子有效均方根半径。铋的轨道抗磁响应涉及多条能带，也随晶向而变。`,
+        `At B = ${P.B} T, the orbital Larmor frequency ω_L = eB/2m = ${sci(wl, 3)} rad/s. The bound-electron model gives χ = −μ₀nZe²⟨r²⟩/6m. The noble-gas radii are effective multi-electron rms radii inferred from representative susceptibilities. The orbital response of bismuth involves multiple bands and depends on crystal direction.`];
     },
   });
 
   /* ───── curie_paramagnetism ───── */
-  const IONS = { s: { J: 0.5, n: tr('S = 1/2', 'S = 1/2'), c: COL.a1 }, cr: { J: 1.5, n: 'Cr³⁺ (J = 3/2)', c: COL.a4 }, fe: { J: 2.5, n: 'Fe³⁺ (J = 5/2)', c: COL.a3 }, gd: { J: 3.5, n: 'Gd³⁺ (J = 7/2)', c: COL.a2 } };
+  const IONS = { s: { J: 0.5, n: 'S = 1/2', c: COL.a1 }, cr: { J: 1.5, n: 'Cr³⁺ (J = 3/2)', c: COL.a4 }, fe: { J: 2.5, n: 'Fe³⁺ (J = 5/2)', c: COL.a3 }, gd: { J: 3.5, n: 'Gd³⁺ (J = 7/2)', c: COL.a2 } };
   L.define('curie_paramagnetism', {
-    choices: [{ k: 'ion', zh: '磁性离子（g = 2）', en: 'Magnetic ion (g = 2)', opts: [['s', 'S = 1/2', 'S = 1/2'], ['cr', 'Cr³⁺ 3/2', 'Cr³⁺ 3/2'], ['fe', 'Fe³⁺ 5/2', 'Fe³⁺ 5/2'], ['gd', 'Gd³⁺ 7/2', 'Gd³⁺ 7/2']], def: 'gd' }],
+    choices: [{ k: 'ion', zh: '磁性离子（模型取 g = 2）', en: 'Magnetic ion (model assumes g = 2)', opts: [['s', 'S = 1/2', 'S = 1/2'], ['cr', 'Cr³⁺ 3/2', 'Cr³⁺ 3/2'], ['fe', 'Fe³⁺ 5/2', 'Fe³⁺ 5/2'], ['gd', 'Gd³⁺ 7/2', 'Gd³⁺ 7/2']], def: 'gd' }],
     params: [
       { k: 'B', zh: '磁场 B', en: 'Field B', min: 0, max: 8, step: 0.05, def: 2, unit: 'T' },
       { k: 'T', zh: '温度 T', en: 'Temperature T', min: 1, max: 300, def: 4, log: true, unit: 'K' },
@@ -137,7 +137,7 @@
       g.arrow(cx + 8, Y(-sh) + 2, cx + 8, Y(sh) - 2, COL.field, 1.5, 5); g.text('2μ_B B', cx + 14, Y(0), { size: 10, color: COL.field });
       S.f.forEach((f) => { const E = 1 + sh * 0.5 - f.y * sh, xA = cx + sx * Math.sqrt(Math.max(0, E - sh)), xB = cx - sx * Math.sqrt(E + sh) * 1.0; if (sh > 0.005) g.electron(xA + (xB - xA) * f.p, Y(E) - 3 + 6 * f.y * 0, 3.2, 1 - Math.abs(f.p - 0.5)); });
       g.text(tr('只有费米面附近 ~μ_B B 的电子（金色）能翻转自旋', 'Only electrons within ~μ_B B of E_F (gold) can flip'), cx, r.y + r.h - 18, { align: 'center', color: COL.ef, size: 11 });
-      const Q = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [1, 1000], y: [1e-7, 1], logx: true, logy: true, xl: 'T (K)', yl: tr('χ（SI，无量纲）', 'χ (SI, dimensionless)'), title: tr(`${M.m.n}：泡利 χ 与“若电子是经典自由磁矩”的居里 χ`, `${M.m.n}: Pauli χ vs the Curie χ “if electrons were free classical moments”`) });
+      const Q = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [1, 1000], y: [1e-7, 1], logx: true, logy: true, xl: 'T (K)', yl: tr('χ（SI，无量纲）', 'χ (SI, dimensionless)'), title: tr(`${M.m.n}：泡利 χ 与独立自旋 ½ 磁矩的比较`, `${M.m.n}: Pauli χ vs independent spin-½ moments`) });
       Q.fn((T) => M.chiC(T), COL.h, 2, [5, 3]); Q.hline(M.chiP, COL.a1, [1, 0]);
       Q.label(2, M.chiP * 2.2, tr(`χ_P = 3nμ₀μ_B²/2E_F = ${sci(M.chiP, 2)}`, `χ_P = 3nμ₀μ_B²/2E_F = ${sci(M.chiP, 2)}`), COL.a1);
       Q.label(30, M.chiC(30) * 2.5, tr('居里 nμ₀μ_B²/k_BT', 'Curie nμ₀μ_B²/k_BT'), COL.h);
@@ -145,8 +145,8 @@
     },
     caption(P, M) {
       const ratio = M.chiP / M.chiC(300);
-      return [`泡利原理禁止费米海深处的电子翻转（目标态已占），只有能量在 E_F 附近 μ_B B 内的电子能转向，比例 ~μ_B B/E_F。所以 χ_P = μ₀μ_B²g(E_F) 几乎与温度无关。${M.m.n}（E_F = ${M.EF} eV）在室温下 χ_P 仅为经典居里值的 ${(ratio * 100).toFixed(1)}% ≈ 3k_BT/2E_F。实测值还会被电子–电子交换增强（斯托纳因子），并叠加朗道抗磁 −χ_P/3。`,
-        `The Pauli principle forbids deep Fermi-sea electrons from flipping (the target states are full); only those within μ_B B of E_F can, a fraction ~μ_B B/E_F. Hence χ_P = μ₀μ_B²g(E_F), almost independent of T. For ${M.m.n} (E_F = ${M.EF} eV) at room temperature χ_P is only ${(ratio * 100).toFixed(1)}% ≈ 3k_BT/2E_F of the classical Curie value. Measured values are further enhanced by electron–electron exchange (the Stoner factor) and offset by the Landau diamagnetism −χ_P/3.`];
+      return [`弱场下，费米面附近的电子贡献泡利磁化率 χ_P = μ₀μ_B²g(E_F)。300 K 时，${M.m.n} 的模型值是同密度独立自旋 ½ 磁矩居里值的 ${(ratio * 100).toFixed(1)}%。只有理想自由电子气的朗道抗磁项等于 −χ_P/3。实际金属还受能带和交换作用影响。`,
+        `In weak fields, electrons near the Fermi surface give χ_P = μ₀μ_B²g(E_F). At 300 K the model value for ${M.m.n} is ${(ratio * 100).toFixed(1)}% of the Curie value for independent spin-½ moments at the same density. The Landau term −χ_P/3 applies to the ideal free-electron gas. Bands and exchange also influence real metals.`];
     },
   });
 
@@ -170,14 +170,14 @@
       return { cur, ds, dU, dUc: exPair(P.d, 1, 48).U - exPair(P.d, -1, 48).U };
     },
     draw(g, S, P, M) {
-      const w = g.w, h = g.h, ctx = g.ctx, sz = Math.min(h - 60, Math.round(w * 0.36));
-      const r = g.panel(6, 6, sz + 20, h - 12, tr('|ψ(x₁, x₂)|²：两个电子坐标的联合概率', '|ψ(x₁, x₂)|²: joint probability of the two electron positions'));
-      const N = 64, c = M.cur, px = sz / N, ox = r.x + 10, oy = r.y + 26;
+      const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.36) + 20, sz = Math.min(h - 112, lw - 20);
+      const r = g.panel(6, 6, lw, h - 12, tr('|ψ(x₁, x₂)|²：两个电子坐标的联合概率', '|ψ(x₁, x₂)|²: joint probability of the two electron positions'));
+      const N = 64, c = M.cur, px = sz / N, ox = r.x + (r.w - sz) / 2, oy = r.y + 26;
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = c.rho[i * N + j] / c.max; ctx.fillStyle = `rgba(${Math.round(80 + 175 * v)},${Math.round(60 + 150 * v)},${Math.round(140 + 60 * v)},${0.15 + 0.85 * v})`; ctx.fillRect(ox + i * px, oy + (N - 1 - j) * px, px + 0.6, px + 0.6); }
       g.line(ox, oy + sz, ox + sz, oy, P.st === 't' ? COL.h : COL.ef, 1.5, [5, 4]);
       g.text('x₁', ox + sz - 8, oy + sz + 12, { color: COL.dim }); g.text('x₂', ox - 2, oy + 6, { color: COL.dim, align: 'right' });
       g.text(P.st === 't' ? tr('对角线 x₁ = x₂ 上 ψ = 0：两电子互相回避', 'ψ = 0 on the diagonal x₁ = x₂: the electrons avoid each other') : tr('对角线上概率不为零：两电子可以相遇', 'Non-zero on the diagonal: the electrons can meet'), r.x + r.w / 2, oy + sz + 30, { align: 'center', size: 11, color: P.st === 't' ? COL.h : COL.ef, maxW: r.w - 20 });
-      g.text(tr(`⟨e²/r₁₂⟩ ≈ ${c.U.toFixed(3)}（软化库仑，任意单位）`, `⟨e²/r₁₂⟩ ≈ ${c.U.toFixed(3)} (softened Coulomb, arb. units)`), r.x + r.w / 2, oy + sz + 62, { align: 'center', size: 11, color: COL.dim });
+      g.text(tr(`排斥能 ≈ ${c.U.toFixed(3)}（软化库仑，任意单位）`, `Repulsion ≈ ${c.U.toFixed(3)} (softened Coulomb, arb.)`), r.x + r.w / 2, oy + sz + 62, { align: 'center', size: 11, color: COL.dim, maxW: r.w - 20 });
       const x2 = r.x + r.w + 8, w2 = (w - x2 - 12) / 2;
       const Pp = g.plot({ x: x2, y: 6, w: w2, h: h * 0.55 }, { x: [0.3, 4], y: [0, Math.max(...M.dU) * 1.15], xl: 'd', yl: 'U_S − U_T', title: tr('库仑排斥之差：三重态总是更低', 'Repulsion difference: triplet always lower') });
       Pp.curve(M.ds, M.dU, COL.a3, 2.2); Pp.dot(P.d, M.dUc, COL.ef, 6);
@@ -191,7 +191,7 @@
       const Q = g.plot({ x: x2 + w2 + 6, y: 6, w: w2, h: h - 12 }, { x: [1.2, 3.4], y: [-1, 1.2], xl: tr('原子间距 / 3d 壳层半径', 'interatomic distance / 3d-shell radius'), yl: 'J', zeroY: true, title: tr('贝特–斯莱特曲线（定性）', 'Bethe–Slater curve (qualitative)') });
       const bs = (x) => 9 * (x - 1.5) * Math.exp(-Math.abs(x - 1.5) / 0.3);
       Q.fn(bs, COL.a2, 2);
-      [['Mn', 1.47], ['Fe', 1.63], ['Co', 1.82], ['Ni', 1.97], ['Gd', 3.1]].forEach(([n, x]) => { Q.dot(x, bs(x), bs(x) > 0 ? COL.a1 : COL.h, 5); Q.label(x, bs(x) + 0.13, n, COL.text, { align: 'center', bold: true }); });
+      [['Mn', 1.47], ['Fe', 1.63], ['Co', 1.82], ['Ni', 1.97]].forEach(([n, x]) => { Q.dot(x, bs(x), bs(x) > 0 ? COL.a1 : COL.h, 5); Q.label(x, bs(x) + 0.13, n, COL.text, { align: 'center', bold: true }); });
     },
     caption(P, M) {
       return [`泡利原理要求总波函数交换反对称：自旋平行（三重态）⇒ 空间部分反对称，x₁ = x₂ 处为零，两电子平均距离更大，库仑排斥小 ${M.dUc.toFixed(3)}（d = ${P.d}）。这是纯量子效应：磁有序的能量来自静电，而非磁偶极（后者弱约千倍）。原子内这使三重态更低（洪德规则）；H₂ 中两个核的吸引让成键单重态更低，J < 0。`,
@@ -200,19 +200,35 @@
   });
 
   /* ───── weiss_ferromagnet ───── */
-  const solveM = (t, hh, m0) => {
-    if (m0 === 1) return root.SolidPhys.mag.weiss({ J: 0.5, Tc: 1, T: t, B_T: hh / MUB_K }).m;
-    let m = m0 == null ? 1 : m0; for (let i = 0; i < 400; i++) m = Math.tanh((m + hh) / t); return m;
-  };
+  const solveM = (t, hh) => root.SolidPhys.mag.weiss({ J: 0.5, Tc: 1, T: t, B_T: hh / MUB_K }).m;
+  function weissBranches(t, h) {
+    // t·atanh(m) − m − h is monotone between its stationary points.
+    const turn = Math.sqrt(Math.max(0, 1 - t)), bounds = t < 1 ? [-1, -turn, turn, 1] : [-1, 1];
+    const residual = (m) => t * Math.atanh(m) - m - h;
+    const roots = [];
+    for (let i = 1; i < bounds.length; i++) {
+      let lo = bounds[i - 1], hi = bounds[i], fLo = residual(lo), fHi = residual(hi);
+      if (Math.abs(fHi) < 1e-14) roots.push(hi);
+      if (Math.abs(fLo) < 1e-14 || Math.abs(fHi) < 1e-14 || Math.sign(fLo) === Math.sign(fHi)) continue;
+      for (let j = 0; j < 55; j++) {
+        const mid = (lo + hi) / 2, f = residual(mid);
+        if (f === 0) { lo = hi = mid; break; }
+        if (Math.sign(f) === Math.sign(fLo)) lo = mid;
+        else hi = mid;
+      }
+      roots.push((lo + hi) / 2);
+    }
+    return roots;
+  }
   L.define('weiss_ferromagnet', {
     params: [
       { k: 't', zh: '约化温度 T/T_C', en: 'Reduced temperature T/T_C', min: 0.05, max: 2, step: 0.01, def: 0.8 },
       { k: 'h', zh: '外场 μB/k_BT_C', en: 'Applied field μB/k_BT_C', min: 0, max: 0.3, step: 0.005, def: 0 },
     ],
     model(P) {
-      const m = solveM(P.t, P.h, 1), ts = [], ms = [], chi = [];
-      for (let i = 1; i <= 200; i++) { const t = i * 2 / 200; ts.push(t); ms.push(solveM(t, P.h, 1)); const mT = ms[ms.length - 1]; chi.push(t >= 1 ? t / (1 - mT * mT) - 1 : null); }
-      return { m, ts, ms, chi };
+      const roots = weissBranches(P.t, P.h), m = roots[roots.length - 1], ts = [], ms = [], chi = [];
+      for (let i = 1; i <= 200; i++) { const t = i * 2 / 200; ts.push(t); ms.push(solveM(t, P.h)); const mT = ms[ms.length - 1]; chi.push(t >= 1 ? t / (1 - mT * mT) - 1 : null); }
+      return { m, ts, ms, chi, roots };
     },
     init(S) { S.s = []; for (let i = 0; i < 96; i++) S.s.push({ u: S.R() < 0.5 ? 1 : -1, a: 0 }); },
     step(S, dt, P, M) { const pu = (1 + M.m) / 2; S.s.forEach((s) => { if (S.R() < dt * 4) s.u = S.R() < pu ? 1 : -1; s.a += (s.u > 0 ? 0 : Math.PI) - s.a > 0 ? Math.min(dt * 12, (s.u > 0 ? 0 : Math.PI) - s.a) : Math.max(-dt * 12, (s.u > 0 ? 0 : Math.PI) - s.a); }); },
@@ -220,9 +236,10 @@
       const w = g.w, h = g.h, a = Math.round(w * 0.3), b = Math.round(w * 0.33);
       const Pp = g.plot({ x: 6, y: 6, w: a, h: h - 12 }, { x: [-1.3, 1.3], y: [-1.3, 1.3], xl: 'm', yl: 'y', zeroY: true, title: tr('图解自洽方程 m = tanh[(m + h)T_C/T]', 'Graphical solution of m = tanh[(m + h)T_C/T]') });
       Pp.fn((m) => m, COL.dim, 1.5, [4, 3]); Pp.fn((m) => Math.tanh((m + P.h) / P.t), COL.a2, 2.2);
-      const sols = []; for (const m0 of [1, -1, 0.001]) { const m = solveM(P.t, P.h, m0); if (Math.abs(m - Math.tanh((m + P.h) / P.t)) < 1e-6 && !sols.some((s) => Math.abs(s - m) < 1e-3)) sols.push(m); }
-      if (P.h === 0 && P.t < 1) sols.push(0);
-      sols.forEach((m) => Pp.dot(m, m, Math.abs(m) < 1e-3 && P.t < 1 ? COL.h : COL.ef, 5));
+      M.roots.forEach((m) => {
+        const slope = (1 - m * m) / P.t;
+        Pp.dot(m, m, slope > 1 + 1e-9 ? COL.h : Math.abs(slope - 1) <= 1e-9 ? COL.dim : m === M.m || P.h === 0 ? COL.ef : COL.a4, 5);
+      });
       Pp.label(-1.2, 1.1, P.h > 0 ? tr('外场打破 ±m 对称性', 'Applied field breaks the ±m symmetry') : P.t < 1 ? tr('T < T_C：斜率 T_C/T > 1，出现非零解', 'T < T_C: slope T_C/T > 1, non-zero roots') : tr('T ≥ T_C：只有 m = 0', 'T ≥ T_C: only m = 0'), COL.text, { size: 11 });
       const r = g.panel(a + 12, 6, b, h - 12, tr('自旋：每个都感受到邻居的“分子场” λM', 'Spins: each feels the neighbours’ “molecular field” λM'));
       const cols = 12, rows = 8, cw = (r.w - 20) / cols, ch = (r.h - 70) / rows;
@@ -234,25 +251,25 @@
     },
     caption(P, M) {
       return [`外斯假设每个磁矩感到正比于平均磁化的内场 B_E = λM。自洽解：T < T_C 时即使 B = 0 也有 m ≠ 0（自发磁化），近 T_C 处 m ∝ (1 − T/T_C)^{1/2}；零场线性响应在 T > T_C 时为 χ = C/(T − T_C)。铁的 T_C = 1043 K 对应 B_E ≈ k_BT_C/μ_B ≈ 1500 T——远超磁偶极场，只有量子交换作用（J）能提供。当前 m = ${M.m.toFixed(3)}。`,
-        `Weiss assumed each moment feels an internal field B_E = λM proportional to the mean magnetisation. Self-consistently, below T_C m ≠ 0 even at B = 0 (spontaneous magnetisation), with m ∝ (1 − T/T_C)^{1/2} near T_C; above T_C, the zero-field linear response is χ = C/(T − T_C). Iron’s T_C = 1043 K implies B_E ≈ k_BT_C/μ_B ≈ 1500 T — far beyond any dipolar field; only quantum exchange (J) can supply it. Current m = ${M.m.toFixed(3)}.`];
+        `Weiss assumed each moment feels an internal field B_E = λM proportional to the mean magnetisation. Self-consistently, below T_C m ≠ 0 even at B = 0 (spontaneous magnetisation), with m ∝ (1 − T/T_C)^{1/2} near T_C; above T_C, the zero-field linear response is χ = C/(T − T_C). Iron’s T_C = 1043 K implies B_E ≈ k_BT_C/μ_B ≈ 1500 T — far beyond any dipolar field; only quantum exchange (J) can supply it. Current m = ${M.m.toFixed(3)}.`].map((s, i) => s + [' 交点颜色：黄为平衡，蓝为亚稳，红为不稳定，灰为斜率等于 1。', ' Root markers: yellow for equilibrium, blue for metastability, red for instability and grey for unit slope.'][i]);
     },
   });
 
   /* ───── antiferromagnetism / ferrimagnetism ───── */
   L.define('antiferromagnetism', {
     choices: [{ k: 'type', zh: '类型', en: 'Type', opts: [['afm', '反铁磁 μ_A = μ_B', 'Antiferromagnet μ_A = μ_B'], ['ferri', '亚铁磁 μ_A = 2μ_B', 'Ferrimagnet μ_A = 2μ_B']], def: 'afm' }],
-    params: [{ k: 't', zh: '约化温度 T/T_N', en: 'Reduced temperature T/T_N', min: 0.05, max: 2.5, step: 0.01, def: 0.6 }],
+    params: [{ k: 't', zh: '约化温度 T/T_N 或 T/T_C', en: 'Reduced temperature T/T_N or T/T_C', min: 0.05, max: 2.5, step: 0.01, def: 0.6 }],
     model(P) {
       const a = 1, b = P.type === 'afm' ? 1 : 0.5;
       const ts = [], mag = [], ichi = [], chiPar = [];
       const chiOf = (t) => {
-        const m = solveM(t, 0, 1), d = 1 - m * m;
+        const m = solveM(t, 0), d = 1 - m * m;
         if (a === b) return d / (t + d);
         const v = d / (t + d), w = t === 1 ? 0 : d / (t - d);
         return (a + b) ** 2 * v / 4 + (a - b) ** 2 * w / 4;
       };
-      for (let i = 1; i <= 120; i++) { const t = i * 2.5 / 120; ts.push(t); const m = solveM(t, 0, 1); mag.push(Math.abs(a - b) * m / (a + b)); const c = chiOf(t); ichi.push(t === 1 && a !== b ? 0 : c > 0 ? 1 / c : null); chiPar.push(c); }
-      const A = solveM(P.t, 0, 1), B = -A;
+      for (let i = 1; i <= 120; i++) { const t = i * 2.5 / 120; ts.push(t); const m = solveM(t, 0); mag.push(Math.abs(a - b) * m / (a + b)); const c = chiOf(t); ichi.push(t === 1 && a !== b ? 0 : c > 0 ? 1 / c : null); chiPar.push(c); }
+      const A = solveM(P.t, 0), B = -A;
       return { a, b, A, B, ts, mag, ichi, chiPar, net: (a * A + b * B) / (a + b) };
     },
     init(S) { S.s = []; for (let i = 0; i < 80; i++) S.s.push(1); },
@@ -264,18 +281,19 @@
       S.s.forEach((v, i) => { const isA = (i % 10 + Math.floor(i / 10)) % 2 === 0, l = ch * 0.62 * (isA ? M.a : M.b); spin(g, r.x + 10 + (i % 10 + 0.5) * cw, r.y + 30 + (Math.floor(i / 10) + 0.5) * ch, l, v > 0 ? 0 : Math.PI, isA ? (v > 0 ? UP : DN) : (v > 0 ? '#b9785a' : '#4a7fb0'), isA ? 2.2 : 1.6); });
       g.text(`m_A = ${M.A.toFixed(2)}   m_B = ${M.B.toFixed(2)}   ${tr('净磁化', 'net M')} = ${M.net.toFixed(2)}`, r.x + r.w / 2, r.y + r.h - 26, { align: 'center', color: COL.ef, bold: true });
       const x2 = lw + 12, ww = w - x2 - 6, hh = (h - 18) / 2;
-      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 2.5], y: [0, 1.1], xl: 'T/T_N', yl: P.type === 'afm' ? '|m_A|' : 'M_net', title: P.type === 'afm' ? tr('子晶格磁化：T_N 以下有序，但总磁化为零', 'Sublattice order below T_N, yet zero net moment') : tr('亚铁磁：两子晶格磁矩不等 → 净自发磁化', 'Ferrimagnet: unequal sublattice moments → net spontaneous moment') });
-      Pp.curve(M.ts, P.type === 'afm' ? M.ts.map((t) => Math.abs(solveM(t, 0, 1))) : M.mag, COL.a1, 2.2); Pp.vline(1, COL.dim, [3, 3], P.type === 'afm' ? 'T_N' : 'T_C'); Pp.dot(P.t, P.type === 'afm' ? Math.abs(M.A) : Math.abs(M.net), COL.ef, 6);
+      const tc = P.type === 'afm' ? 'T_N' : 'T_C';
+      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 2.5], y: [0, 1.1], xl: `T/${tc}`, yl: P.type === 'afm' ? '|m_A|' : 'M_net', title: P.type === 'afm' ? tr('子晶格磁化：T_N 以下有序，但总磁化为零', 'Sublattice order below T_N, yet zero net moment') : tr('亚铁磁：两子晶格磁矩不等 → 净自发磁化', 'Ferrimagnet: unequal sublattice moments → net spontaneous moment') });
+      Pp.curve(M.ts, P.type === 'afm' ? M.ts.map((t) => Math.abs(solveM(t, 0))) : M.mag, COL.a1, 2.2); Pp.vline(1, COL.dim, [3, 3], tc); Pp.dot(P.t, P.type === 'afm' ? Math.abs(M.A) : Math.abs(M.net), COL.ef, 6);
       const ymax = P.type === 'afm' ? 4 : 5;
-      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0, 2.5], y: [P.type === 'afm' ? 0 : -1, ymax], xl: 'T/T_N', yl: '1/χ', zeroY: P.type !== 'afm', title: P.type === 'afm' ? tr('1/χ：高温居里–外斯 θ = −T_N（外推到负温度）', '1/χ: high-T Curie–Weiss with θ = −T_N (extrapolates to negative T)') : tr('1/χ：亚铁磁的双曲线，T_C 处发散', '1/χ: hyperbolic for a ferrimagnet, diverging χ at T_C') });
+      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0, 2.5], y: [P.type === 'afm' ? 0 : -1, ymax], xl: `T/${tc}`, yl: '1/χ', zeroY: P.type !== 'afm', title: P.type === 'afm' ? tr('1/χ：高温居里–外斯 θ = −T_N（外推到负温度）', '1/χ: high-T Curie–Weiss with θ = −T_N (extrapolates to negative T)') : tr('亚铁磁逆磁化率：χ 在 T_C 发散', 'Ferrimagnet: χ diverges at T_C') });
       Q.curve(M.ts.filter((_, i) => M.ichi[i] != null), M.ichi.filter((v) => v != null), COL.a3, 2.2);
       if (P.type === 'afm') { Q.fn((t) => t + 1, COL.dim, 1, [4, 3]); Q.fn((t) => Math.max(2, t + 1), COL.a4, 1.2, [6, 3]); Q.label(0.15, 2.1, '1/χ⊥', COL.a4); Q.label(0.1, 0.4, tr('χ∥ → 0（T → 0）', 'χ∥ → 0 (T → 0)'), COL.a3); }
     },
     caption(P, M) {
       if (P.type === 'afm') return [`反铁磁：两个子晶格各自有序（m_A = −m_B = ${Math.abs(M.A).toFixed(2)}），宏观磁矩为零；中子衍射可通过磁布拉格峰直接看到有序结构，Shull 与 Smart 于 1949 年报告了 MnO 的结果。高温 χ = C/(T + T_N)（C 为总居里常数），比铁磁的 C/(T − T_C) 多出“负的”θ；T_N 处 χ 出现尖峰；以下平行易轴的 χ∥ 随 T→0 消失，垂直方向 χ⊥ 保持常数。`,
         `Antiferromagnet: each sublattice orders (m_A = −m_B = ${Math.abs(M.A).toFixed(2)}) but the net moment vanishes. Neutron magnetic Bragg peaks reveal the order directly, as Shull and Smart showed for MnO in 1949. At high T, χ = C/(T + T_N), with C the total Curie constant, a “negative” θ compared with a ferromagnet’s C/(T − T_C); χ peaks at T_N; below it χ∥ along the easy axis vanishes as T → 0 while χ⊥ stays constant.`];
-      return [`亚铁磁：两个子晶格反平行，但磁矩大小不同（如磁铁矿 Fe₃O₄ 中 A 位与 B 位的铁离子），所以有净磁化 M = μ_A m_A + μ_B m_B = ${M.net.toFixed(2)}（归一化）。磁铁矿也是亚铁磁体；高电阻率的铁氧体常用于高频器件。`,
-        `Ferrimagnet: the sublattices are antiparallel but carry unequal moments (e.g. Fe ions on A and B sites in magnetite Fe₃O₄), leaving a net M = μ_A m_A + μ_B m_B = ${M.net.toFixed(2)} (normalised). Magnetite is ferrimagnetic. High-resistivity ferrites are useful in high-frequency devices.`];
+      return [`这个交换对称的亚铁磁模型取反平行子晶格和不等磁矩，得到净磁化 M = μ_A m_A + μ_B m_B = ${M.net.toFixed(2)}（归一化）。真实铁氧体可有多种交换作用，也可能在 T_C 以下出现净磁化为零的补偿点。`,
+        `This exchange-symmetric ferrimagnet model has antiparallel sublattices with unequal moments, giving net M = μ_A m_A + μ_B m_B = ${M.net.toFixed(2)} (normalised). Real ferrites can have several exchange couplings and compensation points where net M vanishes below T_C.`];
     },
   });
 
@@ -313,16 +331,15 @@
       g.text(tr(`已扫描 ${S.sw} 次（每个自旋平均尝试翻转一次 = 一次扫描）`, `${S.sw} sweeps (one sweep = one flip attempt per spin)`), r.x + 12, r.y + r.h - 12, { size: 11, color: COL.dim });
       const x2 = r.x + r.w + 6, ww = w - x2 - 6, hh = (h - 18) / 2;
       const m = S.hist.length ? S.hist[S.hist.length - 1] : 0;
-      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 300], y: [-1, 1], xl: tr('扫描（最近 300 次）', 'sweeps (last 300)'), yl: 'm', zeroY: true, title: tr('磁化随时间：临界点附近涨落最大', 'Magnetisation vs time: largest fluctuations near T_c') });
+      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 300], y: [-1, 1], xl: tr('采样点（每次更新后记录）', 'Samples (one per update)'), yl: 'm', zeroY: true, title: tr('有限晶格的磁化取样', 'Magnetisation samples on a finite lattice') });
       Pp.curve(S.hist.map((_, i) => i), S.hist, COL.a1, 1.6);
-      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0.5, 5], y: [0, 1.05], xl: 'k_BT/J', yl: '|m|', title: tr('零场精确磁化（杨振宁）与平均场', 'Exact zero-field magnetisation (Yang) vs mean field') });
-      Q.fn(onsager, COL.a2, 2.2, null, 400); Q.fn((T) => (T < 4 ? solveM(T / 4, 0, 1) : 0), COL.dim, 1.2, [4, 3]);
+      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [0.5, 5], y: [0, 1.05], xl: 'k_BT/J', yl: '|m|', title: tr('零场无限晶格：杨振宁精确解与平均场', 'Infinite lattice, zero field: Yang vs mean field') });
+      Q.fn(onsager, COL.a2, 2.2, null, 400); Q.fn((T) => (T < 4 ? solveM(T / 4, 0) : 0), COL.dim, 1.2, [4, 3]);
       Q.vline(ISING_TC, COL.a2, [3, 3], 'T_c = 2.269'); Q.vline(4, COL.dim, [3, 3], tr('平均场 4', 'MF 4')); if (P.h === 0) Q.dot(P.T, Math.abs(m), COL.ef, 6);
     },
     caption(P, S) {
-      const st = P.T < 2.15 ? ['低温：同号自旋连成大片磁畴并逐渐粗化，最终一种取向占优（对称性自发破缺）。', 'Low T: like spins form large domains that coarsen until one orientation wins (spontaneous symmetry breaking).'] : P.T < 2.4 ? ['临界点附近：所有尺度的团簇同时出现（分形，关联长度发散），磁化剧烈涨落，弛豫极慢（临界慢化）。', 'Near criticality: clusters of every size appear at once (fractal, diverging correlation length), m fluctuates wildly and relaxes very slowly (critical slowing down).'] : ['高温：只有小的短寿命团簇，⟨m⟩ = 0。', 'High T: only small, short-lived clusters; ⟨m⟩ = 0.'];
-      return [`H = −J Σ s_i s_j − h Σ s_i。每步随机挑一个自旋，若翻转降低能量就翻，否则以概率 e^{−ΔE/k_BT} 翻。${st[0]} 零场下，昂萨格（1944）给出 T_c = 2J/[k_B ln(1+√2)] = 2.269 J/k_B，杨振宁（1952）发表的自发磁化公式给出 β = 1/8；平均场（每个自旋只看平均邻居）高估为 4J/k_B。`,
-        `H = −J Σ s_i s_j − h Σ s_i. Pick a random spin; flip it if that lowers the energy, otherwise with probability e^{−ΔE/k_BT}. ${st[1]} At zero field, Onsager (1944) found T_c = 2J/[k_B ln(1+√2)] = 2.269 J/k_B; Yang’s published spontaneous magnetisation (1952) gives β = 1/8; mean field (each spin sees only the average neighbour) overestimates it as 4J/k_B.`];
+      return ['有限晶格的短程取样可显示团簇和磁化涨落，结果也受初态和取样时长影响。外场 h 会偏向一个方向。关联长度发散和自发磁化指零场无限晶格的平衡极限，昂萨格给出 T_c = 2.269 J/k_B，杨振宁给出 β = 1/8。',
+        'A short run on a finite lattice can show clusters and magnetisation fluctuations. The initial state and sampling duration affect the trace. Applied h favours one orientation. Diverging correlation length and spontaneous magnetisation describe the infinite-lattice equilibrium limit at zero field, with Onsager’s T_c = 2.269 J/k_B and Yang’s β = 1/8.'];
     },
   });
 
@@ -351,14 +368,14 @@
       const Pp = g.plot({ x: 6, y: top + 6, w: lw, h: h - top - 12 }, { x: [-1, 1], y: [0, 4.25], xl: 'ka/π', yl: 'ħω / JS', title: tr('铁磁体磁振子色散 ħω = 2JS(1 − cos ka)：小 k 时 ∝ k²', 'Ferromagnetic magnon dispersion ħω = 2JS(1 − cos ka): ∝ k² at small k') });
       Pp.fn((x) => 2 * (1 - Math.cos(Math.PI * x)), COL.a2, 2.2); Pp.fn((x) => (Math.PI * x) ** 2, COL.dim, 1, [4, 3]);
       Pp.dot(P.k, 2 * (1 - Math.cos(Math.PI * P.k)), COL.ef, 6); Pp.label(-0.95, 3.8, tr('虚线：小波矢极限 ħω ≈ JS(ka)²', 'dashed: small-wavevector limit ℏω ≈ JS(ka)²'), COL.dim, { size: 10 });
-      const Q = g.plot({ x: lw + 12, y: top + 6, w: w - lw - 18, h: h - top - 12 }, { x: [0, 400], y: [0.9, 1.002], xl: 'T (K)', yl: 'M(T)/M(0)', title: tr('布洛赫 T^{3/2} 定律：热激发磁振子减少磁化', 'Bloch T^{3/2} law: thermal magnons reduce M') });
+      const Q = g.plot({ x: lw + 12, y: top + 6, w: w - lw - 18, h: h - top - 12 }, { x: [0, 400], y: [0.9, 1.002], xl: 'T (K)', yl: 'M(T)/M(0)', title: tr('三维低温布洛赫定律（示例外推）', '3D low-T Bloch law (illustrative extrapolation)') });
       Q.fn((T) => 1 - 7.5e-6 * T ** 1.5, COL.a3, 2.2); Q.fn((T) => 1 - 3.4e-6 * T ** 1.5, COL.a4, 2.2);
       Q.dot(P.T, 1 - 7.5e-6 * P.T ** 1.5, COL.a3, 5); Q.dot(P.T, 1 - 3.4e-6 * P.T ** 1.5, COL.a4, 5);
       g.legend(lw + 70, h - 50, [[COL.a3, 'Ni  A = 7.5×10⁻⁶ K^{-3/2}', 'line'], [COL.a4, 'Fe  A = 3.4×10⁻⁶ K^{-3/2}', 'line']], w - lw - 80);
     },
     caption(P) {
-      return [`一个磁振子 = 整条链共享的一次自旋翻转（S_z 总量减 1），它以波的形式传播。ka = ${P.k.toFixed(2)}π：能量 ħω = ${(4 * (1 - Math.cos(Math.PI * P.k))).toFixed(2)} JS。因为小 k 时 ω ∝ k²，三维中热激发磁振子数 ∝ T^{3/2}，所以 ΔM/M(0) = A T^{3/2}（布洛赫 1930）。中子非弹性散射可直接测出整条色散曲线。`,
-        `A magnon is one spin flip shared by the whole chain (total S_z lowered by 1), travelling as a wave. ka = ${P.k.toFixed(2)}π: energy ħω = ${(4 * (1 - Math.cos(Math.PI * P.k))).toFixed(2)} JS. Since ω ∝ k² at small k, the number of thermal magnons in 3D ∝ T^{3/2}, so ΔM/M(0) = A T^{3/2} (Bloch 1930). Inelastic neutron scattering measures the full dispersion directly.`];
+      return [`一维链在 ka = ${P.k.toFixed(2)}π 时有 ħω = ${(2 * (1 - Math.cos(Math.PI * P.k))).toFixed(2)} JS。右图另用三维低温关系 ΔM/M(0) ≈ A T^{3/2}。Fe 和 Ni 的 A 是示例值，取决于样品和拟合区间。曲线外推至 400 K。`,
+        `For the 1D chain at ka = ${P.k.toFixed(2)}π, ħω = ${(2 * (1 - Math.cos(Math.PI * P.k))).toFixed(2)} JS. The right plot uses the 3D low-temperature law ΔM/M(0) ≈ A T^{3/2}. The Fe and Ni coefficients are illustrative and depend on the sample and fit interval. The curves extrapolate to 400 K.`];
     },
   });
 
@@ -391,7 +408,7 @@
     },
     draw(g, S, P) {
       const w = g.w, h = g.h, ctx = g.ctx, cell = Math.min((w * 0.55 - 20) / DX, (h - 60) / DY);
-      const r = g.panel(6, 6, DX * cell + 20, h - 12, tr('磁畴图样：橙 = 向上，蓝 = 向下；边界就是畴壁', 'Domain pattern: orange = up, blue = down; the boundaries are domain walls'));
+      const r = g.panel(6, 6, DX * cell + 20, h - 12, tr('磁化翻转类比：橙色向上，蓝色向下', 'Reversal analogy: orange up, blue down'));
       for (let j = 0; j < DY; j++) for (let i = 0; i < DX; i++) { ctx.fillStyle = S.s[j * DX + i] > 0 ? '#e9895f' : '#2c5d8f'; ctx.fillRect(r.x + 10 + i * cell, r.y + 26 + j * cell, cell + 0.3, cell + 0.3); }
       if (S.jump > 0) g.text(tr('巴克豪森跳变！', 'Barkhausen jump!'), r.x + r.w - 14, r.y + r.h - 14, { align: 'right', color: COL.ef, bold: true });
       g.text(`H = ${S.H.toFixed(2)} J`, r.x + 14, r.y + r.h - 14, { color: COL.field, bold: true });
@@ -401,8 +418,8 @@
       Pp.dot(S.H, S.m ?? -1, COL.ef, 6);
     },
     caption(P) {
-      return [`每个自旋感到：邻居交换场 + 外场 H + 一个随机局域场（代表缺陷、应力、晶界，强度 σ）。它只在总场与自己反向时翻转——没有热涨落，所以系统卡在亚稳态，形成磁滞：回到 H = 0 仍保留剩磁，要加反向矫顽场才能翻转。翻转常以雪崩（巴克豪森跳变）方式扩散；σ 越小，回线越方、跳变越大。σ = ${P.sig}。`,
-        `Each spin feels the neighbours’ exchange field + the applied H + a random local field (defects, strain, grain boundaries; strength σ). It flips only when the total field points against it — there are no thermal kicks, so the system sticks in metastable states and shows hysteresis: at H = 0 a remanence remains, and a reverse coercive field is needed. Reversal spreads in avalanches (Barkhausen jumps); smaller σ gives a squarer loop and bigger jumps. σ = ${P.sig}.`];
+      return [`随机场强度 σ = ${P.sig}。扫场时自旋翻转可成批扩散，类比巴克豪森跳变。模型省略长程偶极作用，图样只表示扫场中的翻转。扫场步数和翻转计数并非微观时间。`,
+        `The random-field strength is σ = ${P.sig}. Spins can flip in avalanches during the sweep, analogous to Barkhausen jumps. The model omits long-range dipolar interactions and shows reversal during the sweep. Sweep steps and flip counts do not measure microscopic time.`];
     },
   });
 
@@ -445,14 +462,14 @@
       const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [Math.max(0, t1 - 15), Math.max(15, t1)], y: [-1.1, 1.1], xl: tr('时间（ω₁ 演示单位：拉比周期 5 s）', 'time (demo units: Rabi period 5 s)'), yl: 'M_z', zeroY: true, title: tr('拉比振荡：共振且无弛豫时 M_z 在 +1 与 −1 之间翻转', 'Rabi oscillation: on resonance without relaxation, M_z swings between +1 and −1') });
       Pp.curve(S.hist.map((p) => p[0]), S.hist.map((p) => p[1]), COL.ef, 2);
       const G = Math.max(0.02, P.rel);
-      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [-4, 4], y: [0, 1.1], xl: '(ω − ω₀)/ω₁', yl: tr('吸收（归一）', 'absorption (norm.)'), title: tr('共振吸收谱：洛伦兹线形，线宽 ∝ 1/T₂', 'Resonance absorption: Lorentzian, width ∝ 1/T₂') });
+      const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: hh }, { x: [-4, 4], y: [0, 1.1], xl: '(ω − ω₀)/ω₁', yl: tr('吸收（归一）', 'absorption (norm.)'), title: tr('弱探测洛伦兹线形（无功率展宽）', 'Weak-probe Lorentzian (no power broadening)') });
       Q.fn((d) => G * G / (G * G + d * d) , COL.a2, 2.2, null, 400); Q.dot(P.det, G * G / (G * G + P.det * P.det), COL.ef, 6);
     },
     caption(P) {
       const gam = P.kind === 'nmr' ? 42.577e6 : 28.025e9, f = gam * P.B0;
       const fs = f >= 1e9 ? (f / 1e9).toFixed(2) + ' GHz' : (f / 1e6).toFixed(1) + ' MHz';
       return [`磁矩在 B₀ 中以拉莫尔频率 f₀ = (γ/2π)B₀ 进动：${P.kind === 'nmr' ? '质子 42.58 MHz/T' : '电子 28.0 GHz/T'}，B₀ = ${P.B0} T 时 f₀ = ${fs}（${P.kind === 'nmr' ? '射频' : '微波'}）。加一个与进动同步旋转的弱场 B₁，在旋转坐标系里它是静场，能把 M 扳倒——只有频率对上才行（共振）。失谐时 M 只画小圆锥；T₂ 让横向分量衰减，决定谱线宽。MRI 正是用梯度磁场把 f₀ 变成位置编码。`,
-        `A moment in B₀ precesses at the Larmor frequency f₀ = (γ/2π)B₀: ${P.kind === 'nmr' ? 'proton 42.58 MHz/T' : 'electron 28.0 GHz/T'}, so at B₀ = ${P.B0} T, f₀ = ${fs} (${P.kind === 'nmr' ? 'radio-frequency' : 'microwave'}). A weak field B₁ rotating in step with the precession is static in the rotating frame and can tip M over — only if the frequency matches (resonance). Off resonance M only traces a small cone; T₂ kills the transverse part and sets the linewidth. MRI uses field gradients to turn f₀ into a position code.`];
+        `A moment in B₀ precesses at the Larmor frequency f₀ = (γ/2π)B₀: ${P.kind === 'nmr' ? 'proton 42.58 MHz/T' : 'electron 28.0 GHz/T'}, so at B₀ = ${P.B0} T, f₀ = ${fs} (${P.kind === 'nmr' ? 'radio-frequency' : 'microwave'}). A weak field B₁ rotating in step with the precession is static in the rotating frame and can tip M over — only if the frequency matches (resonance). Off resonance M only traces a small cone; T₂ kills the transverse part and sets the linewidth. MRI uses field gradients to turn f₀ into a position code.`].map((s, i) => s + [' 吸收图仅作弱探测参考，半高半宽最小取 0.02 个 ω₁。', ' The absorption plot is a weak-probe reference, with a minimum half-width of 0.02 in units of ω₁.'][i]);
     },
   });
 
@@ -505,12 +522,12 @@
       g.text(`GMR = (α−1)²/4α = ${(M.gmr * 100).toFixed(0)}%`, nr.x + 12, nr.y + nr.h - 18, { size: 12, bold: true, color: COL.ef });
       const Pp = g.plot({ x: c1 + 12, y: y2, w: c2, h: h2 }, { x: [-1.2, 1.2], y: [M.RP * 0.97, M.RAP * 1.03 + 0.01], xl: 'H/H_sat', yl: 'R / r', title: M.afc ? tr('R(H)：零场反平行 → 高阻；饱和场平行 → 低阻', 'R(H): antiparallel at zero field → high R; saturated → low R') : tr('该厚度下层间铁磁耦合：始终平行，无 GMR', 'Ferromagnetic coupling at this thickness: always parallel, no GMR') });
       Pp.fn((H) => { const th = M.afc ? 2 * Math.acos(clamp(Math.abs(H), 0, 1)) : 0; return M.RP + (M.RAP - M.RP) * (1 - Math.cos(th)) / 2; }, COL.a3, 2.2); Pp.dot(P.H, M.R, COL.ef, 6);
-      const Q = g.plot({ x: c1 + c2 + 18, y: y2, w: w - c1 - c2 - 24, h: h2 }, { x: [0.5, 5], y: [-4.5, 4.5], xl: tr('Cr 厚度 (nm)', 'Cr thickness (nm)'), yl: 'J_inter', zeroY: true, title: tr('层间耦合随厚度振荡（RKKY 型）', 'Interlayer coupling oscillates (RKKY-type)') });
+      const Q = g.plot({ x: c1 + c2 + 18, y: y2, w: w - c1 - c2 - 24, h: h2 }, { x: [0.5, 5], y: [-4.5, 4.5], xl: tr('Cr 厚度 (nm)', 'Cr thickness (nm)'), yl: 'J_inter', zeroY: true, title: tr('Fe/Cr 层间耦合的长周期分量（示意）', 'Fe/Cr long-period coupling component (schematic)') });
       Q.fn(M.J, COL.a2, 2, null, 300); Q.dot(P.tcr, clamp(M.J(P.tcr), -4.4, 4.4), M.afc ? COL.h : COL.a1, 6); Q.label(0.6, -3.8, tr('J < 0：反铁磁耦合', 'J < 0: antiferro coupling'), COL.h, { size: 10 });
     },
     caption(P, M) {
       return [`铁磁金属中 ↑、↓ 自旋电子的态密度不同，散射率也不同（ρ↓/ρ↑ = α = ${P.al}）。两层磁化平行时，“多数自旋”电子在两层都畅通，构成短路通道 → 低阻；反平行时每种自旋都在某一层被强散射 → 高阻。层间夹角 θ = ${(M.th * 180 / Math.PI).toFixed(0)}°，R = ${M.R.toFixed(2)} r。1988 年费尔与格林贝格尔在 Fe/Cr 中发现，2007 年获诺贝尔奖；该效应后来用于高灵敏度硬盘读头。`,
-        `In a ferromagnetic metal ↑ and ↓ electrons see different densities of states and scattering rates (ρ↓/ρ↑ = α = ${P.al}). With parallel layers the majority-spin electrons pass both layers easily — a short circuit → low R; antiparallel, every spin is strongly scattered in one layer → high R. Current angle θ = ${(M.th * 180 / Math.PI).toFixed(0)}°, R = ${M.R.toFixed(2)} r. Discovered by Fert and Grünberg in Fe/Cr in 1988 (Nobel 2007), it was later used in sensitive hard-disk read heads.`];
+        `In a ferromagnetic metal ↑ and ↓ electrons see different densities of states and scattering rates (ρ↓/ρ↑ = α = ${P.al}). With parallel layers the majority-spin electrons pass both layers easily — a short circuit → low R; antiparallel, every spin is strongly scattered in one layer → high R. Current angle θ = ${(M.th * 180 / Math.PI).toFixed(0)}°, R = ${M.R.toFixed(2)} r. Discovered by Fert and Grünberg in Fe/Cr in 1988 (Nobel 2007), it was later used in sensitive hard-disk read heads.`].map((s, i) => s + [' H 按当前构型的 H_sat 归一。曲线只示意约 1.8 nm 的长周期分量，短周期成分可随生长条件和取向变化。', ' H is scaled by the saturation field of the current configuration. The curve shows only the roughly 1.8 nm component. Shorter periods can depend on growth and orientation.'][i]);
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

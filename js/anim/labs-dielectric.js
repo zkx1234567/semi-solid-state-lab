@@ -45,7 +45,7 @@
         g.text(tr(`响应幅度 ${(a * 100).toFixed(0)}%   相位滞后 ${(p * 180 / Math.PI).toFixed(0)}°`, `response ${(a * 100).toFixed(0)}%   phase lag ${(p * 180 / Math.PI).toFixed(0)}°`), r.x + 12, r.y + r.h - 12, { size: 11, color: a > 0.5 ? COL.a1 : COL.h });
       });
       const x2 = lw + 12, ww = w - x2 - 6, hh = Math.round((h - 18) * 0.58);
-      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [1e3, 1e17], y: [0.5, 200], logx: true, logy: true, xl: 'f (Hz)', yl: 'ε', title: tr('水（示意）的介电谱：每越过一个机制的特征频率，ε′ 就掉一级台阶', 'Dielectric spectrum of water (schematic): ε′ steps down past each mechanism'), margin: { l: 44 } });
+      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [1e3, 1e17], y: [0.5, 200], logx: true, logy: true, xl: 'f (Hz)', yl: 'ε', title: tr('水的示意介电谱（对数轴仅显示 ε ≥ 0.5）', 'Water-like spectrum (log axis shows ε ≥ 0.5)'), margin: { l: 44 } });
       const xs = [], e1 = [], e2 = []; for (let i = 0; i <= 500; i++) { const lf = 3 + 14 * i / 500, e = epsW(Math.pow(10, lf)).tot; xs.push(Math.pow(10, lf)); e1.push(e[0]); e2.push(e[1]); }
       Pp.curve(xs, e1, COL.a4, 2.2); Pp.curve(xs, e2, COL.h, 1.6, [5, 3]); Pp.dot(Math.pow(10, P.lf), M.e.tot[0], COL.ef, 6);
       [[2.45e9, tr('微波炉 2.45 GHz', 'microwave oven 2.45 GHz')], [3e13, tr('红外', 'IR')], [5e14, tr('可见光', 'visible')]].forEach(([f, l]) => Pp.vline(f, COL.dim, [2, 3], l));
@@ -56,8 +56,8 @@
     },
     caption(P, M) {
       const f = Math.pow(10, P.lf), e = M.e.tot;
-      return [`f = ${sci(f, 2)} Hz：ε′ = ${e[0].toFixed(1)}，ε″ = ${e[1].toFixed(2)}。极化 P = ε₀χE 来自三种机制，越重的“部件”越跟不上快速变化的场。损耗 ε″ 在每个机制的特征频率附近最大——微波炉正是利用水分子转向的损耗加热。局域场 E_loc = E + P/3ε₀ 让极化相互加强，得到克劳修斯–莫索提关系。`,
-        `f = ${sci(f, 2)} Hz: ε′ = ${e[0].toFixed(1)}, ε″ = ${e[1].toFixed(2)}. Polarisation P = ε₀χE has three sources; the heavier the moving part, the earlier it falls behind a fast field. The loss ε″ peaks near each characteristic frequency — a microwave oven heats food through the orientational loss of water. The local field E_loc = E + P/3ε₀ lets dipoles reinforce one another, giving the Clausius–Mossotti relation.`];
+      return [`f = ${sci(f, 2)} Hz：ε′ = ${e[0].toFixed(1)}，ε″ = ${e[1].toFixed(2)}。对数轴省略了示意共振附近的负 ε′。模型的取向损耗峰约为 19 GHz，微波炉在 2.45 GHz 也能利用这一损耗。局域场 E_loc = E + P/3ε₀ 给出克劳修斯–莫索提关系。`,
+        `f = ${sci(f, 2)} Hz: ε′ = ${e[0].toFixed(1)}, ε″ = ${e[1].toFixed(2)}. The log axis omits negative ε′ near the model resonances. Orientational loss peaks around 19 GHz in the model and also enables heating at the oven frequency of 2.45 GHz. The local field E_loc = E + P/3ε₀ gives the Clausius–Mossotti relation.`];
     },
   });
 
@@ -78,12 +78,12 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.42), top = Math.round(h * 0.46);
       const r = g.panel(6, 6, lw, top, tr('束缚电子 = 弹簧上的带电小球，被光的电场驱动', 'Bound electron = charged ball on a spring, driven by the light’s E-field'));
-      const cy = r.y + r.h / 2 + 6, x0 = r.x + r.w / 2, E = Math.cos(S.ph), xd = clamp(M.amp * 0.4, 0, 2.5) * Math.cos(S.ph - M.lag) * 28;
+      const cy = r.y + r.h / 2 + 6, x0 = r.x + r.w / 2, E = Math.cos(S.ph), xd = -clamp(M.amp * 0.4, 0, 2.5) * Math.cos(S.ph - M.lag) * 28;
       U.ball(ctx, r.x + 40, cy, 12, '#d9a066');
       ctx.strokeStyle = COL.dim; ctx.lineWidth = 1.5; ctx.beginPath(); const sx0 = r.x + 52, sx1 = x0 + xd - 8; for (let i = 0; i <= 24; i++) { const x = sx0 + (sx1 - sx0) * i / 24, y = cy + (i % 2 ? -7 : 7) * (i > 0 && i < 24 ? 1 : 0); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
       g.electron(x0 + xd, cy, 8);
       g.arrow(x0 - 40 * E, r.y + 32, x0 + 40 * E, r.y + 32, COL.field, 2.5); g.text('E(t)', x0 + 52, r.y + 32, { color: COL.field });
-      g.text(tr(`振幅 ∝ ${M.amp.toFixed(2)}，滞后 ${(M.lag * 180 / Math.PI).toFixed(0)}°`, `amplitude ∝ ${M.amp.toFixed(2)}, lag ${(M.lag * 180 / Math.PI).toFixed(0)}°`), r.x + 12, r.y + r.h - 14, { size: 11, color: COL.ef });
+      g.text(tr(`极化振幅 ∝ ${M.amp.toFixed(2)}，滞后 ${(M.lag * 180 / Math.PI).toFixed(0)}°`, `Polarisation amplitude ∝ ${M.amp.toFixed(2)}, lag ${(M.lag * 180 / Math.PI).toFixed(0)}°`), r.x + 12, r.y + r.h - 14, { size: 11, color: COL.ef });
       waveProfile(g, g.panel(6, top + 12, lw, h - top - 18, tr('光入射到介质表面：黄 = 真空中（入射+反射），蓝 = 介质内', 'Light hitting the medium: yellow = vacuum (incident + reflected), blue = inside')), M.n, S.ph);
       const x2 = lw + 12, ww = w - x2 - 6, hh = (h - 18) / 2;
       const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [0, 3], y: [-6, 10], xl: 'ω/ω₀', yl: 'ε', zeroY: true, title: tr('ε(ω) = 1 + ω_p²/(ω₀² − ω² − iγω)', 'ε(ω) = 1 + ω_p²/(ω₀² − ω² − iγω)') });
@@ -100,8 +100,8 @@
       const n = M.n, R = ((n[0] - 1) ** 2 + n[1] ** 2) / ((n[0] + 1) ** 2 + n[1] ** 2);
       const lag = (M.lag * 180 / Math.PI).toFixed(0);
       const reg = M.e[0] < 0 ? ['介电函数实部为负，场在介质中快速衰减；反射率取决于阻尼。', 'Negative real permittivity gives rapid field decay in the medium. Reflectance depends on damping.'] : [`振子响应滞后 ${lag}°，消光系数 κ 决定介质内的场衰减。`, `The oscillator lags by ${lag}°. The extinction coefficient κ sets field attenuation inside the medium.`];
-      return [`ω/ω₀ = ${P.w}：ε = ${M.e[0].toFixed(2)} + ${M.e[1].toFixed(2)}i，n = ${n[0].toFixed(2)}，κ = ${n[1].toFixed(2)}，R = ${(R * 100).toFixed(0)}%。${reg[0]}。`,
-        `ω/ω₀ = ${P.w}: ε = ${M.e[0].toFixed(2)} + ${M.e[1].toFixed(2)}i, n = ${n[0].toFixed(2)}, κ = ${n[1].toFixed(2)}, R = ${(R * 100).toFixed(0)}%. ${reg[1]}.`];
+      return [`ω/ω₀ = ${P.w}：ε = ${M.e[0].toFixed(2)} + ${M.e[1].toFixed(2)}i，n = ${n[0].toFixed(2)}，κ = ${n[1].toFixed(2)}，R = ${(R * 100).toFixed(0)}%。${reg[0]}负电子的位移与极化方向相反。固定纵轴会截去过高的共振峰。`,
+        `ω/ω₀ = ${P.w}: ε = ${M.e[0].toFixed(2)} + ${M.e[1].toFixed(2)}i, n = ${n[0].toFixed(2)}, κ = ${n[1].toFixed(2)}, R = ${(R * 100).toFixed(0)}%. ${reg[1]} The negative electron's displacement points opposite to the polarisation. Tall resonances can clip on the fixed axes.`];
     },
   });
 
@@ -142,8 +142,8 @@
       g.legend(x2 + 60, h - 40, [[COL.a4, tr('数值 KK 积分', 'numerical KK integral'), 'line']].concat(M.exact ? [[COL.ef, tr('解析 ε₁（检验）', 'analytic ε₁ (check)'), 'dash']] : []), ww - 80);
     },
     caption(P) {
-      return [`响应函数 χ(t) 在 t < 0 必须为零（结果不能先于原因）。数学上这意味着 χ(ω) 在上半复平面解析，于是实部与虚部互为希尔伯特变换：只要测出全频段吸收 ε₂，就能算出色散 ε₁（反之亦然）。图中蓝线是对左侧 ε₂ 做数值积分的结果${P.shape === 'box' ? '；矩形吸收带两侧 ε₁ 出现对数尖峰' : '，与解析式（虚线）接近，差值来自截断和离散化'}。实验上常用它从反射谱提取光学常数。`,
-        `The response χ(t) must vanish for t < 0 (effect cannot precede cause). Mathematically χ(ω) is then analytic in the upper half-plane, so its real and imaginary parts are Hilbert transforms of each other: measure the absorption ε₂ over all frequencies and the dispersion ε₁ follows (and vice versa). The blue curve is the numerical integral of ε₂${P.shape === 'box' ? '; a box band gives logarithmic spikes in ε₁ at its edges' : ', close to the analytic curve (dashed), with finite-window and discretisation error'}. Experimentally it is used to extract optical constants from reflectance spectra.`];
+      return [`因果响应在 t < 0 为零。其频域实部和虚部互为希尔伯特变换，蓝线由 ε₂ 数值积分得到。${P.shape === 'box' ? '矩形吸收带的对数奇点在有限网格上只能近似显示。' : '宽吸收尾会受积分区间截断影响，虚线给出解析对照。'}仅凭反射率强度重建相位，需要额外假设和频段外外推。`,
+        `A causal response vanishes for t < 0. Its real and imaginary frequency components are Hilbert transforms of one another. The blue curve is computed by integrating ε₂. ${P.shape === 'box' ? 'The finite grid only approximates the logarithmic singularities at the box edges.' : 'A finite integration window truncates broad absorption tails. The dashed curve is the analytic reference.'} Recovering phase from reflectance magnitude requires extra assumptions and extrapolated spectral tails.`];
     },
   });
 
@@ -161,30 +161,35 @@
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, m = M.m, lw = Math.round(w * 0.44), top = Math.round(h * 0.42);
-      const wp = waveProfile(g, g.panel(6, 6, lw, top, tr(`${m.n} 表面：剩余射线带内电场只是指数衰减，不能传播`, `${m.n} surface: inside the reststrahlen band the field only decays`)), M.n, S.ph);
+      const wp = waveProfile(g, g.panel(6, 6, lw, top, tr(`${m.n} 表面：含阻尼模型的电场`, `${m.n} surface: field in the damped model`)), M.n, S.ph);
       const fmax = Math.max(25, m.L * 1.4);
       const Pp = g.plot({ x: 6, y: top + 12, w: lw, h: h - top - 18 }, { x: [0, fmax], y: [0, 1.05], xl: 'f (THz)', yl: 'R', title: tr('红外反射率：ω_T 到 ω_L 之间接近全反射', 'IR reflectance: near-total between ω_T and ω_L') });
       Pp.fill([m.T, m.L], [1.05, 1.05], 0, 'rgba(255,209,102,0.10)');
       Pp.fn((f) => { const n = cx.sqrt(M.eps(f)); return ((n[0] - 1) ** 2 + n[1] ** 2) / ((n[0] + 1) ** 2 + n[1] ** 2); }, COL.a2, 2.2, null, 600);
-      Pp.vline(m.T, COL.a3, [3, 3], 'ν_T'); Pp.vline(m.L, COL.a1, [3, 3], 'ν_L'); Pp.dot(P.f, wp.R, COL.ef, 6);
+      Pp.vline(m.T, COL.a3, [3, 3]); Pp.vline(m.L, COL.a1, [3, 3]);
+      Pp.label(m.T - 0.3, 0.99, 'ν_T', COL.a3, { align: 'right', size: 10 });
+      Pp.label(m.L + 0.3, 0.90, 'ν_L', COL.a1, { size: 10 });
+      Pp.dot(P.f, wp.R, COL.ef, 6);
       const x2 = lw + 12, ww = w - x2 - 6;
       const kmax = fmax * 1.3;   // ck in THz units
-      const Q = g.plot({ x: x2, y: 6, w: ww, h: h - 12 }, { x: [0, kmax], y: [0, fmax], xl: 'ck/2π (THz)', yl: 'f (THz)', title: tr('极化激元色散 c²k² = ω²ε(ω)：光子与横光学声子强耦合、互相排斥', 'Polariton dispersion c²k² = ω²ε(ω): photon and TO phonon couple and repel') });
+      const Q = g.plot({ x: x2, y: 6, w: ww, h: h - 12 }, { x: [0, kmax], y: [0, fmax], xl: 'ck/2π (THz)', yl: 'f (THz)', title: tr('无损极化激元色散 c²k² = ω²ε(ω)', 'Lossless polariton dispersion c²k² = ω²ε(ω)') });
       Q.fill([0, kmax], [m.L, m.L], m.T, 'rgba(255,209,102,0.10)');
       const lo = [], hi = [], kl = [], kh = [];
       for (let i = 0; i <= 400; i++) { const f = m.T * 0.999 * i / 400, e = M.m.ei * (m.L * m.L - f * f) / (m.T * m.T - f * f); kl.push(f * Math.sqrt(e)); lo.push(f); }
       for (let i = 0; i <= 400; i++) { const f = m.L + (fmax - m.L) * i / 400, e = M.m.ei * (m.L * m.L - f * f) / (m.T * m.T - f * f); kh.push(f * Math.sqrt(Math.max(0, e))); hi.push(f); }
       Q.curve(kl, lo, COL.a4, 2.4); Q.curve(kh, hi, COL.a4, 2.4);
       Q.fn((k) => k / Math.sqrt(M.e0), COL.dim, 1, [4, 3]); Q.fn((k) => k / Math.sqrt(m.ei), COL.dim, 1, [4, 3]);
-      Q.hline(m.T, COL.a3, [3, 3], tr('TO', 'TO')); Q.hline(m.L, COL.a1, [3, 3], 'LO');
+      Q.hline(m.T, COL.a3, [3, 3]); Q.hline(m.L, COL.a1, [3, 3]);
+      Q.label(kmax * 0.85, m.T, 'TO', COL.a3, { size: 10, base: 'top' });
+      Q.label(kmax * 0.96, m.L, 'LO', COL.a1, { size: 10, base: 'bottom' });
       Q.label(kmax * 0.55, (m.T + m.L) / 2, tr('禁带：剩余射线带', 'gap: reststrahlen band'), COL.ef, { size: 11 });
       Q.label(kmax * 0.02, M.m.T * 0.5, `c/√ε(0)`, COL.dim, { size: 10 }); Q.label(kmax * 0.55, Math.min(fmax * 0.95, kmax * 0.6 / Math.sqrt(m.ei)), `c/√ε(∞)`, COL.dim, { size: 10 });
       const n = M.n; if (n[0] > n[1]) Q.dot(P.f * n[0], P.f, COL.ef, 6); else Q.hline(P.f, COL.ef, [1, 3]);
     },
     caption(P, M) {
       const m = M.m, inside = P.f > m.T && P.f < m.L;
-      return [`${m.n}：ν_T = ${m.T} THz，ν_L = ${m.L} THz，ε(∞) = ${m.ei}。LST 关系 ω_L²/ω_T² = ε(0)/ε(∞) 给出 ε(0) = ${M.e0.toFixed(1)}。离子晶体中红外光与横光学声子都带横向电场，两者在 ω_T 附近强烈混合，不再分得清谁是光、谁是振动——这就是声子极化激元。${inside ? '无损模型在此频段给出 ε < 0 与倏逝场；有阻尼时折射率为复数，场仍快速衰减（“剩余射线”：多次反射后只剩这一频段，曾用作远红外滤光）。' : `当前 n = ${M.n[0].toFixed(2)}，光可以传播。`}`,
-        `${m.n}: ν_T = ${m.T} THz, ν_L = ${m.L} THz, ε(∞) = ${m.ei}. The LST relation ω_L²/ω_T² = ε(0)/ε(∞) gives ε(0) = ${M.e0.toFixed(1)}. In an ionic crystal infrared light and the TO phonon both carry a transverse field, so near ω_T they mix so strongly that neither is “light” nor “vibration” — a phonon polariton. ${inside ? 'The lossless model gives ε < 0 and an evanescent field here. With damping the refractive index is complex and the field attenuates strongly (“reststrahlen”: after many reflections only this band remains — once used as a far-IR filter).' : `Here n = ${M.n[0].toFixed(2)}, so light propagates.`}`];
+      return [`${m.n} 的代表性参数：ν_T = ${m.T} THz，ν_L = ${m.L} THz，ε(∞) = ${m.ei}。LST 关系给出 ε(0) = ${M.e0.toFixed(1)}。光与横光学声子耦合形成极化激元。${inside ? '在两频率之间，无损模型的 ε < 0，场呈倏逝。' : ''}左图计入阻尼，右图取无损色散。`,
+        `Representative ${m.n} parameters: ν_T = ${m.T} THz, ν_L = ${m.L} THz, and ε(∞) = ${m.ei}. The LST relation gives ε(0) = ${M.e0.toFixed(1)}. Light and transverse optical phonons couple to form polaritons. ${inside ? 'Between the two frequencies, the lossless model gives ε < 0 and an evanescent field. ' : ''}The left panels include damping and the right panel shows lossless dispersion.`];
     },
   });
 
@@ -199,8 +204,10 @@
     model(P) {
       const b = P.ord === '2' ? 1 : -1, c = P.ord === '2' ? 0 : 1;
       const F = (p, E) => (P.t - 1) * p * p + b * p ** 4 + c * p ** 6 - E * p, dF = (p, E) => 2 * (P.t - 1) * p + 4 * b * p ** 3 + 6 * c * p ** 5 - E;
-      const Ps = (t) => { let best = 0, fb = 0; for (let p = 0; p <= 1.5; p += 0.002) { const f = (t - 1) * p * p + b * p ** 4 + c * p ** 6; if (f < fb - 1e-12) { fb = f; best = p; } } return best; };
-      return { F, dF, Ps };
+      const tc = P.ord === '2' ? 1 : 1.25;
+      const coexist = P.ord === '1' && Math.abs(P.t - tc) < 1e-10;
+      const ps = P.t > tc ? 0 : P.ord === '2' ? Math.sqrt(Math.max(0, (1 - P.t) / 2)) : Math.sqrt((1 + Math.sqrt(4 - 3 * P.t)) / 3);
+      return { F, dF, tc, coexist, ps };
     },
     init(S) { S.p = 0.3; S.ph = 0; S.tr = []; },
     step(S, dt, P, M) {
@@ -222,13 +229,14 @@
       const Pp = g.plot({ x: a + 12, y: 6, w: b, h: h - 12 }, { x: [-1.4, 1.4], y: [-0.5, 0.8], xl: 'P', yl: 'F(P) − EP', title: P.ord === '2' ? tr('朗道自由能 F = a(T−T₀)P² + bP⁴', 'Landau free energy F = a(T−T₀)P² + bP⁴') : tr('一级：F = a(T−T₀)P² − |b|P⁴ + cP⁶', 'First order: F = a(T−T₀)P² − |b|P⁴ + cP⁶') });
       Pp.fn((p) => M.F(p, S.E || 0), COL.a2, 2.2, null, 300); Pp.fn((p) => M.F(p, 0), COL.dim, 1, [4, 3], 300);
       Pp.dot(S.p, M.F(S.p, S.E || 0), COL.ef, 7);
-      const Q = g.plot({ x: a + b + 18, y: 6, w: w - a - b - 24, h: h - 12 }, { x: [-1.25, 1.25], y: [-1.3, 1.3], xl: 'E', yl: 'P', zeroY: true, title: tr('电滞回线 P–E', 'Hysteresis loop P–E') });
+      const Q = g.plot({ x: a + b + 18, y: 6, w: w - a - b - 24, h: h - 12 }, { x: [-1.25, 1.25], y: [-1.3, 1.3], xl: 'E', yl: 'P', zeroY: true, title: tr('外场驱动的 P–E 回线', 'Driven P–E loop') });
       Q.curve(S.tr.map((q) => q[0]), S.tr.map((q) => q[1]), COL.a3, 1.8); Q.vline(0, COL.grid, [2, 2]); Q.dot(S.E || 0, S.p, COL.ef, 6);
     },
     caption(P, M) {
-      const ps = M.Ps(P.t), tc = P.ord === '2' ? 1 : 1.25;
-      return [`T/T₀ = ${P.t}：平衡自发极化 P_s = ${ps.toFixed(2)}。${P.t < tc ? '自由能有两个对称的极小——极化可朝上或朝下；外加电场把一个谷压低，翻转需要越过势垒，所以 P–E 回线有矫顽场与剩余极化（铁电存储器 FeRAM 正是用这两个状态存 0/1）。' : '高于转变温度，零场下 P = 0 是平衡态（顺电相）；一级模型在转变点附近还可有亚稳极小值。'}${P.ord === '1' ? '一级相变在 T_C = 1.25 T₀ 处 P_s 突然跳到非零，且存在热滞。' : ''} 顺电相 ε ∝ 1/(T − T₀)（居里–外斯），近 T₀ 处介电常数可达上万——多层陶瓷电容正是靠它。`,
-        `T/T₀ = ${P.t}: equilibrium spontaneous polarisation P_s = ${ps.toFixed(2)}. ${P.t < tc ? 'The free energy has two symmetric minima — polarisation up or down; a field lowers one well, but switching must cross a barrier, so the P–E loop shows a coercive field and remanent polarisation (FeRAM stores 0/1 in these two states).' : 'Above the transition P = 0 is the zero-field equilibrium (paraelectric). The first-order model can retain metastable minima near the transition.'}${P.ord === '1' ? ' A first-order transition at T_C = 1.25 T₀ makes P_s jump discontinuously, with thermal hysteresis.' : ''} In the paraelectric phase ε ∝ 1/(T − T₀) (Curie–Weiss), reaching tens of thousands near T₀ — the basis of multilayer ceramic capacitors.`];
+      const p = M.ps ? `±${M.ps.toFixed(2)}` : '0';
+      const eq = M.coexist ? ['一级相变共存点 T/T₀ = 1.25。零场下 P = 0 和 ±1/√2 的自由能相同，都是全局极小。', 'At first-order coexistence T/T₀ = 1.25, the zero-field minima P = 0 and ±1/√2 have equal free energy.']
+        : [`T/T₀ = ${P.t}，零场平衡极化 P = ${p}。`, `At T/T₀ = ${P.t}, the zero-field equilibrium polarisation is P = ${p}.`];
+      return [eq[0] + ' 右图为有噪声的驱动模型，回线含有限扫场速率造成的滞后。', eq[1] + ' The driven model on the right includes noise and lag from the finite sweep rate.'];
     },
   });
 
@@ -271,13 +279,13 @@
       for (let k = 0; k < nq; k++) { const y = top + 10 + k * (bot - top - 20) / Math.max(1, nq - 1); g.text(pol > 0 ? '+' : '−', right + 22, y, { color: pol > 0 ? '#e9895f' : '#5fb3ff', bold: true }); g.text(pol > 0 ? '−' : '+', left - 22, y, { color: pol > 0 ? '#5fb3ff' : '#e9895f', bold: true, align: 'right' }); }
       g.arrow(r.x + 14, r.y + r.h / 2, r.x + 34 - 30 * Math.min(0, s) * 3, r.y + r.h / 2, s < 0 ? COL.field : COL.dim, 2); g.arrow(r.x + r.w - 14, r.y + r.h / 2, r.x + r.w - 34 + 30 * Math.min(0, s) * 3, r.y + r.h / 2, s < 0 ? COL.field : COL.dim, 2);
       g.text(tr(`电压表：${(pol * 1000).toFixed(0)} mV（示意）`, `Voltmeter: ${(pol * 1000).toFixed(0)} mV (schematic)`), r.x + r.w / 2, r.y + r.h - 16, { align: 'center', color: COL.ef, bold: true });
-      const Pp = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [-0.16, 0.16], y: [-0.18, 0.18], xl: tr('应变 ε_xx', 'strain ε_xx'), yl: tr('极化 P（任意单位）', 'polarisation P (arb.)'), zeroY: true, title: tr('线性压电响应 P = d·σ', 'Linear piezo response P = d·σ') });
+      const Pp = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [-0.16, 0.16], y: [-0.18, 0.18], xl: tr('应变 ε_xx', 'strain ε_xx'), yl: tr('极化 P（任意单位）', 'polarisation P (arb.)'), zeroY: true, title: tr('指定应变下的压电响应（示意）', 'Piezoelectric response to imposed strain (schematic)') });
       Pp.fn((x) => x, COL.a3, 2.2); Pp.fn(() => 0, COL.a4, 2, [5, 3]); Pp.dot(s, pol, COL.ef, 6);
       g.legend(lw + 70, h - 44, [[COL.a3, tr('无对称中心', 'non-centrosymmetric'), 'line'], [COL.a4, tr('有对称中心', 'centrosymmetric'), 'dash']], w - lw - 80);
     },
     caption(P) {
-      return [P.lat === 'hex' ? '石英这类晶体缺少反演中心：受压时正负离子的“重心”沿不同路径移动，产生净偶极矩和表面电荷（正压电效应）；反过来加电压会形变（逆压电效应）。石英 d₁₁ ≈ 2.3 pC/N，频率极其稳定，用作钟表与手机的晶振；PZT 陶瓷 d₃₃ 可达 300–600 pC/N，用于超声探头和打火器。' : '在有反演中心的晶体里，把 r → −r 后晶体不变，而极化 P 必须变号——唯一可能是 P = 0。所以 32 种晶体点群中只有缺少反演中心的 21 种点群缺少反演中心，其中 20 种可以压电，432 点群例外。',
-        P.lat === 'hex' ? 'Crystals such as quartz lack an inversion centre: under stress the “centres of gravity” of the positive and negative ions move differently, producing a net dipole and surface charge (direct piezo effect); conversely an applied voltage deforms the crystal (converse effect). Quartz has d₁₁ ≈ 2.3 pC/N and is extremely stable — the oscillator in watches and phones; PZT ceramics reach d₃₃ ≈ 300–600 pC/N for ultrasound probes and gas lighters.' : 'With an inversion centre the crystal is unchanged by r → −r, while the polarisation must flip sign — so P = 0. Of the 32 crystal point groups 21 lack inversion symmetry. Of these, 20 are piezoelectric, with 432 the exception.'];
+      return P.lat === 'hex' ? ['受压时正负电荷中心分离，产生极化和表面电荷。反过来，外加电场也可使晶体形变。曲线和电压仅作示意。由应变换算压电系数 d 还需弹性常数与力学边界条件。', 'Compression separates the charge centres, giving polarisation and surface charge. An applied field can also deform the crystal. The curve and voltage are schematic. Converting strain to a piezoelectric d coefficient requires elastic constants and mechanical boundary conditions.']
+        : ['有反演中心时，均匀应变保持反演对称，极化必为零。32 个晶体点群中，21 个无反演对称，其中 20 个可压电，432 例外。', 'With an inversion centre, uniform strain preserves inversion symmetry, so polarisation vanishes. Of the 32 crystal point groups, 21 lack inversion and 20 are piezoelectric, with 432 the exception.'];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

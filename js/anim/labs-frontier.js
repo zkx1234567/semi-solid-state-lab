@@ -103,8 +103,8 @@
     },
     caption(P) {
       const t = 2.8, a = 0.142e-9, hb = 1.054571817e-34, vF = 1.5 * t * 1.602e-19 * a / hb, n = (P.EF * 1.602e-19) ** 2 / (Math.PI * hb * hb * vF * vF);
-      return [`石墨烯是单层碳原子构成的蜂窝晶格。A、B 两套子晶格让每个 k 点有两个态，紧束缚能带在布里渊区角上的 K、K′ 点恰好相交，附近 E = ±ħv_F|q|，像无质量的相对论粒子，v_F = 3ta_CC/(2ħ) ≈ ${sci(vF, 2)} m/s（光速的 1/300）。中性时 E_F 正好在狄拉克点；用栅压移到 ${P.EF} eV 后载流子密度 n = E_F²/πħ²v_F² ≈ ${sci(n * 1e-4, 2)} cm⁻²（${P.EF === 0 ? '电中性' : P.EF > 0 ? '电子' : '空穴'}）。2004 年海姆和诺沃肖洛夫用胶带剥离出石墨烯，2010 年获诺贝尔奖。`,
-        `Graphene is a single honeycomb layer of carbon. The A and B sublattices give two states per k, and the tight-binding bands touch exactly at the BZ corners K and K′, near which E ≈ ±ħv_F|q| — like massless relativistic particles, with v_F = 3ta_CC/(2ħ) ≈ ${sci(vF, 2)} m/s (c/300). Neutral graphene has E_F at the Dirac point; gating it to ${P.EF} eV gives n = E_F²/πħ²v_F² ≈ ${sci(n * 1e-4, 2)} cm⁻² (${P.EF === 0 ? 'charge neutral' : P.EF > 0 ? 'electrons' : 'holes'}). Geim and Novoselov peeled it off with sticky tape in 2004 (Nobel 2010).`];
+      return [`石墨烯是单层碳原子构成的蜂窝晶格。A、B 两套子晶格让每个 k 点有两个态，紧束缚能带在布里渊区角上的 K、K′ 点恰好相交，附近 E = ±ħv_F|q|，像无质量的相对论粒子，v_F = 3ta_CC/(2ħ) ≈ ${sci(vF, 2)} m/s（光速的 1/300）。中性时 E_F 正好在狄拉克点；用栅压移到 ${P.EF} eV 后载流子密度 n = E_F²/πħ²v_F² ≈ ${sci(n * 1e-4, 2)} cm⁻²（${P.EF === 0 ? '电中性' : P.EF > 0 ? '电子' : '空穴'}）。2004 年海姆和诺沃肖洛夫用胶带剥离出石墨烯，2010 年获诺贝尔奖。图中黄色小圆和载流子密度用的是线性狄拉克近似，E_F 接近 ±1 eV 时真实紧束缚等能线会翘曲（三角扭曲）。`,
+        `Graphene is a single honeycomb layer of carbon. The A and B sublattices give two states per k, and the tight-binding bands touch exactly at the BZ corners K and K′, near which E ≈ ±ħv_F|q| — like massless relativistic particles, with v_F = 3ta_CC/(2ħ) ≈ ${sci(vF, 2)} m/s (c/300). Neutral graphene has E_F at the Dirac point; gating it to ${P.EF} eV gives n = E_F²/πħ²v_F² ≈ ${sci(n * 1e-4, 2)} cm⁻² (${P.EF === 0 ? 'charge neutral' : P.EF > 0 ? 'electrons' : 'holes'}). Geim and Novoselov peeled it off with sticky tape in 2004 (Nobel 2010). The small yellow circles and the carrier density use the linear Dirac approximation; near E_F = ±1 eV the full tight-binding contours warp (trigonal warping).`];
     },
   });
 
@@ -143,8 +143,8 @@
     },
     caption(P) {
       const th = P.th * Math.PI / 180, Om = 2 * Math.PI * (1 - Math.cos(th));
-      return [`贝里（1984）：量子态在参数空间沿闭合路径绝热演化一圈，除动力学相位外还多出一个只由几何决定的相位 γ = i∮⟨u|∇u⟩·dR。对沿磁场方向的自旋 1/2 本征态，γ = −Ω/2，其中 Ω 是磁场方向扫过的立体角（当前 ${(Om / Math.PI).toFixed(2)}π）。θ = 180° 时 Ω = 4π，γ = −2π，等价于零。把参数换成晶体动量 k，“贝里曲率” Ω(k) 就像动量空间的磁场：它给电子一个反常速度 −k̇ × Ω，是反常霍尔效应、谷霍尔效应与拓扑能带（陈数 = ∫Ω/2π）的共同根源。`,
-        `Berry (1984): a quantum state carried adiabatically round a closed path in parameter space picks up, besides the dynamical phase, a purely geometric phase γ = i∮⟨u|∇u⟩·dR. For a spin-½ eigenstate aligned with the field, γ = −Ω/2 where Ω is the solid angle swept by the field direction (now ${(Om / Math.PI).toFixed(2)}π). At θ = 180°, Ω = 4π and γ = −2π ≡ 0. With crystal momentum k as the parameter, the Berry curvature Ω(k) acts like a magnetic field in k-space: it adds an anomalous velocity −k̇ × Ω, the common root of the anomalous and valley Hall effects and of topological bands (Chern number = ∫Ω/2π).`];
+      return [`贝里（1984）：量子态在参数空间沿闭合路径绝热演化一圈，除动力学相位外还多出一个只由几何决定的相位 γ = i∮⟨u|∇u⟩·dR。对沿磁场方向的自旋 1/2 本征态，γ = −Ω/2，其中 Ω 是磁场方向扫过的立体角（当前 ${(Om / Math.PI).toFixed(2)}π）。θ = 180° 时 Ω = 4π，γ = −2π，等价于零。把参数换成晶体动量 k，“贝里曲率” Ω(k) 就像动量空间的磁场：它给电子一个反常速度 −k̇ × Ω，是反常霍尔效应、谷霍尔效应与拓扑能带（陈数 = ∫Ω/2π）的共同根源。阴影圆盘只是示意立体角，大角度时并不忠实；曲率热图只画了有限的一块平面，而打印的积分是对整个平面算的。`,
+        `Berry (1984): a quantum state carried adiabatically round a closed path in parameter space picks up, besides the dynamical phase, a purely geometric phase γ = i∮⟨u|∇u⟩·dR. For a spin-½ eigenstate aligned with the field, γ = −Ω/2 where Ω is the solid angle swept by the field direction (now ${(Om / Math.PI).toFixed(2)}π). At θ = 180°, Ω = 4π and γ = −2π ≡ 0. With crystal momentum k as the parameter, the Berry curvature Ω(k) acts like a magnetic field in k-space: it adds an anomalous velocity −k̇ × Ω, the common root of the anomalous and valley Hall effects and of topological bands (Chern number = ∫Ω/2π). The shaded disk only illustrates the solid angle and is not faithful for large caps; the curvature heatmap shows a finite patch of the plane, while the printed integral is over the whole plane.`];
     },
   });
 
@@ -248,13 +248,27 @@
 
   /* ───── anderson_localization ───── */
   const NA = 160;
+  // Localisation length at the band centre from the Lyapunov exponent of the transfer matrix
+  // ψ_{n+1} = (E − ε_n)ψ_n − ψ_{n−1} (t = 1), averaged over 4 disorder seeds of 60 000 sites each.
+  // At E = 0 it gives the Kappus–Wegner value ξ ≈ 105(t/W)² instead of the Born (Thouless) 96(t/W)².
+  const xiTM = (W, E = 0, N = 60000, seeds = 4) => {
+    let gam = 0;
+    for (let s = 1; s <= seeds; s++) {
+      const R = U.rng(7919 * s); let a = 1, b = 0, L = 0;
+      for (let n = 0; n < N; n++) { const c = (E - (R() - 0.5) * W) * a - b; b = a; a = c; if ((n & 63) === 63) { const m = Math.hypot(a, b); L += Math.log(m); a /= m; b /= m; } }
+      gam += (L + Math.log(Math.hypot(a, b))) / N;
+    }
+    return seeds / gam;
+  };
+  let xiCurve = null;
+  const xiGrid = () => xiCurve || (xiCurve = Array.from({ length: 22 }, (_, k) => { const W = 0.3 * 20 ** (k / 21); return [W, xiTM(W)]; }));
   L.define('anderson_localization', {
     params: [{ k: 'W', zh: '无序强度 W/t', en: 'Disorder strength W/t', min: 0, max: 6, step: 0.05, def: 1.5 }],
     resetOn: ['W'],
     model(P) {
       const R = U.rng(7), d = [], e = []; for (let i = 0; i < NA; i++) { d.push((R() - 0.5) * P.W); e.push(-1); }
       const sol = tridiag(d, e), ipr = sol.vec.map((v) => 1 / v.reduce((s, x) => s + x ** 4, 0));
-      return { sol, d, ipr, xi0: P.W > 0 ? 96 / (P.W * P.W) : null };
+      return { sol, d, ipr, xi0: P.W > 0 ? xiTM(P.W) : null, xiBorn: P.W > 0 ? 96 / (P.W * P.W) : null };
     },
     init(S, P, M) {
       // wave packet started at the centre: c_n = φ_n(centre)
@@ -280,16 +294,36 @@
       const Q = g.plot({ x: c1 + 12, y: y2, w: c2, h: h2 }, { x: [-3.2 - P.W / 2, 3.2 + P.W / 2], y: [1, NA], logy: true, xl: tr('本征能量 E/t', 'eigen-energy E/t'), yl: tr('参与数 1/Σ|ψ|⁴', 'participation 1/Σ|ψ|⁴'), title: tr('每个本征态占据多少格点', 'How many sites each eigenstate occupies') });
       M.sol.val.forEach((E, n) => Q.dot(E, M.ipr[n], COL.a4, 2.4)); Q.hline(NA * 2 / 3, COL.dim, [4, 3], tr('扩展态 ≈ 2N/3', 'extended ≈ 2N/3'));
       const x3 = c1 + c2 + 18, ww = w - x3 - 6;
-      const R = g.plot({ x: x3, y: y2, w: ww, h: h2 }, { x: [0.3, 6], y: [1, 2000], logy: true, xl: 'W / t', yl: tr('局域长度 ξ（格点）', 'localisation length ξ (sites)'), title: tr('一维：任意弱的无序都使所有态局域，ξ ≈ 96(t/W)²（带中心附近的弱无序估算）', '1D: any disorder localises every state; ξ ≈ 96(t/W)² (weak disorder near the band centre)') });
-      R.fn((W) => 96 / (W * W), COL.a2, 2.2); if (P.W > 0) R.dot(P.W, M.xi0, COL.ef, 6); R.hline(NA, COL.dim, [3, 3], tr('链长', 'chain length'));
+      const R = g.plot({ x: x3, y: y2, w: ww, h: h2 }, { x: [0.3, 6], y: [1, 2000], logy: true, xl: 'W / t', yl: tr('局域长度 ξ（格点）', 'localisation length ξ (sites)'), title: tr('一维：任意弱的无序都使所有态局域（带中心 E = 0）', '1D: any disorder localises every state (band centre E = 0)') });
+      R.fn((W) => 96 / (W * W), COL.dim, 1.4, [5, 3]);
+      const G = xiGrid(); R.curve(G.map((p) => p[0]), G.map((p) => p[1]), COL.a2, 2.2);
+      if (P.W > 0) R.dot(P.W, M.xi0, COL.ef, 6); R.hline(NA, COL.dim, [3, 3], tr('链长', 'chain length'));
+      g.legend(x3 + 50, y2 + 34, [[COL.a2, tr('转移矩阵数值解', 'transfer matrix (numeric)'), 'line'], [COL.dim, tr('玻恩近似 96(t/W)²', 'Born estimate 96(t/W)²'), 'dash']], ww - 60);
     },
     caption(P, M) {
-      return [`安德森（1958）：电子在无序势场中多次散射，各条路径的波相互干涉，可能完全相消，使波函数指数局域 |ψ| ~ e^{−|x|/ξ}，金属变成绝缘体——不需要相互作用，纯粹是波动效应。W = ${P.W}t：${P.W > 0 ? `弱无序公式估算的局域长度约 ${M.xi0.toFixed(0)} 个格点${M.xi0 > NA ? '（比这条链还长，所以看起来仍在扩展）' : ''}` : '完美晶格中波包弹道式扩展'}。对这种独立在位无序的一维模型，任意非零无序都会导致本征态局域化。冷原子与光子晶格实验已直接拍到局域化的波函数。`,
-        `Anderson (1958): an electron scattering many times in a random potential interferes with itself; the paths can cancel, localising the wavefunction as |ψ| ~ e^{−|x|/ξ} — a metal turns insulating with no interactions at all, a pure wave effect. W = ${P.W}t: ${P.W > 0 ? `weak-disorder estimate of the localisation length ≈ ${M.xi0.toFixed(0)} sites${M.xi0 > NA ? ' (longer than this chain, so it still looks extended)' : ''}` : 'in a perfect lattice the packet spreads ballistically'}. In this 1D model with independent site disorder, every nonzero disorder strength localises the eigenstates. Cold-atom and photonic-lattice experiments have imaged localised wavefunctions directly.`];
+      return [`安德森（1958）：电子在无序势场中多次散射，各条路径的波相互干涉，可能完全相消，使波函数指数局域 |ψ| ~ e^{−|x|/ξ}，金属变成绝缘体——不需要相互作用，纯粹是波动效应。W = ${P.W}t：${P.W > 0 ? `带中心的局域长度约 ${M.xi0.toFixed(M.xi0 < 10 ? 1 : 0)} 个格点${M.xi0 > NA ? '（比这条链还长，所以看起来仍在扩展）' : ''}。这个值来自转移矩阵的李雅普诺夫指数（4 组无序、各 6 万个格点平均）；弱无序的玻恩近似给出 96(t/W)² = ${M.xiBorn.toFixed(M.xiBorn < 10 ? 1 : 0)}，但恰在 E = 0 处有 Kappus–Wegner 反常，数值解更接近 105(t/W)²，W 较大时玻恩近似也不再可靠。上图这条 ${NA} 格点的链只用一组固定的无序，具体本征态可能与平均值差别不小` : '完美晶格中波包弹道式扩展'}。对这种独立在位无序的一维模型，任意非零无序都会导致本征态局域化。冷原子与光子晶格实验已直接拍到局域化的波函数。`,
+        `Anderson (1958): an electron scattering many times in a random potential interferes with itself; the paths can cancel, localising the wavefunction as |ψ| ~ e^{−|x|/ξ} — a metal turns insulating with no interactions at all, a pure wave effect. W = ${P.W}t: ${P.W > 0 ? `the band-centre localisation length is ≈ ${M.xi0.toFixed(M.xi0 < 10 ? 1 : 0)} sites${M.xi0 > NA ? ' (longer than this chain, so it still looks extended)' : ''}. It comes from the Lyapunov exponent of the transfer matrix, averaged over 4 disorder seeds of 60 000 sites; the weak-disorder Born estimate gives 96(t/W)² = ${M.xiBorn.toFixed(M.xiBorn < 10 ? 1 : 0)}, but exactly at E = 0 the Kappus–Wegner anomaly moves the numeric result closer to 105(t/W)², and at larger W the Born estimate is no longer reliable. The ${NA}-site chain above uses one fixed disorder sample, so its individual eigenstates can differ noticeably from the average` : 'in a perfect lattice the packet spreads ballistically'}. In this 1D model with independent site disorder, every nonzero disorder strength localises the eigenstates. Cold-atom and photonic-lattice experiments have imaged localised wavefunctions directly.`];
     },
   });
 
   /* ───── mott_hubbard ───── */
+  // Bessel J1 (Abramowitz & Stegun 9.4.4, 9.4.6) and the exact Lieb–Wu (1968) charge gap of the
+  // half-filled 1D Hubbard chain: Δ/t = U − 4 + 8∫₀^∞ J1(ω) dω / (ω[1 + exp(ωU/2)]), U in units of t.
+  // Δ > 0 for every U > 0: ≈ (8/π)√U e^{−2π/U} at small U, → U − 4 at large U.
+  const besselJ1 = (x) => {
+    const ax = Math.abs(x);
+    if (ax < 3) { const y = (x / 3) ** 2; return x * (0.5 + y * (-0.56249985 + y * (0.21093573 + y * (-0.03954289 + y * (0.00443319 + y * (-0.00031761 + y * 0.00001109)))))); }
+    const y = 3 / ax, f = 0.79788456 + y * (0.00000156 + y * (0.01659667 + y * (0.00017105 + y * (-0.00249511 + y * (0.00113653 - y * 0.00020033)))));
+    const th = ax - 2.35619449 + y * (0.12499612 + y * (0.00005650 + y * (-0.00637879 + y * (0.00074348 + y * (0.00079824 - y * 0.00029166)))));
+    return Math.sign(x) * f * Math.cos(th) / Math.sqrt(ax);
+  };
+  const liebWuGap = (U) => {
+    if (U <= 0) return 0;
+    const wmax = Math.min(4000, 70 / U + 60), n = Math.ceil(wmax / 0.02) * 2, hs = wmax / n;
+    const f = (w) => (w < 1e-9 ? 0.5 : besselJ1(w) / w) / (1 + Math.exp(Math.min(700, w * U / 2)));
+    let s = 0; for (let i = 0; i <= n; i++) s += f(i * hs) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
+    return U - 4 + 8 * s * hs / 3;
+  };
   L.define('mott_hubbard', {
     params: [{ k: 'U', zh: '在位排斥 U/t', en: 'On-site repulsion U/t', min: 0, max: 16, step: 0.1, def: 8 }],
     init(S) { S.s = []; for (let i = 0; i < 14; i++) S.s.push({ up: i % 2 === 0, occ: 1, hop: 0 }); S.acc = 0; S.ev = null; },
@@ -303,7 +337,7 @@
     },
     model(P) {
       const t = 1, E0 = (P.U - Math.sqrt(P.U * P.U + 16)) / 2, b = -E0 / 2, ion = b * b / (1 + b * b);
-      return { E0, D: ion / 2, J: P.U > 0 ? 4 * t * t / P.U : null };
+      return { E0, D: ion / 2, J: P.U > 0 ? 4 * t * t / P.U : null, gap: liebWuGap(P.U) };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, top = Math.round(h * 0.4);
@@ -319,11 +353,13 @@
       }
       const c1 = Math.round(w * 0.36), y2 = top + 12, h2 = h - y2 - 6;
       const Wb = 4, Ug = P.U;
-      const Pp = g.plot({ x: 6, y: y2, w: c1, h: h2 }, { x: [-12, 12], y: [0, 1.2], xl: 'E / t', yl: tr('态密度（示意）', 'DOS (schematic)'), title: tr('能带分裂为下、上哈伯德带，间隔 ~U', 'The band splits into lower & upper Hubbard bands ~U apart') });
+      const Pp = g.plot({ x: 6, y: y2, w: c1, h: h2 }, { x: [-12, 12], y: [0, 1.2], xl: 'E / t', yl: tr('态密度（示意）', 'DOS (schematic)'), title: tr('高维示意：带分裂为上、下哈伯德带；竖线为一维链精确能隙 Δ', 'Higher-D sketch: lower & upper Hubbard bands; bars = exact 1D gap Δ') });
       const sc = (E, c) => (Math.abs(E - c) < Wb / 2 ? Math.sqrt(1 - ((E - c) / (Wb / 2)) ** 2) : 0);
       const split = Math.max(0, Ug / 2), wt = Ug > Wb ? 1 : Ug / Wb;
       Pp.fn((E) => (1 - wt) * sc(E, 0) + wt * 0.75 * (sc(E, -split) + sc(E, split)), COL.a2, 2.2, null, 600);
       Pp.vline(0, COL.ef, [5, 3], 'E_F');
+      if (M.gap > 0.02) { Pp.vline(-M.gap / 2, COL.h, null); Pp.vline(M.gap / 2, COL.h, null); }
+      g.text(`${tr('一维精确', 'exact 1D')} Δ = ${M.gap >= 0.01 ? M.gap.toFixed(2) : U.sci(M.gap, 2)} t`, 6 + c1 - 12, y2 + 36, { align: 'right', size: 11, color: COL.h });
       const c2 = Math.round(w * 0.3);
       const Q = g.plot({ x: c1 + 12, y: y2, w: c2, h: h2 }, { x: [0, 16], y: [0, 0.27], xl: 'U / t', yl: '⟨n↑n↓⟩', title: tr('两格点精确解：双占概率随 U 被压制', 'Two-site exact: double occupancy suppressed by U') });
       Q.fn((u) => { const E0 = (u - Math.sqrt(u * u + 16)) / 2, b = -E0 / 2; return b * b / (1 + b * b) / 2; }, COL.a3, 2.2); Q.dot(P.U, M.D, COL.ef, 6); Q.hline(0.25, COL.dim, [4, 3], tr('无关联 1/4', 'uncorrelated 1/4'));
@@ -333,8 +369,8 @@
       R.label(6, 2.6, tr('虚线：两格点单重态–三重态劈裂（精确）', 'dashed: exact two-site singlet–triplet splitting'), COL.dim, { size: 10 });
     },
     caption(P, M) {
-      return [`哈伯德模型 H = −t Σ c†c + U Σ n↑n↓。按能带论，每格一个电子的半满能带应是金属；但若 U ≫ 带宽，电子为避免双占而各自“锁”在格点上，成为莫特绝缘体（NiO、CoO、铜氧化物母体）。U/t = ${P.U}：双占概率 ${M.D.toFixed(3)}${P.U > 1 ? `，低能下只剩自旋自由度，相邻自旋通过虚跳跃获得反铁磁交换 J = 4t²/U = ${M.J.toFixed(2)}t` : ''}。掺杂莫特绝缘体被认为与高温超导密切相关。`,
-        `Hubbard model H = −t Σ c†c + U Σ n↑n↓. Band theory says a half-filled band (one electron per site) is a metal; but if U ≫ bandwidth, electrons avoid double occupancy and each gets stuck on its site — a Mott insulator (NiO, CoO, the cuprate parents). U/t = ${P.U}: double occupancy ${M.D.toFixed(3)}${P.U > 1 ? `; at low energy only spins remain, and neighbours gain an antiferromagnetic exchange J = 4t²/U = ${M.J.toFixed(2)}t through virtual hops` : ''}. Doped Mott insulators are thought to be intimately linked to high-T_c superconductivity.`];
+      return [`哈伯德模型 H = −t Σ c†c + U Σ n↑n↓。按能带论，每格一个电子的半满能带应是金属；但若 U ≫ 带宽，电子为避免双占而各自“锁”在格点上，成为莫特绝缘体（NiO、CoO、铜氧化物母体）。U/t = ${P.U}：两格点精确解的双占概率为 ${M.D.toFixed(3)}${P.U > 1 ? `；低能下只剩自旋自由度，相邻自旋通过虚跳跃获得反铁磁交换 J = 4t²/U = ${M.J.toFixed(2)}t（U ≫ t 时才定量成立，虚线是两格点精确劈裂）` : ''}。半满的一维链有严格解（Lieb–Wu 1968）：对任意 U > 0 都打开电荷能隙，此处 Δ = ${M.gap >= 0.01 ? M.gap.toFixed(2) : U.sci(M.gap, 2)}t，小 U 时指数小 ≈ (8/π)√(U/t) e^{−2πt/U}。态密度图是高维的示意图像，“U 约等于带宽才打开能隙”只是那种图像下的粗略估计，不适用于一维。掺杂莫特绝缘体被认为与高温超导密切相关。`,
+        `Hubbard model H = −t Σ c†c + U Σ n↑n↓. Band theory says a half-filled band (one electron per site) is a metal; but if U ≫ bandwidth, electrons avoid double occupancy and each gets stuck on its site — a Mott insulator (NiO, CoO, the cuprate parents). U/t = ${P.U}: the exact two-site double occupancy is ${M.D.toFixed(3)}${P.U > 1 ? `; at low energy only spins remain, and neighbours gain an antiferromagnetic exchange J = 4t²/U = ${M.J.toFixed(2)}t through virtual hops (quantitative only for U ≫ t; the dashed curve is the exact two-site splitting)` : ''}. The half-filled 1D chain is exactly solvable (Lieb–Wu 1968): it has a charge gap for every U > 0, here Δ = ${M.gap >= 0.01 ? M.gap.toFixed(2) : U.sci(M.gap, 2)}t, exponentially small at small U ≈ (8/π)√(U/t) e^{−2πt/U}. The DOS panel is a higher-dimensional sketch; its "gap opens once U is about the bandwidth" is a rough estimate in that picture and does not apply in 1D. Doped Mott insulators are thought to be intimately linked to high-T_c superconductivity.`];
     },
   });
 
@@ -348,13 +384,21 @@
     model(P) {
       const ds = [], Et = [], E0 = eEl(0); let best = 0, bmin = 0;
       for (let i = 0; i <= 80; i++) { const d = i * 0.3 / 80, e = eEl(d) - E0 + P.K * d * d; ds.push(d); Et.push(e); if (e < bmin) { bmin = e; best = d; } }
-      return { ds, Et, best, gap: 4 * P.dl, cur: eEl(P.dl) - E0 + P.K * P.dl * P.dl };
+      // Refine the minimum by golden-section search inside the bracketing grid cells; at large K the
+      // optimum is only a few grid steps from zero and the energy gain is tiny.
+      if (best > 0) {
+        const f = (d) => eEl(d) - E0 + P.K * d * d, gr = (Math.sqrt(5) - 1) / 2;
+        let lo = Math.max(1e-6, best - 0.3 / 80), hi = best + 0.3 / 80, c = hi - gr * (hi - lo), dd = lo + gr * (hi - lo), fc = f(c), fd = f(dd);
+        for (let it = 0; it < 30; it++) { if (fc < fd) { hi = dd; dd = c; fd = fc; c = hi - gr * (hi - lo); fc = f(c); } else { lo = c; c = dd; fc = fd; dd = lo + gr * (hi - lo); fd = f(dd); } }
+        best = (lo + hi) / 2; bmin = f(best);
+      }
+      return { ds, Et, best, gain: -bmin, gap: 4 * P.dl, cur: eEl(P.dl) - E0 + P.K * P.dl * P.dl };
     },
     init(S) { S.ph = 0; },
     step(S, dt) { S.ph += dt * 1.5; },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, top = Math.round(h * 0.38);
-      const r = g.panel(6, 6, w - 12, top, tr('半满一维链：原子两两靠近（二聚化），电荷密度出现周期 2a 的调制 ρ(x) = ρ₀ + ρ₁cos(2k_F x)', 'Half-filled 1D chain: atoms pair up (dimerise) and the charge density acquires a 2a modulation ρ(x) = ρ₀ + ρ₁cos(2k_F x)'));
+      const r = g.panel(6, 6, w - 12, top, tr('半满一维链：原子两两靠近（二聚化），键上的电子密度（键序）出现周期 2a = π/k_F 的调制', 'Half-filled 1D chain: atoms pair up (dimerise) and the electron density on the bonds (bond order) acquires a period 2a = π/k_F modulation'));
       const n = 24, sx = (r.w - 40) / n, y = r.y + r.h * 0.42, x0 = r.x + 20 + sx / 2;
       ctx.strokeStyle = COL.ef; ctx.lineWidth = 2; ctx.beginPath();
       for (let x = r.x + 10; x <= r.x + r.w - 10; x += 2) { const u = (x - x0) / sx, yy = r.y + r.h - 22 - (0.5 + 0.5 * P.dl / 0.3 * Math.cos(Math.PI * (u - 0.5))) * 30 * (P.dl > 0 ? 1 : 0) - (P.dl > 0 ? 0 : 15); x === r.x + 10 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
@@ -371,8 +415,8 @@
       Q.curve(M.ds, M.Et, COL.a3, 2.4); Q.dot(P.dl, M.cur, COL.ef, 6); Q.vline(M.best, COL.a1, [3, 3], tr(`平衡 δ = ${M.best.toFixed(3)}`, `equilibrium δ = ${M.best.toFixed(3)}`));
     },
     caption(P, M) {
-      return [`派尔斯（1955）：一维金属的费米面只有 ±k_F 两个点，周期 π/k_F 的晶格畸变恰好在费米面打开能隙，把占据态往下压、空态往上推，电子能量下降 ∝ δ² ln(1/δ)，在 δ → 0 时总胜过 ∝ Kδ² 的弹性代价——所以该半满一维模型在零温绝热极限下会自发二聚化并打开能隙。K = ${P.K} 时平衡二聚化 δ ≈ ${M.best.toFixed(3)}，能隙 2Δ = ${(4 * M.best).toFixed(3)}t。聚乙炔的单双键交替、准一维导体 NbSe₃、K₂Pt(CN)₄Br₀.₃ 中的电荷密度波都是例子；滑移的 CDW 还能产生非线性电导。`,
-        `Peierls (1955): a 1D metal’s Fermi surface is just ±k_F, and a lattice distortion of period π/k_F opens a gap exactly there, pushing filled states down and empty ones up. The electronic gain ∝ δ² ln(1/δ) always beats the elastic cost ∝ Kδ² as δ → 0 — so this half-filled 1D model spontaneously dimerises and opens a gap in the zero-temperature adiabatic limit. For K = ${P.K} the equilibrium dimerisation is δ ≈ ${M.best.toFixed(3)}, gap 2Δ = ${(4 * M.best).toFixed(3)}t. Examples: bond alternation in polyacetylene and charge-density waves in quasi-1D NbSe₃ and K₂Pt(CN)₄Br₀.₃; sliding CDWs even give non-linear conduction.`];
+      return [`派尔斯（1955）：一维金属的费米面只有 ±k_F 两个点，周期 π/k_F 的晶格畸变恰好在费米面打开能隙，把占据态往下压、空态往上推，电子能量下降 ∝ δ² ln(1/δ)，在 δ → 0 时总胜过 ∝ Kδ² 的弹性代价——所以该半满一维模型在零温绝热极限下会自发二聚化并打开能隙。K = ${P.K} 时平衡二聚化 δ ≈ ${M.best.toFixed(3)}，能隙 2Δ = ${(4 * M.best).toFixed(3)}t，每个二聚体能量只降低 ${U.sci(M.gain, 2)}t（K 越大越小，δ 由在网格附近的局部精细搜索得到）。这里调制的是键（键序波，即 SSH 型），不是格点上交替的电荷。聚乙炔的单双键交替、准一维导体 NbSe₃、K₂Pt(CN)₄Br₀.₃ 中的电荷密度波都是例子；滑移的 CDW 还能产生非线性电导。`,
+        `Peierls (1955): a 1D metal’s Fermi surface is just ±k_F, and a lattice distortion of period π/k_F opens a gap exactly there, pushing filled states down and empty ones up. The electronic gain ∝ δ² ln(1/δ) always beats the elastic cost ∝ Kδ² as δ → 0 — so this half-filled 1D model spontaneously dimerises and opens a gap in the zero-temperature adiabatic limit. For K = ${P.K} the equilibrium dimerisation is δ ≈ ${M.best.toFixed(3)}, gap 2Δ = ${(4 * M.best).toFixed(3)}t, and the energy gain is only ${U.sci(M.gain, 2)}t per dimer (smaller for larger K; δ is refined by a local search around the grid minimum). What is modulated here is the bonds (a bond-order wave, SSH-type), not an alternating site charge. Examples: bond alternation in polyacetylene and charge-density waves in quasi-1D NbSe₃ and K₂Pt(CN)₄Br₀.₃; sliding CDWs even give non-linear conduction.`];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

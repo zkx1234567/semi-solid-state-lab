@@ -132,3 +132,69 @@ The browser sweep used Headless Chrome 158 on the actual gallery over file URLs,
 - **Browser** — 1,022 primary gallery visits and 60 focused rechecks. All 95 labs rendered, with zero console errors, unexpected blank panels or non-finite numeric model outputs in the reviewed Claude cases. The row-level layout findings remain open.
 
 Only files in the Claude animation review scope and this report were edited. The physics library, generated lesson text and BandLab port files were left as received. No commit was made.
+
+## Round 3 (closing open issues)
+
+| Lab | Change (file:line) | Still open |
+| --- | --- | --- |
+| crystal_structures | Labelled bulk coordination and identified the drawn bonds as the subset between displayed atoms. [labs-structure.js:70](../js/anim/labs-structure.js#L70) | — |
+| close_packing | Scoped the cohesive-energy comparison to short-range pair potentials and made material dependence explicit. [labs-structure.js:148](../js/anim/labs-structure.js#L148) | — |
+| wigner_seitz | Removed adjacent duplicate vertices in SolidPhys. The unit square now returns four corners with area 1. [phys.js:1974](../js/phys.js#L1974) | — |
+| brillouin_zones | Removed the fixed grid-error bound and clarified that colour encodes folding direction. [labs-structure.js:322](../js/anim/labs-structure.js#L322) | — |
+| quasicrystal | Gave each tiling its own title and explained finite-patch broadening and approximate intensity symmetry. [labs-structure.js:374](../js/anim/labs-structure.js#L374) | — |
+| ewald_sphere | Grouped coincident Laue directions and labelled wavelength multiplicity. Counts refer to the visible window. Rotating-crystal flashes retain their hit angles. [labs-diffraction.js:82](../js/anim/labs-diffraction.js#L82) | — |
+| structure_factor | Labelled (000) as forward scattering and qualified the KCl example using the nearly equal X-ray factors of isoelectronic ions. [labs-diffraction.js:151](../js/anim/labs-diffraction.js#L151) | — |
+| powder_xrd | Staggered nearby labels including 420/331. Uses SolidPhys IT92 for supported neutral atoms and local IT92 rows for W, Na⁺ and Cl⁻. Disclosed the common B assumption. [labs-diffraction.js:243](../js/anim/labs-diffraction.js#L243) | Quantitative intensity fitting would require sample and instrument corrections. |
+| debye_waller | Flagged solid-model extrapolation at and above melting for Al and Pb and labelled the Lindemann threshold as a rule of thumb. [labs-diffraction.js:266](../js/anim/labs-diffraction.js#L266) | — |
+| electron_neutron | Labelled the spectrum as illustrative and credited the 1949 discovery to Shull and Smart. [labs-diffraction.js:350](../js/anim/labs-diffraction.js#L350) | A measured-pattern fit would require magnetic form factors, polarization, domain populations and low-temperature structure. |
+| amorphous_rdf | Clipped particles to the periodic box and replaced preset-based phase claims with guidance on reading g(r). Stated that MC steps count sampling and a quench alone cannot establish a glass. [labs-diffraction.js:400](../js/anim/labs-diffraction.js#L400) | Identifying a glass transition would require independent structural and dynamical evidence. |
+| vdw_lj | Corrected the integrator comment to describe kick–drift with reflecting walls. [labs-bonding.js:20](../js/anim/labs-bonding.js#L20) | — |
+| covalent_bond | Combined coincident or close sp³ labels, drew zero-width levels, and distinguished semimetallic α-Sn from metallic β-Sn. [labs-bonding.js:170](../js/anim/labs-bonding.js#L170) | — |
+| metallic_bond | Labelled the fixed-core model as a toy estimate and removed the general claims about ductility and close packing. [labs-bonding.js:217](../js/anim/labs-bonding.js#L217) | — |
+| elastic_constants | Uses SolidPhys ambient cubic moduli and densities. Labelled the deformation as exaggerated linear elasticity. [labs-bonding.js:249](../js/anim/labs-bonding.js#L249) | — |
+| elastic_waves | Uses the same SolidPhys ambient inputs. The Al [100] speeds round to 6304 and 3238 m/s. [labs-phonons.js:33](../js/anim/labs-phonons.js#L33) | — |
+| monatomic_chain | Labelled the positive one-sided slope at the Γ cusp. [labs-phonons.js:98](../js/anim/labs-phonons.js#L98) | — |
+| phonon_3d | Identified the Cu X-point frequency scale and made the legend agree with the frequency-ranked branches. [labs-phonons.js:164](../js/anim/labs-phonons.js#L164) | — |
+| phonon_quanta | Sampled the full geometric occupation distribution and displayed the count above the nine-level ladder. [labs-phonons.js:181](../js/anim/labs-phonons.js#L181) | — |
+| inelastic_neutron | Labelled the dispersion fit and Bose-weighted illustrative spectrum. [labs-phonons.js:250](../js/anim/labs-phonons.js#L250) | Measured counts would require matrix elements, k_f/k_i and instrument resolution. |
+| raman | Marked the Brillouin spacing as exaggerated and stated the corrections required for quantitative thermometry. [labs-phonons.js:297](../js/anim/labs-phonons.js#L297) | — |
+| phonon_dos | Identified the scalar 2D model, the normalized comparison and the illustrative 3D Debye cutoff. [labs-thermal.js:42](../js/anim/labs-thermal.js#L42) | — |
+| thermal_expansion | Specified the finite Morse averaging window and the symmetric, unbounded harmonic comparison. [labs-thermal.js:81](../js/anim/labs-thermal.js#L81) | — |
+| thermal_conductivity | Labelled the illustrative Umklapp prefactor and corrected the Umklapp-limited high-temperature asymptote to T⁻¹ᐟ². [labs-thermal.js:127](../js/anim/labs-thermal.js#L127) | — |
+| umklapp | Clipped zone outlines, distinguished momentum folding from heat current, and added an energy check for illustrative L + T → L branches. [labs-thermal.js:161](../js/anim/labs-thermal.js#L161) | Scattering rates require material dispersions and anharmonic matrix elements. |
+| drude | Distinguished the 2D reset animation and its common time scale from room-temperature material values. [labs-metals.js:46](../js/anim/labs-metals.js#L46) | — |
+| electronic_heat | Uses the full SolidPhys Debye integral and keeps βT³ as a low-temperature guide. Corrected the ideal free-gas heat-capacity ratio. [labs-metals.js:78](../js/anim/labs-metals.js#L78) | — |
+| wiedemann_franz | Labelled κ_e, fit the axis to high-purity runs and described intermediate-temperature suppression as illustrative. [labs-metals.js:135](../js/anim/labs-metals.js#L135) | — |
+| plasmons | Qualified transmission by reflection, absorption and thickness. [labs-metals.js:187](../js/anim/labs-metals.js#L187) | Au and Ag colour and transmission spectra require frequency-dependent interband data. |
+| work_function | Uses the actual W−ΔW, suppresses currents and emission animation at W−ΔW ≤ 0, and shows a single barrier label at F=0. [labs-metals.js:201](../js/anim/labs-metals.js#L201) | A unified thermal-field model is needed for currents beyond the separate limiting formulas. |
+| fermi_surface | Labelled the temporarily empty panel as folding and kept the construction tied to the free-electron case. [labs-bands.js:48](../js/anim/labs-bands.js#L48) | — |
+| de_haas_van_alphen | Labelled the tubes as schematic, stated F/B ≫ 1 and T_D = 0, and qualified reconstruction from extremal areas. [labs-magnetotransport.js:25](../js/anim/labs-magnetotransport.js#L25) | — |
+| fractional_qhe | Marked dots and widths as schematic and qualified the integer plateau and lowest-Landau-level composite-fermion descriptions. [labs-magnetotransport.js:90](../js/anim/labs-magnetotransport.js#L90) | — |
+| dielectric_polarization | Disclosed the omitted negative ε′ and distinguished the model loss peak from the microwave oven frequency. [labs-dielectric.js:48](../js/anim/labs-dielectric.js#L48) | — |
+| lorentz_oscillator | Corrected the negative-electron displacement and disclosed fixed-axis peak clipping. [labs-dielectric.js:81](../js/anim/labs-dielectric.js#L81) | — |
+| kramers_kronig | Explained truncation and finite-grid limits and the assumptions required to recover phase from reflectance. [labs-dielectric.js:146](../js/anim/labs-dielectric.js#L146) | Quantitative inversion needs measured tails or a justified spectral extrapolation. |
+| phonon_polariton | Staggered TO/LO labels and distinguished the damped optical panels from the lossless dispersion. [labs-dielectric.js:170](../js/anim/labs-dielectric.js#L170) | A quantitative fit requires source, sample and temperature for each parameter set. |
+| ferroelectricity | Used analytic zero-field minima, stated the three-way tie at coexistence, and labelled the driven loop with rate lag and noise. [labs-dielectric.js:208](../js/anim/labs-dielectric.js#L208) | — |
+| piezoelectricity | Labelled the strain response and voltage as schematic. Explained what is needed to infer a d coefficient and removed the unspecific PZT range. [labs-dielectric.js:282](../js/anim/labs-dielectric.js#L282) | Material coefficients would require a named formulation and defined mechanical and electrical boundary conditions. |
+| diamagnetism | Labelled susceptibilities and radii as representative or effective and described bismuth as anisotropic and multiband. [labs-magnetism.js:58](../js/anim/labs-magnetism.js#L58) | Sample and temperature provenance for the legacy values is unavailable for a quantitative comparison. |
+| curie_paramagnetism | Labelled g = 2 as a model input and removed the module-load translation call. [labs-magnetism.js:65](../js/anim/labs-magnetism.js#L65) | Comparing to salt measurements requires compounds, g tensors and temperature ranges. |
+| pauli_paramagnetism | Relabelled the Curie curve as independent spin-½ moments and limited −χ_P/3 to the ideal free-electron gas. [labs-magnetism.js:140](../js/anim/labs-magnetism.js#L140) | — |
+| exchange | Reserved footer space below the heatmap and removed Gd from the 3d Bethe–Slater axis. [labs-magnetism.js:173](../js/anim/labs-magnetism.js#L173) | — |
+| weiss_ferromagnet | Bracketed all fixed points between analytic extrema and marked metastable, unstable and marginal roots. [labs-magnetism.js:204](../js/anim/labs-magnetism.js#L204) | — |
+| antiferromagnetism | Uses T_N or T_C as appropriate and explains the symmetric exchange assumption and possible compensation in real ferrites. [labs-magnetism.js:284](../js/anim/labs-magnetism.js#L284) | — |
+| ising | Labelled finite-lattice sampling and scoped the transition and critical exponents to the zero-field infinite system. [labs-magnetism.js:334](../js/anim/labs-magnetism.js#L334) | — |
+| magnons | Labelled the 3D Bloch curves and coefficients as illustrative extrapolations. Corrected the 1D dispersion readout to match the plot. [labs-magnetism.js:371](../js/anim/labs-magnetism.js#L371) | Quantitative Fe/Ni curves need calibrated stiffness and moment, or sample-specific coefficients and fit intervals. |
+| magnetic_domains | Labelled reversal without long-range dipolar terms and distinguished sweep and flip counts from microscopic time. [labs-magnetism.js:411](../js/anim/labs-magnetism.js#L411) | Equilibrium morphology requires long-range magnetostatics and sample geometry. |
+| magnetic_resonance | Labelled the absorption line as a weak-probe reference and stated the half-width floor. [labs-magnetism.js:465](../js/anim/labs-magnetism.js#L465) | A steady-state driven line needs power broadening and defined relaxation rates. |
+| gmr | Labelled the single long-period component and configuration-dependent H_sat scaling. [labs-magnetism.js:525](../js/anim/labs-magnetism.js#L525) | A quantitative thickness fit requires growth- and orientation-specific data. |
+
+The local powder form-factor coefficients use the ITC Vol. C, Table 6.1.1.4 entries for W, Na⁺ and Cl⁻. [Gemmi IT92 table](https://github.com/project-gemmi/gemmi/blob/master/include/gemmi/it92.hpp).
+
+### Final test results
+
+- `node tests/anim.smoke.js` passed with **95/95 labs and 0 failures**.
+- `node tests/phys.test.js` passed 56 numeric ranges, model invariants and all inherited and SolidLab sweeps.
+- **Focused physics checks** passed 71 assertions. The checks covered square and hexagonal vertices, shared elastic inputs, the Debye integral at the K endpoint, fixed points including the spinodal, first-order coexistence, phonon occupation overflow, both energy-matching Umklapp and normal trials, barrier validity and powder peak positions.
+- **Headless Chrome 158** rendered 736 visits across 50 labs at 1124 × 1000 CSS px. Both locales ran at defaults and each slider endpoint, with choice variants and targeted combinations. Canvas bounds and glyph checks found zero text overlaps or spills, and there were zero console errors, unexpected blank panels or non-finite model values. The repaired layouts were sampled visually. Screenshots and probes are in the system temporary directory.
+
+No commit was made.

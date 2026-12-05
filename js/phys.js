@@ -1971,7 +1971,10 @@
         return result;
       });
     }
-    return vertices;
+    return vertices.filter((point,index) => {
+      const next = vertices[(index+1)%vertices.length];
+      return Math.hypot(point[0]-next[0],point[1]-next[1]) > 8*Number.EPSILON*radius;
+    });
   }
   /** Standard symmetry coordinates in Cartesian 2π/a (Bradley & Cracknell, cubic/hexagonal BZ). */
   function bzPoints(type = 'fcc') {

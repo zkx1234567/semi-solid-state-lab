@@ -17,7 +17,7 @@
       return { n, eps, sig, U2, F2, Ux, x0, U0, B };
     },
     init(S, P) { S.x = P.r; S.v = 0; S.target = P.r; },
-    step(S, dt, P, M) {                 // a light atom bouncing in the pair well (reduced units, energy-conserving Verlet)
+    step(S, dt, P, M) {                 // kick–drift in reduced units, with reflecting walls
       if (Math.abs(S.target - P.r) > 1e-9) { S.x = P.r; S.v = 0; S.target = P.r; }
       const h = dt * 2; for (let i = 0; i < 8; i++) { const a = M.F2(S.x); S.v += a * h / 8; S.x += S.v * h / 8; if (S.x < 0.85) { S.x = 0.85; S.v = Math.abs(S.v); } if (S.x > 3) { S.x = 3; S.v = -Math.abs(S.v); } }
     },
@@ -167,24 +167,34 @@
       lev(cols[1], Eh, COL.ef, tr('sp³ ×4', 'sp³ ×4'));
       [[cols[0] + 40, Es], [cols[0] + 40, Ep]].forEach(([x, E]) => g.line(x, yy(E), cols[1] - 40, yy(Eh), COL.dim, 1, [3, 3]));
       const Eb = Eh - V2, Ea = Eh + V2;
-      lev(cols[2], Eb, COL.a1, tr('成键 σ', 'bonding σ')); lev(cols[2], Ea, COL.h, tr('反键 σ*', 'antibonding σ*'));
+      const crowded = yy(Eb) - yy(Ea) < 14;
+      if (Ea === Eb) lev(cols[2], Eb, COL.ef);
+      else {
+        lev(cols[2], Eb, COL.a1, crowded ? '' : tr('成键 σ', 'bonding σ'));
+        lev(cols[2], Ea, COL.h, crowded ? '' : tr('反键 σ*', 'antibonding σ*'));
+      }
+      if (crowded) g.text('σ / σ*', cols[2] + 46, yy(Eh), { size: 11, color: COL.ef });
       g.line(cols[1] + 40, yy(Eh), cols[2] - 40, yy(Eb), COL.dim, 1, [3, 3]); g.line(cols[1] + 40, yy(Eh), cols[2] - 40, yy(Ea), COL.dim, 1, [3, 3]);
       // bands of width ~ 4V1 (metallic energy broadens bond orbitals)
       const bw = 4 * V1;
       ctx.fillStyle = 'rgba(126,231,135,0.35)'; ctx.fillRect(cols[3] - 60, yy(Eb + bw / 2), 120, yy(Eb - bw / 2) - yy(Eb + bw / 2));
       ctx.fillStyle = 'rgba(255,123,114,0.35)'; ctx.fillRect(cols[3] - 60, yy(Ea + bw / 2), 120, yy(Ea - bw / 2) - yy(Ea + bw / 2));
-      g.text(tr('价带（填满）', 'valence band (full)'), cols[3] + 66, yy(Eb), { size: 11, color: COL.a1 });
-      g.text(tr('导带（空）', 'conduction band (empty)'), cols[3] + 66, yy(Ea), { size: 11, color: COL.h });
-      const gap = Math.max(0, (Ea - bw / 2) - (Eb + bw / 2));
+      if (!bw) { lev(cols[3], Eb, Ea === Eb ? COL.ef : COL.a1, '', 60); if (Ea !== Eb) lev(cols[3], Ea, COL.h, '', 60); }
+      const gap = Math.max(0, 2 * V2 - bw);
+      if (crowded) g.text(tr('价带 / 导带', 'valence / conduction'), cols[3] + 66, yy(Eh), { size: 11, color: COL.ef });
+      else {
+        g.text(gap > 0 ? tr('价带（填满）', 'valence band (full)') : tr('价带', 'valence band'), cols[3] + 66, yy(Eb), { size: 11, color: COL.a1 });
+        g.text(gap > 0 ? tr('导带（空）', 'conduction band (empty)') : tr('导带', 'conduction band'), cols[3] + 66, yy(Ea), { size: 11, color: COL.h });
+      }
       if (gap > 0) { g.arrow(cols[3], yy(Eb + bw / 2), cols[3], yy(Ea - bw / 2), COL.ef, 1.4, 6); g.text(`Eg ≈ ${gap.toFixed(1)} eV`, cols[3] + 8, (yy(Eb + bw / 2) + yy(Ea - bw / 2)) / 2, { size: 13, bold: true, color: COL.ef }); }
-      else g.text(tr('带重叠 → 金属', 'bands overlap → metal'), cols[3] - 50, yy(Eh), { size: 13, bold: true, color: COL.ef });
+      else g.text(bw > 2 * V2 ? tr('能带重叠', 'bands overlap') : tr('带隙闭合', 'gap closes'), cols[3], h - 46, { size: 13, bold: true, color: COL.ef, align: 'center' });
       ['', tr('杂化', 'hybridise'), tr('相邻原子的杂化轨道成键', 'pair hybrids on neighbours'), tr('键间耦合展宽成带', 'bond–bond coupling broadens')].forEach((s, i) => g.text(s, cols[i], h - 22, { size: 11, color: COL.dim, align: 'center' }));
       void sy; void lv;
     },
     caption(P, M) {
       if (P.view === 'sp3') {
         const gap = Math.max(0, 2 * P.Vh - 4 * P.V1);
-        return [`成键–反键分裂 2V₂ = ${(2 * P.Vh).toFixed(1)} eV，展宽 4V₁ = ${(4 * P.V1).toFixed(1)} eV ⇒ 能隙 ≈ ${gap.toFixed(1)} eV（粗略模型）。键越强（金刚石）能隙越大；键弱或展宽大（Sn）就变成金属。`, `Bonding–antibonding splitting 2V₂ = ${(2 * P.Vh).toFixed(1)} eV minus broadening 4V₁ = ${(4 * P.V1).toFixed(1)} eV ⇒ gap ≈ ${gap.toFixed(1)} eV (crude). Stronger bonds (diamond) → bigger gap; weak bonds or large broadening (Sn) → metal.`];
+        return [`成键–反键分裂 2V₂ = ${(2 * P.Vh).toFixed(1)} eV，展宽 4V₁ = ${(4 * P.V1).toFixed(1)} eV。模型带隙约为 ${gap.toFixed(1)} eV。实际材料中，金刚石有宽带隙，α-Sn 是半金属，β-Sn 是金属。`, `Bonding–antibonding splitting is 2V₂ = ${(2 * P.Vh).toFixed(1)} eV and broadening is 4V₁ = ${(4 * P.V1).toFixed(1)} eV. The model gap is about ${gap.toFixed(1)} eV. In real materials, diamond has a wide gap, α-Sn is a semimetal and β-Sn is a metal.`];
       }
       return [`R = ${P.R.toFixed(2)} a₀：两个 1s 轨道重叠 S = ${M.cur.S.toFixed(2)}。同相组合在两核之间堆积电子（成键，能量 ${M.cur.Eb.toFixed(2)} eV），反相组合在中点有节点（反键，${M.cur.Ea.toFixed(2)} eV）。`, `R = ${P.R.toFixed(2)} a₀: the 1s orbitals overlap by S = ${M.cur.S.toFixed(2)}. The in-phase sum piles charge between the nuclei (bonding, ${M.cur.Eb.toFixed(2)} eV); the out-of-phase one has a node at the midpoint (antibonding, ${M.cur.Ea.toFixed(2)} eV).`];
     },
@@ -204,7 +214,7 @@
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.62);
-      const Pp = g.plot({ x: 6, y: 6, w: lw, h: h - 12 }, { x: [1.5, 6.5], y: [-0.9, 1.0], xl: 'r_s (a₀)', yl: tr('每电子能量 (Ry)', 'Energy per electron (Ry)'), zeroY: true, title: tr('金属键：自由电子气 + 离子实（每个电子的能量分解）', 'Metallic bond: electron gas + ion cores (energy per electron)') });
+      const Pp = g.plot({ x: 6, y: 6, w: lw, h: h - 12 }, { x: [1.5, 6.5], y: [-0.9, 1.0], xl: 'r_s (a₀)', yl: tr('每电子能量 (Ry)', 'Energy per electron (Ry)'), zeroY: true, title: tr('金属键的简化估算：电子气与离子实', 'Toy estimate of metallic bonding: electron gas and ion cores') });
       Pp.fn((r) => M.parts(r).kin, COL.h, 1.4, [4, 3]); Pp.fn((r) => M.parts(r).ex + M.parts(r).cor, COL.e, 1.4, [4, 3]);
       Pp.fn((r) => M.parts(r).es + M.parts(r).core, COL.a3, 1.4, [4, 3]); Pp.fn(M.tot, COL.a1, 2.4);
       Pp.vline(P.rs, COL.ef, [3, 3]); Pp.dot(M.rmin, M.emin, COL.ef, 5);
@@ -222,21 +232,21 @@
     },
     caption(P, M) {
       const c = M.cur;
-      return [`压缩（r_s 变小）时动能 ∝ 1/r_s² 迅速上升（泡利不相容），膨胀时静电吸引 ∝ −1/r_s 减弱，二者在 r_s ≈ ${M.rmin.toFixed(1)} a₀ 平衡。金属键没有方向性，所以金属可塑、偏好密堆积。当前：动能 ${c.kin.toFixed(2)}、交换关联 ${(c.ex + c.cor).toFixed(2)}、静电 ${(c.es + c.core).toFixed(2)} Ry。`,
-        `Compressing (small r_s) raises the kinetic energy ∝ 1/r_s² (Pauli); expanding weakens the electrostatic attraction ∝ −1/r_s; they balance near r_s ≈ ${M.rmin.toFixed(1)} a₀. The metallic bond is non-directional, so metals are ductile and prefer close packing. Now: kinetic ${c.kin.toFixed(2)}, xc ${(c.ex + c.cor).toFixed(2)}, electrostatic ${(c.es + c.core).toFixed(2)} Ry.`];
+      return [`压缩会提高动能，膨胀会削弱静电吸引。采用固定离子实半径和近似关联能时，模型在 r_s ≈ ${M.rmin.toFixed(1)} a₀ 达到最低能量。当前各项（Ry）：动能 ${c.kin.toFixed(2)}，交换关联 ${(c.ex + c.cor).toFixed(2)}，静电和离子实 ${(c.es + c.core).toFixed(2)}。`,
+        `Compression raises the kinetic energy and expansion weakens electrostatic attraction. With a fixed ion-core radius and approximate correlation energy, the model has a minimum at r_s ≈ ${M.rmin.toFixed(1)} a₀. Current terms (Ry) are kinetic ${c.kin.toFixed(2)}, exchange and correlation ${(c.ex + c.cor).toFixed(2)}, and electrostatic plus core ${(c.es + c.core).toFixed(2)}.`];
     },
   });
 
   /* ───── elastic_constants ───── */
-  const ELC = { cu: ['Cu', 168.4, 121.4, 75.4, 8960], al: ['Al', 108.2, 61.3, 28.5, 2700], si: ['Si', 165.7, 63.9, 79.6, 2330], w: ['W', 522.4, 204.4, 160.6, 19300], nacl: ['NaCl', 49.1, 12.8, 12.8, 2165], fe: ['Fe', 233.1, 135.4, 117.8, 7870] };   // GPa (Kittel table 3.11 / Simmons–Wang)
+  const ELC = { cu: 'Cu', al: 'Al', si: 'Si', w: 'W', nacl: 'NaCl', fe: 'Fe' };
   L.define('elastic_constants', {
     choices: [
-      { k: 'm', zh: '立方晶体', en: 'Cubic crystal', opts: Object.keys(ELC).map((k) => [k, ELC[k][0], ELC[k][0]]), def: 'cu' },
+      { k: 'm', zh: '立方晶体', en: 'Cubic crystal', opts: Object.entries(ELC).map(([k, n]) => [k, n, n]), def: 'cu' },
       { k: 'mode', zh: '加载方式', en: 'Loading', opts: [['uni', '[100] 单轴拉伸', 'uniaxial [100]'], ['shear', '剪切 ε_xy', 'shear ε_xy'], ['hydro', '静水压', 'hydrostatic']], def: 'uni' },
     ],
     params: [{ k: 'eps', zh: '应变幅度（示意放大）', en: 'Strain amplitude (exaggerated)', min: 0, max: 0.15, step: 0.005, def: 0.08 }],
     model(P) {
-      const [n, C11, C12, C44, rho] = ELC[P.m];
+      const n = ELC[P.m], { C11, C12, C44, rho_kgm3: rho } = root.SolidPhys.elastic.cubic(P.m);
       const B = (C11 + 2 * C12) / 3, A = 2 * C44 / (C11 - C12);
       const S11 = (C11 + C12) / ((C11 - C12) * (C11 + 2 * C12)), S12 = -C12 / ((C11 - C12) * (C11 + 2 * C12));
       const E100 = 1 / S11, nu = -S12 / S11;
@@ -244,7 +254,7 @@
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.5);
-      const r = g.panel(6, 6, lw, h - 12, tr('原子方格在应力下的形变（应变放大示意）', 'Atomic grid under stress (strain exaggerated)'));
+      const r = g.panel(6, 6, lw, h - 12, tr('线弹性形变（应变放大）', 'Linear elastic deformation (strain exaggerated)'));
       const e = P.eps * (0.5 - 0.5 * Math.cos(S.t * 1.6));
       let exx = 0, eyy = 0, exy = 0;
       if (P.mode === 'uni') { exx = e; eyy = -M.nu * e; }

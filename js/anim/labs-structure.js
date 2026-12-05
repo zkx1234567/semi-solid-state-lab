@@ -40,7 +40,7 @@
       const s = CS[P.s];
       const atoms = s.hex ? hcpAtoms() : s.atoms();
       const rNN = s.hex ? 1 : s.rNN;
-      // nearest-neighbour bonds of the atom nearest the centre (shows coordination number)
+      // nearest-neighbour bonds of the atom nearest the centre, within the displayed cell
       const ctr = s.hex ? [0, 0, 0] : [0.5, 0.5, 0.5];
       let ci = 0, best = 1e9; atoms.forEach((a, i) => { const d = Math.hypot(a[0] - ctr[0], a[1] - ctr[1], a[2] - ctr[2]) + (s.hex && a[3] ? 0.01 : 0); if (d < best) { best = d; ci = i; } });
       const nb = []; atoms.forEach((a, i) => { if (i !== ci && Math.abs(Math.hypot(a[0] - atoms[ci][0], a[1] - atoms[ci][1], a[2] - atoms[ci][2]) - rNN) < 1e-3) nb.push(i); });
@@ -67,7 +67,7 @@
       let y = ir.y + 40; const x = ir.x + 14, line = (a, b, c) => { g.text(a, x, y, { size: 12, color: COL.dim }); g.text(b, x + 150, y, { size: 13, bold: true, color: c || COL.text }); y += 26; };
       line(tr('结构', 'Structure'), tr(s.zh, s.en).split('（')[0]);
       line(tr('每惯用晶胞原子数', 'Atoms / conventional cell'), String(s.n));
-      line(tr('配位数（最近邻）', 'Coordination number'), String(s.cn), COL.ef);
+      line(tr('体相配位数', 'Bulk coordination'), String(s.cn), COL.ef);
       line(tr('最近邻距离', 'NN distance'), s.hex ? 'a' : `${M.rNN.toFixed(3)} a`);
       line(tr('致密度（硬球接触）', 'Packing fraction (touching)'), s.f == null ? tr('取决于离子半径比', 'depends on radius ratio') : `${(s.f * 100).toFixed(1)} %`, COL.a1);
       if (M.fNow != null) line(tr('当前球径下的占比', 'Fraction at current radius'), `${(M.fNow * 100).toFixed(1)} %`);
@@ -83,7 +83,7 @@
         diamond: ['fcc + 位于 (¼,¼,¼)a 的第二个原子；四面体 sp³ 键，致密度仅 34%。', 'fcc plus a second atom at (¼,¼,¼)a; tetrahedral sp³ bonds, packing only 34%.'],
       }[P.s];
       g.text(tr(note[0], note[1]), x, y, { size: 12, maxW: ir.w - 28, color: COL.text });
-      g.legend(x, ir.y + ir.h - 14, [[COL.ef, tr('中心原子与其最近邻', 'centre atom & its nearest neighbours'), 'dash']]);
+      g.legend(x, ir.y + ir.h - 14, [[COL.ef, tr('仅画出图中原子之间的最近邻键', 'Nearest-neighbour bonds between displayed atoms only'), 'dash']]);
     },
     caption(P, M) {
       const s = M.s;
@@ -144,8 +144,8 @@
     },
     caption(P, M, S) {
       const seq = SEQ[P.seq], k = clamp(Math.floor(S.t * P.speed + 0.5), 0, seq.length);
-      return [`已完成 ${k} 层${k ? '：' + seq.slice(0, k) : ''}。每一层都有 2 个可选凹坑——fcc 与 hcp 只差在这一个选择上，所以二者结合能几乎相同。`,
-        `${k} complete layers${k ? ': ' + seq.slice(0, k) : ''}. Each new layer has two hollows to choose from — fcc and hcp differ only by this choice, so their cohesive energies are nearly equal.`];
+      return [`已完成 ${k} 层${k ? '：' + seq.slice(0, k) : ''}。fcc 与 hcp 的近邻相同，短程两体势给出相近的结合能。实际哪种更稳定取决于材料。`,
+        `${k} complete layers${k ? ': ' + seq.slice(0, k) : ''}. FCC and HCP have the same nearest-neighbour environment, so short-range pair potentials give similar cohesive energies. Which is more stable depends on the material.`];
     },
   });
 
@@ -319,9 +319,9 @@
       g.text('Γ', X(0) + 5, Y(0) - 8, { size: 13, bold: true, color: COL.ef });
       const ir = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('读图', 'How to read it'));
       let y = ir.y + 40; const x = ir.x + 14;
-      g.text(tr(`第 ${P.zone} 区面积 = ${(M.area / M.area1).toFixed(2)} × 第一区`, `Area of zone ${P.zone} = ${(M.area / M.area1).toFixed(2)} × zone 1`), x, y, { size: 13, bold: true, color: COL.a1 }); y += 28;
-      g.text(tr('（取样误差约 ±3%；严格相等。）', '(sampling error ≈ ±3%; exactly equal in theory.)'), x, y, { size: 11, color: COL.dim }); y += 26;
-      g.text(tr('颜色 = 把该点折回第一区所需平移的倒格矢 G 的方向（同色 = 同一个 G）。', 'Colour = direction of the reciprocal vector G that folds the point back into zone 1 (same colour = same G).'), x, y, { size: 11.5, maxW: ir.w - 28 }); y += 56;
+      g.text(tr(`第 ${P.zone} 区面积估计 ≈ ${(M.area / M.area1).toFixed(2)} × 第一区`, `Estimated zone ${P.zone} area ≈ ${(M.area / M.area1).toFixed(2)} × zone 1`), x, y, { size: 13, bold: true, color: COL.a1 }); y += 28;
+      g.text(tr('网格取样有误差。理论上各区面积相等。', 'Grid sampling introduces error. Exact zone areas are equal.'), x, y, { size: 11, color: COL.dim }); y += 26;
+      g.text(tr('颜色表示折回第一区所用倒格矢 G 的方向，同方向的 G 可以有不同长度。', 'Colour shows the direction of the folding vector G. Vectors of different lengths can share a colour.'), x, y, { size: 11.5, maxW: ir.w - 28 }); y += 56;
       g.text(tr('为什么重要：自由电子的 E = ħ²k²/2m 在第 n 区的部分，折回第一区就成了第 n 条能带（约化区图景）；费米面的构造（哈里森作图）也靠这一步。', 'Why it matters: the part of the free-electron E = ħ²k²/2m lying in zone n becomes the n-th band when folded into zone 1 (reduced-zone scheme); Fermi-surface construction (Harrison) relies on the same step.'), x, y, { size: 11.5, maxW: ir.w - 28, color: COL.dim });
       if (P.mode === 'zones') g.text(tr('切换到“折回第一区”看拼图。', 'Switch to “fold” to watch the jigsaw.'), x, ir.y + ir.h - 20, { size: 11.5, color: COL.ef });
     },
@@ -371,7 +371,12 @@
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.52);
-      const r = g.panel(6, 6, lw, h - 12, tr('实空间：两种菱形非周期拼成（德布鲁因多重网格法）', 'Real space: two rhombi tile without periodicity (de Bruijn multigrid)'));
+      const titles = {
+        penrose: ['实空间：两种菱形非周期拼成', 'Real space: two rhombi tile aperiodically'],
+        ammann: ['实空间：正方形和 45° 菱形非周期拼成', 'Real space: squares and 45° rhombi tile aperiodically'],
+        periodic: ['实空间：周期正方拼图', 'Real space: periodic square tiling'],
+      };
+      const r = g.panel(6, 6, lw, h - 12, tr(...titles[P.q]));
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 10, sc = Math.min(r.w, r.h) / 9.5;
       ctx.save(); ctx.beginPath(); ctx.rect(r.x + 1, r.y + 22, r.w - 2, r.h - 23); ctx.clip();
       const rot = S.t * 0.04;
@@ -384,7 +389,7 @@
         ctx.globalAlpha = 1; ctx.strokeStyle = '#0f141b'; ctx.lineWidth = 1; ctx.stroke();
       });
       ctx.restore();
-      const dr = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('衍射图 |Σ e^{iq·r}|²（对数色标）：尖锐亮点 = 长程有序', 'Diffraction |Σ e^{iq·r}|² (log scale): sharp spots = long-range order'));
+      const dr = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('有限拼图区的衍射图（对数色标）', 'Diffraction from a finite patch (log scale)'));
       const side = Math.min(dr.w - 24, dr.h - 50), x0 = dr.x + (dr.w - side) / 2, y0 = dr.y + 32, px = side / M.N;
       for (let a = 0; a < M.N; a++) for (let b = 0; b < M.N; b++) {
         const v = Math.log10(1 + 300 * M.I[a * M.N + b] / M.mx) / Math.log10(301);
@@ -394,11 +399,12 @@
       g.text(tr(`顶点 ${M.verts.length} 个；q ∈ [−${P.qmax}, ${P.qmax}]（1/边长）`, `${M.verts.length} vertices; q ∈ [−${P.qmax}, ${P.qmax}] (1/edge)`), dr.x + 12, dr.y + dr.h - 12, { size: 11, color: COL.dim });
     },
     caption(P) {
-      return {
+      const note = {
         penrose: ['彭罗斯拼图没有平移周期，但衍射图仍是锐利斑点，并呈 10 重对称——周期晶体不可能有的对称性。Shechtman 于 1982 年在急冷 Al–Mn 合金中观测到类似的十重衍射对称性，并于 1984 年发表。', 'The Penrose tiling has no translational period, yet its pattern is made of sharp spots with 10-fold symmetry — impossible for a periodic crystal. Shechtman observed analogous tenfold diffraction symmetry in rapidly quenched Al–Mn in 1982 and published it in 1984.'],
         ammann: ['Ammann–Beenker 拼图（正方 + 45° 菱形）给出 8 重对称的锐利衍射斑。', 'The Ammann–Beenker tiling (squares + 45° rhombi) gives sharp spots with 8-fold symmetry.'],
         periodic: ['对照：周期正方格子的衍射斑落在规则的倒格子上，只有 4 重对称。', 'Control: a periodic square lattice diffracts onto a regular reciprocal lattice with only 4-fold symmetry.'],
       }[P.q];
+      return [note[0] + ' 有限拼图区会展宽斑点，图中强度只近似具有理想对称性。', note[1] + ' The finite patch broadens spots and only approximates the ideal intensity symmetry.'];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

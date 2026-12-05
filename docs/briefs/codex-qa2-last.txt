@@ -1,0 +1,7 @@
+Fixed the layout collisions, added bilingual model limits, and applied the targeted physics corrections across all 50 assigned labs. The [Round 3 report](E:/Claude/semi-solid-state-lab/docs/REVIEW-codex-labs.md:136) lists each change and the remaining work that would require measured data or a more detailed model.
+
+- `node tests/anim.smoke.js` passed **95/95 labs, 0 failures**.
+- `node tests/phys.test.js` passed, along with **71 focused physics assertions**.
+- The headless gallery completed **736 visits** in both languages, covering defaults, slider endpoints, and targeted cases. It found **zero console errors, text overlaps, or clipping** in the sampled frames.
+
+Screenshots are outside the repo. No commit was made.

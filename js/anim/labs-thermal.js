@@ -39,8 +39,8 @@
     caption(P) {
       return {
         chain: ['一维：在 ω_max（区边界，群速度为零）处 g(ω) ∝ 1/√(ω_max − ω) 发散——一维的范霍夫奇点。德拜近似给出常数。', '1D: g(ω) diverges as 1/√(ω_max − ω) at the zone boundary where the group velocity vanishes — the 1D van Hove singularity. Debye gives a constant.'],
-        sq: ['二维：低频 g ∝ ω（德拜正确），在鞍点处出现对数发散的范霍夫奇点，在 ω_max 处有台阶。', '2D: g ∝ ω at low frequency (Debye correct); a logarithmic van Hove singularity at the saddle point and a step at ω_max.'],
-        fcc: ['三维 fcc：低频 g ∝ ω²（德拜正确），但真实谱有尖峰（横波支平坦处）和扭折（范霍夫奇点，∇_kω = 0）。德拜模型只保留了总模式数与低频行为——对热容已足够好。', '3D fcc: g ∝ ω² at low ω (Debye is right), but the real spectrum has peaks (flat transverse branches) and kinks (van Hove singularities, ∇_kω = 0). Debye keeps only the mode count and the low-frequency law — good enough for heat capacity.'],
+        sq: ['二维标量模型每个格点只有一个振动自由度。低频 g ∝ ω，鞍点处有对数奇点。德拜曲线与直方图的总面积均为 1。', 'The 2D scalar model has one vibrational degree of freedom per site. At low frequency g ∝ ω, with a logarithmic singularity at the saddle point. The Debye curve and histogram each have unit area.'],
+        fcc: ['三维 fcc 模型低频 g ∝ ω²，较高频率有峰和扭折。德拜曲线取 0.8ω_max 截止，作为低频行为的近似对照，两条曲线的总面积均为 1。', 'The 3D fcc model gives g ∝ ω² at low frequency and peaks and kinks at higher frequencies. The Debye guide uses a cutoff of 0.8ω_max to approximate the low-frequency behaviour. Both curves have unit area.'],
       }[P.d];
     },
   });
@@ -72,14 +72,14 @@
       const rr2 = (rl + rr) / 2 + (rr - rl) / 2 * Math.sin(S.t * 5) * (1 - 0.15 * (M.x - M.r0));
       Pp.dot(rr2, M.V(rr2), COL.e, 7);
       const pr = { x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 };
-      const Q = g.plot(pr, { x: [0, 1500], y: [-0.5, Math.max(4, 1.1 * Math.max(...M.xs))], xl: 'T (K)', yl: '(⟨r⟩ − r₀)/r₀ (%)', title: tr('平均原子间距随温度', 'Mean spacing vs temperature'), zeroY: true });
+      const Q = g.plot(pr, { x: [0, 1500], y: [-0.5, Math.max(4, 1.1 * Math.max(...M.xs))], xl: 'T (K)', yl: '(⟨r⟩ − r₀)/r₀ (%)', title: tr('单对原子的平均间距随温度', 'Mean spacing of one pair vs temperature'), zeroY: true });
       Q.curve(M.Ts, M.xs, COL.h, 2); Q.dot(P.T, (M.x - M.r0) / M.r0 * 100, COL.ef, 6);
-      Q.label(80, 3.5, tr(`单对原子模型 α ≈ ${sci(M.alpha, 2)} K⁻¹（晶体中多近邻约束更强：Cu 实测 1.7×10⁻⁵）`, `single-pair model α ≈ ${sci(M.alpha, 2)} K⁻¹ (many neighbours stiffen a crystal: Cu 1.7×10⁻⁵)`), COL.ef, { size: 11 });
+      Q.label(80, 3.5, tr(`模型 α ≈ ${sci(M.alpha, 2)} K⁻¹`, `Model α ≈ ${sci(M.alpha, 2)} K⁻¹`), COL.ef, { size: 11 });
     },
     caption(P, M) {
-      if (P.pot === 'harm') return ['纯谐振势左右对称：原子振得再猛，平均位置仍在 r₀——没有热膨胀。热膨胀完全来自非谐性。', 'A purely harmonic well is symmetric: however hard the atom vibrates, its mean position stays at r₀ — no thermal expansion. Expansion comes entirely from anharmonicity.'];
-      return [`真实势在压缩侧很陡、拉伸侧很缓。温度越高，振动越往“软”的一侧偏，⟨r⟩ 向外移：T = ${P.T} K 时 ⟨r⟩ − r₀ = ${((M.x - M.r0) * 1000).toFixed(1)} mÅ。（经典统计；低温下量子零点振动会使 α → 0，与热容同步，格林艾森关系 α = γC_V/(3BV)。）`,
-        `Real potentials are steep under compression and soft under tension. Hotter atoms swing further into the soft side, so ⟨r⟩ moves out: at T = ${P.T} K, ⟨r⟩ − r₀ = ${((M.x - M.r0) * 1000).toFixed(1)} mÅ. (Classical statistics; quantum effects make α → 0 at low T, tracking the heat capacity — Grüneisen: α = γC_V/(3BV).)`];
+      if (P.pot === 'harm') return ['这里的谐振模型允许位移在 r₀ 两侧对称、无界地变化。平均间距始终是 r₀，因此没有热膨胀。', 'The harmonic model has symmetric, unbounded displacements about r₀. The mean spacing stays at r₀, giving zero thermal expansion.'];
+      return [`Morse 势的拉伸侧较缓，升温使平均间距增大。T = ${P.T} K 时，⟨r⟩ − r₀ = ${((M.x - M.r0) * 1000).toFixed(1)} mÅ。单对原子的经典平均只取 1.96–3.76 Å，高温结果受区间影响。`,
+        `The Morse well is softer on the stretched side, so the mean spacing increases on heating. At T = ${P.T} K, ⟨r⟩ − r₀ = ${((M.x - M.r0) * 1000).toFixed(1)} mÅ. The classical pair average is restricted to 1.96–3.76 Å, which affects the high-temperature result.`];
     },
   });
 
@@ -124,19 +124,19 @@
       const Pp = g.plot(pr, { x: [2, 1000], y: [0.1, 1e5], logx: true, logy: true, xl: 'T (K)', yl: 'κ (W m⁻¹ K⁻¹)', title: tr(`${M.n}：κ = ⅓ C v ℓ`, `${M.n}: κ = ⅓ C v ℓ`) });
       Pp.curve(M.Ts, M.ks, COL.a1, 2.2); Pp.dot(P.T, M.cur.k, COL.ef, 6);
       Pp.label(3, 3e3, tr('∝ T³（C ∝ T³，ℓ = L）', '∝ T³ (C ∝ T³, ℓ = L)'), COL.dim, { size: 10 });
-      Pp.label(200, 3e4, tr('倒逆散射：ℓ ∝ e^{Θ/bT}', 'Umklapp: ℓ ∝ e^{Θ/bT}'), COL.dim, { size: 10 });
+      Pp.label(100, 3e4, 'ℓ_U ∝ T⁻¹ᐟ² e^{Θ_D/(2.4T)}', COL.dim, { size: 10 });
       const ir = g.panel(pr.x + pr.w + 6, pr.y, w - pr.w - 18, pr.h, tr('三种散射（马西森相加）', 'Three scatterers (Matthiessen)'));
       let y = ir.y + 38; const x = ir.x + 14;
       [[tr('倒逆过程 ℓ_U', 'Umklapp ℓ_U'), M.cur.lU], [tr('边界 ℓ_B = L', 'boundary ℓ_B = L'), P.Lb], [tr('杂质/同位素 ℓ_I', 'impurity ℓ_I'), M.cur.lI]].forEach(([a, v]) => { const dom = Math.abs(v - Math.min(M.cur.lU, P.Lb, M.cur.lI)) < 1e-30; g.text(a, x, y, { size: 11.5, color: dom ? COL.ef : COL.dim }); g.text(v > 1 ? '∞' : `${sci(v, 2)} m`, ir.x + ir.w - 14, y, { size: 12, align: 'right', bold: dom, color: dom ? COL.ef : COL.text }); y += 24; });
       y += 6;
       g.text(tr(`κ(${P.T.toFixed(0)} K) = ${sci(M.cur.k, 3)} W/(m·K)`, `κ(${P.T.toFixed(0)} K) = ${sci(M.cur.k, 3)} W/(m·K)`), x, y, { size: 13, bold: true, color: COL.a1 }); y += 22;
-      g.text(tr('(schematic model with illustrative scattering parameters)', '(schematic model; Si at 300 K ≈ 138 W/mK with default settings)'), x, y, { size: 10.5, color: COL.dim });
+      g.text(tr('散射参数为示例', 'Illustrative scattering parameters'), x, y, { size: 10.5, color: COL.dim });
     },
     caption(P, M) {
       const lmin = Math.min(M.cur.lU, P.Lb, M.cur.lI), dom = lmin === P.Lb ? 'B' : lmin === M.cur.lU ? 'U' : 'I';
       return {
         B: [`低温：几乎没有倒逆散射，声子从样品一壁直飞到另一壁（ℓ ≈ L）。κ 跟着 C ∝ T³ 变化，而且和样品尺寸有关——Casimir 区。`, `Low T: almost no Umklapp, phonons fly wall to wall (ℓ ≈ L). κ follows C ∝ T³ and depends on sample size — the Casimir regime.`],
-        U: [`高温：倒逆散射主导，ℓ 指数式下降，κ 随 T 下降（~1/T）。白点闪烁 = 一次散射。`, `High T: Umklapp dominates, ℓ falls exponentially and κ drops (~1/T). White flashes = scattering events.`],
+        U: ['倒逆散射主导。图中采用示例公式 ℓ_U ∝ T⁻¹ᐟ² e^{Θ_D/(2.4T)}。若 C 已饱和且倒逆散射仍占主导，模型给出 κ ∝ T⁻¹ᐟ²。', 'Umklapp dominates. The model uses ℓ_U ∝ T⁻¹ᐟ² e^{Θ_D/(2.4T)} as an illustration. Once C saturates, κ ∝ T⁻¹ᐟ² if Umklapp remains dominant.'],
         I: [`杂质/同位素散射（∝ ω⁴，瑞利型）主导：同位素纯化的 ²⁸Si、¹²C 金刚石的热导峰可提高数倍。`, `Impurity/isotope (Rayleigh ∝ ω⁴) scattering dominates: isotopically pure ²⁸Si or ¹²C diamond have several-fold higher peak κ.`],
       }[dom];
     },
@@ -155,16 +155,22 @@
       const k1 = v(P.k1, P.a1), k2 = v(P.k2, P.a2), k3 = [k1[0] + k2[0], k1[1] + k2[1]];
       const G = k3.map((k) => (Math.abs(k) > 1 ? 2 * Math.sign(k) : 0)), k3r = [k3[0] - G[0], k3[1] - G[1]];
       const umk = G[0] !== 0 || G[1] !== 0;
-      return { k1, k2, k3, k3r, G, umk };
+      // Two illustrative acoustic branches, with T at 60% of the L frequency.
+      const wL = (k) => Math.hypot(...k.map((x) => Math.sin(Math.PI * x / 2))) / Math.SQRT2;
+      const initial = wL(k1) + 0.6 * wL(k2), final = wL(k3r), delta = initial - final;
+      const tolerance = 0.01;   // in units of the L branch maximum, for slider resolution
+      return { k1, k2, k3, k3r, G, umk, initial, final, delta, tolerance, allowed: Math.abs(delta) <= tolerance };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.6);
       const r = g.panel(6, 6, lw, h - 12, tr('正方晶格的布里渊区（边长 2π/a）：k₁ + k₂ = k₃ + G', 'Square-lattice Brillouin zone (side 2π/a): k₁ + k₂ = k₃ + G'));
-      const cx = r.x + r.w / 2 - 40, cy = r.y + r.h / 2 + 10, sc = Math.min(r.w, r.h) / 4.6;
+      const cx = r.x + r.w / 2 - 40, cy = r.y + r.h / 2 + 10, sc = Math.min((r.w - 60) / 5, r.h / 4.6);
       const X = (k) => cx + k[0] * sc, Y = (k) => cy - k[1] * sc;
+      ctx.save(); ctx.beginPath(); ctx.rect(r.x + 1, r.y + 22, r.w - 2, r.h - 23); ctx.clip();
       ctx.fillStyle = 'rgba(255,209,102,0.07)'; ctx.fillRect(X([-1, 0]), Y([0, 1]), 2 * sc, 2 * sc);
       ctx.strokeStyle = COL.ef; ctx.lineWidth = 2; ctx.strokeRect(X([-1, 0]), Y([0, 1]), 2 * sc, 2 * sc);
       ctx.strokeStyle = '#2b3a4d'; ctx.lineWidth = 1; for (const ox of [-2, 2]) ctx.strokeRect(X([ox - 1, 0]), Y([0, 1]), 2 * sc, 2 * sc);
+      ctx.restore();
       const t = clamp((S.t % 6) / 2, 0, 1), t2 = clamp((S.t % 6 - 2.5) / 1.5, 0, 1);
       g.arrow(X([0, 0]), Y([0, 0]), X(M.k1), Y(M.k1), COL.a4, 2.2); g.text('k₁', X(M.k1) + 4, Y(M.k1) - 8, { color: COL.a4, bold: true });
       g.arrow(X(M.k1), Y(M.k1), X(M.k1) + (X(M.k3) - X(M.k1)) * Math.max(0.05, t), Y(M.k1) + (Y(M.k3) - Y(M.k1)) * Math.max(0.05, t), COL.a2, 2.2);
@@ -172,22 +178,30 @@
       if (t >= 1) { g.arrow(X([0, 0]), Y([0, 0]), X(M.k3), Y(M.k3), M.umk ? COL.dim : COL.a1, 2, 8); g.text('k₁+k₂', X(M.k3) + 6, Y(M.k3), { color: M.umk ? COL.dim : COL.a1, size: 11 }); }
       if (M.umk && t2 > 0) {
         g.arrow(X(M.k3), Y(M.k3), X(M.k3) + (X(M.k3r) - X(M.k3)) * t2, Y(M.k3) + (Y(M.k3r) - Y(M.k3)) * t2, COL.h, 1.6, 7);
-        if (t2 >= 1) { g.arrow(X([0, 0]), Y([0, 0]), X(M.k3r), Y(M.k3r), COL.a1, 2.6, 9); g.text('k₃', X(M.k3r) - 22, Y(M.k3r) - 8, { color: COL.a1, bold: true }); g.text(`G = (${M.G[0]}, ${M.G[1]})·π/a`, X(M.k3) + 6, Y(M.k3) + 16, { size: 11, color: COL.h }); }
+        if (t2 >= 1) {
+          if (Math.hypot(...M.k3r) > 1e-10) {
+            g.arrow(cx, cy, X(M.k3r), Y(M.k3r), COL.a1, 2.6, 9);
+            g.text('k₃', X(M.k3r) - 22, Y(M.k3r) - 8, { color: COL.a1, bold: true });
+          } else g.text('k₃ = Γ', cx - 8, cy - 14, { color: COL.a1, align: 'right', bold: true });
+          g.text(`G = (${M.G[0]}, ${M.G[1]})·π/a`, X(M.k3) + 6, Y(M.k3) + 16, { size: 11, color: COL.h });
+        }
       }
       g.text('Γ', X([0, 0]) - 14, Y([0, 0]) + 12, { color: COL.ef, bold: true });
-      const ir = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('热流方向（k_x 分量）', 'Heat-current direction (k_x)'));
+      const ir = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('合并试算 L + T → L：动量与能量', 'Trial L + T → L: momentum and energy'));
       const cy2 = ir.y + 120, cx2 = ir.x + ir.w / 2, L0 = (ir.w - 60) / 2;
       const before = M.k1[0] + M.k2[0], after = M.umk ? M.k3r[0] : M.k3[0];
-      g.text(tr('碰撞前 Σk_x', 'before Σk_x'), ir.x + 14, cy2 - 40, { size: 12, color: COL.dim });
+      g.text(tr('输入 Σk_x', 'Input Σk_x'), ir.x + 14, cy2 - 40, { size: 12, color: COL.dim });
       g.arrow(cx2, cy2 - 20, cx2 + L0 * before / 2, cy2 - 20, COL.a4, 3);
-      g.text(tr('碰撞后 k₃,x', 'after k₃,x'), ir.x + 14, cy2 + 20, { size: 12, color: COL.dim });
+      g.text(tr('折回后 k₃,x', 'Folded k₃,x'), ir.x + 14, cy2 + 20, { size: 12, color: COL.dim });
       g.arrow(cx2, cy2 + 40, cx2 + L0 * after / 2, cy2 + 40, after * before < 0 ? COL.h : COL.a1, 3);
-      g.text(M.umk ? tr('U 过程（倒逆）：声子动量被晶格“退回”一个 G，热流方向可以反转 → 产生热阻', 'U process (Umklapp): the lattice takes back a G; the heat current can reverse → thermal resistance') : tr('N 过程（正常）：总晶体动量守恒，不直接松弛动量', 'N process (normal): total crystal momentum is conserved; no direct momentum relaxation'), ir.x + 14, cy2 + 90, { size: 12.5, color: M.umk ? COL.h : COL.a1, maxW: ir.w - 28, bold: true });
-      g.text(tr('U 过程需要总波矢到达区边界，至少有一支声子的波矢不能太小；低温下这种声子数 ∝ e^{−Θ_D/bT}，所以热导率在低温急剧上升。', 'The sum must reach a zone boundary, so at least one phonon must have a substantial wavevector; at low T their number ∝ e^{−Θ_D/bT}, so κ rises steeply on cooling.'), ir.x + 14, ir.y + ir.h - 60, { size: 11, color: COL.dim, maxW: ir.w - 28 });
+      g.text(M.umk ? tr('动量条件：倒逆（G ≠ 0）', 'Momentum: Umklapp (G ≠ 0)') : tr('动量条件：正常（G = 0）', 'Momentum: normal (G = 0)'), ir.x + 14, cy2 + 78, { size: 12.5, color: COL.a1, bold: true });
+      g.text(`ω₁ + ω₂ = ${M.initial.toFixed(3)}   ·   ω₃ = ${M.final.toFixed(3)}`, ir.x + 14, cy2 + 102, { size: 12, color: COL.text });
+      g.text(M.allowed ? tr('能量在容差内匹配', 'Energy matches within tolerance') : tr('能量不守恒，此试算不允许', 'Energy mismatch: trial forbidden'), ir.x + 14, cy2 + 126, { size: 12, color: M.allowed ? COL.a1 : COL.h, bold: true });
+      g.text(tr('频率以纵支最大值为单位。横支频率取纵支的 0.6 倍，能量匹配容差 ±0.01。', 'Frequencies are in units of the L maximum. The model takes T at 0.6 × L, with a matching tolerance of ±0.01.'), ir.x + 14, ir.y + ir.h - 60, { size: 11, color: COL.dim, maxW: ir.w - 28 });
     },
     caption(P, M) {
-      return M.umk ? [`k₁ + k₂ 落在第一布里渊区外，必须减去倒格矢 G = (${M.G[0]}, ${M.G[1]})π/a 才是物理上的 k₃：这是倒逆（Umklapp）过程，晶体（示意模型，散射参数为示例）。`, `k₁ + k₂ lands outside the first zone, so the physical k₃ is obtained by subtracting G = (${M.G[0]}, ${M.G[1]})π/a: an Umklapp process — crystal momentum is conserved modulo G, and heat current can relax.`]
-        : ['k₁ + k₂ 仍在第一布里渊区内：正常（N）过程，总晶体动量守恒，只重新分配能量，不会让热流衰减。把两个声子调得更大、更同向试试。', 'k₁ + k₂ stays inside the first zone: a normal (N) process; total crystal momentum is conserved, energy is only redistributed and the heat current does not decay. Make the phonons larger and more parallel.'];
+      return ['动量条件给出折回的 k₃。三声子合并还须满足 ω₁ + ω₂ = ω₃。图中只查这两项运动学条件。热流取决于声子的能量和群速度。',
+        'Momentum gives the folded k₃. Three-phonon combination also requires ω₁ + ω₂ = ω₃. The model checks these two kinematic conditions. Heat current depends on phonon energy and group velocity.'];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

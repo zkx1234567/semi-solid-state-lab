@@ -22,7 +22,7 @@
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.4);
       const c = 1 / P.B, d = 1 / P.F, sweep = Math.min(1.5 * d, 0.9 * c);
       const Bt = 1 / (c + sweep * Math.sin(S.ph));   // sweep in positive inverse field
-      const r = g.panel(6, 6, lw, h - 12, tr('k 空间（放大费米面附近）：朗道管随 B 增大向外扩张，一根根穿过费米面', 'k-space (zoom near the Fermi surface): Landau tubes expand with B and cross the Fermi surface one by one'));
+      const r = g.panel(6, 6, lw, h - 12, tr('朗道管穿过费米面（示意）', 'Landau tubes crossing the Fermi surface (schematic)'));
       // near E_F the tubes are almost equally spaced: radial offset ∝ (n + ½ − F/B)
       const cx = r.x + r.w / 2, cyF = r.y + r.h * 0.5, Rf = r.w * 1.4, sp = r.h / 9, nF = P.F / Bt;
       ctx.save(); ctx.beginPath(); ctx.rect(r.x + 2, r.y + 44, r.w - 4, r.h - 70); ctx.clip();
@@ -39,15 +39,15 @@
       g.text(tr('黄：费米面   紫：朗道管 (n + ½)·2πeB/ħ', 'yellow: Fermi surface   purple: Landau tubes (n + ½)·2πeB/ħ'), r.x + 12, r.y + r.h - 12, { size: 11, color: COL.dim });
       g.text(`B = ${Bt.toFixed(3)} T,  F/B ≈ ${nF.toFixed(1)}`, r.x + 12, r.y + 34, { size: 12, color: COL.ef, bold: true });
       const x2 = lw + 12, ww = w - x2 - 6, hh = Math.round((h - 18) * 0.55);
-      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [Math.max(0.02 * c, c - 6 * d), c + 6 * d], y: [-1.15, 1.15], xl: '1/B (T⁻¹)', yl: tr('磁化 M（归一）', 'magnetisation M (norm.)'), zeroY: true, title: tr('M 的振荡相位对 1/B 周期重复，周期 Δ(1/B) = 2πe/ħA_ext = 1/F', 'The oscillation phase repeats in 1/B with period Δ(1/B) = 2πe/ħA_ext = 1/F') });
+      const Pp = g.plot({ x: x2, y: 6, w: ww, h: hh }, { x: [Math.max(0.02 * c, c - 6 * d), c + 6 * d], y: [-1.15, 1.15], xl: '1/B (T⁻¹)', yl: tr('磁化 M（归一）', 'magnetisation M (norm.)'), zeroY: true, margin: { r: 24 }, title: tr('M 的振荡相位对 1/B 周期重复，周期 Δ(1/B) = 2πe/ħA_ext = 1/F', 'The oscillation phase repeats in 1/B with period Δ(1/B) = 2πe/ħA_ext = 1/F') });
       const lk = (ib) => M.RT(1 / ib, P.T) * Math.sin(2 * Math.PI * P.F * ib - Math.PI / 4);
       Pp.fn(lk, COL.a2, 2, null, 800); Pp.fn((ib) => M.RT(1 / ib, P.T), COL.dim, 1, [4, 3], 200); Pp.dot(1 / Bt, lk(1 / Bt), COL.ef, 6);
       const Q = g.plot({ x: x2, y: hh + 12, w: ww, h: h - hh - 18 }, { x: [0, 20], y: [0, 1.05], xl: 'T (K)', yl: 'R_T = X/sinh X', title: tr('振幅随温度衰减（栗弗席兹–科塞维奇）：由此测出有效质量 m*', 'Amplitude vs T (Lifshitz–Kosevich): yields the effective mass m*') });
       Q.fn((T) => M.RT(P.B, T), COL.a3, 2.2, null, 300); Q.dot(P.T, M.RT(P.B, P.T), COL.ef, 6);
     },
     caption(P, M) {
-      return [`昂萨格关系：F = (ħ/2πe)A_ext，F = ${sci(P.F, 3)} T ⇒ 费米面极值截面 A = ${sci(M.A, 3)} m⁻²（等效 k_F = ${sci(M.kF, 3)} m⁻¹）。每当一根朗道管扫过费米面，电子要整体重新分布，自由能与磁化便振荡一次——这就是德哈斯–范阿尔芬效应（1930）。转动样品测量各方向的 F，就能把整个费米面“描”出来；例如铜沿 ⟨111⟩ 的“颈”F ≈ 2.19 kT、“腹”≈ 58.47 kT。要看到振荡需 ħω_c ≳ k_BT 且样品足够纯（ω_cτ ≳ 1），当前热衰减因子 R_T = ${M.RT(P.B, P.T).toFixed(3)}。`,
-        `Onsager: F = (ħ/2πe)A_ext; F = ${sci(P.F, 3)} T ⇒ extremal Fermi-surface area A = ${sci(M.A, 3)} m⁻² (equivalent k_F = ${sci(M.kF, 3)} m⁻¹). Each time a Landau tube crosses the Fermi surface the electrons must redistribute, so the free energy and magnetisation oscillate — the de Haas–van Alphen effect (1930). Rotating the sample and measuring F in every direction maps the whole Fermi surface; copper’s ⟨111⟩ “neck” gives F ≈ 2.19 kT and its “belly” ≈ 58.47 kT. Oscillations need ħω_c ≳ k_BT and a clean sample (ω_cτ ≳ 1); the thermal damping now is R_T = ${M.RT(P.B, P.T).toFixed(3)}.`];
+      return [`昂萨格关系 F = (ħ/2πe)A_ext，F = ${sci(P.F, 3)} T 给出 A_ext = ${sci(M.A, 3)} m⁻²（等效 k_F = ${sci(M.kF, 3)} m⁻¹）。铜沿 ⟨111⟩ 的颈部和腹部分别约为 2.19 和 58.47 kT。转动样品可约束各方向的极值截面，重建整个费米面还需要模型。图中管间距的近似要求 F/B ≫ 1。曲线含热衰减 R_T = ${M.RT(P.B, P.T).toFixed(3)}，假定 T_D = 0。`,
+        `Onsager: F = (ħ/2πe)A_ext; F = ${sci(P.F, 3)} T gives A_ext = ${sci(M.A, 3)} m⁻² (equivalent k_F = ${sci(M.kF, 3)} m⁻¹). Copper’s ⟨111⟩ neck and belly give about 2.19 and 58.47 kT. Angular measurements constrain extremal sections. Reconstructing the full surface requires a model. The tube spacing approximation needs F/B ≫ 1. The curve includes thermal damping R_T = ${M.RT(P.B, P.T).toFixed(3)} and assumes T_D = 0.`];
     },
   });
 
@@ -86,8 +86,8 @@
     },
     caption(P, M) {
       const pl = M.pl;
-      return [`ν = ${frac(M.nu)}${pl ? `：处在 R_xy = h/[(${frac(pl)})e²] 平台上，R_xx ≈ 0` : '：位于平台之间'}。1982 年崔琦、施特默和戈萨德在 GaAs/AlGaAs 异质结构中发现 ν = 1/3 的平台；整数量子霍尔效应只需单粒子朗道能级，而分数平台完全来自电子间库仑关联：劳克林波函数描述一个不可压缩量子液体，其准粒子带分数电荷 e/3（已由散粒噪声直接测到）。杰恩的复合费米子图像把每个电子与两个磁通量子绑定，ν = p/(2p ± 1) 的分数平台就对应复合费米子在剩余场 B* 中的整数量子霍尔效应；ν = 1/2 处 B* = 0，形成复合费米子费米海。`,
-        `ν = ${frac(M.nu)}${pl ? `: on the R_xy = h/[(${frac(pl)})e²] plateau, R_xx ≈ 0` : ': between plateaus'}. Tsui, Störmer and Gossard reported the ν = 1/3 plateau in a GaAs/AlGaAs heterostructure in 1982. The integer effect needs only single-particle Landau levels, but fractional plateaus come entirely from Coulomb correlations: Laughlin’s wavefunction describes an incompressible quantum liquid whose quasiparticles carry charge e/3 (measured directly via shot noise). Jain’s composite fermions bind two flux quanta to each electron, so the ν = p/(2p ± 1) plateaus are just the integer QHE of composite fermions in the residual field B*; at ν = 1/2, B* = 0 and they form a Fermi sea.`];
+      return [`ν = ${frac(M.nu)}${pl ? `：图中位于 R_xy = h/[(${frac(pl)})e²] 平台，R_xx ≈ 0` : '：图中位于平台之间'}。散点与平台宽度为示意。实际整数平台的有限宽度涉及局域化；边缘通道承载霍尔电流。分数态来自电子关联，复合费米子图像解释最低朗道能级的 ν = p/(2p ± 1) 序列。`,
+        `ν = ${frac(M.nu)}${pl ? `: on the plotted R_xy = h/[(${frac(pl)})e²] plateau, R_xx ≈ 0` : ': between the plotted plateaus'}. The dots and plateau widths are schematic. Real integer plateaus have finite width through localization, and edge channels carry the Hall current. Fractional states arise from electron correlations. Composite fermions describe the ν = p/(2p ± 1) sequence in the lowest Landau level.`];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

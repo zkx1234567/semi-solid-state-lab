@@ -22,14 +22,17 @@
   U.eig3 = eig3;
 
   /* ───── elastic_waves ───── */
-  const EW = { cu: ['Cu', 168.4, 121.4, 75.4, 8960], al: ['Al', 108.2, 61.3, 28.5, 2700], si: ['Si', 165.7, 63.9, 79.6, 2330], w: ['W', 522.4, 204.4, 160.6, 19300], nacl: ['NaCl', 49.1, 12.8, 12.8, 2165] };
+  const EW = { cu: 'Cu', al: 'Al', si: 'Si', w: 'W', nacl: 'NaCl' };
   L.define('elastic_waves', {
     choices: [
-      { k: 'm', zh: '晶体', en: 'Crystal', opts: Object.keys(EW).map((k) => [k, EW[k][0], EW[k][0]]), def: 'al' },
+      { k: 'm', zh: '晶体', en: 'Crystal', opts: Object.entries(EW).map(([k, n]) => [k, n, n]), def: 'al' },
       { k: 'pol', zh: '偏振', en: 'Polarisation', opts: [['L', '纵波 L', 'longitudinal L'], ['T', '横波 T', 'transverse T'], ['both', '两者对比', 'compare both']], def: 'both' },
     ],
     params: [{ k: 'lam', zh: '波长（原子间距）', en: 'Wavelength (spacings)', min: 6, max: 30, step: 1, def: 14 }],
-    model(P) { const [n, C11, C12, C44, rho] = EW[P.m]; return { n, vL: Math.sqrt(C11 * 1e9 / rho), vT: Math.sqrt(C44 * 1e9 / rho), rho }; },
+    model(P) {
+      const { C11, C44, rho_kgm3: rho } = root.SolidPhys.elastic.cubic(P.m);
+      return { n: EW[P.m], vL: Math.sqrt(C11 * 1e9 / rho), vT: Math.sqrt(C44 * 1e9 / rho), rho };
+    },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx;
       const rows = P.pol === 'both' ? [['L', M.vL], ['T', M.vT]] : [[P.pol, P.pol === 'L' ? M.vL : M.vT]];
@@ -92,11 +95,13 @@
       Pp.vline(-1, COL.ef, [2, 3]); Pp.vline(1, COL.ef, [2, 3], tr('布里渊区边界', 'zone boundary'));
       const ir = g.panel(pr.x + pr.w + 6, pr.y, w - pr.w - 18, pr.h, tr('读数', 'Readings'));
       let yy = ir.y + 40; const x = ir.x + 14;
-      [[tr('频率 ν', 'frequency ν'), `${(M.om(P.q) / 2 / Math.PI / 1e12).toFixed(2)} THz`], [tr('群速度 v_g = dω/dq', 'group velocity v_g = dω/dq'), `${M.vg.toFixed(0)} m/s`], [tr('声速（q → 0）', 'sound speed (q → 0)'), `${M.vs.toFixed(0)} m/s`], [tr('最高频率', 'maximum frequency'), `${M.fmax.toFixed(2)} THz`]].forEach(([a, b]) => { g.text(a, x, yy, { size: 11.5, color: COL.dim }); g.text(b, x, yy + 17, { size: 13.5, bold: true }); yy += 42; });
+      const vg = M.qr === 0 ? tr('群速度 v_g（Γ 点右侧极限）', 'Group velocity v_g (Γ, right-hand limit)') : tr('群速度 v_g = dω/dq', 'Group velocity v_g = dω/dq');
+      [[tr('频率 ν', 'frequency ν'), `${(M.om(P.q) / 2 / Math.PI / 1e12).toFixed(2)} THz`], [vg, `${M.vg.toFixed(0)} m/s`], [tr('声速（q → 0）', 'sound speed (q → 0)'), `${M.vs.toFixed(0)} m/s`], [tr('最高频率', 'maximum frequency'), `${M.fmax.toFixed(2)} THz`]].forEach(([a, b]) => { g.text(a, x, yy, { size: 11.5, color: COL.dim }); g.text(b, x, yy + 17, { size: 13.5, bold: true }); yy += 42; });
       g.text(tr('（取 a = 0.25 nm）', '(a = 0.25 nm assumed)'), x, yy, { size: 10.5, color: COL.dim });
     },
     caption(P, M) {
       const edge = Math.abs(M.qr) === 1;
+      if (M.qr === 0) return ['Γ 点处 ω(q) 有尖点，图中取右侧斜率 +v_s；左侧斜率为 −v_s。', 'At Γ, ω(q) has a cusp. The readout uses the right-hand slope +v_s. The left-hand slope is −v_s.'];
       return [edge ? '在布里渊区边界 q = ±π/a：相邻原子反相振动，形成驻波，群速度为零——这是“格波的布拉格反射”。' : Math.abs(P.q) > 1 ? `q 超出第一布里渊区：原子位移与 q′ = ${M.qr.toFixed(2)} π/a 完全相同。离散晶格上 q 只在 2π/a 的周期内有意义。` : `q 小时 ω ≈ v_s |q|（声波，线性）；q 增大色散变弯，群速度降到 ${M.vg.toFixed(0)} m/s。`,
         edge ? 'At the zone boundary q = ±π/a neighbours move in antiphase: a standing wave with zero group velocity — Bragg reflection of the lattice wave.' : Math.abs(P.q) > 1 ? `q lies outside the first zone: the atomic displacements are identical to those of q′ = ${M.qr.toFixed(2)} π/a. On a discrete lattice q is meaningful only modulo 2π/a.` : `At small q, ω ≈ v_s |q| (sound, linear); as q grows the curve bends and the group velocity drops to ${M.vg.toFixed(0)} m/s.`];
     },
@@ -139,7 +144,7 @@
       const cols = [COL.a4, COL.a2, COL.a1];
       for (let b = 0; b < 3; b++) Pp.curve(FP.s, FP.br[b].map((v) => v * M.scale), cols[b], b === +P.b ? 2.6 : 1.4);
       Pp.dot(FP.s[M.i], M.nu, COL.ef, 6);
-      g.legend(Pp.X0 + 8, Pp.Y1 + 12, [[COL.a1, tr('纵声学 LA', 'LA'), 'line'], [COL.a2, 'TA₂', 'line'], [COL.a4, 'TA₁', 'line']]);
+      g.legend(Pp.X0 + 8, Pp.Y1 + 12, [[COL.a1, tr('最高频率', 'highest frequency'), 'line'], [COL.a2, tr('中间频率', 'middle frequency'), 'line'], [COL.a4, tr('最低频率', 'lowest frequency'), 'line']]);
       // mode animation: atoms of a (001) slab, displacement u = e cos(2π k·r − ωt)
       const r = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr(`k = (${M.kk.map((v) => v.toFixed(2)).join(', ')})·2π/a 的振动模式（顶视 z = 0, ½ 两层）`, `Mode at k = (${M.kk.map((v) => v.toFixed(2)).join(', ')})·2π/a (top view, layers z = 0, ½)`));
       const n = 6, sp = Math.min(r.w, r.h - 80) / (n + 0.5), x0 = r.x + (r.w - sp * n) / 2 + sp / 4, y0 = r.y + 40, amp = sp * 0.2, wt = S.t * 3 * M.nu / 7.3;
@@ -155,8 +160,8 @@
     },
     caption(P, M) {
       const lab = FP.ticks.reduce((a, t) => (Math.abs(t.s - FP.s[M.i]) < 0.02 ? t.label : a), '');
-      return [`${lab ? `在 ${lab} 点：` : ''}ν = ${M.nu.toFixed(2)} THz。单原子 fcc 只有 3 支声学支（每个 k 有 3 个偏振）。沿 Γ–X、Γ–L 高对称方向两支横波简并；一般方向上 3 支互不简并，偏振也不再是纯纵或纯横。`,
-        `${lab ? `At ${lab}: ` : ''}ν = ${M.nu.toFixed(2)} THz. A monatomic fcc crystal has just 3 acoustic branches (3 polarisations per k). Along Γ–X and Γ–L the two transverse branches are degenerate; in general directions all three split and modes are no longer purely longitudinal or transverse.`];
+      return [`${lab ? `在 ${lab} 点：` : ''}ν = ${M.nu.toFixed(2)} THz。模型用 Cu 的 X 点纵波频率约 7.3 THz 定标，三支声学模按频率排序。沿 Γ–X 和 Γ–L，两支横波简并；一般方向的偏振可以混合。`,
+        `${lab ? `At ${lab}: ` : ''}ν = ${M.nu.toFixed(2)} THz. The model is scaled to Cu’s longitudinal X-point frequency of about 7.3 THz. The three acoustic modes are ranked by frequency. The two transverse modes coincide along Γ–X and Γ–L. In general directions the polarizations can mix.`];
     },
   });
 
@@ -172,19 +177,19 @@
     },
     init(S) { S.q = 0; S.next = 0; },
     step(S, dt, P, M) {           // thermal jumps: sample the occupation from the geometric (Bose) distribution
-      S.next -= dt; if (S.next <= 0) { const p = Math.exp(-M.x); let k = 0; const u = S.R(); let cum = 1 - p, term = 1 - p; while (u > cum && k < 40) { k++; term *= p; cum += term; } S.q = k; S.next = 0.35; }
+      S.next -= dt;
+      if (S.next <= 0) { S.q = Math.floor(-Math.log1p(-S.R()) / M.x); S.next = 0.35; }
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.36);
       const r = g.panel(6, 6, lw, h - 12, tr('一个格波模式 = 一个量子谐振子', 'One lattice mode = one quantum oscillator'));
-      const levels = 9, y0 = r.y + r.h - 40, dy = (r.h - 90) / levels, cx = r.x + r.w / 2;
+      const levels = 9, y0 = r.y + r.h - 40, dy = (r.h - 155) / levels, cx = r.x + r.w / 2;
       // parabola
       ctx.strokeStyle = '#5f7894'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = -60; i <= 60; i++) { const u = i / 60, x = cx + u * r.w * 0.42, y = y0 - (levels + 0.3) * dy * u * u; i === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
-      for (let n = 0; n < levels; n++) { const y = y0 - (n + 0.5) * dy, half = Math.sqrt((n + 0.5) / (levels + 0.3)) * r.w * 0.42; g.line(cx - half, y, cx + half, y, n === Math.min(S.q, levels - 1) ? COL.ef : '#3f556d', n === S.q ? 2.4 : 1); g.text(`n=${n}`, cx + half + 6, y, { size: 10, color: COL.dim }); }
-      const nq = Math.min(S.q, levels - 1), yq = y0 - (nq + 0.5) * dy;
+      for (let n = 0; n < levels; n++) { const y = y0 - (n + 0.5) * dy, half = Math.sqrt((n + 0.5) / (levels + 0.3)) * r.w * 0.42; g.line(cx - half, y, cx + half, y, n === S.q ? COL.ef : '#3f556d', n === S.q ? 2.4 : 1); g.text(`n=${n}`, cx + half + 6, y, { size: 10, color: COL.dim }); }
       for (let i = 0; i < S.q && i < 24; i++) ctx.fillStyle = COL.a3, ctx.beginPath(), ctx.arc(r.x + 20 + (i % 12) * 14, r.y + 36 + Math.floor(i / 12) * 14, 5, 0, 7), ctx.fill();
       g.text(tr(`此刻 ${S.q} 个声子`, `${S.q} phonons right now`), r.x + 14, r.y + 74, { size: 12, color: COL.a3, bold: true });
-      void yq;
+      if (S.q >= levels) g.text(tr(`超出能级图 ${S.q - levels + 1} 级`, `+${S.q - levels + 1} above ladder`), r.x + 14, r.y + 92, { size: 11, color: COL.ef });
       g.text(`E_n = (n + ½)ħω`, r.x + 14, r.y + r.h - 14, { size: 12, color: COL.ef });
       const pr = { x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 };
       const Pp = g.plot(pr, { x: [0, Math.max(3, 1 / M.x * 1.05)], y: [0, Math.max(3.5, (M.n + 0.5) * 1.08)], xl: 'k_BT / ħω', yl: '⟨E⟩ / ħω', title: tr('平均能量：普朗克（量子）vs 能量均分（经典）', 'Mean energy: Planck (quantum) vs equipartition (classical)') });
@@ -235,21 +240,21 @@
       g.text(tr('中子能量（meV）≈ 声子能量，波长（Å）≈ 原子间距——同时测 ω 和 q。', 'Neutron energies (meV) ≈ phonon energies and wavelengths (Å) ≈ spacings — so ω and q are measured together.'), r.x + 12, y, { size: 11, color: COL.dim, maxW: r.w - 24 });
       // dispersion with scan
       const dw = Math.round((w - lw - 24) * 0.48);
-      const Pd = g.plot({ x: lw + 12, y: 6, w: dw, h: h - 12 }, { x: [0, 1], y: [0, 36], xl: 'ζ (2π/a)', yl: 'ħω (meV)', title: tr('Cu [100] LA 支与等 Q 扫描', 'Cu [100] LA branch & constant-Q scan') });
+      const Pd = g.plot({ x: lw + 12, y: 6, w: dw, h: h - 12 }, { x: [0, 1], y: [0, 36], xl: 'ζ (2π/a)', yl: 'ħω (meV)', title: tr('Cu [100] LA 支（简化色散）', 'Cu [100] LA branch (model fit)') });
       Pd.fn((q) => 7.3 * Math.sin(q * Math.PI / 2) * 4.1357, COL.a1, 2);
       Pd.vline(P.q, COL.ef, [4, 3], tr('扫描线', 'scan'));
       const sweep = (S.t * 8) % 36; Pd.dot(P.q, sweep, COL.e, 4); Pd.dot(P.q, M.E, COL.ef, 6);
       // measured spectrum
       const sw = { x: lw + 18 + dw, y: 6, w: w - lw - 24 - dw, h: h - 12 };
       const gam = 1.2, Lz = (x, x0) => 1 / (1 + ((x - x0) / gam) ** 2), I = (e) => (M.ok ? (M.n + 1) * Lz(e, M.E) : 0) + (M.okA ? M.n * Lz(e, -M.E) : 0) + 0.04;
-      const Ps = g.plot(sw, { x: [-36, 36], y: [0, Math.max(1.3, (M.n + 1) * 1.15)], xl: tr('能量转移 ħω (meV)', 'energy transfer ħω (meV)'), yl: tr('计数', 'counts'), title: tr('测得谱：产生 (n+1) vs 湮灭 (n)', 'Spectrum: creation (n+1) vs annihilation (n)') });
+      const Ps = g.plot(sw, { x: [-36, 36], y: [0, Math.max(1.3, (M.n + 1) * 1.15)], xl: tr('能量转移 ħω (meV)', 'energy transfer ħω (meV)'), yl: tr('示意强度', 'Illustrative intensity'), title: tr('玻色权重：产生 (n+1)，湮灭 (n)', 'Bose weights: creation (n+1), annihilation (n)') });
       Ps.fn(I, COL.a3, 2, null, 400);
       if (M.ok) Ps.label(M.E, (M.n + 1) * 1.05, tr('产生声子', 'create'), COL.a3, { align: 'center', size: 10 }); if (M.okA) Ps.label(-M.E, M.n * 1.05 + 0.08, tr('吸收声子', 'absorb'), COL.a3, { align: 'center', size: 10 });
     },
     caption(P, M) {
       if (!M.ok || !M.okA) return [`ħω = ${M.E.toFixed(1)} meV。固定 Q 和当前入射能量下，${!M.ok && !M.okA ? '产生和湮灭峰均' : !M.ok ? '产生峰' : '湮灭峰'}不满足散射运动学条件。`, `ħω = ${M.E.toFixed(1)} meV. At this fixed Q and incident energy, ${!M.ok && !M.okA ? 'both peaks are' : !M.ok ? 'the creation peak is' : 'the annihilation peak is'} kinematically inaccessible.`];
       return [`等 Q 扫描：改变能量转移，当 ħω = ${M.E.toFixed(1)} meV（ν = ${M.nu.toFixed(2)} THz）时中子恰好产生/吸收一个声子，出现峰。两峰之比 n/(n+1) = e^{−ħω/kT} = ${(M.n / (M.n + 1)).toFixed(3)}（细致平衡）——低温下吸收峰消失，因为没有声子可吸收。`,
-        `Constant-Q scan: when ħω = ${M.E.toFixed(1)} meV (ν = ${M.nu.toFixed(2)} THz) the neutron creates or absorbs one phonon and a peak appears. Peak ratio n/(n+1) = e^{−ħω/kT} = ${(M.n / (M.n + 1)).toFixed(3)} (detailed balance) — at low T the absorption peak vanishes: there are no phonons to absorb.`];
+        `Constant-Q scan: when ħω = ${M.E.toFixed(1)} meV (ν = ${M.nu.toFixed(2)} THz) the neutron creates or absorbs one phonon and a peak appears. Peak ratio n/(n+1) = e^{−ħω/kT} = ${(M.n / (M.n + 1)).toFixed(3)} (detailed balance) — at low T the absorption peak vanishes: there are no phonons to absorb.`].map((s, i) => s + [' 图中只用玻色权重，略去散射矩阵元、k_f/k_i 和仪器分辨率。', ' The model uses Bose weights alone, omitting matrix elements, k_f/k_i and instrumental resolution.'][i]);
     },
   });
 
@@ -289,11 +294,11 @@
       const sN = 1 / (M.n0 + 1);
       Pp.fn((x) => Math.min(1.2, Lz(x, 0, 20)) + Lz(x, M.sh, 1) + Lz(x, -M.sh, M.n0 * sN) + Lz(x, 18, 0.03) + Lz(x, -18, 0.03), COL.a1, 2, null, 600);
       Pp.label(M.sh, 1.06, `+${M.sh} cm⁻¹`, COL.h, { align: 'center' }); Pp.label(-M.sh, M.n0 * sN + 0.08, `−${M.sh} cm⁻¹`, COL.a4, { align: 'center' });
-      Pp.label(60, 1.18, tr('瑞利（弹性）+ 布里渊（声学声子，±~1 cm⁻¹ 量级，此处放大）', 'Rayleigh (elastic) + Brillouin (acoustic phonons, ~±1 cm⁻¹, exaggerated)'), COL.dim, { size: 10 });
+      Pp.label(60, 1.18, tr('瑞利线 + 布里渊线（间距放大）', 'Rayleigh + Brillouin lines (spacing exaggerated)'), COL.dim, { size: 10 });
     },
     caption(P, M) {
       return [`光子把一个光学声子（q ≈ 0，${M.sh} cm⁻¹ = ${(M.E * 1000).toFixed(1)} meV）产生（Stokes）或吸收（反斯托克斯）。强度比 忽略散射光频率因子时，I_aS/I_S ≈ n/(n+1) = e^{−ħΩ/kT} = ${M.ratio.toFixed(3)}，可当温度计用。因为光的波矢远小于布里渊区，一级拉曼只看到区中心声子。`,
-        `The photon creates (Stokes) or absorbs (anti-Stokes) an optical phonon (q ≈ 0, ${M.sh} cm⁻¹ = ${(M.E * 1000).toFixed(1)} meV). Neglecting the scattered-light frequency factor, I_aS/I_S ≈ n/(n+1) = e^{−ħΩ/kT} = ${M.ratio.toFixed(3)} — a thermometer. Light’s wavevector is tiny compared with the zone, so first-order Raman sees only zone-centre phonons.`];
+        `The photon creates (Stokes) or absorbs (anti-Stokes) an optical phonon (q ≈ 0, ${M.sh} cm⁻¹ = ${(M.E * 1000).toFixed(1)} meV). Neglecting the scattered-light frequency factor, I_aS/I_S ≈ n/(n+1) = e^{−ħΩ/kT} = ${M.ratio.toFixed(3)} — a thermometer. Light’s wavevector is tiny compared with the zone, so first-order Raman sees only zone-centre phonons.`].map((s, i) => s + [' 定量测温还需按探测方式校正频率因子和仪器响应。', ' Quantitative thermometry also corrects for the detection-dependent frequency factor and instrument response.'][i]);
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

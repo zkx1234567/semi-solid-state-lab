@@ -35,12 +35,13 @@
       { k: 'rate', zh: '晶体转速', en: 'Rotation rate', min: 0, max: 20, step: 0.5, def: 6, unit: '°/s' },
       { k: 'lmin', zh: '劳厄法最短波长 λ_min', en: 'Laue shortest λ_min', min: 0.2, max: 0.8, step: 0.01, def: 0.35, hidden: (P) => P.mode !== 'laue' },
     ],
-    resetOn: ['mode'],
+    resetOn: ['mode', 'lam'],
     init(S) { S.phi = 0; S.flash = []; },
     step(S, dt, P) { if (P.mode === 'rot') S.phi += dt * P.rate * Math.PI / 180; S.flash = S.flash.filter((f) => (f.age += dt) < 1.2); },
     draw(g, S, P) {
       const w = g.w, h = g.h, ctx = g.ctx, lw = Math.round(w * 0.66);
-      const r = g.panel(6, 6, lw, h - 12, tr('倒格子（白点，随晶体转动）与埃瓦尔德球（半径 1/λ）', 'Reciprocal lattice (white, rotates with the crystal) and Ewald sphere (radius 1/λ)'));
+      const r = g.panel(6, 6, lw, h - 12, P.mode === 'laue' ? tr('固定倒格子与白光波长带', 'Fixed reciprocal lattice and white-beam wavelength band')
+        : tr('转动的倒格子与埃瓦尔德球（半径 1/λ）', 'Rotating reciprocal lattice and Ewald sphere (radius 1/λ)'));
       const O = [r.x + r.w * 0.62, r.y + r.h / 2 + 10], sc = 62;   // origin of reciprocal space
       const c = Math.cos(S.phi), s = Math.sin(S.phi);
       const k0 = 1 / P.lam;                                         // |k| in units of 1/a (crystallographer's convention, no 2π)
@@ -58,7 +59,7 @@
         if (X < r.x || X > r.x + r.w || Y < r.y + 20 || Y > r.y + r.h) continue;
         let on = false, lamHit = 0;
         if (i || j) {
-          if (P.mode === 'rot') { const d = Math.hypot(G[0] + k0, G[1]) - k0; on = Math.abs(d) < 0.03; if (on && !S.flash.some((f) => f.i === i && f.j === j)) S.flash.push({ i, j, age: 0 }); }
+          if (P.mode === 'rot') { const d = Math.hypot(G[0] + k0, G[1]) - k0; on = Math.abs(d) < 0.03; if (on && !S.flash.some((f) => f.i === i && f.j === j)) S.flash.push({ i, j, a: Math.atan2(G[1], G[0] + k0), age: 0 }); }
           else if (G[0] < 0) { const G2 = G[0] * G[0] + G[1] * G[1], kk = -G2 / (2 * G[0]); if (kk >= 1 / 1.2 && kk <= 1 / P.lmin) { on = true; lamHit = 1 / kk; } }
         }
         ctx.fillStyle = on ? COL.a1 : '#d7e0ea'; ctx.beginPath(); ctx.arc(X, Y, on ? 5 : 2.6, 0, 7); ctx.fill();
@@ -76,17 +77,41 @@
       g.text('O', O[0] + 6, O[1] + 12, { color: COL.ef, bold: true });
       // detector panel: spots
       const dr = g.panel(lw + 12, 6, w - lw - 18, h - 12, tr('“底片”：衍射斑出现的方向 2θ', '“Film”: directions 2θ of the diffracted beams'));
-      const dc = [dr.x + dr.w / 2, dr.y + dr.h / 2 + 4], dR = Math.min(dr.w, dr.h) * 0.38;
+      const dc = [dr.x + dr.w / 2, dr.y + dr.h / 2 - 8], dR = Math.min(dr.w, dr.h) * 0.30;
       g.ctx.strokeStyle = '#2b3a4d'; g.ctx.lineWidth = 1; g.ctx.beginPath(); g.ctx.arc(dc[0], dc[1], dR, 0, 7); g.ctx.stroke();
-      g.text('0°', dc[0] + dR + 4, dc[1], { size: 10, color: COL.dim }); g.text('180°', dc[0] - dR - 30, dc[1], { size: 10, color: COL.dim });
-      const spots = P.mode === 'rot' ? S.flash.map((f) => { const G = [c * f.i - s * f.j, s * f.i + c * f.j]; return { a: Math.atan2(G[1], G[0] + k0), al: 1 - f.age / 1.2, f }; }) : hits.map((hh) => { const kk = 1 / hh.lamHit, G = [(hh.X - O[0]) / sc, -(hh.Y - O[1]) / sc]; return { a: Math.atan2(G[1], G[0] + kk), al: 1, f: hh }; });
-      spots.forEach((sp) => { const x = dc[0] + dR * Math.cos(sp.a), y = dc[1] - dR * Math.sin(sp.a); g.ctx.globalAlpha = clamp(sp.al, 0, 1); g.ctx.fillStyle = COL.a1; g.ctx.beginPath(); g.ctx.arc(x, y, 5, 0, 7); g.ctx.fill(); g.ctx.globalAlpha = 1; g.text(`(${sp.f.i}${sp.f.j})`, x + 7, y - 7, { size: 10, color: COL.a1 }); });
+      const spots = [];
+      const reflections = P.mode === 'rot' ? S.flash : hits;
+      for (const f of reflections) {
+        const a = P.mode === 'rot' ? f.a : Math.atan2(f.j, f.i + 1 / f.lamHit);
+        const same = spots.find((sp) => Math.abs(Math.atan2(Math.sin(a - sp.a), Math.cos(a - sp.a))) < 1e-8);
+        if (same) same.n++;
+        else spots.push({ a, f, n: 1, al: P.mode === 'rot' ? 1 - f.age / 1.2 : 1 });
+      }
+      for (const sp of spots) {
+        sp.x = dc[0] + dR * Math.cos(sp.a); sp.y = dc[1] - dR * Math.sin(sp.a);
+        ctx.save(); ctx.globalAlpha = sp.al; ctx.fillStyle = COL.a1;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 5, 0, 7); ctx.fill(); ctx.restore();
+      }
+      for (const right of [false, true]) {
+        const col = spots.filter((sp) => (sp.x >= dc[0]) === right).sort((a, b) => a.y - b.y);
+        const lx = right ? dr.x + dr.w - 8 : dr.x + 8;
+        let low = dr.y + 30;
+        col.forEach((sp, i) => {
+          const y = clamp(sp.y, low, dr.y + dr.h - 63 - 14 * (col.length - 1 - i));
+          const label = `(${sp.f.i},${sp.f.j})${sp.n > 1 ? ` ×${sp.n}` : ''}`;
+          g.line(sp.x, sp.y, lx + (right ? -49 : 49), y, '#405065', 1);
+          g.text(label, lx, y, { size: 10, color: COL.a1, align: right ? 'right' : 'left', maxW: 47 });
+          low = y + 14;
+        });
+      }
       g.arrow(dc[0] - dR * 0.6, dc[1], dc[0], dc[1], COL.e, 1.5); g.text(tr('入射', 'beam'), dc[0] - dR * 0.6, dc[1] + 12, { size: 10, color: COL.e });
-      g.text(tr('劳厄条件 k′ − k = G 等价于“G 的端点落在球面上”。', 'Laue condition k′ − k = G ⇔ “the tip of G lies on the sphere”.'), dr.x + 12, dr.y + dr.h - 30, { size: 11, maxW: dr.w - 24, color: COL.dim });
+      g.text(P.mode === 'laue' ? tr('×n 表示同一方向有 n 个波长。', '×n means n wavelengths in one direction.') : tr('k′ − k = G：G 的端点落在球面上。', 'k′ − k = G when the tip of G lies on the sphere.'), dr.x + 12, dr.y + dr.h - 37, { size: 11, maxW: dr.w - 24, color: COL.dim });
+      g.text(tr('左：180°   右：0°', 'Left: 180°   Right: 0°'), dr.x + 12, dr.y + dr.h - 15, { size: 10, color: COL.dim });
       S.nHits = hits.length;
+      S.nSpots = spots.length;
     },
     caption(P, M, S) {
-      if (P.mode === 'laue') return [`白光：半径在 1/λ_max 与 1/λ_min 之间的所有球都有，落在两球之间（黄色月牙区）的倒格点同时衍射——无需转动晶体，现在有 ${S.nHits || 0} 个斑点。`, `White beam: every sphere with radius between 1/λ_max and 1/λ_min exists, so all reciprocal points in the yellow lune diffract at once — no rotation needed; ${S.nHits || 0} spots now.`];
+      if (P.mode === 'laue') return [`白光让黄色区域内的倒格点同时衍射。图中可见区域内的 ${S.nHits || 0} 个反射合成底片上的 ${S.nSpots || 0} 个斑点。同一方向的不同波长落在同一点。`, `The white beam diffracts at all reciprocal points in the yellow region. The ${S.nHits || 0} reflections in the visible region give ${S.nSpots || 0} film spots. Different wavelengths in the same direction share a spot.`];
       return [`单色光：只有恰好落在球面上的倒格点才满足 k′ = k + G。转动晶体让倒格点依次扫过球面，每扫过一个就闪一次衍射。λ 越短，球越大，能看到的反射越多（|G| ≤ 2/λ）。`, `Monochromatic: only reciprocal points lying exactly on the sphere satisfy k′ = k + G. Rotating the crystal sweeps them through the sphere, one flash per crossing. Shorter λ → bigger sphere → more reflections (|G| ≤ 2/λ).`];
     },
   });
@@ -123,7 +148,8 @@
       });
       if (prog >= n) { g.arrow(x0, y0, x, y, COL.ef, 3, 10); }
       g.text(tr(`|F|² = ${M.F.F2.toFixed(2)}  （最大 ${(M.fmax ** 2).toFixed(2)}）`, `|F|² = ${M.F.F2.toFixed(2)}  (max ${(M.fmax ** 2).toFixed(2)})`), r.x + 12, r.y + 40, { size: 14, bold: true, color: M.F.F2 < 1e-6 ? COL.h : COL.a1 });
-      g.text(`(${P.h} ${P.k} ${P.l})`, r.x + r.w - 14, r.y + 40, { size: 16, bold: true, color: COL.ef, align: 'right' });
+      const forward = !(P.h || P.k || P.l);
+      g.text(forward ? tr('(000) 前向散射', '(000) · forward') : `(${P.h} ${P.k} ${P.l})`, r.x + r.w - 14, r.y + 40, { size: 16, bold: true, color: COL.ef, align: 'right' });
       if (M.F.F2 < 1e-6) g.text(tr('相矢量首尾闭合 → 消光', 'Phasors close the loop → extinct'), r.x + 12, r.y + 62, { size: 12, color: COL.h });
       g.legend(r.x + 12, r.y + r.h - 14, [[COL.a4, tr('A 原子', 'atom A'), 'line'], ...(P.s === 'nacl' || P.s === 'cscl' ? [[COL.a2, tr('B 原子', 'atom B'), 'line']] : []), [COL.ef, tr('合成 F_hkl', 'resultant F_hkl'), 'line']]);
       // table of families
@@ -141,17 +167,28 @@
       g.text(tr('规律：', 'Rule: ') + tr(rule[0], rule[1]), tr2.x + 12, tr2.y + tr2.h - 16, { size: 12, color: COL.ef, maxW: tr2.w - 24 });
     },
     caption(P, M) {
+      if (!(P.h || P.k || P.l)) return [`(000) 是前向散射，所有相位相同，|F|² = ${M.F.F2.toFixed(2)}。`, `(000) is forward scattering. All phases are equal, so |F|² = ${M.F.F2.toFixed(2)}.`];
       const ext = M.F.F2 < 1e-6;
-      const ionic = (P.s === 'nacl' || P.s === 'cscl') ? (P.fr === 1 ? ' f_B = f_A 时奇数反射消失，看起来就像更小的晶胞（如 KCl 的 X 射线图看起来像简单立方）。' : '') : '';
-      const ionicEn = (P.s === 'nacl' || P.s === 'cscl') ? (P.fr === 1 ? ' With f_B = f_A the odd reflections vanish and the crystal looks like a smaller cell (KCl looks simple cubic to X-rays).' : '') : '';
+      const equal = (P.s === 'nacl' || P.s === 'cscl') && P.fr === 1;
+      const ionic = equal ? ' f_B = f_A 时奇反射消失。KCl 的 K⁺ 和 Cl⁻ 电子数相同，X 射线散射因子近似相等，所以这些峰很弱。' : '';
+      const ionicEn = equal ? ' With f_B = f_A the odd reflections vanish. K⁺ and Cl⁻ in KCl have equal electron counts and nearly equal X-ray factors, so those peaks are weak.' : '';
       return [`(${P.h}${P.k}${P.l})：F = Σ f_j e^{2πi(hx_j+ky_j+lz_j)}，|F|² = ${M.F.F2.toFixed(2)}${ext ? '——相位相消，满足布拉格条件也没有衍射峰' : ''}。${ionic}`, `(${P.h}${P.k}${P.l}): F = Σ f_j e^{2πi(hx_j+ky_j+lz_j)}, |F|² = ${M.F.F2.toFixed(2)}${ext ? ' — the phases cancel, so there is no peak even though Bragg’s law is satisfied' : ''}.${ionicEn}`];
     },
   });
 
   /* ───── powder_xrd ───── */
-  // approximate X-ray form factors f(s) = Z·Σ a_i e^{-b_i s²} normalised (two-Gaussian fit, s = sinθ/λ in Å⁻¹) — enough for relative peak heights
-  const FF = { Cu: [29, 0.58, 10.2, 0.42, 0.9], Fe: [26, 0.58, 11, 0.42, 1], Al: [13, 0.6, 15, 0.4, 1.2], Si: [14, 0.6, 14, 0.4, 1.1], Na: [10, 0.6, 9, 0.4, 0.6], Cl: [18, 0.6, 14, 0.4, 0.9], W: [74, 0.55, 8, 0.45, 0.7] };
-  const ff = (el, s) => { const [Z, a1, b1, a2, b2] = FF[el]; return Z * (a1 * Math.exp(-b1 * s * s) + a2 * Math.exp(-b2 * s * s)); };
+  const Z = { Al: 13, Si: 14, Fe: 26, Cu: 29 };
+  // ITC Vol. C, Table 6.1.1.4 (IT92), additional rows for W and NaCl ions.
+  const FF = {
+    W: [29.0818, 15.43, 14.4327, 5.11982, 1.72029, 9.2259, 0.321703, 57.056, 9.8875],
+    Na: [3.2565, 3.9362, 1.3998, 1.0032, 2.6671, 6.1153, 0.2001, 14.039, 0.404],
+    Cl: [18.2915, 7.2084, 6.5337, 2.3386, 0.0066, 1.1717, 19.5424, 60.4486, -16.378],
+  };
+  function ff(el, s) {
+    const row = FF[el];
+    return row ? row[8] + row.slice(0, 4).reduce((sum, a, i) => sum + a * Math.exp(-row[i + 4] * s * s), 0)
+      : root.SolidPhys.xrd.formFactor(Z[el], s);
+  }
   const PXM = {
     cu: { n: 'Cu (fcc)', a: 0.36149, b: 'fcc', el: ['Cu'] },
     al: { n: 'Al (fcc)', a: 0.40495, b: 'fcc', el: ['Al'] },
@@ -203,17 +240,30 @@
       const pr = { x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 };
       const Pp = g.plot(pr, { x: [5, 150], y: [0, Math.max(1.12, 1.05 * Math.max(...M.ys))], xl: '2θ (°)', yl: tr('相对强度', 'Relative intensity'), title: `${PXM[P.m].n} · ${LAMS[P.src][0]} λ = ${M.lam.toFixed(5)} nm` });
       Pp.curve(M.xs, M.ys, COL.a1, 1.6);
-      M.peaks.forEach((p) => { if (p.I > 0.04 && p.tt < 148) Pp.label(p.tt, Math.min(1.08, p.I + 0.06), `${p.hkl.join('')}`, COL.ef, { size: 10, align: 'center' }); });
+      const labels = [];
+      for (const p of M.peaks) {
+        if (p.I <= 0.04 || p.tt >= 148) continue;
+        let y = clamp(Pp.sy(p.I + 0.06), Pp.Y1 + 10, Pp.Y0 - 10);
+        const x = clamp(Pp.sx(p.tt), Pp.X0 + 16, Pp.X1 - 16);
+        while (labels.some(([a, b]) => Math.abs(x - a) < 28 && Math.abs(y - b) < 12)) y -= 12;
+        if (y < Pp.Y1 + 8) {
+          y = Pp.Y1 + 10;
+          while (labels.some(([a, b]) => Math.abs(x - a) < 28 && Math.abs(y - b) < 12)) y += 12;
+        }
+        labels.push([x, y]);
+        g.text(p.hkl.join(''), x, y, { size: 10, align: 'center', color: COL.ef });
+      }
     },
     caption(P, M) {
       const p = M.peaks[0], b = p ? p.fw : 0;
       return [`第一条峰 (${p.hkl.join('')})：d = ${p.d.toFixed(4)} nm，2θ = ${p.tt.toFixed(2)}°；晶粒 ${P.size.toFixed(0)} nm 时谢乐展宽 β ≈ ${b.toFixed(2)}°（β = 0.9λ/(D cosθ)，单位为弧度）。峰位定晶胞，缺失的峰定结构（消光），扣除仪器和应变展宽后可用峰宽估算相干晶畴尺寸。`,
-        `First peak (${p.hkl.join('')}): d = ${p.d.toFixed(4)} nm, 2θ = ${p.tt.toFixed(2)}°; ${P.size.toFixed(0)} nm grains give Scherrer width β ≈ ${b.toFixed(2)}° (β = 0.9λ/(D cosθ), in radians). Positions give the cell, missing peaks the structure (extinctions), widths estimate coherent domain size after correcting instrumental and strain broadening.`];
+        `First peak (${p.hkl.join('')}): d = ${p.d.toFixed(4)} nm, 2θ = ${p.tt.toFixed(2)}°; ${P.size.toFixed(0)} nm grains give Scherrer width β ≈ ${b.toFixed(2)}° (β = 0.9λ/(D cosθ), in radians). Positions give the cell, missing peaks the structure (extinctions), widths estimate coherent domain size after correcting instrumental and strain broadening.`].map((s, i) => s + [' 相对强度按 IT92 散射因子和统一的 B = 0.6 Å² 估算。', ' Relative intensities are estimates using IT92 factors and a common B = 0.6 Å².'][i]);
     },
   });
 
   /* ───── debye_waller ───── */
   const DWM = { cu: ['Cu', 63.55, 343, 0.36149, 'fcc'], al: ['Al', 26.98, 428, 0.40495, 'fcc'], pb: ['Pb', 207.2, 105, 0.49502, 'fcc'], si: ['Si', 28.09, 645, 0.5431, 'diamond'], w: ['W', 183.84, 400, 0.31652, 'bcc'] };
+  const DW_MELT = { al: 933.5, pb: 600.6 };   // only melting points reached by the slider (K)
   function u2(M_amu, th, T) {      // ⟨u_x²⟩ in Å² (Debye model, incl. zero point)
     const hbar = 1.054571817e-34, kB = 1.380649e-23, M = M_amu * 1.66053907e-27, x = th / Math.max(T, 0.1);
     let phi = 0; const N = 200; for (let i = 1; i <= N; i++) { const t = (i - 0.5) * x / N; phi += t / Math.expm1(t); } phi *= (x / N) / x;   // φ(x) = (1/x)∫0^x t/(e^t−1) dt
@@ -256,8 +306,9 @@
     },
     caption(P, M) {
       const hi = M.pk.filter((p) => p.ok).at(-1);
-      return [`热振动不展宽布拉格峰，而是按 e^{−2Bs²} 削弱它（强度挪到漫散射背底里）。T = ${P.T} K 时高角 (${hi.hkl.join('')}) 峰只剩 ${(hi.dw * 100).toFixed(0)}%。Lindemann 比 √(3⟨u_x²⟩)/d_NN = ${(M.lind * 100).toFixed(1)}%，约 10–15% 时晶体熔化。`,
-        `Thermal vibration does not broaden Bragg peaks; it scales them by e^{−2Bs²} (the lost intensity goes into diffuse background). At T = ${P.T} K the high-angle (${hi.hkl.join('')}) peak keeps ${(hi.dw * 100).toFixed(0)}%. Lindemann ratio √(3⟨u_x²⟩)/d_NN = ${(M.lind * 100).toFixed(1)}%; crystals melt near 10–15%.`];
+      const solid = !(P.T >= DW_MELT[P.m]);
+      return [`谐振模型中，热振动按 e^{−2Bs²} 削弱布拉格峰。T = ${P.T} K 时，高角 (${hi.hkl.join('')}) 峰剩 ${(hi.dw * 100).toFixed(0)}%。Lindemann 比 √(3⟨u_x²⟩)/d_NN = ${(M.lind * 100).toFixed(1)}%；10–15% 是经验范围，随材料和位移定义而变。${solid ? '' : ' 已达熔点，图中是固态模型的外推。'}`,
+        `In the harmonic model, vibrations reduce Bragg intensity by e^{−2Bs²}. At T = ${P.T} K the high-angle (${hi.hkl.join('')}) peak keeps ${(hi.dw * 100).toFixed(0)}%. The Lindemann ratio √(3⟨u_x²⟩)/d_NN is ${(M.lind * 100).toFixed(1)}%; 10–15% is a rule of thumb that depends on the material and displacement convention.${solid ? '' : ' At or above melting, the solid model is extrapolated.'}`];
     },
   });
 
@@ -296,14 +347,14 @@
       [[M.lamX, COL.photon], [M.lamE, COL.e], [M.lamN, COL.a3]].forEach(([f, c]) => Pl.dot(P.E, f(P.E), c, 4));
       g.legend(70, h - 60, [[COL.photon, tr(`光子 ${sci(M.lamX(P.E), 2)} nm`, `photon ${sci(M.lamX(P.E), 2)} nm`), 'line'], [COL.e, tr(`电子 ${sci(M.lamE(P.E), 2)} nm`, `electron ${sci(M.lamE(P.E), 2)} nm`), 'line'], [COL.a3, tr(`中子 ${sci(M.lamN(P.E), 2)} nm`, `neutron ${sci(M.lamN(P.E), 2)} nm`), 'line']], lw - 80);
       const pr = { x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 };
-      const Pp = g.plot(pr, { x: [5, 60], y: [0, 1.25], xl: '2θ (°), λ = 0.1057 nm', yl: tr('强度', 'Intensity'), title: tr(`MnO 粉末图（${P.probe === 'x' ? 'X 射线' : '中子'}），T = ${P.T} K`, `MnO powder pattern (${P.probe === 'x' ? 'X-rays' : 'neutrons'}), T = ${P.T} K`) });
+      const Pp = g.plot(pr, { x: [5, 60], y: [0, 1.25], xl: '2θ (°), λ = 0.1057 nm', yl: tr('示意强度', 'Illustrative intensity'), title: tr(`MnO 粉末图示意（${P.probe === 'x' ? 'X 射线' : '中子'}），T = ${P.T} K`, `Illustrative MnO pattern (${P.probe === 'x' ? 'X-rays' : 'neutrons'}), T = ${P.T} K`) });
       M.peaks.filter((p) => p.tt < 60).forEach((p) => { const c = p.mag ? COL.h : COL.a1; Pp.curve([p.tt, p.tt], [0, Math.min(1.15, p.I)], c, p.mag ? 3 : 2); if (p.I > 0.03) Pp.label(p.tt, Math.min(1.18, p.I + 0.05), p.lab, c, { size: 9.5, align: 'center' }); });
       g.legend(pr.x + 60, pr.y + 48, [[COL.a1, tr('核（化学）峰', 'nuclear (chemical) peaks'), 'line'], [COL.h, tr('磁峰：晶胞加倍 (½ ½ ½)', 'magnetic peaks: doubled cell (½ ½ ½)'), 'line']]);
     },
     caption(P, M) {
       if (P.probe === 'x') return ['X 射线被电子散射，几乎看不见自旋：无论 T 高于还是低于 T_N，MnO 的图都一样。', 'X-rays scatter from electron charge and are nearly blind to spins: the MnO pattern is the same above and below T_N.'];
-      return [M.m > 0 ? `中子带磁矩，会被未成对电子的自旋散射。T < T_N：Mn 自旋沿 (111) 面交替反平行，磁晶胞是化学晶胞的 2 倍，出现半整数磁峰，强度 ∝ M² = ${(M.m * M.m).toFixed(2)}（Shull 1949）。` : 'T ≥ T_N：长程磁有序消失，磁峰消失，中子图只剩核峰（只有弥散的顺磁散射）。',
-        M.m > 0 ? `Neutrons carry a magnetic moment and scatter from unpaired spins. Below T_N, Mn spins alternate between (111) planes, the magnetic cell doubles and half-integer peaks appear with intensity ∝ M² = ${(M.m * M.m).toFixed(2)} (Shull 1949).` : 'At and above T_N long-range magnetic order disappears: magnetic peaks vanish and only nuclear peaks remain (plus diffuse paramagnetic scattering).'];
+      return [M.m > 0 ? `T < T_N：Mn 自旋在相邻 (111) 面反向排列，出现半整数磁峰，图中强度 ∝ M² = ${(M.m * M.m).toFixed(2)}。Shull 和 Smart 在 1949 年用中子衍射发现了这种有序。图为模型示意。` : 'T ≥ T_N：长程磁有序消失，磁峰消失。图中剩下核峰，实际还会有弥散的顺磁散射。',
+        M.m > 0 ? `Below T_N, Mn spins alternate between (111) planes, giving half-integer magnetic peaks. The model weights them by M² = ${(M.m * M.m).toFixed(2)}. Shull and Smart discovered this order by neutron diffraction in 1949. The pattern shown is illustrative.` : 'At and above T_N, long-range order and magnetic peaks disappear. The plot shows the remaining nuclear peaks. Real patterns also have diffuse paramagnetic scattering.'];
     },
   });
 
@@ -346,8 +397,12 @@
       const w = g.w, h = g.h, ctx = g.ctx, side = h - 40;
       const r = g.panel(6, 6, side + 12, h - 12, tr(`二维 Lennard-Jones 体系蒙特卡罗（${NP} 个原子，周期边界）`, `2D Lennard-Jones Monte Carlo (${NP} atoms, periodic)`));
       const sc = side / BOX, x0 = r.x + 6, y0 = r.y + 26;
+      const boxH = BOX_Y * sc;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, side, boxH); ctx.clip();
       for (let i = 0; i < NP; i++) U.ball(ctx, x0 + S.x[i] * sc, y0 + S.y[i] * sc, sc * 0.5, S.hot > 0 ? '#ff7b72' : '#7fb3e6', 0.95);
-      if (S.hot > 0) g.text(tr('加热熔化中…', 'melting…'), r.x + 14, r.y + 40, { size: 13, color: COL.h, bold: true });
+      ctx.restore();
+      g.rect(x0, y0, side, boxH, null, COL.grid);
+      if (S.hot > 0) g.text(tr('高温取样中…', 'sampling at high T…'), r.x + 10, y0 + boxH + 18, { size: 12, color: COL.h, bold: true });
       const rho = NP / (BOX * BOX_Y), xs = [], ys = [];
       for (let k = 2; k < 80; k++) { const rr = (k + 0.5) * 0.05, shell = 2 * Math.PI * rr * 0.05 * rho * NP; xs.push(rr); ys.push(S.nh > 0 ? S.hist[k] / S.nh / shell : 0); }
       const pr = { x: side + 24, y: 6, w: w - side - 30, h: h - 12 };
@@ -358,14 +413,11 @@
       S.gpk = Math.max(...ys);
     },
     caption(P, M, S) {
-      const phase = S.hot > 0 ? 'hot' : P.T < 0.4 ? (P.prep === 'quench' ? 'glass' : 'xtal') : P.T < 0.7 ? 'mix' : 'liquid';
-      return {
-        xtal: ['低温晶体：g(r) 是一串尖峰，正好在 1, √3, 2… 倍近邻距离处，远处仍有峰——长程有序。', 'Cold crystal: g(r) is a series of sharp peaks at 1, √3, 2… times the NN distance, persisting far out — long-range order.'],
-        glass: ['骤冷得到的“玻璃”：第一峰仍尖锐（短程有序：每个原子周围大约 6 个近邻），但第二峰劈裂、远处很快趋于 1——没有长程有序。', 'Quenched “glass”: the first peak is still sharp (short-range order, ~6 neighbours) but the second peak splits and g(r) → 1 quickly — no long-range order.'],
-        mix: ['接近熔点：峰变宽变矮，原子开始交换位置。', 'Near melting: peaks broaden and drop, atoms start to swap places.'],
-        liquid: ['液体：只剩一两个衰减的振荡峰，g(r) 在 2–3σ 后 → 1。小 r 处 g = 0：原子硬核不能重叠。', 'Liquid: only one or two damped oscillations; g(r) → 1 beyond 2–3σ. g = 0 at small r: hard cores cannot overlap.'],
-        hot: ['先在高温（k_BT = 2.5ε）把晶体熔化，随后瞬间降到设定温度。', 'First melting at high temperature (k_BT = 2.5ε), then instantly quenched to the set temperature.'],
-      }[phase];
+      const start = P.prep === 'xtal' ? ['从三角晶格出发。', 'Starts from a triangular lattice.']
+        : S.hot > 0 ? ['正在高温取样（k_BT = 2.5ε），随后骤冷。', 'Sampling at high temperature (k_BT = 2.5ε) before the quench.']
+          : ['已骤冷到设定温度。', 'Quenched to the selected temperature.'];
+      return [start[0] + ' 对照 g(r) 的峰和虚线看看近邻结构。骤冷本身不足以判定形成了玻璃。蒙特卡罗步数表示取样进度，并非真实时间。',
+        start[1] + ' Compare the g(r) peaks with the dashed lines to see the neighbour structure. A quench alone does not establish a glass. Monte Carlo steps measure sampling progress, not physical time.'];
     },
   });
 })(typeof window !== 'undefined' ? window : globalThis);

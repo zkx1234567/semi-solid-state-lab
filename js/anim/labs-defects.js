@@ -76,8 +76,8 @@
     },
     caption(P, M) {
       const d = M.d, f = d.kind === 'v' ? 'n/N = exp(−E_v/k_BT)' : d.kind === 's' ? 'n/N = exp(−E_s/2k_BT)' : 'n/N ≈ exp(−E_F/2k_BT) (N′ = N)';
-      return [`${d.n[0]}：${f}，形成能 ${d.E} eV。${P.T > d.Tm ? '滑块已超过熔点，以下为固相侧的熔点估算。' : ''}T = ${M.T.toFixed(0)} K 时 n/N = ${sci(M.c, 2)}${d.kind === 'v' ? '' : '（对形成一个缺陷对使用 E，两个缺陷组分的浓度乘积 ∝ exp(−E/k_BT)）'}。造缺陷要花能量，但能增加组态熵 k_B ln(N!/n!(N−n)!)，自由能最低点总有一定浓度的缺陷——任何晶体在 T > 0 都不可能完美。${d.kind === 'f' ? 'AgBr 中可移动的间隙银离子使其成为离子导体，也是照相底片的感光基础。' : ''}`,
-        `${d.n[1]}: ${f}, formation energy ${d.E} eV. ${P.T > d.Tm ? 'The selected temperature exceeds melting. The estimate is for the solid at the melting point. ' : ''}At T = ${M.T.toFixed(0)} K, n/N = ${sci(M.c, 2)}${d.kind === 'v' ? '' : ' (E is the pair-formation energy and the product of the two defect concentrations scales as exp(−E/k_BT))'}. A defect costs energy but adds configurational entropy k_B ln(N!/n!(N−n)!), so the free-energy minimum always holds some defects — no crystal is perfect at T > 0. ${d.kind === 'f' ? 'Mobile interstitial silver makes AgBr an ionic conductor — and was the basis of photographic film.' : ''}`];
+      return [`${d.n[0]}：${f}，形成能 ${d.E} eV。${P.T > d.Tm ? '滑块已超过熔点，以下为固相侧的熔点估算。' : ''}T = ${M.T.toFixed(0)} K 时 n/N = ${sci(M.c, 2)}${d.kind === 'v' ? '' : '（对形成一个缺陷对使用 E，两个缺陷组分的浓度乘积 ∝ exp(−E/k_BT)）'}。造缺陷要花能量，但能增加组态熵 k_B ln(N!/n!(N−n)!)，自由能最低点总有一定浓度的缺陷——任何晶体在 T > 0 都不可能完美。${d.kind === 'f' ? 'AgBr 中可移动的间隙银离子使其成为离子导体，也是照相底片的感光基础。' : ''}形成能随材料和条件变化，图中取代表值，并省略了振动熵带来的指前因子。`,
+        `${d.n[1]}: ${f}, formation energy ${d.E} eV. ${P.T > d.Tm ? 'The selected temperature exceeds melting. The estimate is for the solid at the melting point. ' : ''}At T = ${M.T.toFixed(0)} K, n/N = ${sci(M.c, 2)}${d.kind === 'v' ? '' : ' (E is the pair-formation energy and the product of the two defect concentrations scales as exp(−E/k_BT))'}. A defect costs energy but adds configurational entropy k_B ln(N!/n!(N−n)!), so the free-energy minimum always holds some defects — no crystal is perfect at T > 0. ${d.kind === 'f' ? 'Mobile interstitial silver makes AgBr an ionic conductor — and was the basis of photographic film.' : ''} Formation energies depend on the material and conditions; representative values are used and the vibrational-entropy prefactor is omitted.`];
     },
   });
 
@@ -120,8 +120,8 @@
     },
     caption(P, M) {
       const L1h = Math.sqrt(M.D * 3600);
-      return [`${M.d.n[0]}：D₀ = ${sci(M.d.D0, 2)} m²/s，Q = ${M.d.Q} eV。T = ${P.T} K 时 D = ${sci(M.D, 2)} m²/s，1 小时扩散距离 √(Dt) ≈ ${L1h > 1e-3 ? (L1h * 1e3).toFixed(2) + ' mm' : L1h > 1e-6 ? (L1h * 1e6).toFixed(2) + ' μm' : (L1h * 1e9).toFixed(1) + ' nm'}。每个原子都在随机乱跳、没有“方向”，但大量原子的统计结果就是从高浓度流向低浓度：J = −D∂c/∂x。温度每升高一点，越过势垒的概率指数增大——这就是钢的渗碳、半导体掺杂都要在高温下进行的原因。`,
-        `${M.d.n[1]}: D₀ = ${sci(M.d.D0, 2)} m²/s, Q = ${M.d.Q} eV. At T = ${P.T} K, D = ${sci(M.D, 2)} m²/s and the diffusion length in one hour is √(Dt) ≈ ${L1h > 1e-3 ? (L1h * 1e3).toFixed(2) + ' mm' : L1h > 1e-6 ? (L1h * 1e6).toFixed(2) + ' μm' : (L1h * 1e9).toFixed(1) + ' nm'}. Each atom hops randomly with no preferred direction, yet statistically atoms flow from high to low concentration: J = −D∂c/∂x. The barrier-crossing probability grows exponentially with T — why carburising steel and doping semiconductors are done hot.`];
+      return [`${M.d.n[0]}：D₀ = ${sci(M.d.D0, 2)} m²/s，Q = ${M.d.Q} eV。T = ${P.T} K 时 D = ${sci(M.D, 2)} m²/s，1 小时扩散距离 √(Dt) ≈ ${L1h > 1e-3 ? (L1h * 1e3).toFixed(2) + ' mm' : L1h > 1e-6 ? (L1h * 1e6).toFixed(2) + ' μm' : (L1h * 1e9).toFixed(1) + ' nm'}。每个原子都在随机乱跳、没有“方向”，但大量原子的统计结果就是从高浓度流向低浓度：J = −D∂c/∂x。温度每升高一点，越过势垒的概率指数增大——这就是钢的渗碳、半导体掺杂都要在高温下进行的原因。注意：α-Fe 与 γ-Fe 各有稳定的温度区间，滑块会把它们外推到区间之外；图中的高斯分布对应表面先沉积一薄层再扩散，恒定表面浓度的渗碳应当用 erfc 解。`,
+        `${M.d.n[1]}: D₀ = ${sci(M.d.D0, 2)} m²/s, Q = ${M.d.Q} eV. At T = ${P.T} K, D = ${sci(M.D, 2)} m²/s and the diffusion length in one hour is √(Dt) ≈ ${L1h > 1e-3 ? (L1h * 1e3).toFixed(2) + ' mm' : L1h > 1e-6 ? (L1h * 1e6).toFixed(2) + ' μm' : (L1h * 1e9).toFixed(1) + ' nm'}. Each atom hops randomly with no preferred direction, yet statistically atoms flow from high to low concentration: J = −D∂c/∂x. The barrier-crossing probability grows exponentially with T — why carburising steel and doping semiconductors are done hot. Note that α-Fe and γ-Fe are each stable only in their own temperature range, so the slider extrapolates beyond them; the Gaussian profile describes a thin deposited layer diffusing inward, whereas carburising at a fixed surface concentration follows the erfc solution.`];
     },
   });
 
@@ -138,7 +138,7 @@
       const disp = (x, y) => { const X = x - S.xd, Y = y, r2 = X * X + Y * Y + 0.05, th = Math.atan2(Y, X);
         const ux = b / (2 * Math.PI) * (th + X * Y / (2 * (1 - nu) * r2)), uy = -b / (2 * Math.PI) * ((1 - 2 * nu) / (4 * (1 - nu)) * Math.log(r2) + (X * X - Y * Y) / (4 * (1 - nu) * r2));
         return [ux, uy]; };
-      const pos = (i, j) => { const y = j + 0.5, x = i + (y > 0 ? S.slip * b : 0); const u = disp(x, y); return [cx + (x + u[0] + (y > 0 ? -b / 2 : 0)) * a, cy - (y + u[1]) * a]; };
+      const pos = (i, j) => { const y = j + 0.5, x = i + (y > 0 ? S.slip * b : 0); const u = disp(x, y); return [cx + (x + u[0]) * a, cy - (y + u[1]) * a]; };
       for (let j = -7; j < 6; j++) for (let i = -13; i <= 13; i++) {
         const p = pos(i, j), q = pos(i + 1, j); if (i < 13) g.line(p[0], p[1], q[0], q[1], 'rgba(135,150,168,0.35)', 1);
         if (j < 5) { const q2 = pos(i, j + 1); g.line(p[0], p[1], q2[0], q2[1], 'rgba(135,150,168,0.35)', 1); }
@@ -149,11 +149,28 @@
       g.line(r.x + 10, cy, r.x + r.w - 10, cy, COL.dim, 1, [6, 4]); g.text(tr('滑移面', 'slip plane'), r.x + 14, cy + 12, { size: 10, color: COL.dim });
       g.arrow(r.x + r.w * 0.2, r.y + 34, r.x + r.w * 0.2 + 60 * P.tau + 1, r.y + 34, COL.field, 2); g.arrow(r.x + r.w * 0.8, r.y + r.h - 26, r.x + r.w * 0.8 - 60 * P.tau - 1, r.y + r.h - 26, COL.field, 2); g.text('τ', r.x + r.w * 0.2 - 12, r.y + 34, { color: COL.field, bold: true });
       if (P.circ === 'on') {
-        const i0 = Math.round(S.xd) - 3, j0 = -3, n = 6; const path = [];
-        for (let k = 0; k <= n; k++) path.push(pos(i0 + k, j0)); for (let k = 1; k <= n; k++) path.push(pos(i0 + n, j0 + k));
-        for (let k = 1; k <= n; k++) path.push(pos(i0 + n - k, j0 + n)); for (let k = 1; k <= n; k++) path.push(pos(i0, j0 + n - k));
+        // Burgers circuit: n nearest-neighbour steps right, up, left, down, walked atom by atom on the
+        // distorted crystal. A vertical step goes to the atom directly above/below (nearest in x), so
+        // across the slip plane it follows the real bonds. Around the core the extra half-plane makes the
+        // circuit miss its start by one lattice vector — the Burgers vector b; elsewhere it closes.
+        // The circuit is fixed in the crystal; the gliding dislocation enters and leaves it.
+        const n = 6, j0 = -3, i0 = -3;
+        const vstep = (i, j, dj) => { const px = pos(i, j)[0]; let best = i, bd = 1e9;
+          for (let k = i - 2; k <= i + 2; k++) { const d = Math.abs(pos(k, j + dj)[0] - px); if (d < bd) { bd = d; best = k; } } return best; };
+        let ci = i0, cj = j0; const path = [pos(ci, cj)];
+        for (let k = 0; k < n; k++) path.push(pos(++ci, cj));
+        for (let k = 0; k < n; k++) { ci = vstep(ci, cj, 1); path.push(pos(ci, ++cj)); }
+        for (let k = 0; k < n; k++) path.push(pos(--ci, cj));
+        for (let k = 0; k < n; k++) { ci = vstep(ci, cj, -1); path.push(pos(ci, --cj)); }
+        const gap = ci - i0;
         ctx.strokeStyle = COL.ef; ctx.lineWidth = 2; ctx.beginPath(); path.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
-        const s0 = path[0], e0 = path[path.length - 1]; g.arrow(e0[0], e0[1], s0[0], s0[1], COL.h, 2.5, 7); g.text('b', (s0[0] + e0[0]) / 2, s0[1] + 14, { color: COL.h, bold: true, align: 'center' });
+        const s0 = path[0], e0 = path[path.length - 1];
+        U.ball(ctx, s0[0], s0[1], a * 0.34, COL.ef);
+        if (gap) {
+          g.arrow(e0[0], e0[1], s0[0], s0[1], COL.h, 2.5, 7);
+          g.text(tr('b（闭合差）', 'b (closure failure)'), Math.max(r.x + 40, Math.min(r.x + r.w - 60, (s0[0] + e0[0]) / 2)), s0[1] + 16, { color: COL.h, bold: true, align: 'center', size: 11 });
+        } else g.text(tr('回路闭合：未包住位错', 'Circuit closes: no dislocation inside'), Math.max(r.x + 70, Math.min(r.x + r.w - 90, s0[0] + n * a / 2)), s0[1] + 16, { color: COL.ef, align: 'center', size: 11 });
+        S.gap = gap;
       }
       const x2 = lw + 12, ww = w - x2 - 6;
       const pr = g.panel(x2, 6, ww, h - 12, tr('为什么金属这么“软”？', 'Why are metals so “soft”?'));
@@ -167,8 +184,8 @@
       g.text(tr('加工硬化：位错互相缠结、彼此阻碍 → 越变形越硬', 'Work hardening: dislocations tangle and block each other → harder with deformation'), bx, pr.y + pr.h - 24, { size: 11, color: COL.dim, maxW: bw });
     },
     caption() {
-      return ['图中原子位置由各向同性弹性理论的刃位错位移场给出（泊松比 ν = 0.33）。在完整区域绕一圈闭合的回路，绕住位错后就差一个矢量 b——伯格斯矢量，它刻画位错的“强度”，对纯刃位错，b 位于滑移面内并垂直于位错线。位错扫过整个晶体后，上下两半相对错开 b，留下表面台阶。位错能量 ∝ Gb²，所以实际位错总取最短的格矢。1934 年泰勒、奥罗万、波拉尼三人独立提出位错，解释了理论强度与实测强度相差上千倍之谜。',
-        'Atom positions follow the isotropic-elasticity displacement field of an edge dislocation (Poisson ratio ν = 0.33). A circuit that closes in perfect crystal fails to close around the dislocation by a vector b — the Burgers vector, its “strength”; for a pure edge dislocation b lies in the slip plane and is perpendicular to the dislocation line. Once the dislocation sweeps through, the two halves are offset by b, leaving a surface step. Its energy ∝ Gb², so real dislocations take the shortest lattice vectors. Taylor, Orowan and Polanyi proposed dislocations independently in 1934 to explain why real crystals are thousands of times weaker than theory.'];
+      return ['图中原子位置由各向同性弹性理论的刃位错位移场给出（泊松比 ν = 0.33）。在完整区域绕一圈闭合的回路，绕住位错后就差一个矢量 b——伯格斯矢量，它刻画位错的“强度”。图中黄色回路固定在晶体里，沿最近邻原子逐个走：位错进入回路时终点差一个 b，离开后回路又重新闭合。对纯刃位错，b 位于滑移面内并垂直于位错线。位错扫过整个晶体后，上下两半相对错开 b，留下表面台阶。位错能量 ∝ Gb²，所以实际位错总取最短的格矢。1934 年泰勒、奥罗万、波拉尼三人独立提出位错，解释了理论强度与实测强度相差上千倍之谜。',
+        'Atom positions follow the isotropic-elasticity displacement field of an edge dislocation (Poisson ratio ν = 0.33). A circuit that closes in perfect crystal fails to close around the dislocation by a vector b — the Burgers vector, its “strength”. The yellow circuit is fixed in the crystal and walks atom to atom: while the dislocation is inside, it ends one b short of its start; once the dislocation has left, it closes again. For a pure edge dislocation b lies in the slip plane and is perpendicular to the dislocation line. Once the dislocation sweeps through, the two halves are offset by b, leaving a surface step. Its energy ∝ Gb², so real dislocations take the shortest lattice vectors. Taylor, Orowan and Polanyi proposed dislocations independently in 1934 to explain why real crystals are thousands of times weaker than theory.'];
     },
   });
 
@@ -195,7 +212,10 @@
       g.rect(r.x + 14, r.y + r.h - 32, 26, 20, rgbCss(M.col)); g.text(tr(`晶体呈现的颜色（吸收 ${M.lam.toFixed(0)} nm 的补色）`, `Crystal colour (complement of ${M.lam.toFixed(0)} nm absorbed)`), r.x + 48, r.y + r.h - 22, { size: 11 });
       const Pp = g.plot({ x: lw + 12, y: 6, w: w - lw - 18, h: h - 12 }, { x: [1.9, 3.6], y: [1.5, 5.4], xl: tr('最近邻距离 d (Å)', 'nearest-neighbour distance d (Å)'), yl: tr('F 带吸收峰 E (eV)', 'F-band peak E (eV)'), title: tr('莫尔沃–艾维关系 E ≈ 17.7 d^{−1.84}：空位越大，能级越低', 'Mollwo–Ivey: E ≈ 17.7 d^{−1.84} — bigger vacancy, lower energy') });
       Pp.fn((d) => 17.7 * Math.pow(d, -1.84), COL.a2, 2.2); Pp.fn((d) => 28.2 / (d * d), COL.dim, 1, [4, 3]);
-      FC.forEach(([nm, d, E]) => { Pp.dot(d, E, nm === P.x ? COL.ef : COL.a4, nm === P.x ? 7 : 4); Pp.label(d + 0.03, E + 0.12, nm, nm === P.x ? COL.ef : COL.dim, { size: 10 }); });
+      // Label placement: neighbours closer than ~0.1 Å in d alternate above/below the dot so names don't stack.
+      const sorted = FC.slice().sort((p, q) => p[1] - q[1]); let flip = false, lastD = -1;
+      const below = {}; sorted.forEach(([nm, d]) => { flip = d - lastD < 0.12 ? !flip : false; lastD = d; below[nm] = flip; });
+      FC.forEach(([nm, d, E]) => { Pp.dot(d, E, nm === P.x ? COL.ef : COL.a4, nm === P.x ? 7 : 4); Pp.label(below[nm] ? d - 0.03 : d + 0.03, below[nm] ? E - 0.2 : E + 0.12, nm, nm === P.x ? COL.ef : COL.dim, { size: 10, align: below[nm] ? 'right' : 'left' }); });
       Pp.label(2.7, 5.0, tr('虚线：边长 2d 的三维势箱 E₂ₚ − E₁ₛ = 3h²/8m(2d)²', 'dashed: 3D box of side 2d, E₂ₚ − E₁ₛ = 3h²/8m(2d)²'), COL.dim, { size: 10 });
     },
     caption(P, M) {
@@ -247,8 +267,8 @@
       [[0.25, 1, '(110)', COL.a4], [0.12, S2, tr('(100) 超点阵', '(100) superlattice'), COL.ef], [0.5, 0.6, '(200)', COL.a4], [0.38, S2 * 0.8, '(111)', COL.ef]].forEach(([u, I, lab, c]) => { const x = X0 + u * (X1 - X0) * 1.6; g.line(x, base, x, base - I * (Q.h - 70), c, 4); g.text(lab, x, base + 12, { size: 10, align: 'center', color: c }); });
     },
     caption(P, S) {
-      return [`高温下 Cu、Zn 随机占据体心立方的两类格点；冷却到 T_c ≈ 742 K 以下，铜偏爱角顶、锌偏爱体心，形成 CsCl 型有序结构（超点阵）。长程序 S = 2p − 1（p 为原子占对位置的概率）连续地从 0 长大——二级相变，与铁磁体的自发磁化同属伊辛普适类。有序后两类格点散射因子不同，原本相消的 (100) 等“超点阵”衍射峰出现，强度 ∝ S²(f_Cu − f_Zn)²。${P.ini === 'rand' ? '从随机态淬火时，不同区域各自选了两种等价的有序方式，之间形成反相畴界，整体 S 要很久才长大。' : ''}`,
-        `At high temperature Cu and Zn occupy the two bcc sublattices at random; below T_c ≈ 742 K copper prefers the corners and zinc the body centres, forming the CsCl-type ordered superlattice. The long-range order S = 2p − 1 (p = probability an atom sits on its “right” site) grows continuously from 0 — a second-order transition in the same Ising universality class as a ferromagnet. With ordered, unequal sublattices, the formerly cancelled (100)-type “superlattice” reflections appear with intensity ∝ S²(f_Cu − f_Zn)².${P.ini === 'rand' ? ' After a quench, different regions pick one of the two equivalent orderings and meet at antiphase boundaries, so the overall S grows only slowly.' : ''}`];
+      return [`高温下 Cu、Zn 随机占据体心立方的两类格点；冷却到 T_c ≈ 742 K 以下，铜偏爱角顶、锌偏爱体心，形成 CsCl 型有序结构（超点阵）。长程序 S = 2p − 1（p 为原子占对位置的概率）连续地从 0 长大——二级相变，与铁磁体的自发磁化同属伊辛普适类。有序后两类格点散射因子不同，原本相消的 (100) 等“超点阵”衍射峰出现，强度 ∝ S²(f_Cu − f_Zn)²。${P.ini === 'rand' ? '从随机态淬火时，不同区域各自选了两种等价的有序方式，之间形成反相畴界，整体 S 要很久才长大。' : ''}这里是二维晶格模型，两条归一化的 T_c 曲线只用于对比理论，并不给出真实三维黄铜（β-CuZn）的临界指数；其有序温度也随成分变化。`,
+        `At high temperature Cu and Zn occupy the two bcc sublattices at random; below T_c ≈ 742 K copper prefers the corners and zinc the body centres, forming the CsCl-type ordered superlattice. The long-range order S = 2p − 1 (p = probability an atom sits on its “right” site) grows continuously from 0 — a second-order transition in the same Ising universality class as a ferromagnet. With ordered, unequal sublattices, the formerly cancelled (100)-type “superlattice” reflections appear with intensity ∝ S²(f_Cu − f_Zn)².${P.ini === 'rand' ? ' After a quench, different regions pick one of the two equivalent orderings and meet at antiphase boundaries, so the overall S grows only slowly.' : ''} This is a 2D lattice model; the two normalised T_c curves compare theories and do not give the critical exponent of real 3D β-CuZn brass, whose ordering temperature also depends on composition.`];
     },
   });
   function onsagerM(t) { const T = t * 2.269185; return T < 2.269185 ? Math.pow(1 - Math.pow(Math.sinh(2 / T), -4), 0.125) : 0; }

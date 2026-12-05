@@ -45,11 +45,13 @@
       const x2 = r.x + r.w + 10, ww = w - x2 - 6, hl = Math.floor(S.tt / 2.5) % 4, prog = Math.min(1, (S.tt % 2.5) / 1.6);
       const bw = Math.min((ww - 18) / 2, (h - 40) / 2 - 8), cell = (k, row, col) => ({ x: x2 + col * (bw + 12), y: 6 + row * (bw + 26) });
       for (let n = 0; n < 4; n++) {
-        const p = cell(n, Math.floor(n / 2), n % 2), pr = g.panel(p.x, p.y, bw, bw + 20, tr(`第 ${n + 1} 区 → 约化到第一布里渊区`, `Zone ${n + 1} → reduced to the 1st BZ`));
+        const folding = n === hl && prog < 1, p = cell(n, Math.floor(n / 2), n % 2);
+        const title = folding ? tr(`第 ${n + 1} 区：正在折回…`, `Zone ${n + 1}: folding…`) : tr(`第 ${n + 1} 区 → 约化到第一布里渊区`, `Zone ${n + 1} → reduced to the 1st BZ`);
+        const pr = g.panel(p.x, p.y, bw, bw + 20, title);
         const M2 = C.M2, c2 = (bw - 12) / M2, ox = pr.x + 6, oy = pr.y + 20;
         for (let i = 0; i < M2; i++) for (let j = 0; j < M2; j++) {
           const occ = C.small[n][i * M2 + j] < M.kF;
-          const show = n !== hl || prog >= 1 ? occ : occ && false;
+          const show = !folding && occ;
           ctx.fillStyle = show ? ZS[n] : 'rgba(255,255,255,0.04)'; ctx.fillRect(ox + i * c2, oy + j * c2, c2 + 0.4, c2 + 0.4);
         }
         ctx.strokeStyle = n === hl ? COL.ef : COL.grid; ctx.lineWidth = n === hl ? 2 : 1; ctx.strokeRect(ox, oy, M2 * c2, M2 * c2);
@@ -67,7 +69,7 @@
     },
     caption(P, M) {
       const z = P.Z;
-      const desc = z <= Math.PI / 2 ? ['费米圆完全落在第一区内（半满以下的一价金属），费米面就是圆。', 'The circle lies entirely inside the first zone (e.g. a monovalent metal): the Fermi surface is the circle.'] : z < 2 ? ['费米圆刚刚越过第一区边界：第一区角落出现空穴口袋，第二区边缘出现电子口袋。', 'The circle just crosses the first-zone boundary: hole pockets in the first-zone corners, electron pockets in the second zone.'] : [z < Math.PI ? '第一区角落仍有未占据态，部分电子已进入更高区。Z = 2 并不保证第一条能带填满。' : '费米圆已覆盖整个第一区；更高区仍部分占据。', z < Math.PI ? 'The first zone still has empty corners while higher zones are partly occupied. Z = 2 alone does not guarantee a filled first band.' : 'The Fermi circle covers all of the first zone, and higher zones remain partly occupied.'];
+      const desc = z <= Math.PI / 2 ? ['费米圆完全落在第一区内，例如模型中 Z = 1 时。', 'The circle lies entirely inside zone 1, for example at Z = 1 in this model.'] : z < 2 ? ['费米圆刚刚越过第一区边界：第一区角落出现空穴口袋，第二区边缘出现电子口袋。', 'The circle just crosses the first-zone boundary: hole pockets in the first-zone corners, electron pockets in the second zone.'] : [z < Math.PI ? '第一区角落仍有未占据态，部分电子已进入更高区。Z = 2 并不保证第一条能带填满。' : '费米圆已覆盖整个第一区；更高区仍部分占据。', z < Math.PI ? 'The first zone still has empty corners while higher zones are partly occupied. Z = 2 alone does not guarantee a filled first band.' : 'The Fermi circle covers all of the first zone, and higher zones remain partly occupied.'];
       return [`哈里森作图：自由电子费米圆面积 πk_F² = (Z/2)(2π/a)²，Z = ${z} 时 k_F = ${M.kF.toFixed(3)}·2π/a。第 n 区中的费米圆弧平移一个倒格矢 G 后拼回第一布里渊区，就是第 n 能带的费米面（动画中高亮的那一块正在被移回）。${desc[0]}弱周期势可在简并处开隙并改变费米线的形状和连通性。`,
         `Harrison construction: the free-electron circle has area πk_F² = (Z/2)(2π/a)²; for Z = ${z}, k_F = ${M.kF.toFixed(3)}·2π/a. The arcs of the Fermi circle in zone n, translated by reciprocal vectors G back into the first BZ, form the Fermi surface of band n (the highlighted piece is being moved back). ${desc[1]} A weak periodic potential can open gaps at degeneracies and change the shape and connectivity of the Fermi contours.`];
     },
